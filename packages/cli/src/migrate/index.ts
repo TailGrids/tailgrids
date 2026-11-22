@@ -308,16 +308,22 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         hashNormalised(original)
       );
 
+      let registry = registryCache.get(copy.codemod.registryFile);
+      if (registry === undefined) {
+        registry = readRegistrySource(copy.codemod.registryFile);
+        registryCache.set(copy.codemod.registryFile, registry);
+      }
+
       if (pristine) {
-        let registry = registryCache.get(copy.codemod.registryFile);
-        if (registry === undefined) {
-          registry = readRegistrySource(copy.codemod.registryFile);
-          registryCache.set(copy.codemod.registryFile, registry);
-        }
         output.set(file, registry);
         replaced.push(relative);
         continue;
       }
+
+      // A copy that already matches the v3.1 source is migrated: leave it
+      // untouched instead of flagging it as customised (components whose
+      // exported part names did not change are still detected by basename).
+      if (hashNormalised(original) === hashNormalised(registry)) continue;
 
       unresolved.push({
         file: relative,
@@ -452,6 +458,31 @@ function applyImportRewrites(
           unresolved.push({ file: relative, line, message });
         });
       }
+    }
+  }
+
+  for (const binding of bindings) {
+    const message = binding.component.codemod.reportExports?.[binding.imported];
+    if (message === undefined) continue;
+
+    let reported = false;
+    for (const kind of JSX_TAG_KINDS) {
+      for (const element of sourceFile.getDescendantsOfKind(kind)) {
+        if (element.getTagNameNode().getText() !== binding.local) continue;
+        unresolved.push({
+          file: relative,
+          line: element.getStartLineNumber(),
+          message
+        });
+        reported = true;
+      }
+    }
+    if (!reported) {
+      unresolved.push({
+        file: relative,
+        line: binding.specifier.getStartLineNumber(),
+        message
+      });
     }
   }
 

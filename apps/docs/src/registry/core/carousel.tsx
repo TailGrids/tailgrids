@@ -191,7 +191,7 @@ function CarouselPrevious({
         className
       )}
       isDisabled={!canScrollPrev}
-      onClick={scrollPrev}
+      onPress={scrollPrev}
       {...props}
     >
       <ChevronLeft />
@@ -221,7 +221,7 @@ function CarouselNext({
         className
       )}
       isDisabled={!canScrollNext}
-      onClick={scrollNext}
+      onPress={scrollNext}
       {...props}
     >
       <ChevronRight />

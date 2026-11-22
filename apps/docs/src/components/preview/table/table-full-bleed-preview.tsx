@@ -4,7 +4,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRoot,
+  Table,
   TableRow
 } from "@/registry/core/table";
 
@@ -29,9 +29,9 @@ const DATA = [
 export default function TableFullBleedPreview() {
   return (
     <div className="w-full">
-      <TableRoot fullBleed>
+      <Table className="rounded-none border-x-0">
         <TableHeader>
-          <TableRow className="[&>th]:text-title-50 [&>th]:font-semibold">
+          <TableRow className="[&>th]:text-title [&>th]:font-semibold">
             <TableHead scope="col">Product</TableHead>
             <TableHead scope="col">Price</TableHead>
             <TableHead scope="col">Stock</TableHead>
@@ -43,12 +43,12 @@ export default function TableFullBleedPreview() {
             <TableRow key={item.price + item.product} className="text-sm">
               <TableCell
                 scope="row"
-                className="font-medium text-title-50 whitespace-nowrap"
+                className="font-medium text-title whitespace-nowrap"
               >
                 {item.product}
               </TableCell>
 
-              <TableCell className="font-semibold text-text-100 -tracking-[0.2px] whitespace-nowrap">
+              <TableCell className="font-semibold text-muted-foreground -tracking-[0.2px] whitespace-nowrap">
                 {item.price}
               </TableCell>
 
@@ -58,7 +58,7 @@ export default function TableFullBleedPreview() {
                   prefixIcon={
                     <span
                       className={`size-1.5 rounded-full ${
-                        item.inStock < 10 ? "bg-warning-500" : "bg-success-500"
+                        item.inStock < 10 ? "bg-warning" : "bg-success"
                       }`}
                     />
                   }
@@ -69,7 +69,7 @@ export default function TableFullBleedPreview() {
             </TableRow>
           ))}
         </TableBody>
-      </TableRoot>
+      </Table>
     </div>
   );
 }

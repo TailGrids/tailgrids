@@ -10,12 +10,12 @@ export default function CardHorizontalPreview() {
     <div className="w-full max-w-200 flex flex-col items-center gap-8 mx-auto">
       {/* Horizontal Card Section */}
       <div className="flex flex-col gap-3 w-full">
-        <Card className="flex-col md:flex-row overflow-hidden border-none shadow-none md:min-w-0 bg-card-background-50">
+        <Card className="flex-col md:flex-row overflow-hidden border-none shadow-none md:min-w-0 bg-card">
           <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
-            <h3 className="text-xl md:text-2xl font-bold text-title-50 mb-2 leading-tight">
+            <h3 className="text-xl md:text-2xl font-bold text-title mb-2 leading-tight">
               Barry Geraghty’s blog Vango runs unchained up in trip.
             </h3>
-            <p className="text-text-100 mb-6 text-sm leading-6 line-clamp-2">
+            <p className="text-muted-foreground mb-6 text-sm leading-6 line-clamp-2">
               William Hill ambassador Barry Geraghty previews Saturday’s races
               at Uttoxeter, Kempton, and Thurles.
             </p>
@@ -56,10 +56,10 @@ export default function CardHorizontalPreview() {
             />
           </div>
           <div className="p-6">
-            <h3 className="text-xl font-bold text-title-50 mb-2 leading-tight">
+            <h3 className="text-xl font-bold text-title mb-2 leading-tight">
               Barry Geraghty’s blog Vango runs unchained up in trip.
             </h3>
-            <p className="text-text-100 mb-6 text-sm leading-6">
+            <p className="text-muted-foreground mb-6 text-sm leading-6">
               William Hill ambassador Barry Geraghty previews Saturday’s races
               at Uttoxeter, Kempton, and Thurles.
             </p>

@@ -59,6 +59,7 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   "registryFile": "button.tsx",
   "pristineV3": ["<sha256 of the normalised pristine v3 file>"],
   "renameExports": { "buttonStyles": "buttonVariants" },
+  "reportExports": { "ScrollBar": "`ScrollBar` was removed from ScrollArea" },
   "elements": ["Button"],               // imported names that are JSX elements
   "calls": ["buttonStyles"],            // imported names whose first object arg is rewritten
   "propRules": [ /* see below */ ]
@@ -77,6 +78,13 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   ```sh
   npx tsx -e "import fs from 'node:fs'; import {hashNormalised} from './src/migrate/normalise.ts'; console.log(hashNormalised(fs.readFileSync('path/to/pristine.tsx','utf8')))"
   ```
+
+* `reportExports`: a map of imported name → message for parts that were
+  **removed** from the component. Every JSX use of the name is reported as an
+  unresolved item at its line; if the binding is imported but never rendered,
+  the import line is reported instead. The import and JSX are left in place for
+  a manual rewrite. Used by Scroll Area, whose viewport/scrollbar parts became
+  internal.
 
 * `propRules`: evaluated sequentially, each rule seeing the result of the
   previous one. A rule has an optional `when` and a list of `do` ops.

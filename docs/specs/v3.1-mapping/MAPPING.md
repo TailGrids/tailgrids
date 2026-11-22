@@ -362,9 +362,11 @@ File: `accordion.tsx` · shadcn aria: `accordion` · Ticket 11 · Automation: pa
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| AccordionRoot variant style_one…style_five | removed — pass className or add Tailgrids-only variants |  | manual | Five visual styles have no shadcn counterpart (D07). |
+| AccordionRoot variant style_one…style_five | Accordion variant (kept, Tailgrids-only) |  | auto | Five visual styles kept as a Tailgrids-only variant on Accordion (ticket 12 / D07). |
 | type/collapsible (if any) | allowsMultipleExpanded / defaultExpandedKeys |  | manual | RAC naming |
 | AccordionItem value | id |  | auto |  |
+
+**Notes.** Rebuilt on RAC DisclosureGroup with shadcn part names. The five Tailgrids styles are kept as a Tailgrids-only `variant` on Accordion (ticket 12), rather than removed.
 
 <a id="c-alert"></a>
 ### alert
