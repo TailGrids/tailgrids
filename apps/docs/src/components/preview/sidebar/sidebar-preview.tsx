@@ -23,8 +23,6 @@ import {
   Search1,
   User2
 } from "@tailgrids/icons";
-import { forwardRef, SVGProps } from "react";
-import { mergeProps } from "react-aria";
 
 const items = [
   { title: "Home", url: "#", icon: Home },
@@ -35,14 +33,14 @@ const items = [
 
 export default function SidebarPreview() {
   return (
-    <div className="flex h-100 w-full rounded-md border border-base-200 overflow-hidden bg-background-100">
+    <div className="flex h-100 w-full rounded-md border border-border overflow-hidden bg-background">
       <SidebarProvider className="h-full">
         <Sidebar className="h-full">
           <SidebarHeader className="p-4 flex-row items-center">
-            <span className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-to-r from-cyan-500 to-blue-500 text-text-0">
+            <span className="flex aspect-square size-8 items-center justify-center rounded-lg bg-linear-to-r from-cyan-500 to-blue-500">
               <User2 className="size-4 text-white" />
             </span>
-            <span>My Application</span>
+            <span className="text-title">My Application</span>
           </SidebarHeader>
 
           <SidebarContent className="px-4">
@@ -53,18 +51,10 @@ export default function SidebarPreview() {
                 <SidebarMenu>
                   {items.map(item => (
                     <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton
-                        tooltip={item.title}
-                        render={({ ref, ...props }) => (
-                          <SidebarMenuItemLink
-                            title={item.title}
-                            url={item.url}
-                            icon={item.icon}
-                            ref={ref as React.Ref<HTMLAnchorElement>}
-                            {...props}
-                          />
-                        )}
-                      />
+                      <SidebarMenuButton href={item.url} tooltip={item.title}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenu>
@@ -85,16 +75,18 @@ export default function SidebarPreview() {
         </Sidebar>
 
         <div className="flex flex-1 flex-col">
-          <header className="flex h-14 items-center gap-4 border-b border-base-200 bg-background-100 px-6">
+          <header className="flex h-14 items-center gap-4 border-b border-border bg-background px-6">
             <SidebarTrigger>
               <AngleDoubleLeft className="group-data-[sidebar=closed]/sidebar-wrapper:rotate-180 duration-300" />
             </SidebarTrigger>
-            <p className="text-lg font-semibold">Home</p>
+            <p className="text-lg font-semibold text-title">Home</p>
           </header>
 
-          <main className="flex-1 overflow-auto p-6 bg-background-50">
-            <div className="h-full rounded-xl border border-dashed border-base-200 p-4">
-              <p className="text-sm text-text-400">Main content goes here.</p>
+          <main className="flex-1 overflow-auto p-6 bg-background">
+            <div className="h-full rounded-xl border border-dashed border-border p-4">
+              <p className="text-sm text-muted-foreground">
+                Main content goes here.
+              </p>
             </div>
           </main>
         </div>
@@ -102,27 +94,3 @@ export default function SidebarPreview() {
     </div>
   );
 }
-
-const SidebarMenuItemLink = forwardRef<
-  HTMLAnchorElement,
-  {
-    title: string;
-    url: string;
-    icon: React.FunctionComponent<SVGProps<SVGSVGElement>>;
-    [key: string]: any;
-  }
->(({ title, url, icon: Icon, ...props }, ref) => {
-  return (
-    <a
-      {...mergeProps(props, {
-        href: url,
-        className: "flex items-center gap-2"
-      })}
-      ref={ref}
-    >
-      <Icon />
-      <span>{title}</span>
-    </a>
-  );
-});
-SidebarMenuItemLink.displayName = "SidebarMenuItemLink";

@@ -4536,7 +4536,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Chart variables ship with chart docs page (ticket 13)."
+      "reason": "Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customised copies."
     },
     {
       "ref": "--color-chart-tick",
@@ -4545,7 +4545,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Ticket 13."
+      "reason": "Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customised copies."
     },
     {
       "ref": "--color-chart-legend",
@@ -4554,7 +4554,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Ticket 13."
+      "reason": "Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customised copies."
     },
     {
       "ref": "--sidebar-border",
@@ -4563,7 +4563,7 @@
       "usedBy": [
         "sidebar"
       ],
-      "reason": "v3 references it as `hsl(var(--sidebar-border))` but the old stylesheet does not define it; fix in ticket 13."
+      "reason": "Fixed in ticket 13: `--sidebar-border` now ships in the component's `cssVars` (the `add`/`migrate` writer), so the v3 `hsl(var(--sidebar-border))` resolves."
     },
     {
       "ref": "--sidebar-accent",
@@ -4572,7 +4572,7 @@
       "usedBy": [
         "sidebar"
       ],
-      "reason": "Same."
+      "reason": "Fixed in ticket 13: `--sidebar-accent` now ships in the component's `cssVars`."
     }
   ],
   "nonColorThemeDeps": [
@@ -5786,10 +5786,47 @@
       "decisions": [
         "D12"
       ],
-      "notes": "Uses old `chart-grid/tick/legend` tokens and primary-100…900 for series → `--chart-1…5` (ticket 13).",
+      "notes": "Chart series colours come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.",
       "automation": "partial",
       "ticket": "13",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "ChartContainer",
+            "ChartTooltipContent",
+            "useChart"
+          ],
+          "absentExports": [
+            "ChartStyle"
+          ]
+        },
+        "registryFile": "chart.tsx",
+        "pristineV3": [
+          "11c6d957bdd6467397f9e220bf554b5426631997ec804b688a6cd1de3668b0a2",
+          "0629eddf2b8c705505e070a7634a9e47585bb4e340ab72af22c0aeb2c648af38",
+          "5e8303ebcee0d85fba695501f72983397ce05a398de3c9f0b81573effdf83cc3"
+        ],
+        "renameExports": {},
+        "elements": [
+          "ChartTooltipContent",
+          "ChartLegendContent"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "indicator": "square"
+            },
+            "do": [
+              {
+                "report": "`indicator=\"square\"` was removed from ChartTooltipContent/ChartLegendContent. Use `indicator=\"dot\"` (or `line` / `dashed`)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "checkbox",
@@ -8222,16 +8259,57 @@
           "values": {},
           "automation": "auto",
           "note": ""
+        },
+        {
+          "old": "SidebarTrigger onClick",
+          "new": "onPress",
+          "values": {},
+          "automation": "manual",
+          "note": "onClick was removed from SidebarTrigger; use React Aria's onPress with the same handler."
         }
       ],
       "removedProps": [],
       "decisions": [
         "D12"
       ],
-      "notes": "Uses `--sidebar-*` CSS vars; shipped with docs page per spec (ticket 13). Hardcoded `hsl(var(--sidebar-border))` is a v3 bug (vars not defined in theme).",
+      "notes": "Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customised copies are reported.",
       "automation": "partial",
       "ticket": "13",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "SidebarProvider",
+            "SidebarMenuButton",
+            "useIsMobile"
+          ],
+          "absentExports": [
+            "SidebarInset"
+          ]
+        },
+        "registryFile": "sidebar.tsx",
+        "pristineV3": [
+          "97247a3268d8a77ea2a7c5345ea563400a16beb96a3e9baeb2e4f9bc7539848d"
+        ],
+        "renameExports": {},
+        "elements": [
+          "SidebarTrigger"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "onClick": "$present"
+            },
+            "do": [
+              {
+                "report": "`onClick` was removed from SidebarTrigger; use React Aria's `onPress` with the same handler."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "skeleton",

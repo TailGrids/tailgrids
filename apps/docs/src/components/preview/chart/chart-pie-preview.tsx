@@ -2,24 +2,31 @@
 
 import {
   ChartContainer,
+  type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
 } from "@/registry/core/chart";
 import { Cell, Pie, PieChart } from "recharts";
 
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" },
+  tablet: { label: "Tablet", color: "var(--chart-3)" },
+  other: { label: "Other", color: "var(--chart-4)" }
+} satisfies ChartConfig;
+
 export default function ChartPiePreview() {
   const data = [
-    { name: "Desktop", value: 400 },
-    { name: "Mobile", value: 300 },
-    { name: "Tablet", value: 300 },
-    { name: "Other", value: 200 }
+    { name: "Desktop", value: 400, fill: "var(--chart-1)" },
+    { name: "Mobile", value: 300, fill: "var(--chart-2)" },
+    { name: "Tablet", value: 300, fill: "var(--chart-3)" },
+    { name: "Other", value: 200, fill: "var(--chart-4)" }
   ];
 
-  const COLORS = ['#3758F9', '#13C296', '#F2994A', '#E0E0E0'];
-
   return (
-    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background-50 rounded">
+    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background rounded">
       <ChartContainer
+        config={chartConfig}
         initialDimension={{ width: 280, height: 160 }}
         className="w-full h-full min-h-40"
       >
@@ -33,8 +40,8 @@ export default function ChartPiePreview() {
             paddingAngle={5}
             dataKey="value"
           >
-            {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            {data.map(entry => (
+              <Cell key={entry.name} fill={entry.fill} />
             ))}
           </Pie>
           <ChartTooltip content={<ChartTooltipContent hideLabel />} />

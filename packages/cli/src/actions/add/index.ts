@@ -1,6 +1,8 @@
 import { checkbox, confirm } from "@inquirer/prompts";
+import path from "node:path";
 import { REGISTRIES } from "../../registries.ts";
 import type { Registry } from "../../types/registry.ts";
+import { findStylesheet, writeCssVars } from "../../utils/css-vars.ts";
 import { installDependencies } from "../../utils/installing-dependencies.ts";
 import { logger } from "../../utils/logger.ts";
 import { addFiles, getFileTargets } from "./helpers.ts";
@@ -122,6 +124,8 @@ async function handleComponentRegistry({
     overwriteExisting: existingFiles.length > 0
   });
 
+  await addComponentCssVars(componentRegistry);
+
   // Store dependencies to install
   componentRegistry.dependencies?.forEach(dep => allDependencies.add(dep));
   componentRegistry.devDependencies?.forEach(devDep =>
@@ -142,4 +146,28 @@ async function handleComponentRegistry({
 
   logger.info(`✓ ${componentRegistry.name}`);
   return "added";
+}
+
+/**
+ * Writes the component's own CSS variables into the consumer's stylesheet.
+ * Done after the files are installed, so a skipped component never changes
+ * the stylesheet; re-running is a no-op because the writer is idempotent.
+ */
+async function addComponentCssVars(componentRegistry: Registry) {
+  if (!componentRegistry.cssVars) return;
+
+  const stylesheet = await findStylesheet();
+  if (!stylesheet) {
+    logger.warn(
+      `No main CSS file found for ${componentRegistry.name}; add its CSS variables manually (see the docs page).`
+    );
+    return;
+  }
+
+  const changed = await writeCssVars(componentRegistry.cssVars, stylesheet);
+  if (changed) {
+    logger.info(
+      `  ✓ CSS variables written to ${path.relative(process.cwd(), stylesheet)}`
+    );
+  }
 }

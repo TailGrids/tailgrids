@@ -2,6 +2,8 @@ import { compile } from "@tailwindcss/node";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { REGISTRIES } from "../src/registries.ts";
+import type { RegistryCssVars } from "../src/types/registry.ts";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -52,6 +54,12 @@ export interface TokenContractOptions {
   compatPath?: string;
   /** Raw compatibility stylesheet content. Ignored when `compatPath` is given. */
   compatCss?: string;
+  /**
+   * CSS variables shipped with components (sidebar, chart), compiled together
+   * with the theme the way `add` writes them into a consumer stylesheet.
+   * Defaults to every registry item's `cssVars`.
+   */
+  componentCssVars?: RegistryCssVars[];
   /** Path to a JSON array of legacy token names the compat stylesheet must define. */
   legacyTokensPath?: string;
   /** Legacy custom property names (e.g. `--color-button-primary-background`) the compat stylesheet must define. */
@@ -140,6 +148,36 @@ async function listSourceFiles(dir: string): Promise<string[]> {
   return files.flat().sort();
 }
 
+/**
+ * Renders a component's `cssVars` as the CSS `add` writes into a consumer
+ * stylesheet: `@theme inline` for `theme`, `:root` for `light`, `.dark` for
+ * `dark`. The contract check compiles these with the theme so sidebar/chart
+ * utilities resolve.
+ */
+export function renderCssVars(cssVars: RegistryCssVars): string {
+  const block = (selector: string, vars?: Record<string, string>) =>
+    vars && Object.keys(vars).length
+      ? `${selector} {\n${Object.entries(vars)
+          .map(([key, value]) => `  --${key}: ${value};`)
+          .join("\n")}\n}`
+      : "";
+
+  return [
+    block("@theme inline", cssVars.theme),
+    block(":root", cssVars.light),
+    block(".dark", cssVars.dark)
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Every registry item's CSS variables, in registry order. */
+export function registryCssVars(): RegistryCssVars[] {
+  return REGISTRIES.map(item => item.cssVars).filter(
+    (value): value is RegistryCssVars => Boolean(value)
+  );
+}
+
 export async function checkTokenContract(
   options: TokenContractOptions = {}
 ): Promise<TokenContractResult> {
@@ -149,7 +187,11 @@ export async function checkTokenContract(
   const compatCss =
     options.compatCss ??
     (options.compatPath ? await fs.readFile(options.compatPath, "utf-8") : "");
-  const css = compatCss ? `${themeCss}\n${compatCss}` : themeCss;
+  const componentCss = (options.componentCssVars ?? registryCssVars())
+    .map(renderCssVars)
+    .filter(Boolean)
+    .join("\n");
+  const css = [themeCss, compatCss, componentCss].filter(Boolean).join("\n");
   const base = options.themeCss ? repoRoot : path.dirname(themePath);
   const legacyTokens =
     options.legacyTokens ??
