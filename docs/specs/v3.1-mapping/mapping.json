@@ -11157,5 +11157,123 @@
       "answer": "A",
       "status": "approved"
     }
+  ],
+  "migrationCaveats": [
+    {
+      "id": "dropdown-context-menu-root-swap",
+      "title": "Dropdown Menu and Context Menu root swap",
+      "components": [
+        "dropdown",
+        "context-menu"
+      ],
+      "report": "reported, not rewritten",
+      "text": "In v3.1 `DropdownMenuTrigger` is the React Aria `MenuTrigger` root and `DropdownMenu` is the popover + menu content (v3: `DropdownMenu` was the root, `DropdownMenuTrigger` the button, `DropdownMenuContent` the content). `migrate` only reports these three elements. Rewrite each call site as `<DropdownMenuTrigger><Button>…</Button><DropdownMenu>…items…</DropdownMenu></DropdownMenuTrigger>` (the trigger button becomes the first child of the root). `ContextMenu` follows the same shape: `ContextMenuTrigger` is the root, `ContextMenu` the content; `ContextMenuContent`/`ContextMenuPortal` are gone. Checkbox/radio items (`ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuRadioGroup`, and the Dropdown equivalents) become `selectionMode` / `selectedKeys` on the menu with plain items."
+    },
+    {
+      "id": "otp-input-default-import",
+      "title": "OtpInput default imports",
+      "components": [
+        "otp-input"
+      ],
+      "report": "not detected at call sites",
+      "text": "v3 `OtpInput` was a default export. `migrate` replaces a pristine copy but does not resolve `import OtpInput from \"…/otp-input\"` call sites, and the new file exports only the named `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` parts. Rewrite those imports and usages by hand. Use `InputOTP`'s own `disabled` prop (a `TextField isDisabled` does not reach it)."
+    },
+    {
+      "id": "spinner-re-add",
+      "title": "Spinner is not replaced by migrate",
+      "components": [
+        "spinner"
+      ],
+      "report": "not codemod-ready",
+      "text": "A spinner copy is four files (`spinner/index.tsx`, `default`, `dotted`, `dotted-round`) and `migrate` replaces one file by name, so it neither detects nor replaces the set. Re-add it with `npx @tailgrids/cli@latest add spinner --overwrite` (this also removes the `var(--color-primary-500)` / `var(--border-color-base-100)` references). The `Spinner` call-site API is unchanged."
+    },
+    {
+      "id": "sidebar-chart-css-variables",
+      "title": "Sidebar and chart CSS variables are not written by migrate",
+      "components": [
+        "sidebar",
+        "chart"
+      ],
+      "report": "manual",
+      "text": "`migrate` does not write the `--sidebar-*` / `--chart-*` variables into your stylesheet. Run `npx @tailgrids/cli@latest add sidebar --overwrite` (or `chart`) — `add` writes the variables into the main stylesheet and re-running is a no-op — or copy the variable block from the component's docs page. Also: `SidebarTrigger onClick` becomes `onPress`; `ChartContainer` now takes `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so review its call sites; `indicator=\"square\"` is now `dot` (manual)."
+    },
+    {
+      "id": "combobox",
+      "title": "Combobox",
+      "components": [
+        "combobox"
+      ],
+      "report": "reported; pristine hash list empty",
+      "text": "The v3.1 source lives at `combobox/combobox.tsx`, which `migrate` cannot address, so every copy is reported as customised; upgrade with `npx @tailgrids/cli@latest add combobox --overwrite`, then port edits. Call sites: `ComboboxInputWrapper` merged into `ComboboxInput` (render `ComboboxTrigger` as a child of `ComboboxInput`); `ComboboxHeader` → `ComboboxLabel` (group heading); the v3 field `ComboboxLabel` → `FieldLabel`; `ComboboxDescription` → `FieldDescription`; `ComboboxErrorMessage` → `FieldError` (all from `field`). Multi-select maps to chip parts; `multi-combobox.tsx` is not detected (it keeps its v3 export names)."
+    },
+    {
+      "id": "button-group-children",
+      "title": "Button Group children must be Buttons",
+      "components": [
+        "button-group"
+      ],
+      "report": "not detectable",
+      "text": "v3.1 styles `[data-slot]` children of `ButtonGroup`, so raw `<button>` children lose their segment styling. Replace each raw `<button>` child with `Button`. `ButtonGroup` itself has no `variant`/`size` any more: move them onto the child `Button`s (the codemod reports the removed props)."
+    },
+    {
+      "id": "tabs-orientation",
+      "title": "Tabs orientation, icon and badge",
+      "components": [
+        "tabs"
+      ],
+      "report": "orientation silent; icon/badge reported",
+      "text": "v3 `direction` becomes `orientation`, but `orientation=\"horizontal\"` keeps the v3 `direction=\"horizontal\"` layout (list beside the panel), the opposite of React Aria's meaning for keyboard navigation. Check each Tabs call site's layout and keyboard behaviour. The v3 `icon` / `badge` props on `TabTrigger` move into the trigger's children (manual); `defaultValue` becomes `defaultSelectedKey`, and trigger/panel `value` becomes `id`."
+    },
+    {
+      "id": "calendar-parts",
+      "title": "Calendar and Range Calendar sub-parts are internal",
+      "components": [
+        "calendar",
+        "range-calendar"
+      ],
+      "report": "reported per JSX use",
+      "text": "`CalendarHeader`, `NavButton`, `CalendarHeading`, `CalendarGrid*`, `CalendarCell`, `CalendarYearPicker` and the `Range*` equivalents are internal in v3.1. Delete the usages and render `<Calendar />` / `<RangeCalendar />`; custom cells go through `renderCell`, `captionLayout=\"dropdown\"` replaces `CalendarYearPicker`, `numberOfMonths` replaces `visibleDuration`."
+    },
+    {
+      "id": "tooltip-hover-card-inversion",
+      "title": "Tooltip and Hover Card structure inversion",
+      "components": [
+        "tooltip",
+        "hover-card"
+      ],
+      "report": "reported, not rewritten",
+      "text": "`Tooltip` / `HoverCard` are now `TooltipTrigger` / `HoverCardTrigger` roots with the content as a child popup (`Tooltip` / `HoverCardContent` parts follow the shadcn aria names). The v3 `TooltipContent` / `HoverCardContent` usages are reported; move the trigger element inside the new root and the content inside the popup part."
+    },
+    {
+      "id": "modal-overlay-removed",
+      "title": "Modal and Overlay were removed",
+      "components": [
+        "modal",
+        "overlay"
+      ],
+      "report": "reported; copies not replaced",
+      "text": "`Dialog`, `Sheet` and `AlertDialog` compose `DialogTrigger` / `ModalOverlay` themselves, so `Modal`, `OverlayWrapper` and `Backdrop` no longer ship. Replace `Modal` usage with `Dialog` and delete the old copies. Also removed parts: `DialogBody`, `SheetContent`, `SheetBody`, `SheetOverlay`, `DrawerBody`, `PopoverArrow` (the arrow is rendered by `Popover`)."
+    },
+    {
+      "id": "css-variable-references",
+      "title": "CSS variable references in customised copies",
+      "components": [],
+      "report": "manual review",
+      "text": "Arbitrary-value classes such as `bg-(--border-color-base-200)` or `var(--color-primary-500)` in customised copies are not rewritten by `migrate`. Replace them using the CSS-variable table above (e.g. `var(--border)`), and replace hard-coded palette classes (`bg-red-500`, `text-slate-950`, `border-neutral-300`) with the semantic tokens listed in the non-colour table."
+    },
+    {
+      "id": "customised-copies",
+      "title": "Customised component copies",
+      "components": [],
+      "report": "unresolved at line 1",
+      "text": "A copy that does not match a released v3 file is only token-rewritten and reported at line 1. Re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` into a clean state, then port your changes onto the v3.1 source (compare the old copy through git)."
+    },
+    {
+      "id": "dynamic-props",
+      "title": "Dynamic props and spreads",
+      "components": [],
+      "report": "unresolved",
+      "text": "Call sites that pass `{...props}`, computed props or dynamic values into a changed prop (e.g. `variant={x}` on Button) cannot be rewritten. Resolve the value's possible cases with the prop tables above and update the source of the value."
+    }
   ]
 }

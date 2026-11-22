@@ -15,6 +15,7 @@ import {
   type PropRule,
   type ReadyComponent
 } from "./mapping.ts";
+import { AGENT_PROMPT_URL, GUIDE_URL } from "./docs.ts";
 import { hashNormalised } from "./normalise.ts";
 import { readRegistrySource } from "./registry.ts";
 import {
@@ -237,7 +238,8 @@ function buildOutput(
 
   lines.push(
     "",
-    "Agent prompt: generated from the mapping table; it will be linked from the migration guide."
+    `Agent prompt (resolves the cases above): ${AGENT_PROMPT_URL}`,
+    `Migration guide: ${GUIDE_URL}`
   );
 
   return lines.join("\n");
