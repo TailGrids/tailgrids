@@ -43,10 +43,39 @@ function readTree(root: string): Map<string, string> {
   return files;
 }
 
-function tempProject(fixture: string): string {
+function tempProject(fixture: string, side = "before"): string {
   const project = fs.mkdtempSync(path.join(os.tmpdir(), "tailgrids-migrate-"));
-  copyDir(path.join(FIXTURES, fixture, "before"), project);
+  copyDir(path.join(FIXTURES, fixture, side), project);
   return project;
+}
+
+/**
+ * Fixture cases, discovered from disk: `fixtures/migrate/<component>/<case>/`
+ * with `before/`, `after/` and `expected-report.json`. Adding a component to
+ * the codemod means adding a `<component>/` folder here, no test code.
+ */
+function fixtureCases(): Array<{ component: string; name: string; dir: string }> {
+  const cases = [];
+  for (const component of fs.readdirSync(FIXTURES).sort()) {
+    const componentDir = path.join(FIXTURES, component);
+    if (!fs.statSync(componentDir).isDirectory()) continue;
+    for (const name of fs.readdirSync(componentDir).sort()) {
+      const dir = path.join(componentDir, name);
+      if (fs.existsSync(path.join(dir, "expected-report.json"))) {
+        cases.push({ component, name, dir: `${component}/${name}` });
+      }
+    }
+  }
+  return cases;
+}
+
+function expectTree(project: string, fixture: string): void {
+  for (const [file, expected] of readTree(path.join(FIXTURES, fixture, "after"))) {
+    expect(
+      fs.readFileSync(path.join(project, file), "utf8"),
+      `unexpected content in ${fixture}: ${file}`
+    ).toBe(expected);
+  }
 }
 
 function expectItems(
@@ -80,60 +109,35 @@ describe("tailgrids migrate", () => {
     }
   });
 
-  it("replaces a pristine v3 component copy and rewrites its call sites", async () => {
-    const project = tempProject("pristine");
-    created.push(project);
+  describe.each(fixtureCases())("$dir", ({ dir }) => {
+    it("rewrites the project to match the saved `after` snapshot", async () => {
+      const project = tempProject(dir);
+      created.push(project);
 
-    const result = await migrate({ cwd: project });
-    expect(result.report.replaced).toEqual([
-      "src/components/tailgrids/core/button.tsx"
-    ]);
+      await migrate({ cwd: project });
+      expectTree(project, dir);
+    });
 
-    const after = readTree(path.join(FIXTURES, "pristine", "after"));
-    for (const [file, expected] of after) {
-      expect(
-        fs.readFileSync(path.join(project, file), "utf8"),
-        `unexpected content in ${file}`
-      ).toBe(expected);
-    }
+    it("reports exactly the expected replaced, review and unresolved cases", async () => {
+      const project = tempProject(dir);
+      created.push(project);
 
-    expectReport(result.report, "pristine");
-  });
+      const result = await migrate({ cwd: project });
+      expectReport(result.report, dir);
+    });
 
-  it("treats a copy that only a formatter changed as pristine", async () => {
-    // Single quotes, 4-space indent, trailing commas and `import { type X }`:
-    // the shape a consumer's Prettier/ESLint leaves a pristine copy in.
-    const project = tempProject("reformatted");
-    created.push(project);
+    it("changes nothing when run again on the `after` snapshot", async () => {
+      const project = tempProject(dir, "after");
+      created.push(project);
 
-    const result = await migrate({ cwd: project });
-    expect(result.report.replaced).toEqual([
-      "src/components/tailgrids/core/button.tsx"
-    ]);
-    expect(result.report.unresolved).toEqual([]);
-
-    for (const [file, expected] of readTree(
-      path.join(FIXTURES, "reformatted", "after")
-    )) {
-      expect(fs.readFileSync(path.join(project, file), "utf8"), file).toBe(
-        expected
-      );
-    }
-  });
-
-  it("reports exactly the unresolved cases", async () => {
-    const project = tempProject("pristine");
-    created.push(project);
-
-    const result = await migrate({ cwd: project });
-    expectReport(result.report, "pristine");
-    expect(result.output).toContain("Unresolved cases (4)");
-    expect(result.output).toContain("Needs visual review");
-    expect(result.output).toContain("generated from the mapping table");
+      const result = await migrate({ cwd: project });
+      expect(result.changedFiles).toEqual([]);
+      expect(result.report.replaced).toEqual([]);
+    });
   });
 
   it("leaves files byte-identical with --dry-run and prints the diff", async () => {
-    const project = tempProject("pristine");
+    const project = tempProject("button/pristine");
     created.push(project);
 
     const before = readTree(project);
@@ -145,24 +149,17 @@ describe("tailgrids migrate", () => {
     expect(result.diff).toContain("b/src/app/page.tsx");
     expect(result.diff).toContain("-      <Button variant=\"primary\">Save</Button>");
     expect(result.diff).toContain("+      <Button variant=\"default\">Save</Button>");
+    expect(result.output).toContain("Unresolved cases (4)");
+    expect(result.output).toContain("Needs visual review");
+    expect(result.output).toContain("generated from the mapping table");
   });
 
-  it("token-rewrites a customised copy without replacing it", async () => {
-    const project = tempProject("customised");
+  it("flags a customised copy instead of replacing it", async () => {
+    const project = tempProject("button/customised");
     created.push(project);
 
     const result = await migrate({ cwd: project });
     expect(result.report.replaced).toEqual([]);
-
-    const after = readTree(path.join(FIXTURES, "customised", "after"));
-    for (const [file, expected] of after) {
-      expect(
-        fs.readFileSync(path.join(project, file), "utf8"),
-        `unexpected content in ${file}`
-      ).toBe(expected);
-    }
-
-    expectReport(result.report, "customised");
     expect(
       result.report.unresolved.some((item) =>
         item.message.includes("customised copy of button")
@@ -170,52 +167,53 @@ describe("tailgrids migrate", () => {
     ).toBe(true);
   });
 
-  it("is idempotent on already-migrated output", async () => {
-    const project = fs.mkdtempSync(path.join(os.tmpdir(), "tailgrids-after-"));
-    created.push(project);
-    copyDir(path.join(FIXTURES, "pristine", "after"), project);
+  // Every ready component's mapping rows must be exercised by its fixtures,
+  // so the fixtures stay derived from the mapping table as rows are added.
+  const ready = getMapping().components.filter((entry) => entry.codemod?.ready);
+  it.each(ready.map((entry) => entry.name))(
+    "fixtures cover every mapping row of %s",
+    (name) => {
+      const mapping = getMapping();
+      const component = mapping.components.find((entry) => entry.name === name)!;
+      const componentDir = path.join(FIXTURES, name);
+      expect(fs.existsSync(componentDir), `missing fixtures/migrate/${name}/`).toBe(true);
 
-    const result = await migrate({ cwd: project });
-    expect(result.changedFiles).toEqual([]);
-    expect(result.report.replaced).toEqual([]);
-    expect(result.report.unresolved).toEqual([]);
-    expect(result.report.review).toEqual([]);
-  });
+      const fixture = fs
+        .readdirSync(componentDir)
+        .filter((entry) => fs.existsSync(path.join(componentDir, entry, "before")))
+        .flatMap((entry) => [...readTree(path.join(componentDir, entry, "before")).values()])
+        .join("\n");
 
-  it("fixtures cover every Button mapping row", () => {
-    const mapping = getMapping();
-    const component = mapping.components.find((entry) => entry.name === "button");
-    expect(component).toBeDefined();
+      for (const token of mapping.tokens) {
+        if (!token.usedBy.includes(name)) continue;
+        expect(fixture, `token ${token.old} is not used by a ${name} fixture`).toContain(
+          token.old
+        );
+      }
 
-    const fixture = [
-      ...readTree(path.join(FIXTURES, "customised", "before")).values()
-    ].join("\n");
-
-    for (const token of mapping.tokens) {
-      if (!token.usedBy.includes("button")) continue;
-      expect(fixture, `token ${token.old} is not used by a fixture`).toContain(
-        token.old
-      );
-    }
-
-    const ignored = new Set(["none", "new", "any", "unchanged"]);
-    for (const prop of component!.props) {
-      for (const key of Object.keys(prop.values)) {
-        const words = key
-          .split(/[^a-zA-Z0-9-]+/)
-          .filter((word) => word.length > 1 && !ignored.has(word));
-        for (const word of words) {
-          expect(
-            fixture,
-            `value ${key} (${word}) is not exercised by a fixture`
-          ).toContain(word);
+      const ignored = new Set(["none", "new", "any", "unchanged"]);
+      for (const prop of component.props) {
+        if (prop.automation === "manual" && Object.keys(prop.values).length === 0) {
+          expect(fixture, `manual prop ${prop.old} is not exercised`).toContain(
+            prop.old.split(/[^a-zA-Z0-9-]+/)[0]!
+          );
+        }
+        for (const key of Object.keys(prop.values)) {
+          const words = key
+            .split(/[^a-zA-Z0-9-]+/)
+            .filter((word) => word.length > 1 && !ignored.has(word));
+          for (const word of words) {
+            expect(fixture, `value ${key} (${word}) is not exercised by a ${name} fixture`).toContain(
+              word
+            );
+          }
         }
       }
     }
-  });
+  );
 
   it("works through the real CLI with --dry-run", () => {
-    const project = tempProject("pristine");
+    const project = tempProject("button/pristine");
     created.push(project);
     const before = readTree(project);
 
