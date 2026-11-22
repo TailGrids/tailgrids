@@ -8,10 +8,23 @@ const repoRoot = path.resolve(
   "../../.."
 );
 
-/** The theme stylesheet shipped to users. */
+/** The canonical theme stylesheet shipped to users. */
 export const DEFAULT_THEME_PATH = path.join(
   repoRoot,
-  "apps/docs/content/get-started/themes/default.css"
+  "apps/docs/content/get-started/themes/tailgrids.css"
+);
+/** Temporary stylesheet aliasing the v3 token names onto the new tokens. */
+export const DEFAULT_COMPAT_PATH = path.join(
+  repoRoot,
+  "apps/docs/content/get-started/themes/tailgrids-compat.css"
+);
+/**
+ * Frozen list of the v3 theme tokens (custom property names) used by v3 core
+ * components. The compatibility stylesheet must define all.
+ */
+export const DEFAULT_LEGACY_TOKENS_PATH = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "legacy-tokens.json"
 );
 /** Core registry components, the files whose classes must resolve. */
 export const DEFAULT_COMPONENTS_DIR = path.join(
@@ -35,6 +48,14 @@ export interface TokenContractOptions {
   themePath?: string;
   /** Raw theme stylesheet content (resolved from `componentsDir`'s repo). */
   themeCss?: string;
+  /** Path to the compatibility stylesheet, compiled together with the theme. */
+  compatPath?: string;
+  /** Raw compatibility stylesheet content. Ignored when `compatPath` is given. */
+  compatCss?: string;
+  /** Path to a JSON array of legacy token names the compat stylesheet must define. */
+  legacyTokensPath?: string;
+  /** Legacy custom property names (e.g. `--color-button-primary-background`) the compat stylesheet must define. */
+  legacyTokens?: string[];
   componentsDir?: string;
   /**
    * Known pre-existing violations to tolerate. A baseline entry that no longer
@@ -45,16 +66,42 @@ export interface TokenContractOptions {
 
 export interface TokenContractResult {
   violations: Violation[];
+  /** Legacy tokens the compatibility stylesheet does not define. */
+  missingLegacyTokens: string[];
   report: string;
 }
 
 // Utilities whose value comes from a theme token. A class using one of these
 // roots that Tailwind cannot generate CSS for is a missing token.
 const TOKEN_ROOTS = [
-  "bg", "text", "border", "border-x", "border-y", "border-t", "border-r",
-  "border-b", "border-l", "ring", "ring-offset", "outline", "fill", "stroke",
-  "shadow", "inset-shadow", "drop-shadow", "from", "via", "to", "divide",
-  "decoration", "accent", "caret", "placeholder", "rounded", "font", "blur",
+  "bg",
+  "text",
+  "border",
+  "border-x",
+  "border-y",
+  "border-t",
+  "border-r",
+  "border-b",
+  "border-l",
+  "ring",
+  "ring-offset",
+  "outline",
+  "fill",
+  "stroke",
+  "shadow",
+  "inset-shadow",
+  "drop-shadow",
+  "from",
+  "via",
+  "to",
+  "divide",
+  "decoration",
+  "accent",
+  "caret",
+  "placeholder",
+  "rounded",
+  "font",
+  "blur",
   "backdrop-blur"
 ];
 const TOKEN_CLASS = new RegExp(`^!?-?(${TOKEN_ROOTS.join("|")})-[a-z]`);
@@ -98,8 +145,19 @@ export async function checkTokenContract(
 ): Promise<TokenContractResult> {
   const componentsDir = options.componentsDir ?? DEFAULT_COMPONENTS_DIR;
   const themePath = options.themePath ?? DEFAULT_THEME_PATH;
-  const css = options.themeCss ?? (await fs.readFile(themePath, "utf-8"));
+  const themeCss = options.themeCss ?? (await fs.readFile(themePath, "utf-8"));
+  const compatCss =
+    options.compatCss ??
+    (options.compatPath ? await fs.readFile(options.compatPath, "utf-8") : "");
+  const css = compatCss ? `${themeCss}\n${compatCss}` : themeCss;
   const base = options.themeCss ? repoRoot : path.dirname(themePath);
+  const legacyTokens =
+    options.legacyTokens ??
+    (options.legacyTokensPath
+      ? (JSON.parse(
+          await fs.readFile(options.legacyTokensPath, "utf-8")
+        ) as string[])
+      : []);
 
   const compiler = await compile(css, { base, onDependency: () => {} });
 
@@ -125,6 +183,18 @@ export async function checkTokenContract(
     }
   }
 
+  const legacyClass = (token: string) =>
+    token
+      .replace(/^--color-/, "bg-")
+      .replace(/^--border-color-/, "border-")
+      .replace(/^--animate-/, "animate-");
+  const generatedLegacy = legacyTokens.length
+    ? compiler.build(legacyTokens.map(legacyClass))
+    : "";
+  const missingLegacy = legacyTokens.filter(
+    t => !generatedLegacy.includes(`.${escapeSelector(legacyClass(t))} {`)
+  );
+
   const key = (v: Violation) => `${v.component}\u0000${v.className}`;
   const baseline = new Set((options.baseline ?? []).map(key));
   const found = new Set(violations.map(key));
@@ -132,6 +202,12 @@ export async function checkTokenContract(
   const stale = (options.baseline ?? []).filter(v => !found.has(key(v)));
 
   const lines = [
+    ...(missingLegacy.length
+      ? [
+          `Compatibility stylesheet is missing ${missingLegacy.length} legacy token(s) used by v3 core components:`,
+          ...missingLegacy.map(t => `  ${t}`)
+        ]
+      : []),
     ...(failing.length
       ? [
           `Token contract failed: ${failing.length} class(es) do not resolve to a defined token:`,
@@ -147,6 +223,7 @@ export async function checkTokenContract(
   ];
   return {
     violations: failing,
+    missingLegacyTokens: missingLegacy,
     report: lines.length ? lines.join("\n") : "Token contract passed."
   };
 }
@@ -162,6 +239,8 @@ async function main() {
   ) as Violation[];
   const result = await checkTokenContract({
     baseline,
+    compatPath: DEFAULT_COMPAT_PATH,
+    legacyTokensPath: DEFAULT_LEGACY_TOKENS_PATH,
     ...(flag("--theme") && { themePath: path.resolve(flag("--theme")!) }),
     ...(flag("--components") && {
       componentsDir: path.resolve(flag("--components")!)
@@ -171,6 +250,9 @@ async function main() {
   if (result.report !== "Token contract passed.") process.exit(1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   main();
 }

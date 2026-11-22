@@ -1,4 +1,3 @@
-import { ThemeProvider } from "@/components/theme-provider";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
@@ -44,7 +43,6 @@ export default function Layout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${dmSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
-      data-theme="light"
       style={{ height: "100%", overflow: "hidden" }}
     >
       <head>
@@ -59,6 +57,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
       >
         <RootProvider
           theme={{
+            attribute: "class",
             defaultTheme: "light",
             enableSystem: false
           }}
@@ -66,7 +65,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
             enabled: false
           }}
         >
-          <ThemeProvider>{children}</ThemeProvider>
+          {children}
         </RootProvider>
       </body>
     </html>

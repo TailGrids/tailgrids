@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import {
   checkTokenContract,
   DEFAULT_BASELINE_PATH,
+  DEFAULT_COMPAT_PATH,
   DEFAULT_COMPONENTS_DIR,
+  DEFAULT_LEGACY_TOKENS_PATH,
   DEFAULT_THEME_PATH
 } from "../scripts/token-contract.ts";
 
@@ -24,6 +26,8 @@ describe("token contract check", () => {
   it("passes against the shipped theme stylesheet and core components", async () => {
     const result = await checkTokenContract({
       themePath: DEFAULT_THEME_PATH,
+      compatPath: DEFAULT_COMPAT_PATH,
+      legacyTokensPath: DEFAULT_LEGACY_TOKENS_PATH,
       componentsDir: DEFAULT_COMPONENTS_DIR,
       baseline: JSON.parse(fs.readFileSync(DEFAULT_BASELINE_PATH, "utf-8"))
     });
@@ -83,5 +87,53 @@ describe("baseline", () => {
     });
     expect(result.report).toContain("stale");
     expect(result.report).toContain("bg-gone-500");
+  });
+});
+
+describe("compatibility coverage", () => {
+  const LEGACY = [
+    "--color-button-primary-background",
+    "--color-badge-error-text"
+  ];
+
+  it("passes when the compatibility stylesheet defines every legacy token", async () => {
+    const dir = fixture({
+      "ok.tsx": `export const A = () => <div className="p-4" />;`
+    });
+    const result = await checkTokenContract({
+      themeCss: THEME,
+      compatCss: `@theme inline { --color-button-primary-background: red; --color-badge-error-text: blue; }`,
+      legacyTokens: LEGACY,
+      componentsDir: dir
+    });
+    expect(result.report).toBe("Token contract passed.");
+  });
+
+  it("names every legacy token the compatibility stylesheet leaves out", async () => {
+    const dir = fixture({
+      "ok.tsx": `export const A = () => <div className="p-4" />;`
+    });
+    const result = await checkTokenContract({
+      themeCss: THEME,
+      compatCss: `@theme inline { --color-button-primary-background: red; }`,
+      legacyTokens: LEGACY,
+      componentsDir: dir
+    });
+    expect(result.report).toContain("Compatibility stylesheet is missing");
+    expect(result.report).toContain("--color-badge-error-text");
+    expect(result.report).not.toContain("--color-button-primary-background");
+  });
+
+  it("resolves core component classes against theme + compatibility together", async () => {
+    const dir = fixture({
+      "old.tsx": `export const A = () => <div className="bg-button-primary-background" />;`
+    });
+    const result = await checkTokenContract({
+      themeCss: THEME,
+      compatCss: `@theme inline { --color-button-primary-background: red; }`,
+      legacyTokens: [],
+      componentsDir: dir
+    });
+    expect(result.violations).toEqual([]);
   });
 });

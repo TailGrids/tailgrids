@@ -18,3 +18,11 @@ background, foreground, title, card(+fg), popover(+fg), primary(+fg), secondary(
 - [ ] Docs site imports the canonical stylesheet; its separate light/dark variable set is removed; next-themes uses the class attribute
 - [ ] All docs pages and previews look unchanged in light mode; dark mode toggles at runtime
 - [ ] Contract check (01) runs against the canonical + compatibility stylesheets and additionally asserts compatibility coverage of every old token used by core components
+
+## Implementation notes
+
+- Canonical: `apps/docs/content/get-started/themes/tailgrids.css`; compatibility: `tailgrids-compat.css` (159 v3 tokens used by core components, frozen in `packages/cli/scripts/legacy-tokens.json`); Pro reference: `pro-blocks.reference.css` at repo root.
+- `-foreground` for destructive/success/warning/info is white: Figma has no such variable.
+- The compatibility stylesheet aliases a v3 token onto a new token only when the value is identical in both modes; otherwise it keeps the v3 value per mode (`--legacy-*`).
+- Docs-only legacy tokens used by previews live in the docs `global.css`.
+- Google Fonts `@import` and `@plugin '@tailwindcss/forms'` are not in the canonical stylesheet.
