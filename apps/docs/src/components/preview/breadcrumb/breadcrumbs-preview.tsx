@@ -1,17 +1,25 @@
-import { Breadcrumbs } from "@/registry/core/breadcrumbs";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage
+} from "@/registry/core/breadcrumbs";
 
 export default function BreadcrumbsPreview() {
   return (
-    <Breadcrumbs
-      dividerType="chevron"
-      items={[
-        { href: "#", label: "Docs" },
-        { href: "#", label: "Components" },
-        {
-          href: "#",
-          label: "Breadcrumbs"
-        }
-      ]}
-    />
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumbs</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   );
 }

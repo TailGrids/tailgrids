@@ -1,46 +1,51 @@
-import { TabContent, TabList, TabRoot, TabTrigger } from "@/registry/core/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
 import { Gear1, PieChart1, UserMultiple1 } from "@tailgrids/icons";
 
 export default function TabsHorizontalPreview() {
   return (
-    <div className="w-full max-w-lg mx-auto">
-      <TabRoot defaultValue="team" direction="horizontal" variant="default">
-        <TabList>
-          <TabTrigger value="team" icon={<UserMultiple1 />}>
+    <div className="mx-auto w-full max-w-lg">
+      <Tabs
+        defaultSelectedKey="team"
+        orientation="horizontal"
+        variant="default"
+      >
+        <TabsList>
+          <TabsTrigger id="team">
+            <UserMultiple1 />
             Team
-          </TabTrigger>
-          <TabTrigger value="analytics" icon={<PieChart1 />}>
+          </TabsTrigger>
+          <TabsTrigger id="analytics">
+            <PieChart1 />
             Analytics
-          </TabTrigger>
-          <TabTrigger value="settings" icon={<Gear1 />}>
+          </TabsTrigger>
+          <TabsTrigger id="settings">
+            <Gear1 />
             Settings
-          </TabTrigger>
-        </TabList>
+          </TabsTrigger>
+        </TabsList>
         <div className="flex-1">
-          <TabContent value="team">
-            <h4 className="font-semibold text-title-50 mb-2">
-              Team Management
-            </h4>
-            <p className="text-text-100">
+          <TabsContent id="team">
+            <h4 className="mb-2 font-semibold text-title">Team Management</h4>
+            <p className="text-muted-foreground">
               Manage your team members, roles, and permissions. Add new members
               or update existing ones.
             </p>
-          </TabContent>
-          <TabContent value="analytics">
-            <h4 className="font-semibold text-title-50 mb-2">Team Analytics</h4>
-            <p className="text-text-100">
+          </TabsContent>
+          <TabsContent id="analytics">
+            <h4 className="mb-2 font-semibold text-title">Team Analytics</h4>
+            <p className="text-muted-foreground">
               View team performance metrics, activity logs, and productivity
               insights.
             </p>
-          </TabContent>
-          <TabContent value="settings">
-            <h4 className="font-semibold text-title-50 mb-2">Team Settings</h4>
-            <p className="text-text-100">
+          </TabsContent>
+          <TabsContent id="settings">
+            <h4 className="mb-2 font-semibold text-title">Team Settings</h4>
+            <p className="text-muted-foreground">
               Configure team-wide settings, notifications, and integrations.
             </p>
-          </TabContent>
+          </TabsContent>
         </div>
-      </TabRoot>
+      </Tabs>
     </div>
   );
 }

@@ -1,14 +1,20 @@
 "use client";
 
 import tailgridsIcon from "@/assets/logo/tailgrids-icon.svg";
-import { Breadcrumbs } from "@/registry/core/breadcrumbs";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage
+} from "@/registry/core/breadcrumbs";
 import { buttonVariants } from "@/registry/core/button";
 import { Collapsible, CollapsibleContent } from "@/registry/core/collapsible";
 import {
   DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuHeader,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
@@ -180,14 +186,19 @@ export default function SidebarDemo() {
               <MenuHamburger1 size={24} />
             </SidebarTrigger>
 
-            <Breadcrumbs
-              items={[
-                { label: "Platform", href: "#" },
-                { label: "Playground", href: "#" },
-                { label: "History", href: "#" }
-              ]}
-              dividerType="chevron"
-            />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#">Platform</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#">Playground</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>History</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </header>
           <main className="flex-1 overflow-auto p-4 bg-background-50">
             <div className="grid auto-rows-min gap-4 md:grid-cols-3">
@@ -214,8 +225,8 @@ function SidebarHeaderSection({
 }) {
   return (
     <SidebarHeader>
-      <DropdownMenu>
-        <DropdownMenuTrigger
+      <DropdownMenuTrigger>
+        <button
           className={cn(
             "w-full flex items-center rounded-md duration-200 hover:bg-background-soft-50 focus-visible:bg-background-soft-50 aria-expanded:bg-background-soft-100",
             open ? "p-2 justify-between" : "justify-start"
@@ -239,16 +250,16 @@ function SidebarHeaderSection({
           {open && (
             <ChevronBothDirection className="ml-auto size-4 text-text-100/50" />
           )}
-        </DropdownMenuTrigger>
+        </button>
 
-        <DropdownMenuContent
+        <DropdownMenu
           className="w-(--sidebar-width) min-w-56 p-1.5 border"
           placement="end top"
           offset={6}
         >
-          <DropdownMenuHeader className="text-xs text-text-100/50 font-medium">
+          <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
             Teams
-          </DropdownMenuHeader>
+          </DropdownMenuLabel>
 
           {data.teams.map(team => (
             <DropdownMenuItem
@@ -258,7 +269,7 @@ function SidebarHeaderSection({
               <button className="w-full px-1 py-0.5 flex justify-between items-center">
                 {team.name}
 
-                <span className="text-xs text-text-100/50">{team.plan}</span>
+                <span className="text-xs text-muted-foreground">{team.plan}</span>
               </button>
             </DropdownMenuItem>
           ))}
@@ -272,14 +283,14 @@ function SidebarHeaderSection({
                 className: "w-full py-1.5!"
               })}
             >
-              <span className="flex size-6 items-center justify-center rounded-md border border-base-100 bg-background-100">
+              <span className="flex size-6 items-center justify-center rounded-md border border-border bg-background">
                 <Plus className="size-4" />
               </span>
-              <div className="font-medium text-text-100">Add team</div>
+              <div className="font-medium text-muted-foreground">Add team</div>
             </button>
           </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </DropdownMenu>
+      </DropdownMenuTrigger>
     </SidebarHeader>
   );
 }
@@ -334,8 +345,8 @@ function SidebarContentSection({ open }: { open: boolean }) {
 function SidebarFooterSection({ open }: { open: boolean }) {
   return (
     <SidebarFooter>
-      <DropdownMenu>
-        <DropdownMenuTrigger
+      <DropdownMenuTrigger>
+        <button
           className={cn(
             "w-full flex items-center rounded-md duration-200 hover:bg-background-soft-50 focus-visible:bg-background-soft-50 aria-expanded:bg-background-soft-100",
             open ? "p-2 justify-between" : "size-8 p-0 justify-center"
@@ -361,24 +372,24 @@ function SidebarFooterSection({ open }: { open: boolean }) {
           {open && (
             <ChevronBothDirection className="ml-auto size-4 text-text-100/50" />
           )}
-        </DropdownMenuTrigger>
+        </button>
 
-        <DropdownMenuContent
+        <DropdownMenu
           className="w-(--sidebar-width) min-w-56 p-1.5 border"
           placement="end top"
           offset={6}
         >
-          <DropdownMenuHeader className="flex items-center gap-2 p-2">
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
+          <DropdownMenuLabel className="flex items-center gap-2 p-2">
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/15">
               <User2 className="size-4" />
             </div>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-semibold">{data.user.name}</span>
-              <span className="truncate text-xs text-text-100/70">
+              <span className="truncate text-xs text-muted-foreground">
                 {data.user.email}
               </span>
             </div>
-          </DropdownMenuHeader>
+          </DropdownMenuLabel>
 
           <DropdownMenuSeparator className="my-0.5" />
 
@@ -386,15 +397,17 @@ function SidebarFooterSection({ open }: { open: boolean }) {
 
           <DropdownMenuSeparator className="my-0.5" />
 
-          <DropdownMenuItem>Account</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Notifications</DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuItem>Account</DropdownMenuItem>
+            <DropdownMenuItem>Billing</DropdownMenuItem>
+            <DropdownMenuItem>Notifications</DropdownMenuItem>
+          </DropdownMenuGroup>
 
           <DropdownMenuSeparator className="my-0.5" />
 
-          <DropdownMenuItem>Log out</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+        </DropdownMenu>
+      </DropdownMenuTrigger>
     </SidebarFooter>
   );
 }

@@ -4975,10 +4975,39 @@
       "decisions": [
         "D13"
       ],
-      "notes": "",
+      "notes": "Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customisable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Breadcrumbs"
+          ]
+        },
+        "registryFile": "breadcrumbs.tsx",
+        "pristineV3": [
+          "d65557bb81bde0fcf269c939e3c45dfd87fe304d3a00ed0f8e226bac12aabeed",
+          "ed7b19fee3372912fbdc1e102f1cc727b167d42db084ebbc722632a01d167db6",
+          "067c39dfd0c3d896b4a98d8dbdfe3b70a0b1e4d236e51b5893fd057c563ccb42",
+          "28e6cf531ac12522c68659cc36e89fe18e7bb5d6a08bd23b0d0f25b283f791de"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Breadcrumbs"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "report": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "button",
@@ -5716,10 +5745,29 @@
       ],
       "removedProps": [],
       "decisions": [],
-      "notes": "Token rewrite only plus `data-slot` confirmation.",
+      "notes": "Parts and prop names already matched shadcn; token rewrite and `data-slot` plus the Tailgrids-only `CommandDialog` (⌘J) and inline clear button are kept. `CommandGroup heading` is unchanged.",
       "automation": "mostly",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Command",
+            "CommandList"
+          ]
+        },
+        "registryFile": "command.tsx",
+        "pristineV3": [
+          "fb28a6470a6e132d294f2918053d7bf7008181a4de78915505859d7be4e0721e",
+          "e8dacf2959666b5ef17af90a054daeee814d56792c7d91d265a8548fedcbd8d4",
+          "d9ad7c27dccafce2fdd30d93c5ff9042587988fad8fa7b45bb806e5114ac2aa2"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "context-menu",
@@ -5753,10 +5801,41 @@
         "D06",
         "D18"
       ],
-      "notes": "",
+      "notes": "Rebuilt on React Aria (D06). `ContextMenuTrigger` is the RAC `MenuTrigger` root using `onContextMenu`; the menu content is the `ContextMenu` part (the v3 `ContextMenuContent`/`ContextMenuPortal` are gone). The v3 root/content/trigger tree and the selection parts (`ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuRadioGroup`) are reported as manual: selection is now `selectionMode`/`selectedKeys` on the menu with plain `ContextMenuItem`s, which `migrate` cannot infer. `ContextMenuItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub*` keep their names.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "ContextMenu"
+          ]
+        },
+        "registryFile": "context-menu.tsx",
+        "pristineV3": [
+          "62115c3bcf21f6eae4682856681273b7a1dbafbe39a4b53bf8e911472e4b7ab7"
+        ],
+        "renameExports": {},
+        "elements": [
+          "ContextMenuTrigger",
+          "ContextMenuContent",
+          "ContextMenuPortal",
+          "ContextMenuCheckboxItem",
+          "ContextMenuRadioItem",
+          "ContextMenuRadioGroup"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "report": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "date-field",
@@ -6061,10 +6140,44 @@
       "decisions": [
         "D18"
       ],
-      "notes": "Naming inversion (`DropdownMenu` is the content in shadcn aria) is a breaking rename; codemod must rewrite JSX nesting.",
+      "notes": "Nomenclature follows shadcn aria (D18): `DropdownMenuTrigger` is the RAC `MenuTrigger` root and `DropdownMenu` is the popover + `Menu` content. The v3 tree nests the trigger button and content inside the root, so the root/content/trigger swap (and the trigger button becoming the trigger's child) is a structural rewrite: `migrate` reports those three elements instead of renaming them. `DropdownMenuSection` → `DropdownMenuGroup` and `DropdownMenuHeader` → `DropdownMenuLabel` are renamed automatically. New parts: `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`; `DropdownMenuItem` gained `variant=\"destructive\"`. Deviation: the content part keeps `data-slot=\"dropdown-menu-content\"` so it stays distinguishable from the trigger, as in shadcn aria.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "DropdownMenu"
+          ]
+        },
+        "registryFile": "dropdown.tsx",
+        "pristineV3": [
+          "51b5b09cdd1f2be9c85e32e5aa0251bee53d7d5c2509fbbe719c4dd5940d5f7b",
+          "d43b30203b1179b230fa34931343569f720f51fb05d2308b71d0a076457d99e9",
+          "91fdb2a5ae9761a4848001e3b992758d5010a5d57cb005bb28231d9956e49391",
+          "ca6d0ec82a90b02f55a59273f719b6d24581d37450ff7c7d5fec34b92b749b70",
+          "75303f0c8e1fa2a6b6b0d2f27f6d6df8609fd8426e3a366d06b3760b08fa7afe"
+        ],
+        "renameExports": {
+          "DropdownMenuSection": "DropdownMenuGroup",
+          "DropdownMenuHeader": "DropdownMenuLabel"
+        },
+        "elements": [
+          "DropdownMenu",
+          "DropdownMenuContent"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "report": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "field",
@@ -6390,9 +6503,19 @@
       "engine": "Base UI Menubar → RAC (D06)",
       "parts": [
         {
-          "old": "Menubar family",
-          "new": "keep part names; conventions only",
-          "note": "Radix/Base UI-style API retained"
+          "old": "Menubar / MenubarMenu / MenubarTrigger / MenubarContent",
+          "new": "same names (`Menubar` is a RAC `Toolbar`; `MenubarMenu` is a RAC `MenuTrigger`)",
+          "note": "Radix/Base UI-style API retained (D13)"
+        },
+        {
+          "old": "MenubarItem / MenubarLabel / MenubarSeparator / MenubarShortcut / MenubarGroup / MenubarSub / MenubarSubTrigger / MenubarSubContent",
+          "new": "same names",
+          "note": ""
+        },
+        {
+          "old": "MenubarCheckboxItem / MenubarRadioItem / MenubarRadioGroup",
+          "new": "MenubarItem + `selectionMode`/`selectedKeys` on MenubarContent",
+          "note": "React Aria has menu-level selection; the dedicated item parts are folded into `MenubarItem` (same approach as context-menu)"
         }
       ],
       "props": [],
@@ -6401,10 +6524,65 @@
         "D06",
         "D13"
       ],
-      "notes": "shadcn aria registry has no menubar. Options in D06. Maintainer: React Aria; no shadcn aria counterpart, so API is Tailgrids-defined.",
+      "notes": "Tailgrids-only API on React Aria (D06; shadcn has no menubar). Part names are kept; the menubar is a RAC `Toolbar` whose `MenubarMenu` coordinates a single open menu (`isOpen`/`onOpenChange`), and `MenubarItem` covers both plain and selectable items (`selectionMode` on `MenubarContent`) with `variant=\"destructive\"`. Deviation: `MenubarMenu` needs the menubar's open state, so it must render inside `Menubar`; the v3 Base UI props (`disabled`, `modal`, `loopFocus`) are replaced by React Aria `Toolbar`/`MenuTrigger` props.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Menubar",
+            "MenubarMenu",
+            "MenubarTrigger"
+          ]
+        },
+        "registryFile": "menubar.tsx",
+        "pristineV3": [
+          "5cf9d96c067210f741ca590a477bec55670dab36c6dd2258f75a7df9f26acfe3"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Menubar",
+          "MenubarMenu",
+          "MenubarCheckboxItem",
+          "MenubarRadioItem",
+          "MenubarRadioGroup"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "disabled": "$present"
+            },
+            "do": [
+              {
+                "report": "Menubar was rebuilt on React Aria: `disabled`/`modal`/`loopFocus` are replaced by React Aria `Toolbar`/`MenuTrigger` props (`isDisabled`, …)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`MenubarCheckboxItem` was folded into `MenubarItem`: put `selectionMode=\"multiple\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "value": "$present"
+            },
+            "do": [
+              {
+                "report": "`MenubarRadioGroup`/`MenubarRadioItem` were folded into `MenubarItem`: put `selectionMode=\"single\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "modal",
@@ -6516,10 +6694,27 @@
         "D06",
         "D13"
       ],
-      "notes": "",
+      "notes": "Engine stays Base UI (D06; shadcn has no navigation menu). Part names are kept; only tokens and `data-slot` change. `NavigationMenuPositioner` remains the viewport/animation wrapper.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "NavigationMenu"
+          ]
+        },
+        "registryFile": "navigation-menu.tsx",
+        "pristineV3": [
+          "e499a2046ac3c464b89977a4d743efacd5611d3865d2d823f52702c6e68bf960",
+          "22e5dbff8ee6b6e347e997de8008d6e7a15339807ff3ca233d1dd567315e88ad"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "number-field",
@@ -6664,10 +6859,65 @@
       "decisions": [
         "D13"
       ],
-      "notes": "shadcn pagination is link-based (no state); Tailgrids is page-state driven. Decision whether to keep a convenience wrapper.",
+      "notes": "shadcn part list with Tailgrids extras (D13): `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`, plus `PaginationPage` (numbered page button). `Pagination` keeps the v3 page-state props (`currentPage`, `totalPages`, `onPageChange`, `variant`, `sideLayout`) as a Tailgrids-only convenience mode and renders the same list when `totalPages` is given; pass children to compose the link-based parts instead. The codemod rewrites the internal `Button` usages and reports the state-driven props as a review item so consumers can opt into composition.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Pagination"
+          ]
+        },
+        "registryFile": "pagination.tsx",
+        "pristineV3": [
+          "557d5c42e54e23975a47583b49ec2ac8cb9451b7f3e8eef99919850987bd4051",
+          "2bd24fab86f45836640c52883a16515a16c52d5567db5a006ffcd2c163493741",
+          "679aed85cac003c5dee70e81029740f1c4ad52d6ac121ec00101b448ce3828db",
+          "65c9ac8137147d6fae812fcf228b7b683cab3888c673f1ffa30618edf077c038",
+          "86ab87b5825de9b7b1b1d52c026133b29099c5de1681eb3a2b1f0f9b9c3aa04c",
+          "6772eb640aaf7a3f30cf8b5901d2343c2ac53de73ad7942f4ba7e6f8d0ff5f60",
+          "60034b26a841aa531c35da2c7367dded9dbc5b1d5c8a4694c61e3ef8536ba1d8"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Pagination"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "currentPage": "$present"
+            },
+            "do": [
+              {
+                "report": "`Pagination` keeps the v3 page-state props as a Tailgrids-only convenience; compose `PaginationContent`/`PaginationLink`/`PaginationPrevious`/`PaginationNext` instead if you want link-based pagination."
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "$present"
+            },
+            "do": [
+              {
+                "report": "`variant` (`default` | `compact`) is kept as a Tailgrids-only prop on `Pagination`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "sideLayout": "$present"
+            },
+            "do": [
+              {
+                "report": "`sideLayout` (`full` | `label` | `icon`) is kept as a Tailgrids-only prop on `Pagination`."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "popover",
@@ -7413,10 +7663,105 @@
       "decisions": [
         "D07"
       ],
-      "notes": "Renames TabRoot→Tabs etc. are pure JSX renames (auto).",
+      "notes": "Rebuilt on RAC `Tabs`/`TabList`/`Tab`/`TabPanel` (D07) with shadcn part names and `data-slot`. `variant` (`default` | `line`, was `minimal`) is accepted on `Tabs` as a Tailgrids convenience and forwarded to `TabsList`/`TabsTrigger`; `TabsList` also takes it directly. `direction` becomes RAC `orientation`, `defaultValue` becomes `defaultSelectedKey`, and the trigger/panel `value` becomes `id`. The v3 `icon`/`badge` props on `TabTrigger` move to children (manual).",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TabRoot",
+            "TabList",
+            "TabTrigger",
+            "TabContent"
+          ]
+        },
+        "registryFile": "tabs.tsx",
+        "pristineV3": [
+          "2d5912ea07123c5c7c979e84bfafa4436fa2c46006324030b57b9cbcbcd2b39f",
+          "98695647ff7faa093418ed80fa25d67b54cc39546978a30696b91ff212a0dc1b",
+          "2fe95a649a471a213b63d294d7ec2ea0a3b2a5bf73054109739ac6262d2b4180",
+          "4b66dcb0c2a2ddff662aca8c1f755ce808d50ae2a622de8f11e463d7f2d54b9d"
+        ],
+        "renameExports": {
+          "TabRoot": "Tabs",
+          "TabList": "TabsList",
+          "TabTrigger": "TabsTrigger",
+          "TabContent": "TabsContent"
+        },
+        "elements": [
+          "TabRoot",
+          "TabTrigger",
+          "TabContent"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "icon": "$present"
+            },
+            "do": [
+              {
+                "report": "`icon` moved from a prop to children on `TabTrigger`; render the icon inside the element (D07)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "badge": "$present"
+            },
+            "do": [
+              {
+                "report": "`badge` moved from a prop to children on `TabTrigger`; render a `<Badge>` inside the element (D07)."
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "default": "default",
+                    "minimal": "line"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "direction",
+                  "to": "orientation"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "defaultValue",
+                  "to": "defaultSelectedKey"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "value",
+                  "to": "id"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "text-area",

@@ -304,18 +304,22 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const copy = fileCopies.get(file);
 
     if (copy) {
-      const pristine = copy.codemod.pristineV3.includes(
-        hashNormalised(original)
-      );
+      const hash = hashNormalised(original);
+      let registry = registryCache.get(copy.codemod.registryFile);
+      if (registry === undefined) {
+        registry = readRegistrySource(copy.codemod.registryFile);
+        registryCache.set(copy.codemod.registryFile, registry);
+      }
 
-      if (pristine) {
-        let registry = registryCache.get(copy.codemod.registryFile);
-        if (registry === undefined) {
-          registry = readRegistrySource(copy.codemod.registryFile);
-          registryCache.set(copy.codemod.registryFile, registry);
-        }
+      if (copy.codemod.pristineV3.includes(hash)) {
         output.set(file, registry);
         replaced.push(relative);
+        continue;
+      }
+
+      // The file is already the v3.1 source (e.g. `migrate` run on a project it
+      // already migrated, or a copy the consumer re-added): nothing to do.
+      if (hashNormalised(registry) === hash) {
         continue;
       }
 

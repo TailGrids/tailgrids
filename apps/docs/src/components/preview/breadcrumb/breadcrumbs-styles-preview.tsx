@@ -1,31 +1,64 @@
-import { Breadcrumbs } from "@/registry/core/breadcrumbs";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from "@/registry/core/breadcrumbs";
 
 export default function BreadcrumbsStylesPreview() {
   return (
     <div className="flex flex-col gap-8">
-      <Breadcrumbs
-        dividerType="chevron"
-        items={[
-          { href: "#", label: "Home" },
-          { href: "#", label: "Documentation" }
-        ]}
-      />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem separatorClassName="text-muted-foreground">
+            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem separatorClassName="text-muted-foreground">
+            <BreadcrumbLink href="#">Documentation</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Installation</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-      <Breadcrumbs
-        dividerType="dot"
-        items={[
-          { href: "#", label: "Home" },
-          { href: "#", label: "Blog" }
-        ]}
-      />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbSeparator>
+              <span className="size-1 rounded-full bg-muted-foreground/60" />
+            </BreadcrumbSeparator>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Blog</BreadcrumbLink>
+            <BreadcrumbSeparator>
+              <span className="size-1 rounded-full bg-muted-foreground/60" />
+            </BreadcrumbSeparator>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Article</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-      <Breadcrumbs
-        dividerType="slash"
-        items={[
-          { href: "#", label: "Home" },
-          { href: "#", label: "About" }
-        ]}
-      />
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">About</BreadcrumbLink>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Team</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
     </div>
   );
 }

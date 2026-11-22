@@ -5,7 +5,6 @@ import { Input } from "@/registry/core/input";
 
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
@@ -89,8 +88,8 @@ export default function TableRecentOrdersPreview() {
             <Search1 className="absolute left-2.5 top-2.5 h-4 w-4 text-text-200" />
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger
+          <DropdownMenuTrigger>
+            <button
               className={buttonVariants({
                 appearance: "outline",
                 size: "xs",
@@ -100,15 +99,15 @@ export default function TableRecentOrdersPreview() {
               <SlidersDoubleHorizontal />
 
               <span>Filter</span>
-            </DropdownMenuTrigger>
+            </button>
 
-            <DropdownMenuContent placement="bottom end" className="p-2">
+            <DropdownMenu placement="bottom end" className="p-2">
               <DropdownMenuItem>All Orders</DropdownMenuItem>
               <DropdownMenuItem>Delivered</DropdownMenuItem>
               <DropdownMenuItem>Pending</DropdownMenuItem>
               <DropdownMenuItem>Canceled</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </DropdownMenu>
+          </DropdownMenuTrigger>
         </div>
       </div>
 
