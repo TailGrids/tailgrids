@@ -132,37 +132,48 @@ Expansion:
 
 ### 3. Fixtures
 
-Under `packages/cli/tests/fixtures/migrate/`:
+Under `packages/cli/tests/fixtures/migrate/<component>/` (folder named like
+`components[].name`), one folder per case:
 
 ```
-<case>/before/                 # project tree handed to migrate
-<case>/after/                  # expected resulting tree
-<case>/expected-report.json    # { replaced, review[], unresolved[] }
+<component>/<case>/before/                 # project tree handed to migrate
+<component>/<case>/after/                  # expected resulting tree
+<component>/<case>/expected-report.json    # { replaced, review[], unresolved[] }
 ```
 
-`expected-report.json` entries are
-`{ "file", "line", "messageSubstring" }` (sorted by file, line). Two cases
-exist:
+`expected-report.json` entries are `{ "file", "line", "messageSubstring" }`,
+sorted by file then line, and must list **exactly** what the report contains.
 
-* `pristine/` — an untouched v3 copy (replaced wholesale) plus call sites,
-  including a shadcn import that must stay untouched and unresolved cases
-  (`readOnly`, dynamic `variant`, dynamic `iconOnly`, `{...props}`).
-* `customised/` — the v3 copy with a small local edit; it must be token-rewritten
-  in place and flagged as a customised copy.
+Cases are discovered from disk, so adding a component needs **no test code**.
+For every case `tests/migrate.test.ts` copies `before` to a temp dir, runs
+`migrate`, compares every file in `after` and the whole report, then runs
+`migrate` on `after` and asserts nothing changes (idempotency).
 
-`tests/migrate.test.ts` copies `before` to a temp dir, runs `migrate`, and
-compares every file in `after` and the report. It also runs `--dry-run`
-(byte-identical files + diff), idempotency, the real CLI, and the coverage test
-below.
+Recommended cases per component (see `button/`):
+
+* `pristine/` — an unmodified v3 copy (replaced wholesale with the v3.1
+  registry source) plus call sites exercising every prop/value row, a
+  same-named import from another library that must stay untouched, and the
+  unresolved cases (dynamic values, spreads, manual props).
+* `customised/` — the v3 copy with a local edit and every old token the
+  component used; it is token-rewritten in place and flagged as customised.
+* anything component-specific (e.g. `button/reformatted/`: a copy only
+  Prettier changed is still pristine).
+
+Copy the `after` version of a replaced file from
+`apps/docs/src/registry/core/<registryFile>`; if the registry file changes
+later, update the snapshot in the same commit.
 
 ### 4. Coverage test
 
-`fixtures cover every Button mapping row` reads `mapping.json` and asserts:
+`fixtures cover every mapping row of <component>` runs for every component with
+`codemod.ready` and asserts, over all its cases' `before/` trees:
 
-* every `tokens[]` row whose `usedBy` includes `button` appears as a class in
-  `customised/before`, and
-* every value key of the button component's `props[].values` is exercised by
-  the fixture text.
+* the folder `fixtures/migrate/<component>/` exists,
+* every `tokens[]` row whose `usedBy` includes the component appears in the
+  fixture text,
+* every value key of the component's `props[].values` (and every `manual` prop
+  name) is exercised by the fixture text.
 
 Keep fixtures derived from the mapping table; when a row changes, update the
 fixture and `after` snapshot in the same commit.
