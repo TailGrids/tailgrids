@@ -13,8 +13,10 @@ Target: structure/API from shadcn's React Aria base; visual style stays current 
 
 **Status:** needs-maintainer-review (HITL) — must be approved before 05 starts
 
-- [ ] Machine-readable table covering every old token referenced by core components
-- [ ] One entry per core component, including those with no shadcn counterpart
-- [ ] Each mapping row marked as codemod-automatable or manual
-- [ ] Flagged decisions listed in one place for review
+**Draft deliverable:** `docs/specs/v3.1-mapping/` — `mapping.json` (single source of truth), `MAPPING.md` (rendered review copy, decisions in §1), `render.mjs`, `check.mjs` (`node docs/specs/v3.1-mapping/check.mjs` verifies coverage of every core component and every old token used by core).
+
+- [x] Machine-readable table covering every old token referenced by core components (draft — pending maintainer review)
+- [x] One entry per core component, including those with no shadcn counterpart (draft — pending maintainer review)
+- [x] Each mapping row marked as codemod-automatable or manual (draft — pending maintainer review)
+- [x] Flagged decisions listed in one place for review (draft — pending maintainer review)
 - [ ] Maintainer approval recorded
