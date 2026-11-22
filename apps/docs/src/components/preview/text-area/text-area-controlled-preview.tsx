@@ -1,8 +1,7 @@
 "use client";
 
-import { Description } from "@/registry/core/description";
-import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
+import { FieldDescription, FieldLabel } from "@/registry/core/field";
+import { Textarea } from "@/registry/core/text-area";
 import { TextField } from "@/registry/core/text-field";
 import { useState } from "react";
 
@@ -14,17 +13,17 @@ export default function TextAreaControlledPreview() {
   return (
     <div className="w-full max-w-md">
       <TextField>
-        <Label>Controlled message</Label>
-        <TextArea
+        <FieldLabel>Controlled message</FieldLabel>
+        <Textarea
           name="controlled-message"
           value={value}
-          onChange={e => setValue(e.target?.value)}
+          onChange={e => setValue(e.target.value)}
           placeholder="Write something..."
         />
-        <Description className="text-sm text-text-50">
+        <FieldDescription>
           Characters typed:{" "}
-          <span className="font-medium text-title-50">{value.length}</span>
-        </Description>
+          <span className="font-medium text-title">{value.length}</span>
+        </FieldDescription>
       </TextField>
     </div>
   );

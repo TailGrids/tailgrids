@@ -1,9 +1,10 @@
 import {
   InputGroup,
   InputGroupAddon,
-  InputGroupInput
+  InputGroupInput,
+  InputGroupText
 } from "@/registry/core/input-group";
-import { Label } from "@/registry/core/label";
+import { FieldLabel } from "@/registry/core/field";
 import { TextField } from "@/registry/core/text-field";
 import { Locked3, Search1 } from "@tailgrids/icons";
 
@@ -11,8 +12,8 @@ export default function InputGroupAddonPreview() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6 p-4">
       {/* Icon Inline Start */}
-      <TextField className="flex flex-col gap-2">
-        <Label>Search with Icon</Label>
+      <TextField>
+        <FieldLabel>Search with Icon</FieldLabel>
 
         <InputGroup>
           <InputGroupAddon align="inline-start">
@@ -23,25 +24,29 @@ export default function InputGroupAddonPreview() {
       </TextField>
 
       {/* Text Inline End */}
-      <TextField className="flex flex-col gap-2">
-        <Label>Email Address</Label>
+      <TextField>
+        <FieldLabel>Email Address</FieldLabel>
 
         <InputGroup>
           <InputGroupInput placeholder="johndoe" />
-          <InputGroupAddon align="inline-end">@tailgrids.com</InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <InputGroupText>@tailgrids.com</InputGroupText>
+          </InputGroupAddon>
         </InputGroup>
       </TextField>
 
       {/* Both Sides */}
-      <TextField className="flex flex-col gap-2">
-        <Label>Secure Payment</Label>
+      <TextField>
+        <FieldLabel>Secure Payment</FieldLabel>
 
         <InputGroup>
           <InputGroupAddon align="inline-start">
             <Locked3 className="size-4.5" />
           </InputGroupAddon>
           <InputGroupInput placeholder="Amount" type="number" />
-          <InputGroupAddon align="inline-end">USD</InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <InputGroupText>USD</InputGroupText>
+          </InputGroupAddon>
         </InputGroup>
       </TextField>
     </div>

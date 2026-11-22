@@ -116,7 +116,7 @@ Use the native `value` and `onChange` props for controlled usage.
 
 ### Uncontrolled
 
-Use the `defaultValue` prop on field container for uncontrolled usage.
+Use the `defaultValue` prop on the `TextField` container for uncontrolled usage.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -129,7 +129,7 @@ Use the `defaultValue` prop on field container for uncontrolled usage.
 
 ### States
 
-Use the `state` prop to switch between the built-in visual variants.
+Use `isInvalid` on the `TextField` container for the error state and the `state="success"` variant for success. Both are also picked up from the surrounding field.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -142,7 +142,7 @@ Use the `state` prop to switch between the built-in visual variants.
 
 ### Disabled
 
-Use `disabled` prop on field container to disable user interaction and apply disabled styles.
+Use the `isDisabled` prop on the `TextField` container to disable user interaction and apply disabled styles.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -176,11 +176,11 @@ Use `className` to override or extend the default styling.
 | -------------- | -------------------------------------------- | ----------- | ----------------------------------------------------------------------------- |
 | `placeholder`  | `string`                                     | -           | Temporary text shown when the input is empty.                                 |
 | `className`    | `string`                                     | -           | CSS class name for the element. Can be a function that receives render state. |
-| `state`        | `'default' \| 'error' \| 'success'`          | `'default'` | Tailgrids visual state variant added by the wrapper component.                |
+| `state`        | `'default' \| 'success'`                      | `'default'` | Tailgrids success variant. The error state comes from `isInvalid` on the field. |
 | `value`        | `string`                                     | -           | Controlled input value.                                                       |
 | `defaultValue` | `string`                                     | -           | Uncontrolled initial value.                                                   |
 | `onChange`     | `(e: ChangeEvent<HTMLInputElement>) => void` | -           | Fires when the input value changes.                                           |
-| `disabled`     | `boolean`                                    | `false`     | Disables user interaction.                                                    |
+| `isDisabled`   | `boolean`                                    | `false`     | Disables user interaction (set on the `TextField` container).                 |
 | `autoFocus`    | `boolean`                                    | `false`     | Automatically focuses the input on mount.                                     |
 | `type`         | `string`                                     | `'text'`    | Native input type.                                                            |
 | `name`         | `string`                                     | -           | Name submitted with form data.                                                |
@@ -188,7 +188,7 @@ Use `className` to override or extend the default styling.
 
 ## Accessibility
 
-- Associate the input with a label using `htmlFor` and `id`.
+- Compose `Input` inside a `TextField` with a `Label` so the label is associated automatically.
 - Use `Description` or helper text for additional context when needed.
 - Prefer native validation props like `required`, `minLength`, `maxLength`, and `pattern` when possible.
 - React Aria applies the correct focus-visible and invalid states for styling and assistive technology.

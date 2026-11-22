@@ -8,7 +8,7 @@ import {
 
 export default function LabelSelectPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto p-8">
+    <div className="mx-auto w-full max-w-sm p-8">
       <div className="grid grid-cols-1 gap-2">
         <Label htmlFor="country">Country</Label>
         <NativeSelect id="country" defaultValue="">

@@ -220,7 +220,7 @@ Position the action buttons according to your design needs.
 
 ### NumberField
 
-The numeric input component with stepper buttons. Wraps React Aria's `NumberField` and maps boolean props (`disabled`, `readOnly`, `required`, `invalid`) to their `is-*` equivalents.
+The numeric input component with stepper buttons. Wraps React Aria's `NumberField` and takes the React Aria props directly (`isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`).
 
 | Prop                 | Type                                                                                                                                        | Default    | Description                                                    |
 | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :--------- | :------------------------------------------------------------- |
@@ -236,10 +236,10 @@ The numeric input component with stepper buttons. Wraps React Aria's `NumberFiel
 | `step`               | `number`                                                                                                                                    | `1`        | The amount the value changes with each increment or decrement. |
 | `formatOptions`      | [Intl.NumberFormatOptions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) | -          | Formatting options for the value (e.g. currency, percentage).  |
 | `isWheelDisabled`    | `boolean`                                                                                                                                   | `false`    | Disables changing the value with scroll.                       |
-| `disabled`           | `boolean`                                                                                                                                   | `false`    | Whether the input is disabled.                                 |
-| `readOnly`           | `boolean`                                                                                                                                   | `false`    | Whether the input is read only.                                |
-| `required`           | `boolean`                                                                                                                                   | `false`    | Whether the input is required.                                 |
-| `invalid`            | `boolean`                                                                                                                                   | `false`    | Whether the input is shown in an invalid state.                |
+| `isDisabled`         | `boolean`                                                                                                                                   | `false`    | Whether the input is disabled.                                 |
+| `isReadOnly`         | `boolean`                                                                                                                                   | `false`    | Whether the input is read only.                                |
+| `isRequired`         | `boolean`                                                                                                                                   | `false`    | Whether the input is required.                                 |
+| `isInvalid`          | `boolean`                                                                                                                                   | `false`    | Whether the input is shown in an invalid state.                |
 | `validate`           | `(value: number) => ValidationResult \| true \| null \| undefined`                                                                          | -          | Custom validation function for the number value.               |
 | `validationBehavior` | `'aria' \| 'native'`                                                                                                                        | `'native'` | Whether to use native HTML or ARIA form validation.            |
 | `aria-label`         | `string`                                                                                                                                    | -          | Defines a string that labels the current element.              |
@@ -275,7 +275,7 @@ NumberField                                     — Root container. Manages nume
 - Use `Input` for the editable text area. It accepts direct keyboard input and displays the current value.
 - Use `NumberFieldAction` with `slot="decrement"` or `slot="increment"` to render the stepper buttons. Each button is absolutely positioned within the group.
 - Use `FieldDescription` for helper text. It is automatically announced by screen readers.
-- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `invalid` is set.
+- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `isInvalid` is set.
 
 ## Accessibility
 

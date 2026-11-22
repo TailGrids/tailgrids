@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/field.tsx",
+      "line": 172,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/field.tsx",
+      "line": 211,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`hasCheckboxGroup` was removed from FieldSet; the gap comes from `has-[>[data-slot=checkbox-group]]` automatically. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`disabled` was removed from FieldGroup (now a plain div); compose with `Field orientation` (D03)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`hasRadioGroup` was removed from FieldSet; the gap comes from `has-[>[data-slot=radio-group]]` automatically. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`readOnly` was removed from FieldGroup (now a plain div); compose with `Field orientation` (D03)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 18,
+      "messageSubstring": "`disabled` was removed from FieldGroup (now a plain div); compose with `Field orientation` (D03)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "spread props: cannot verify `hasCheckboxGroup`/`hasRadioGroup`/`disabled`/`readOnly` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/field.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of field: could not replace with the v3.1 source; re-add with `tailgrids add field --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

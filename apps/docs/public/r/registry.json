@@ -478,7 +478,7 @@
         "button"
       ],
       "dependencies": [
-        "class-variance-authority"
+        "react-aria-components"
       ],
       "files": [
         {
@@ -601,7 +601,10 @@
       "type": "registry:ui",
       "description": "A component for entering one-time passwords.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "input-otp",
+        "@tailgrids/icons"
+      ],
       "files": [
         {
           "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/otp-input.tsx",
@@ -949,7 +952,6 @@
       "description": "A wrapper for text inputs.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority",
         "react-aria-components"
       ],
       "files": [

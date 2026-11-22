@@ -1,163 +1,94 @@
+"use client";
+
 import { cn } from "@/utils/cn";
-import React, {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ComponentProps
-} from "react";
+import { Minus } from "@tailgrids/icons";
+import { OTPInput, OTPInputContext } from "input-otp";
+import * as React from "react";
 
-type PropsType = Omit<ComponentProps<"input">, "value"> & {
-  digitLength?: 4 | 6;
-  label?: string;
-  hint?: string;
-  value?: string;
-};
-
-export default function OtpInput({
-  digitLength = 4,
-  label,
-  hint,
+function InputOTP({
   className,
-  disabled,
-  onChange,
-  value,
+  containerClassName,
   ...props
-}: PropsType) {
-  const [otp, setOtp] = useState(Array(digitLength).fill(""));
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+}: React.ComponentProps<typeof OTPInput> & {
+  containerClassName?: string;
+}) {
+  return (
+    <OTPInput
+      data-slot="input-otp"
+      containerClassName={cn(
+        "flex items-center gap-2 has-disabled:opacity-50",
+        containerClassName
+      )}
+      spellCheck={false}
+      className={cn("disabled:cursor-not-allowed", className)}
+      {...props}
+    />
+  );
+}
 
-  const id = useId();
+function InputOTPGroup({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="input-otp-group"
+      className={cn(
+        "flex items-center rounded-lg has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20",
+        className
+      )}
+      {...props}
+    />
+  );
+}
 
-  useEffect(() => {
-    if (value !== undefined) {
-      const digits = value.split("").slice(0, digitLength);
-      const paddedDigits = [
-        ...digits,
-        ...Array(digitLength - digits.length).fill("")
-      ];
-      setOtp(paddedDigits);
-    }
-  }, [value, digitLength]);
-
-  useEffect(() => {
-    if (onChange) {
-      const otpValue = otp.join("");
-      const event = {
-        target: { value: otpValue }
-      } as React.ChangeEvent<HTMLInputElement>;
-      onChange(event);
-    }
-  }, [otp, onChange]);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (
-      !/^[0-9]{1}$/.test(e.key) &&
-      e.key !== "Backspace" &&
-      e.key !== "Delete" &&
-      e.key !== "Tab" &&
-      !e.metaKey
-    ) {
-      e.preventDefault();
-    }
-
-    if (e.key === "Delete" || e.key === "Backspace") {
-      const index = inputRefs.current.indexOf(e.target as HTMLInputElement);
-
-      if (otp[index]) {
-        setOtp(prevOtp => [
-          ...prevOtp.slice(0, index),
-          "",
-          ...prevOtp.slice(index + 1)
-        ]);
-      } else if (index > 0) {
-        setOtp(prevOtp => [
-          ...prevOtp.slice(0, index - 1),
-          "",
-          ...prevOtp.slice(index)
-        ]);
-        inputRefs.current[index - 1]?.focus();
-      }
-    }
-  };
-
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { target } = e;
-    const index = inputRefs.current.indexOf(target as HTMLInputElement);
-
-    if (target.value) {
-      setOtp(prevOtp => [
-        ...prevOtp.slice(0, index),
-        target.value,
-        ...prevOtp.slice(index + 1)
-      ]);
-
-      if (index < otp.length - 1) {
-        inputRefs.current[index + 1]?.focus();
-      }
-    }
-  };
-
-  const handleFocus = (e: React.FocusEvent<HTMLInputElement, Element>) => {
-    e.target.select();
-  };
-
-  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    const text = e.clipboardData.getData("text");
-    if (!new RegExp(`^[0-9]{${otp.length}}$`).test(text)) {
-      return;
-    }
-    const digits = text.split("");
-    setOtp(digits);
-  };
+function InputOTPSlot({
+  index,
+  className,
+  ...props
+}: React.ComponentProps<"div"> & {
+  index: number;
+}) {
+  const inputOTPContext = React.useContext(OTPInputContext);
+  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
 
   return (
-    <div>
-      {label && (
-        <label
-          htmlFor={id}
-          className="mb-2 block text-sm font-medium text-text-50"
-        >
-          {label}
-        </label>
+    <div
+      data-slot="input-otp-slot"
+      data-active={isActive}
+      className={cn(
+        "relative flex size-11 items-center justify-center rounded-lg border border-input bg-background text-base font-normal text-title transition-all outline-none aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring/50 data-[active=true]:ring-3 data-[active=true]:ring-ring/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30",
+        className
       )}
-
-      <div className="flex items-center gap-2 not-focus-within:text-input-placeholder-text focus-within:text-text-50">
-        {otp.map((digit, index) => (
-          <input
-            key={index}
-            type="text"
-            id={index === 0 ? id : undefined}
-            maxLength={1}
-            value={digit}
-            onChange={handleInput}
-            onKeyDown={handleKeyDown}
-            onFocus={handleFocus}
-            onPaste={handlePaste}
-            ref={el => {
-              inputRefs.current[index] = el;
-            }}
-            className={cn(
-              "bg-input-background focus:border-input-primary-focus-border focus:ring-input-primary-focus-border/20 flex size-11 items-center justify-center rounded-lg border border-base-300 p-2 text-center text-base font-normal shadow-xs focus:ring-3 focus:outline-none disabled:border-base-100 disabled:bg-background-soft-50 disabled:text-input-disabled-text",
-              digit && "text-text-50",
-              className
-            )}
-            style={{
-              order: digitLength === 6 && index > 2 ? index + 1 : index
-            }}
-            disabled={disabled}
-            {...props}
-          />
-        ))}
-
-        {/* Divider */}
-        {digitLength === 6 && (
-          <div className="order-3 mx-2 h-0.5 w-3 shrink-0 rounded-full bg-background-soft-500" />
-        )}
-      </div>
-
-      {hint && <p className="mt-2 text-sm text-text-50">{hint}</p>}
+      {...props}
+    >
+      {char}
+      {hasFakeCaret && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+        </div>
+      )}
     </div>
   );
 }
+
+function InputOTPSeparator({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="input-otp-separator"
+      role="separator"
+      className={cn(
+        "mx-2 flex items-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
+      {...props}
+    >
+      <Minus />
+    </div>
+  );
+}
+
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };

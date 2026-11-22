@@ -1,0 +1,26 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`orientation` was removed from TextField; wrap the field in `Field orientation` (D03)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid`/`orientation` in spread"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`orientation` was removed from TextField; wrap the field in `Field orientation` (D03)."
+    },
+    {
+      "file": "src/components/tailgrids/core/text-field.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of text-field: could not replace with the v3.1 source; re-add with `tailgrids add text-field --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

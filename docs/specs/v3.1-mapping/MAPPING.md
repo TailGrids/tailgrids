@@ -1025,7 +1025,7 @@ File: `otp-input.tsx` · shadcn aria: `input-otp` · Ticket 07 · Automation: pa
 | digitLength 4\|6 | `maxLength` + number of `InputOTPSlot`s |  | manual | Call sites rewritten to composed parts. |
 | label, hint | Field + FieldLabel + FieldDescription |  | manual |  |
 
-**Notes.** Adopting shadcn structure adds a dependency (D13).
+**Notes.** Adopting shadcn structure adds a dependency (D13). Ticket 07: `migrate` replaces a pristine v3 copy wholesale; the v3 `OtpInput` was a default export, which the codemod does not resolve at call sites, so `import OtpInput from …` usages must be rewritten by hand (the replaced file exports only the named `InputOTP*` parts). Docs/previews use `InputOTP`'s own `disabled` prop (a `TextField isDisabled` does not reach it).
 
 <a id="c-overlay"></a>
 ### overlay
@@ -1369,6 +1369,8 @@ File: `text-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 07 ·
 | readOnly | isReadOnly |  | auto | D03 |
 | orientation | removed → `Field orientation` |  | manual |  |
 
+**Notes.**  Ticket 07: also gains the Tailgrids-only `state="success"` (read by composed Input/Textarea via `group-data-[state=success]/field`).
+
 <a id="c-time-field"></a>
 ### time-field
 
@@ -1473,7 +1475,7 @@ File: `search-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 07 
 |---|---|---|---|---|
 | invalid/required/disabled/readOnly wrappers, orientation | React Aria SearchField props (isInvalid, isRequired, isDisabled, isReadOnly) |  | auto | Maintainer: keep search-field the same as React Aria's search field (D03); layout comes from Field. |
 
-**Notes.** Not yet committed upstream when the table was drafted; added after review.
+**Notes.** Not yet committed upstream when the table was drafted; added after review. Ticket 07: plain React Aria SearchField with the Tailgrids `state` success variant (D04); codemod mirrors text-field (`invalid/required/disabled/readOnly` → `is*`, `orientation` reported). No v3 release shipped it, so the single pristine hash is the pre-07 development copy.
 
 ## 3. Token mapping
 

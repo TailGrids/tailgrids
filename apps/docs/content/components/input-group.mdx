@@ -42,10 +42,10 @@ npx @tailgrids/cli add input-group
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i react-aria-components
 ```
 
-Copy and paste the following component code into your project. The component includes `InputGroup`, `InputGroupInput`, `InputGroupAddon`, `InputGroupButton`, and `InputGroupTextarea`.
+Copy and paste the following component code into your project. The component includes `InputGroup`, `InputGroupInput`, `InputGroupAddon`, `InputGroupButton`, `InputGroupText`, and `InputGroupTextarea`.
 
 <CodeBlockCard
 snippet={getFileContent("/src/registry/core/input-group.tsx")}
@@ -137,7 +137,7 @@ You can use the `InputGroupTextarea` component to build multi-line input groups.
 
 ### InputGroup
 
-The root container that wraps all input group elements. Renders as a `<div>`.
+The root container that wraps all input group elements. Renders as a React Aria `Group`.
 
 | Prop        | Type     | Default | Description                              |
 | :---------- | :------- | :------ | :--------------------------------------- |
@@ -153,7 +153,7 @@ An inline input control rendered inside the group. Accepts all props from the ba
 
 ### InputGroupTextarea
 
-A multi-line textarea control rendered inside the group. Accepts all props from the base `TextArea` component.
+A multi-line textarea control rendered inside the group. Accepts all props from the base `Textarea` component.
 
 | Prop        | Type     | Default | Description                             |
 | :---------- | :------- | :------ | :-------------------------------------- |
@@ -167,6 +167,14 @@ A non-interactive addon element (icon, text, label) attached to the input group.
 | :---------- | :--------------------------------------------------------------- | :--------------- | :--------------------------------------------- |
 | `align`     | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Position of the addon relative to the input    |
 | `className` | `string`                                                         | -                | Additional CSS classes for the addon container |
+
+### InputGroupText
+
+Static text (a prefix, suffix or unit) rendered inside an addon. Accepts the props of a `span`.
+
+| Prop        | Type     | Default | Description                         |
+| :---------- | :------- | :------ | :---------------------------------- |
+| `className` | `string` | -       | Additional CSS classes for the text |
 
 ### InputGroupButton
 

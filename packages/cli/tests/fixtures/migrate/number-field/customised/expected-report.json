@@ -1,0 +1,16 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/number-field.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of number-field: could not replace with the v3.1 source; re-add with `tailgrids add number-field --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}
