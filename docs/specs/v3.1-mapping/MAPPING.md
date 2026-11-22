@@ -484,6 +484,8 @@ File: `breadcrumbs.tsx` · shadcn aria: `breadcrumb` · Ticket 11 · Automation:
 | dividerType slash\|chevron\|dot | `<BreadcrumbSeparator>` children |  | manual | Tailgrids-only dot/slash can stay as separator content |
 | activeHref | BreadcrumbPage on last item |  | manual |  |
 
+**Notes.** Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customisable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.
+
 <a id="c-button"></a>
 ### button
 
@@ -594,7 +596,7 @@ File: `chart.tsx` · shadcn aria: `chart` · Ticket 13 · Automation: partial ·
 |---|---|---|---|---|
 | ChartTooltipContent indicator dot\|line\|square | indicator (dot\|line\|dashed) | square → dot (decision) | manual |  |
 
-**Notes.** Uses old `chart-grid/tick/legend` tokens and primary-100…900 for series → `--chart-1…5` (ticket 13).
+**Notes.** Chart series colours come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.
 
 <a id="c-checkbox"></a>
 ### checkbox
@@ -661,7 +663,7 @@ File: `command.tsx` · shadcn aria: `command` · Ticket 11 · Automation: mostly
 |---|---|---|---|---|
 | CommandGroup heading | heading |  | auto | unchanged |
 
-**Notes.** Token rewrite only plus `data-slot` confirmation.
+**Notes.** Parts and prop names already matched shadcn; token rewrite and `data-slot` plus the Tailgrids-only `CommandDialog` (⌘J) and inline clear button are kept. `CommandGroup heading` is unchanged.
 
 <a id="c-context-menu"></a>
 ### context-menu
@@ -678,6 +680,8 @@ File: `context-menu.tsx` · shadcn aria: `context-menu` · Ticket 11 · Automati
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | inset / variant default\|destructive | unchanged |  | auto |  |
+
+**Notes.** Rebuilt on React Aria (D06). `ContextMenuTrigger` is the RAC `MenuTrigger` root using `onContextMenu`; the menu content is the `ContextMenu` part (the v3 `ContextMenuContent`/`ContextMenuPortal` are gone). The v3 root/content/trigger tree and the selection parts (`ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuRadioGroup`) are reported as manual: selection is now `selectionMode`/`selectedKeys` on the menu with plain `ContextMenuItem`s, which `migrate` cannot infer. `ContextMenuItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub*` keep their names.
 
 <a id="c-date-field"></a>
 ### date-field
@@ -796,7 +800,7 @@ File: `dropdown.tsx` · shadcn aria: `dropdown-menu` · Ticket 11 · Automation:
 |---|---|---|---|---|
 | (none) | DropdownMenuItem variant default\|destructive |  | auto | new |
 
-**Notes.** Naming inversion (`DropdownMenu` is the content in shadcn aria) is a breaking rename; codemod must rewrite JSX nesting.
+**Notes.** Nomenclature follows shadcn aria (D18): `DropdownMenuTrigger` is the RAC `MenuTrigger` root and `DropdownMenu` is the popover + `Menu` content. The v3 tree nests the trigger button and content inside the root, so the root/content/trigger swap (and the trigger button becoming the trigger's child) is a structural rewrite: `migrate` reports those three elements instead of renaming them. `DropdownMenuSection` → `DropdownMenuGroup` and `DropdownMenuHeader` → `DropdownMenuLabel` are renamed automatically. New parts: `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`; `DropdownMenuItem` gained `variant="destructive"`. Deviation: the content part keeps `data-slot="dropdown-menu-content"` so it stays distinguishable from the trigger, as in shadcn aria.
 
 <a id="c-field"></a>
 ### field
@@ -934,9 +938,11 @@ File: `menubar.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 11 · Au
 
 | Old part | New part | Note |
 |---|---|---|
-| Menubar family | keep part names; conventions only | Radix/Base UI-style API retained |
+| Menubar / MenubarMenu / MenubarTrigger / MenubarContent | same names (`Menubar` is a RAC `Toolbar`; `MenubarMenu` is a RAC `MenuTrigger`) | Radix/Base UI-style API retained (D13) |
+| MenubarItem / MenubarLabel / MenubarSeparator / MenubarShortcut / MenubarGroup / MenubarSub / MenubarSubTrigger / MenubarSubContent | same names |  |
+| MenubarCheckboxItem / MenubarRadioItem / MenubarRadioGroup | MenubarItem + `selectionMode`/`selectedKeys` on MenubarContent | React Aria has menu-level selection; the dedicated item parts are folded into `MenubarItem` (same approach as context-menu) |
 
-**Notes.** shadcn aria registry has no menubar. Options in D06. Maintainer: React Aria; no shadcn aria counterpart, so API is Tailgrids-defined.
+**Notes.** Tailgrids-only API on React Aria (D06; shadcn has no menubar). Part names are kept; the menubar is a RAC `Toolbar` whose `MenubarMenu` coordinates a single open menu (`isOpen`/`onOpenChange`), and `MenubarItem` covers both plain and selectable items (`selectionMode` on `MenubarContent`) with `variant="destructive"`. Deviation: `MenubarMenu` needs the menubar's open state, so it must render inside `Menubar`; the v3 Base UI props (`disabled`, `modal`, `loopFocus`) are replaced by React Aria `Toolbar`/`MenuTrigger` props.
 
 <a id="c-modal"></a>
 ### modal
@@ -985,6 +991,8 @@ File: `navigation-menu.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 
 |---|---|---|
 | NavigationMenu family | keep part names | Base UI API retained |
 
+**Notes.** Engine stays Base UI (D06; shadcn has no navigation menu). Part names are kept; only tokens and `data-slot` change. `NavigationMenuPositioner` remains the viewport/animation wrapper.
+
 <a id="c-number-field"></a>
 ### number-field
 
@@ -1018,7 +1026,7 @@ File: `otp-input.tsx` · shadcn aria: `input-otp` · Ticket 07 · Automation: pa
 | digitLength 4\|6 | `maxLength` + number of `InputOTPSlot`s |  | manual | Call sites rewritten to composed parts. |
 | label, hint | Field + FieldLabel + FieldDescription |  | manual |  |
 
-**Notes.** Adopting shadcn structure adds a dependency (D13).
+**Notes.** Adopting shadcn structure adds a dependency (D13). Ticket 07: `migrate` replaces a pristine v3 copy wholesale; the v3 `OtpInput` was a default export, which the codemod does not resolve at call sites, so `import OtpInput from …` usages must be rewritten by hand (the replaced file exports only the named `InputOTP*` parts). Docs/previews use `InputOTP`'s own `disabled` prop (a `TextField isDisabled` does not reach it).
 
 <a id="c-overlay"></a>
 ### overlay
@@ -1048,7 +1056,7 @@ File: `pagination.tsx` · shadcn aria: `pagination` · Ticket 11 · Automation: 
 | variant default\|compact | Tailgrids-only; keep or drop (D13) |  | manual |  |
 | sideLayout full\|label\|icon | PaginationPrevious/Next content |  | manual |  |
 
-**Notes.** shadcn pagination is link-based (no state); Tailgrids is page-state driven. Decision whether to keep a convenience wrapper.
+**Notes.** shadcn part list with Tailgrids extras (D13): `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`, plus `PaginationPage` (numbered page button). `Pagination` keeps the v3 page-state props (`currentPage`, `totalPages`, `onPageChange`, `variant`, `sideLayout`) as a Tailgrids-only convenience mode and renders the same list when `totalPages` is given; pass children to compose the link-based parts instead. The codemod rewrites the internal `Button` usages and reports the state-driven props as a review item so consumers can opt into composition.
 
 <a id="c-popover"></a>
 ### popover
@@ -1225,8 +1233,9 @@ File: `sidebar.tsx` · shadcn aria: `sidebar` · Ticket 13 · Automation: partia
 |---|---|---|---|---|
 | SidebarMenuButton isActive/tooltip | unchanged |  | auto |  |
 | variant default\|outline, size default\|sm\|lg | unchanged |  | auto |  |
+| SidebarTrigger onClick | onPress |  | manual | onClick was removed from SidebarTrigger; use React Aria's onPress with the same handler. |
 
-**Notes.** Uses `--sidebar-*` CSS vars; shipped with docs page per spec (ticket 13). Hardcoded `hsl(var(--sidebar-border))` is a v3 bug (vars not defined in theme).
+**Notes.** Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customised copies are reported.
 
 <a id="c-skeleton"></a>
 ### skeleton
@@ -1328,7 +1337,7 @@ File: `tabs.tsx` · shadcn aria: `tabs` · Ticket 11 · Automation: partial · D
 | direction | orientation | vertical\|horizontal → same values | auto |  |
 | TabTrigger icon / badge | children |  | manual |  |
 
-**Notes.** Renames TabRoot→Tabs etc. are pure JSX renames (auto).
+**Notes.** Rebuilt on RAC `Tabs`/`TabList`/`Tab`/`TabPanel` (D07) with shadcn part names and `data-slot`. `variant` (`default` | `line`, was `minimal`) is accepted on `Tabs` as a Tailgrids convenience and forwarded to `TabsList`/`TabsTrigger`; `TabsList` also takes it directly. `direction` becomes RAC `orientation`, `defaultValue` becomes `defaultSelectedKey`, and the trigger/panel `value` becomes `id`. The v3 `icon`/`badge` props on `TabTrigger` move to children (manual).
 
 <a id="c-text-area"></a>
 ### text-area
@@ -1360,6 +1369,8 @@ File: `text-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 07 ·
 | disabled | isDisabled |  | auto | D03 |
 | readOnly | isReadOnly |  | auto | D03 |
 | orientation | removed → `Field orientation` |  | manual |  |
+
+**Notes.**  Ticket 07: also gains the Tailgrids-only `state="success"` (read by composed Input/Textarea via `group-data-[state=success]/field`).
 
 <a id="c-time-field"></a>
 ### time-field
@@ -1480,7 +1491,7 @@ File: `search-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 07 
 |---|---|---|---|---|
 | invalid/required/disabled/readOnly wrappers, orientation | React Aria SearchField props (isInvalid, isRequired, isDisabled, isReadOnly) |  | auto | Maintainer: keep search-field the same as React Aria's search field (D03); layout comes from Field. |
 
-**Notes.** Not yet committed upstream when the table was drafted; added after review.
+**Notes.** Not yet committed upstream when the table was drafted; added after review. Ticket 07: plain React Aria SearchField with the Tailgrids `state` success variant (D04); codemod mirrors text-field (`invalid/required/disabled/readOnly` → `is*`, `orientation` reported). No v3 release shipped it, so the single pristine hash is the pre-07 development copy.
 
 ## 3. Token mapping
 
@@ -1654,11 +1665,11 @@ Every old token referenced by a core component (`apps/docs/src/registry/core`). 
 | `--border-color-base-100` | `var(--border)` | auto | spinner, navigation-menu, dropdown, select, combobox |  |
 | `--border-color-base-200` | `var(--border)` | auto | progress, field, resizable, separator |  |
 | `--border-color-base-300` | `var(--input)` | auto | radio-input |  |
-| `--color-chart-grid` | `var(--border)` | manual | chart | Chart variables ship with chart docs page (ticket 13). |
-| `--color-chart-tick` | `var(--muted-foreground)` | manual | chart | Ticket 13. |
-| `--color-chart-legend` | `var(--foreground)` | manual | chart | Ticket 13. |
-| `--sidebar-border` | `var(--sidebar-border)` | manual | sidebar | v3 references it as `hsl(var(--sidebar-border))` but the old stylesheet does not define it; fix in ticket 13. |
-| `--sidebar-accent` | `var(--sidebar-accent)` | manual | sidebar | Same. |
+| `--color-chart-grid` | `var(--border)` | manual | chart | Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customised copies. |
+| `--color-chart-tick` | `var(--muted-foreground)` | manual | chart | Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customised copies. |
+| `--color-chart-legend` | `var(--foreground)` | manual | chart | Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customised copies. |
+| `--sidebar-border` | `var(--sidebar-border)` | manual | sidebar | Fixed in ticket 13: `--sidebar-border` now ships in the component's `cssVars` (the `add`/`migrate` writer), so the v3 `hsl(var(--sidebar-border))` resolves. |
+| `--sidebar-accent` | `var(--sidebar-accent)` | manual | sidebar | Fixed in ticket 13: `--sidebar-accent` now ships in the component's `cssVars`. |
 
 ### Non-colour theme dependencies and hard-coded values
 
