@@ -121,14 +121,14 @@ export default function TableOrderHistoryPreview() {
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Shipped"
                       ? "success"
                       : item.status === "Cancelled"
-                        ? "error"
+                        ? "destructive"
                         : "warning"
                   }
-                  prefixIcon={
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
                         item.status === "Shipped"

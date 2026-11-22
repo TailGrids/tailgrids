@@ -42,9 +42,9 @@ export default function MultiComboboxCustomDisplayPreview() {
 
             return (
               <Badge
-                color={(framework?.color as any) || "primary"}
-                className="px-3 py-1 text-text-50 gap-0 rounded-full"
-                suffixIcon={<MultiComboboxContextConsumer id={key} />}
+                variant="default"
+                className="px-3 py-1 text-foreground gap-0 rounded-full"
+                trailingIcon={<MultiComboboxContextConsumer id={key} />}
               >
                 {framework?.name || key}
               </Badge>

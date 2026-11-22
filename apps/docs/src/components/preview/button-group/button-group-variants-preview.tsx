@@ -1,18 +1,32 @@
-import { ButtonGroup } from "@/registry/core/button-group";
+import { Button, LinkButton } from "@/registry/core/button";
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText
+} from "@/registry/core/button-group";
 
 export default function ButtonGroupVariantsPreview() {
   return (
     <div className="flex flex-col gap-5">
-      <ButtonGroup variant="primary">
-        <button>8oz</button>
-        <button>10oz</button>
-        <button>12oz</button>
+      <ButtonGroup>
+        <Button appearance="outline">8oz</Button>
+        <Button appearance="outline">10oz</Button>
+        <Button appearance="outline">12oz</Button>
       </ButtonGroup>
 
-      <ButtonGroup variant="secondary">
-        <button>8oz</button>
-        <button>10oz</button>
-        <button>12oz</button>
+      <ButtonGroup>
+        <Button variant="default">Primary</Button>
+        <ButtonGroupSeparator />
+        <Button variant="secondary">Secondary</Button>
+        <ButtonGroupSeparator />
+        <LinkButton variant="ghost" href="#">
+          Link
+        </LinkButton>
+      </ButtonGroup>
+
+      <ButtonGroup>
+        <ButtonGroupText>$</ButtonGroupText>
+        <Button appearance="outline">Amount</Button>
       </ButtonGroup>
     </div>
   );

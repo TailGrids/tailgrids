@@ -164,11 +164,11 @@ export default function TableRecentOrdersPreview() {
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Delivered"
                       ? "success"
                       : item.status === "Canceled"
-                        ? "error"
+                        ? "destructive"
                         : "warning"
                   }
                 >

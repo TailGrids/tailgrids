@@ -54,8 +54,8 @@ export default function TableFullBleedPreview() {
 
               <TableCell>
                 <Badge
-                  color={item.inStock < 10 ? "warning" : "success"}
-                  prefixIcon={
+                  variant={item.inStock < 10 ? "warning" : "success"}
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
                         item.inStock < 10 ? "bg-warning" : "bg-success"

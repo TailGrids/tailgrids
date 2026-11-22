@@ -1,0 +1,26 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 24,
+      "messageSubstring": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 26,
+      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 27,
+      "messageSubstring": "spread props: cannot verify `variant`/`appearance`/`iconOnly`/`size`/`disabled`/`pending`/`readOnly` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/social-button.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of social-button: could not replace with the v3.1 source; re-add with `tailgrids add social-button --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

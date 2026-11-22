@@ -1,51 +1,75 @@
 import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
+import { Separator } from "./separator";
 
-const groupStyles = cva(
-  "flex divide-x transition [:where(&>button)]:flex [:where(&>button)]:items-center [:where(&>button)]:gap-1.5 [:where(&>button)]:border-y [:where(&>button:first-child)]:overflow-clip [:where(&>button:first-child)]:rounded-l-lg [:where(&>button:first-child)]:border-l [:where(&>button:last-child)]:overflow-clip [:where(&>button:last-child)]:rounded-r-lg [:where(&>button:last-child)]:border-r",
+export const buttonGroupVariants = cva(
+  "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
   {
     variants: {
-      variant: {
-        primary:
-          "divide-primary-500 text-button-group-primary-text [:where(&>button)]:border-primary-500 [:where(&>button)]:hover:bg-button-group-primary-hover-background [:where(&>button)]:hover:text-button-group-primary-hover-text",
-        secondary:
-          "divide-button-outline-border text-button-outline-text [:where(&>button)]:border-button-outline-border [:where(&>button)]:bg-button-outline-background [:where(&>button)]:hover:bg-button-outline-hover-background [:where(&>button)]:hover:text-button-outline-hover-text"
-      },
-      size: {
-        sm: "text-sm [:where(&>button)]:px-3.5 [:where(&>button)]:py-2.5",
-        md: "[:where(&>button)]:px-4 [:where(&>button)]:py-2.5",
-        lg: "[:where(&>button)]:px-5 [:where(&>button)]:py-3"
+      orientation: {
+        horizontal:
+          "**:data-slot:rounded-r-none [&_[data-slot]~[data-slot]]:rounded-l-none [&_[data-slot]~[data-slot]]:border-l-0 [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg!",
+        vertical:
+          "flex-col **:data-slot:rounded-b-none [&_[data-slot]~[data-slot]]:rounded-t-none [&_[data-slot]~[data-slot]]:border-t-0 [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg!"
       }
     },
     defaultVariants: {
-      variant: "primary",
-      size: "md"
+      orientation: "horizontal"
     }
   }
 );
 
-type PropsType = ComponentProps<"div"> & VariantProps<typeof groupStyles>;
+export type ButtonGroupProps = ComponentProps<"div"> &
+  VariantProps<typeof buttonGroupVariants>;
 
 export function ButtonGroup({
   className,
-  children,
-  variant,
-  size,
+  orientation,
   ...props
-}: PropsType) {
+}: ButtonGroupProps) {
   return (
     <div
+      role="group"
+      data-slot="button-group"
+      data-orientation={orientation ?? "horizontal"}
+      className={cn(buttonGroupVariants({ orientation }), className)}
+      {...props}
+    />
+  );
+}
+
+export type ButtonGroupTextProps = ComponentProps<"div">;
+
+export function ButtonGroupText({ className, ...props }: ButtonGroupTextProps) {
+  return (
+    <div
+      data-slot="button-group-text"
       className={cn(
-        groupStyles({
-          variant,
-          size
-        }),
+        "flex items-center gap-2 rounded-lg border border-input bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
-    >
-      {children}
-    </div>
+    />
+  );
+}
+
+export type ButtonGroupSeparatorProps = ComponentProps<typeof Separator>;
+
+export function ButtonGroupSeparator({
+  className,
+  orientation = "vertical",
+  ...props
+}: ButtonGroupSeparatorProps) {
+  return (
+    <Separator
+      data-slot="button-group-separator"
+      orientation={orientation}
+      className={cn(
+        "relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+        className
+      )}
+      {...props}
+    />
   );
 }

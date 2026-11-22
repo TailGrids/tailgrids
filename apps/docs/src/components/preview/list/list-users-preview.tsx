@@ -40,7 +40,7 @@ export default function ListUsersPreview() {
       {users.map((user, index) => (
         <li key={index}>
           <figure className="flex justify-start items-center gap-2 w-full">
-            <Avatar size="md">
+            <Avatar size="default">
               <AvatarImage src={user.avatar} alt={user.name} />
               <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
               <AvatarBadge status={user.status as AvatarStatus} />

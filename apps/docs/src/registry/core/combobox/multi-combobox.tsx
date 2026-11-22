@@ -93,9 +93,9 @@ export function MultiComboboxDisplay({
             renderTag(key)
           ) : (
             <Badge
-              color="primary"
+              variant="default"
               className="gap-1.5"
-              suffixIcon={
+              trailingIcon={
                 <button
                   onClick={() => context.removeKey(key)}
                   className="hover:text-title-50 outline-none"

@@ -1,21 +1,34 @@
+import { Button } from "@/registry/core/button";
 import { ButtonGroup } from "@/registry/core/button-group";
 
 export default function ButtonGroupSizesPreview() {
   return (
     <div className="flex flex-col items-center gap-5">
-      <ButtonGroup size="sm">
-        <button>Copy</button>
-        <button>Paste</button>
+      <ButtonGroup>
+        <Button appearance="outline" size="sm">
+          Copy
+        </Button>
+        <Button appearance="outline" size="sm">
+          Paste
+        </Button>
       </ButtonGroup>
 
-      <ButtonGroup size="md">
-        <button>Copy</button>
-        <button>Paste</button>
+      <ButtonGroup>
+        <Button appearance="outline" size="default">
+          Copy
+        </Button>
+        <Button appearance="outline" size="default">
+          Paste
+        </Button>
       </ButtonGroup>
 
-      <ButtonGroup size="lg">
-        <button>Copy</button>
-        <button>Paste</button>
+      <ButtonGroup>
+        <Button appearance="outline" size="lg">
+          Copy
+        </Button>
+        <Button appearance="outline" size="lg">
+          Paste
+        </Button>
       </ButtonGroup>
     </div>
   );

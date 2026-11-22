@@ -11,7 +11,7 @@ import { Button } from "@/registry/core/button";
 export default function AlertActionsPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="info">
+      <Alert variant="info">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Settings</AlertTitle>

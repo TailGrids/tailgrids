@@ -11,7 +11,7 @@ import {
 export function AlertPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="success">
+      <Alert variant="success">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Success</AlertTitle>

@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/avatar.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 29,
+      "messageSubstring": "dynamic value for `size` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 30,
+      "messageSubstring": "spread props: cannot verify `size` in spread"
+    }
+  ]
+}

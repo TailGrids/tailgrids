@@ -134,14 +134,14 @@ export default function TableTransactionsPreview() {
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Success"
                       ? "success"
                       : item.status === "Failed"
-                        ? "error"
+                        ? "destructive"
                         : "warning"
                   }
-                  prefixIcon={
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
                         item.status === "Success"

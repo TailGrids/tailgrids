@@ -9,7 +9,7 @@ export function Page({ props, busy }) {
   return (
     <div>
       <NumberField isInvalid isRequired isDisabled isReadOnly>
-        <NumberFieldGroup className="border-button-outline-border hover:bg-button-outline-hover-background focus:ring-ring/20">
+        <NumberFieldGroup className="border-input hover:bg-accent focus:ring-ring/20">
           <NumberFieldAction slot="decrement" />
         </NumberFieldGroup>
       </NumberField>

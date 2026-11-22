@@ -147,6 +147,7 @@ You can customize the spinner's behavior and appearance using Tailwind CSS utili
 | ----------- | ----------------------------------------- | ----------- | ---------------------- |
 | `type`      | `'default' \| 'dotted' \| 'dotted-round'` | `'default'` | Spinner visual style   |
 | `size`      | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'`   | `'md'`      | Spinner size           |
+| `aria-label` | `string`                                 | `'Loading'` | Accessible name        |
 | `className` | `string`                                  | -           | Additional CSS classes |
 
 ### Sizes
@@ -157,10 +158,13 @@ You can customize the spinner's behavior and appearance using Tailwind CSS utili
 - **xl**: 40px (2.5rem)
 - **xxl**: 48px (3rem)
 
+### Upgrading from v3
+
+The `Spinner` API is unchanged. Its copy spans four files (`spinner/index.tsx`, `default.tsx`, `dotted.tsx`, `dotted-round.tsx`), so `migrate` does not replace it: re-add it with `npx @tailgrids/cli add spinner --overwrite`.
+
 ## Accessibility
 
-- Uses `role="presentation"` as the spinner is decorative
-- Includes `alt="Spinner"` for context
+- Renders with `role="status"` and an `aria-label` (default `Loading`)
 - When used in buttons, ensure the button has descriptive text or aria-label
 - Consider using `aria-busy="true"` on parent containers during loading states
 - Animation respects `prefers-reduced-motion` through Tailwind's `animate-spin`
