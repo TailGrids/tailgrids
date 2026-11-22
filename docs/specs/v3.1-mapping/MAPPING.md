@@ -60,6 +60,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** primary/fill→default; primary/outline→outline; danger/fill→destructive; danger/outline→destructive-soft; success/fill→success; success/outline→success-soft; ghost→ghost; (secondary: no v3 equivalent, new).
 
+**Answer:** Add these variants, `variant` = default | secondary | success | destructive | ghost | link. Also add `appearance` = default | outline prop, where `appearance='outline'` will be a softer version (like `destructive-soft` and `success-soft`) of all these variants except ghost and link.
+
 ### D02 — Button sizes and icon-only
 
 **Context.** v3 sizes `xs|sm|md|lg` (heights ≈ 32/40/44/48px) + `iconOnly` boolean. shadcn: `default|xs|sm|lg|icon|icon-xs|icon-sm|icon-lg` with smaller (style-specific) heights.
@@ -71,6 +73,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** size md→default; iconOnly(true)+size X → size icon[-X] (md→icon).
 
+**Answer:** A
+
 ### D03 — DOM-style wrapper props vs React Aria behaviour props
 
 **Context.** v3 wraps several RAC props in DOM-style ones: Button `disabled`/`pending`, TextField/NumberField/DateField/TimeField/DatePicker `invalid|required|disabled|readOnly`, Calendar `disabled|readonly`, FieldGroup `disabled|readOnly`. Spec story 19 and the glossary say RAC behaviour props (`onPress`, `isDisabled`) must keep working; "wrapping RAC props in DOM-style ones" is out of scope for new work.
@@ -81,6 +85,8 @@ Each decision lists options; the recommendation is what the table currently enco
 **Recommendation.** A — matches shadcn aria source verbatim and story 19.
 
 **Encoded as.** disabled→isDisabled; pending→isPending; invalid→isInvalid; required→isRequired; readOnly/readonly→isReadOnly.
+
+**Answer:** A
 
 ### D04 — Control validation state: `state` / `variant` default|error|success
 
@@ -94,6 +100,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** state="error"→isInvalid (or aria-invalid on native); state="success"→state="success" (kept).
 
+**Answer:** extend A where `state="error"` → `isInvalid` and  `state="success"` → `state="success"` (kept). Also as these components can be composed within a field, So Check if the state has been passed through field context. 
+
 ### D05 — Checkbox / Radio / Toggle: native inputs → React Aria; Toggle→Switch naming
 
 **Context.** v3 Checkbox/RadioInput/Toggle are native `<input>` wrappers with DOM props (`checked`, `onChange(event)`). shadcn aria uses RAC `Checkbox`, `RadioGroup`+`RadioGroupItem`, `Switch`; shadcn `Toggle`/`ToggleGroup` are pressable buttons (different thing).
@@ -105,6 +113,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see component entries.
 
+**Answer:** Go with A. Also add a `variant` prop as `default` | `new` to switch component, new variant design will be same as these (states) example: https://www.figma.com/design/IUd57YTLf8z5EuvDo2vlea/TailAdmin-v2.5---Main?node-id=2499-31600&m=dev
+
 ### D06 — Engine changes: Base UI / floating-ui / framer-motion → React Aria; components with no shadcn aria counterpart
 
 **Context.** Currently on Base UI: avatar, context-menu, hover-card, menubar, navigation-menu, scroll-area. On floating-ui: tooltip. framer-motion: drawer. shadcn aria registry has NO `menubar`, `navigation-menu`, `toast` (and its `drawer` is itself Base UI).
@@ -114,6 +124,8 @@ Each decision lists options; the recommendation is what the table currently enco
 - C: drop menubar/navigation-menu/toast from core.
 
 **Recommendation.** A — least risk; flag the base-ui dependency question (aria base still pulls `@base-ui/react` for drawer).
+
+**Answer:** Use React aria for components that have first-class support in React aria components. For other components like avatar use base ui as creating and maintaining them raw requires hard work. For the rest, like toast, use raw components. 
 
 ### D07 — Custom-state components rebuilt on RAC (Tabs, Accordion, Progress, Link)
 
@@ -126,6 +138,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** TabRoot→Tabs, TabList→TabsList, TabTrigger→TabsTrigger, TabContent→TabsContent; AccordionRoot→Accordion.
 
+**Answer:** A
+
 ### D08 — Alert API and status colours
 
 **Context.** v3 Alert has 5 statuses (default|success|warning|error|info), `AlertIndicator`/`AlertContent` parts, icon-in-badge look. shadcn Alert: `variant default|destructive`, icon as direct child, `AlertAction`.
@@ -136,6 +150,8 @@ Each decision lists options; the recommendation is what the table currently enco
 **Recommendation.** A. Border tint opacity (/30) is a guess from old tone-200 borders — verify per mode in Figma.
 
 **Encoded as.** see token rows alert-*.
+
+**Answer:** Extend A along with B
 
 ### D09 — Interactive-state derivations that have no Figma token (hover on solid fills, focus border, link hover)
 
@@ -148,6 +164,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see rows button-*-hover-background, input-primary-focus-border, primary-300/400/600.
 
+**Answer:** A
+
 ### D10 — Badge API and decorative colours
 
 **Context.** v3 `color` prop with 13 values + `prefixIcon`/`suffixIcon` ReactNode props. shadcn Badge `variant default|secondary|destructive|outline|ghost|link`, icons as `data-icon` children. Spec: decorative colours use the Tailwind palette in the component, no tokens.
@@ -159,6 +177,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** color gray→secondary, primary→default, error→destructive; others keep name (success, warning, cyan…orange) under `variant`.
 
+**Answer:** A but don't keep 8 palette colors. Also rename `prefixIcon` and `suffixIcon` to `leadingIcon` and `trailingIcon`.
+
 ### D11 — Tooltip look
 
 **Context.** shadcn aria tooltip is inverted (dark surface, light text). v3 Tooltip is a white popover with border + arrow.
@@ -167,6 +187,8 @@ Each decision lists options; the recommendation is what the table currently enco
 - B: inverted shadcn look.
 
 **Recommendation.** A (spec: visual style stays Tailgrids/Figma) — confirm in Figma.
+
+**Answer:** A
 
 ### D12 — Sidebar / chart variables and old tokens used by chart
 
@@ -178,6 +200,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see css-var refs + token rows marked manual/context.
 
+**Answer:** A
+
 ### D13 — Tailgrids-only components and features: keep list
 
 **Context.** No shadcn aria counterpart (or Tailgrids extras): Link, Social Button, List, Number Field, Date Field, Date Picker, Time Field, Time Picker, Menubar, Navigation Menu, Toast, Select/Combobox convenience wrappers (MultiCombobox), Spinner styles, Slider `thumbValueType`, Pagination `variant`/state-driven, Breadcrumb `dividerType`, Avatar status.
@@ -186,6 +210,8 @@ Each decision lists options; the recommendation is what the table currently enco
 - B: drop a subset (maintainer to name which).
 
 **Recommendation.** A. Please confirm the list.
+
+**Answer:** A
 
 ### D14 — Text colour hierarchy: foreground vs muted-foreground vs title
 
@@ -198,6 +224,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see token rows text-*.
 
+**Answer:** A
+
 ### D15 — Disabled styling convention
 
 **Context.** Spec: Disable/Disable-foreground tokens dropped → shadcn convention. Old per-state disabled classes (`disabled:bg-button-disabled-background`, `disabled:text-input-disabled-text`, …) become a single `disabled:opacity-50` (plus `pointer-events-none`).
@@ -207,6 +235,8 @@ Each decision lists options; the recommendation is what the table currently enco
 **Recommendation.** A.
 
 **Encoded as.** see rows *-disabled-*.
+
+**Answer:** A
 
 ### D16 — Button Group
 
@@ -219,6 +249,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see button-group entry; rows button-group-*.
 
+**Answer:** A
+
 ### D17 — Overlay composition (Dialog / Sheet / Alert Dialog / Modal / Overlay / Popover)
 
 **Context.** shadcn aria composes `ModalOverlay > Modal > Dialog` inside one `Dialog` component plus `DialogTrigger`; v3 has `Modal` (custom portal) and `Overlay` helpers, `DialogBody`/`SheetBody`, and sheet content split. 
@@ -230,6 +262,8 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Encoded as.** see overlay entries.
 
+**Answer:** A
+
 ### D18 — Dropdown / context-menu naming inversion
 
 **Context.** shadcn aria `DropdownMenuTrigger` is the RAC `MenuTrigger` root and `DropdownMenu` is the popover+menu content; v3 has `DropdownMenu` = root. Selection (checkbox/radio items) becomes `selectionMode` on the menu.
@@ -239,6 +273,8 @@ Each decision lists options; the recommendation is what the table currently enco
 **Recommendation.** A.
 
 **Encoded as.** see dropdown, context-menu entries.
+
+**Answer:** A
 
 ## 2. Components
 
