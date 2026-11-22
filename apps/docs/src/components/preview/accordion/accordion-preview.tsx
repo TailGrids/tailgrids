@@ -1,7 +1,7 @@
 import {
   AccordionContent,
   AccordionItem,
-  AccordionRoot,
+  Accordion,
   AccordionTrigger
 } from "@/registry/core/accordion";
 
@@ -28,13 +28,13 @@ const items = [
 
 export function AccordionPreview() {
   return (
-    <AccordionRoot>
+    <Accordion>
       {items.map(item => (
         <AccordionItem key={item.id}>
           <AccordionTrigger>{item.title}</AccordionTrigger>
           <AccordionContent>{item.content}</AccordionContent>
         </AccordionItem>
       ))}
-    </AccordionRoot>
+    </Accordion>
   );
 }

@@ -128,6 +128,10 @@ Extends `Button` props from `react-aria-components`.
 | :---------- | :------- | :----------------------------------- |
 | `className` | `string` | Custom styles for the trigger button |
 
+## Upgrading from v3
+
+`TimePicker` keeps the same public API in v3.1 (no prop changes). The only automatic change `npx @tailgrids/cli migrate` makes is replacing an unmodified copied `time-picker.tsx` with this version, which moves its styling onto the semantic tokens (`popover`, `primary`, `primary-foreground`, `accent`). Use `--dry-run` to preview the diff.
+
 ## Accessibility
 
 - **Keyboard Support**: Users can navigate the popover columns using `Arrow` keys and select values with `Enter`.

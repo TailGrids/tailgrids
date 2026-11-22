@@ -1,0 +1,38 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/scroll-area.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`ScrollAreaViewport` was removed from ScrollArea; render your content directly inside ScrollArea."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "`ScrollBar orientation` moved to ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "`ScrollBar` was removed from ScrollArea; use ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`ScrollBar` was removed from ScrollArea; use ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`ScrollBar orientation` moved to ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`ScrollBar` was removed from ScrollArea; use ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/tooltip.tsx",
+      "line": 167,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/tooltip.tsx",
+      "line": 174,
+      "messageSubstring": "fill-background-100 → fill-popover (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`open` was renamed to `isOpen` and moved to `TooltipTrigger`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`initialOpen` was renamed to `defaultOpen` and moved to `TooltipTrigger`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`TooltipContent` was removed in v3.1: `Tooltip` is now the content and `TooltipTrigger` is the root. Move the trigger element and the tooltip inside one `TooltipTrigger`."
+    },
+    {
+      "file": "src/components/tailgrids/core/tooltip.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of tooltip: could not replace with the v3.1 source; re-add with `tailgrids add tooltip --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

@@ -30,19 +30,19 @@ const testimonials = [
 export default function CarouselTestimonialsPreview() {
   return (
     <div className="w-full max-w-3xl mx-auto py-12 px-12">
-      <Carousel className="w-full bg-background-50 rounded-3xl p-8 border border-color-base-100 shadow-sm">
+      <Carousel className="w-full bg-background rounded-3xl p-8 border border-color-base-100 shadow-sm">
         <CarouselContent>
           {testimonials.map((testimonial, index) => (
             <CarouselItem key={index}>
               <div className="flex flex-col items-center text-center space-y-6">
-                <blockquote className="text-xl md:text-2xl font-medium text-title-50 italic">
+                <blockquote className="text-xl md:text-2xl font-medium text-title italic">
                   &ldquo;{testimonial.content}&rdquo;
                 </blockquote>
                 <div className="space-y-1">
-                  <p className="font-bold text-title-50">
+                  <p className="font-bold text-title">
                     {testimonial.author}
                   </p>
-                  <p className="text-sm text-text-100">{testimonial.role}</p>
+                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
                 </div>
               </div>
             </CarouselItem>

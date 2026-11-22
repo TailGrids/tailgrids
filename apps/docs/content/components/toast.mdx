@@ -8,7 +8,6 @@ import ToastPreview from "@/components/preview/toast/toast-preview";
 import ToastVariantsPreview from "@/components/preview/toast/toast-variants-preview";
 import ToastWithTitlePreview from "@/components/preview/toast/toast-with-title-preview";
 import ToastWithUndoPreview from "@/components/preview/toast/toast-with-undo-preview";
-import { AvatarToast, Toast } from "@/registry/core/toast";
 import { getFileContent } from "@/utils/get-file-content";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
@@ -16,7 +15,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Toast components are used to show short, non-blocking messages that inform users about system events or actions. They are commonly used for success confirmations, error messages, warnings, and real-time updates.
 
-This Toast component supports multiple variants, optional titles, action buttons, undo behavior, and message-style notifications with avatars. It is designed for quick feedback.
+This Toast component supports multiple variants, optional titles, action buttons, undo behavior, and message-style notifications with avatars. It is built from plain React elements and styled with the Tailgrids semantic tokens. The file also exports a `Toaster` wrapper around [Sonner](https://sonner.emilkowal.ski/) for queueing and positioning stacked notifications.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -38,13 +37,13 @@ npx @tailgrids/cli add toast
 </Accordion>
 
 <Accordion title="Manual">
-Install the required dependency:
+Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i class-variance-authority sonner @tailgrids/icons
 ```
 
-Copy the component code into your project.
+Copy the component code into your project. The Toast component also composes `avatar` and `button`.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/toast.tsx")}
@@ -67,7 +66,7 @@ fileName="avatar.tsx"
 Import the component and pass the required props.
 
 ```tsx
-import { Toast, AvatarToast } from "@/components/tailgrids/core/toast";
+import { Toast } from "@/components/tailgrids/core/toast";
 
 export const ToastExample = () => (
   <Toast
@@ -138,7 +137,7 @@ A message-style toast that includes an avatar, sender name, message description,
 
 ## Variants
 
-The Toast component supports five predefined variants: `success`, `error`, `info`, `warning`, and `default`.
+The Toast component supports five predefined variants: `success`, `error`, `info`, `warning`, and `default`. Each variant tints its icon container from the matching semantic token.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -150,6 +149,29 @@ The Toast component supports five predefined variants: `success`, `error`, `info
 
 **Note:**
 Icon colors and icons are automatically determined by the `variant` prop.
+
+## Toaster
+
+Render `Toaster` once in your root layout and call `toast()` from `sonner` to queue notifications. The wrapper applies the Tailgrids tokens to Sonner's toasts.
+
+```tsx
+import { Toaster } from "@/components/tailgrids/core/toast";
+import { toast } from "sonner";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster position="top-right" />
+      </body>
+    </html>
+  );
+}
+
+// Later, anywhere in your app:
+toast.success("Your profile has been updated.");
+```
 
 ## API Reference
 
@@ -171,8 +193,12 @@ Icon colors and icons are automatically determined by the `variant` prop.
 | `name`        | `string`                                    | Sender name             |
 | `description` | `string`                                    | Message body            |
 | `image`       | `string`                                    | Avatar image source     |
-| `status`      | `"none" \| "online" \| "offline" \| "busy"` | Avatar status indicator |
+| `status`      | `"online" \| "offline" \| "busy"`           | Avatar status indicator |
 | `time`        | `string`                                    | Timestamp label         |
+
+### Toaster
+
+Accepts every [Sonner `Toaster` prop](https://sonner.emilkowal.ski/toaster). The default classes map Sonner's toast, description and action buttons onto the Tailgrids semantic tokens.
 
 ## Accessibility
 
@@ -182,4 +208,12 @@ Icon colors and icons are automatically determined by the `variant` prop.
 - Layout works for both compact and content-rich messages.
 
 **Note:**
-The Toast component is designed to work inside a toast stack or toaster system for managing multiple notifications.
+The standalone `Toast` component renders the visual notification. To manage a stack of notifications, mount `Toaster` and call Sonner's `toast()` helpers.
+
+## Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. For Toast it:
+
+- replaces an unmodified copied `toast.tsx` with this version; the parts (`Toast`, `AvatarToast`) and their props are unchanged, and `Toaster` is new.
+- rewrites the status token classes to semantic tints: `bg-success-500/10` → `bg-success/10`, `text-success-500` → `text-success`, `bg-error-500/10` → `bg-destructive/10`, `text-error-500` → `text-destructive`, `bg-info-500/10` → `bg-info/10`, `bg-warning-500/10` → `bg-warning/10`, and the surface/border classes (`bg-background-100` → `bg-popover`, `border-base-200` → `border-border`, `text-title-50` → `text-title`, `text-text-100` → `text-muted-foreground`).
+- adds `sonner` as a dependency. Install it with `npm i sonner` to use `Toaster`.

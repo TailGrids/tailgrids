@@ -1,0 +1,13 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/dialog.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 24,
+      "messageSubstring": "`DialogBody` was removed from Dialog in v3.1 (D17): render its children directly inside `Dialog`."
+    }
+  ]
+}

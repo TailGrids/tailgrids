@@ -317,9 +317,11 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       if (basename !== component.codemod.registryFile) continue;
 
       const exports = exportedNames(sourceFile);
-      const detected = component.codemod.detect.exports.every((name) =>
-        exports.has(name)
-      );
+      const detected =
+        component.codemod.detect.exports.every((name) => exports.has(name)) &&
+        (component.codemod.detect.absentExports ?? []).every(
+          (name) => !exports.has(name)
+        );
       if (!detected) continue;
 
       copies.set(toPosix(withoutExtension(file)), component);
@@ -340,6 +342,20 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const copy = fileCopies.get(file);
 
     if (copy) {
+      if (copy.codemod.removed) {
+        const { replaceWith, message } = copy.codemod.removed;
+        unresolved.push({
+          file: relative,
+          line: 1,
+          message:
+            message ??
+            `\`${copy.name}\` was removed in v3.1${
+              replaceWith ? `; use \`${replaceWith}\` instead` : ""
+            }. Replace this copy and its call sites by hand.`
+        });
+        continue;
+      }
+
       const pristine = copy.codemod.pristineV3.includes(
         hashNormalised(original)
       );
@@ -464,6 +480,36 @@ function applyImportRewrites(
 
   for (const binding of bindings) {
     const { codemod } = binding.component;
+    const removal = codemod.removed;
+
+    if (removal) {
+      const replace = removal.replaceWith
+        ? ` Use \`${removal.replaceWith}\` instead.`
+        : "";
+      unresolved.push({
+        file: relative,
+        line: binding.specifier.getStartLineNumber(),
+        message:
+          removal.message ??
+          `\`${binding.imported}\` was removed in v3.1.${replace}`
+      });
+
+      for (const kind of JSX_TAG_KINDS) {
+        for (const element of sourceFile.getDescendantsOfKind(kind)) {
+          if (element.getTagNameNode().getText() !== binding.local) continue;
+          unresolved.push({
+            file: relative,
+            line: element.getStartLineNumber(),
+            message: `\`<${binding.local}>\` is from \`${binding.component.name}\`, which was removed in v3.1.${
+              removal.replaceWith
+                ? ` Recompose with \`${removal.replaceWith}\`.`
+                : ""
+            }`
+          });
+        }
+      }
+      continue;
+    }
 
     if (codemod.elements.includes(binding.imported)) {
       const rules: PropRule[] = codemod.propRules;
@@ -493,6 +539,33 @@ function applyImportRewrites(
   }
 
   for (const binding of bindings) {
+    if (binding.component.codemod.removed) continue;
+    const message = binding.component.codemod.reportExports?.[binding.imported];
+    if (message === undefined) continue;
+
+    let reported = false;
+    for (const kind of JSX_TAG_KINDS) {
+      for (const element of sourceFile.getDescendantsOfKind(kind)) {
+        if (element.getTagNameNode().getText() !== binding.local) continue;
+        unresolved.push({
+          file: relative,
+          line: element.getStartLineNumber(),
+          message
+        });
+        reported = true;
+      }
+    }
+    if (!reported) {
+      unresolved.push({
+        file: relative,
+        line: binding.specifier.getStartLineNumber(),
+        message
+      });
+    }
+  }
+
+  for (const binding of bindings) {
+    if (binding.component.codemod.removed) continue;
     const next = binding.component.codemod.renameExports[binding.imported];
     if (next === undefined) continue;
     if (!binding.specifier) continue;

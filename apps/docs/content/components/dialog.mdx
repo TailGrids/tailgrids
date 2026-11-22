@@ -3,16 +3,15 @@ title: React Dialog Components
 description: A React dialog component built with Tailwind CSS and React Aria Components. Create modal dialogs and pop-up overlays for forms, messages, and actions with accessible focus and keyboard support.
 ---
 
-import DialogControlledWithBackdropPreview from "@/components/preview/dialog/dialog-controlled-with-backdrop-preview";
+import DialogBasicPreview from "@/components/preview/dialog/dialog-basic-preview";
 import DialogCollectInputPreview from "@/components/preview/dialog/dialog-collect-input-preview";
 import DialogControlledPreview from "@/components/preview/dialog/dialog-controlled-preview";
+import DialogControlledWithBackdropPreview from "@/components/preview/dialog/dialog-controlled-with-backdrop-preview";
+import DialogCustomPreview from "@/components/preview/dialog/dialog-custom-preview";
 import DialogMultipleActionsPreview from "@/components/preview/dialog/dialog-multiple-actions-preview";
 import DialogPreview from "@/components/preview/dialog/dialog-preview";
-import DialogBasicPreview from "@/components/preview/dialog/dialog-basic-preview";
 import DialogStickyFooterPreview from "@/components/preview/dialog/dialog-sticky-footer-preview";
 import DialogWithoutClosePreview from "@/components/preview/dialog/dialog-without-close-preview";
-import DialogCustomPreview from "@/components/preview/dialog/dialog-custom-preview";
-import DialogWithoutOverlayPreview from "@/components/preview/dialog/dialog-without-overlay-preview";
 import { getFileContent } from "@/utils/get-file-content";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
@@ -22,7 +21,7 @@ The React Dialog component shows a modal window on top of the page to display co
 
 It opens as an overlay and can block or allow interaction with the background. For example, you can use it to edit a profile, show details, or ask users to take an action.
 
-Built with React and `react-aria-components` Components, and styled using Tailwind CSS. It supports keyboard navigation, focus management, and accessible modal behavior.
+Built with React and `react-aria-components`, and styled with Tailwind CSS and the Tailgrids theme tokens. It supports keyboard navigation, focus management, and accessible modal behavior, and follows the shadcn React Aria composition (`DialogTrigger` → `Dialog` → parts).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -64,38 +63,35 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-Wrap the `Dialog` component with `OverlayWrapper` and `Backdrop` from the overlay module to create a complete dialog experience with trigger and backdrop behavior.
+`DialogTrigger` is the root: it composes the trigger element and the dialog content, and manages the open state. `Dialog` renders the overlay, the modal panel and the dialog itself.
 
 ```tsx
-import { OverlayWrapper } from "@/components/tailgrids/core/overlay";
-import { Backdrop } from "@/components/tailgrids/core/overlay";
+import { Button } from "@/components/tailgrids/core/button";
 import {
   Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  DialogBody,
-  DialogFooter,
-  DialogClose
+  DialogTrigger
 } from "@/components/tailgrids/core/dialog";
 
 export default function DialogAnatomy() {
   return (
-    <OverlayWrapper>
-      <DialogTrigger />
-      <Backdrop>
-        <Dialog>
-          <DialogHeader>
-            <DialogTitle />
-            <DialogDescription />
-          </DialogHeader>
-          <DialogBody />
-          <DialogFooter>
-            <DialogClose />
-          </DialogFooter>
-        </Dialog>
-      </Backdrop>
-    </OverlayWrapper>
+    <DialogTrigger>
+      <Button>Open Dialog</Button>
+      <Dialog>
+        <DialogHeader>
+          <DialogTitle />
+          <DialogDescription />
+        </DialogHeader>
+        {/* content */}
+        <DialogFooter>
+          <DialogClose />
+        </DialogFooter>
+      </Dialog>
+    </DialogTrigger>
   );
 }
 ```
@@ -104,7 +100,7 @@ export default function DialogAnatomy() {
 
 ### Basic Dialog
 
-Wrap the `Dialog` component with `OverlayWrapper` and use `Button` as trigger to create a basic dialog component. Use `Backdrop` to render a backdrop overlay behind the dialog if needed.
+Compose `DialogTrigger` with `Button` as the trigger and render the dialog content inside `Dialog`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -116,42 +112,40 @@ Wrap the `Dialog` component with `OverlayWrapper` and use `Button` as trigger to
 
 ### Controlled Dialog
 
-Pass `isOpen` and `onOpenChange` props to `Dialog` to create a controlled dialog component.
+Pass `isOpen` and `onOpenChange` to `Dialog` to control the open state yourself. `DialogTrigger` is not needed in controlled mode.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/dialog/dialog-controlled-preview.tsx"
   )}
-  highlightLines={[20]}
+  highlightLines={[18]}
   noPaddingOnPreviewForMobile
 >
   <DialogControlledPreview />
 </ComponentPreview>
 
-**Note:** `OverlayWrapper` is not needed when using `Dialog` in controlled mode.
-
 ### Controlled Dialog with Backdrop
 
-When creating a controlled dialog with a backdrop, pass the `isOpen` and `onOpenChange` props to `Backdrop` component.
+Controlled dialogs render the backdrop automatically; use `isDismissable` and `isKeyboardDismissDisabled` to configure how it closes.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/dialog/dialog-controlled-with-backdrop-preview.tsx"
   )}
-  highlightLines={[23]}
+  highlightLines={[22]}
 >
   <DialogControlledWithBackdropPreview />
 </ComponentPreview>
 
 ### Without Close Button
 
-You can remove the default close button at the top using `showCloseButton={false}` on `Dialog`.
+Remove the default close button at the top using `showCloseButton={false}` on `Dialog`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/dialog/dialog-without-close-preview.tsx"
   )}
-  highlightLines={[23]}
+  highlightLines={[17]}
 >
   <DialogWithoutClosePreview />
 </ComponentPreview>
@@ -193,18 +187,6 @@ Keep the footer actions visible while the dialog content scrolls. Useful for lon
   <DialogStickyFooterPreview />
 </ComponentPreview>
 
-### Without Overlay
-
-Render the dialog without a backdrop overlay by omitting the `Backdrop` wrapper. The `Dialog` component renders with its own modal behavior but no visual backdrop.
-
-<ComponentPreview
-  codeSnippet={getFileContent(
-    "/src/components/preview/dialog/dialog-without-overlay-preview.tsx"
-  )}
->
-  <DialogWithoutOverlayPreview />
-</ComponentPreview>
-
 ### Custom
 
 <ComponentPreview
@@ -217,18 +199,37 @@ Render the dialog without a backdrop overlay by omitting the `Backdrop` wrapper.
 
 ## API Reference
 
+### DialogTrigger
+
+The root component that composes the trigger and the dialog content and manages the open state.
+
+| Prop           | Type                        | Default | Description                         |
+| :------------- | :-------------------------- | :------ | :---------------------------------- |
+| `children`     | `React.ReactNode`           | -       | The trigger element and the dialog  |
+| `isOpen`       | `boolean`                   | -       | Controlled open state               |
+| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state     |
+| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes  |
+
+`DialogTrigger` also accepts every other React Aria `DialogTrigger` prop.
+
 ### Dialog
 
-The root component that wraps all the content and provide dialog behavior and accessibility features.
+The overlay, modal panel and dialog content.
 
-| Prop              | Type                                                                  | Default | Description                                                       |
-| :---------------- | :-------------------------------------------------------------------- | :------ | :---------------------------------------------------------------- |
-| `children`        | `React.ReactNode \| (opts: { close: () => void }) => React.ReactNode` | -       | Content of the dialog. Supports render props for `close()` access |
-| `isOpen`          | `boolean`                                                             | -       | Controlled open state                                             |
-| `defaultOpen`     | `boolean`                                                             | -       | Uncontrolled default open state                                   |
-| `onOpenChange`    | `(isOpen: boolean) => void`                                           | -       | Called when the open state changes                                |
-| `showCloseButton` | `boolean`                                                             | `true`  | Whether to show the default close button in the top-right         |
-| `className`       | `string`                                                              | -       | Additional CSS classes for the dialog panel                       |
+| Prop                      | Type                                                                  | Default | Description                                                                 |
+| :------------------------ | :-------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------- |
+| `children`                | `React.ReactNode \| (opts: { close: () => void }) => React.ReactNode` | -       | Content of the dialog. Supports render props for `close()` access           |
+| `isOpen`                  | `boolean`                                                             | -       | Controlled open state                                                       |
+| `defaultOpen`             | `boolean`                                                             | -       | Uncontrolled default open state                                             |
+| `onOpenChange`            | `(isOpen: boolean) => void`                                           | -       | Called when the open state changes                                          |
+| `isDismissable`           | `boolean`                                                             | `true`  | Whether clicking outside closes the dialog                                  |
+| `isKeyboardDismissDisabled` | `boolean`                                                           | -       | Whether pressing Escape no longer closes the dialog                         |
+| `showCloseButton`         | `boolean`                                                             | `true`  | Whether to show the default close button in the top-right                   |
+| `className`               | `string`                                                              | -       | Additional CSS classes for the dialog panel                                 |
+
+### DialogOverlay
+
+The backdrop overlay (`ModalOverlay`). `Dialog` renders it for you; use it directly only when you need to customise the backdrop.
 
 ### DialogHeader
 
@@ -241,7 +242,7 @@ A semantic container for the title and description at the top of the dialog.
 
 ### DialogTitle
 
-The dialog title. Supports all heading levels via the `level` prop (defaults to heading level 3).
+The dialog title. Rendered with `Heading slot="title"`, so it labels the dialog for screen readers.
 
 | Prop        | Type              | Default | Description            |
 | :---------- | :---------------- | :------ | :--------------------- |
@@ -251,20 +252,11 @@ The dialog title. Supports all heading levels via the `level` prop (defaults to 
 
 ### DialogDescription
 
-A paragraph for supplementary text that describes the dialog's purpose.
+Supplementary text that describes the dialog's purpose. Rendered with `Text slot="description"`.
 
 | Prop        | Type              | Default | Description            |
 | :---------- | :---------------- | :------ | :--------------------- |
 | `children`  | `React.ReactNode` | -       | Description text       |
-| `className` | `string`          | -       | Additional CSS classes |
-
-### DialogBody
-
-Main content area between the header and footer.
-
-| Prop        | Type              | Default | Description            |
-| :---------- | :---------------- | :------ | :--------------------- |
-| `children`  | `React.ReactNode` | -       | Body content           |
 | `className` | `string`          | -       | Additional CSS classes |
 
 ### DialogFooter
@@ -276,51 +268,48 @@ The bottom area mainly meant for actions.
 | `children`  | `React.ReactNode` | -       | Footer content (buttons, etc.) |
 | `className` | `string`          | -       | Additional CSS classes         |
 
-The `showCloseButton` prop from the previous version has been removed from `DialogFooter`. Use `DialogClose` or a `Button` with `slot="close"` instead.
-
 ### DialogClose
 
-A button with `slot="close"` that automatically closes the nearest dialog when pressed. Accepts all `Button` props except `slot`.
-
-| Prop                 | Type              | Default | Description                    |
-| :------------------- | :---------------- | :------ | :----------------------------- |
-| `children`           | `React.ReactNode` | -       | The close button label/content |
-| (All `Button` props) | —                 | -       | See Button API Reference       |
+A `Button` with `slot="close"` that closes the nearest dialog when pressed. Accepts all `Button` props except `slot`; `appearance` defaults to `"outline"`.
 
 ## Composition
 
-The Dialog is composed of the root `Dialog` component plus layout and content slots. It is paired with `OverlayWrapper` and `Backdrop` from the overlay module for trigger and backdrop behavior.
-
 ```
-OverlayWrapper                         — Root container. Wraps DialogTrigger from RAC. Manages open/close state.
-├── Button (trigger)                   — Any pressable element that opens the dialog.
-├── Backdrop                           — Wraps ModalOverlay from RAC. Provides the backdrop overlay.
-│   └── Dialog                         — Wraps AriaModal + AriaDialog. The dialog panel with close button.
-│       ├── DialogHeader               — Container for title and description at the top.
-│       │   ├── DialogTitle            — Title heading with slot="title" for ARIA labelling.
-│       │   └── DialogDescription      — Supplementary description text below the title.
-│       ├── DialogBody                 — Scrollable content area between header and footer.
-│       └── DialogFooter               — Action bar at the bottom for buttons.
-│           └── DialogClose / Button   — Close button with slot="close" that automatically closes the dialog.
+DialogTrigger                         — Root. Manages open/close state and composes the trigger with the dialog.
+├── Button (trigger)                  — Any pressable element that opens the dialog.
+└── Dialog                            — Overlay + modal panel + dialog. Renders the close button.
+    ├── DialogHeader                  — Container for title and description at the top.
+    │   ├── DialogTitle               — Title heading with slot="title" for ARIA labelling.
+    │   └── DialogDescription         — Supplementary description text below the title.
+    ├── (children)                    — Body content; no wrapper needed.
+    └── DialogFooter                  — Action bar at the bottom for buttons.
+        └── DialogClose / Button      — Close button with slot="close" that automatically closes the dialog.
 ```
 
-- Use `OverlayWrapper` (`DialogTrigger` from RAC) as the root. It wraps the trigger element and the dialog content and manages the open/close state.
-- Use any pressable component (e.g. `Button`) as the trigger child of `OverlayWrapper`.
-- Use `Backdrop` (`ModalOverlay` from RAC) to render a backdrop overlay. It accepts `isDismissable` and `isKeyboardDismissDisabled` props. Omit it entirely to render the dialog without a backdrop.
-- Use `Dialog` as the panel. It wraps `AriaModal` and `AriaDialog`, managing focus trapping and ARIA attributes. The `children` prop accepts a render function with a `close` argument for programmatic dismissal.
-- Use `DialogHeader` to group the title and description. It provides consistent spacing and layout.
-- Use `DialogTitle` rendered via `Heading` with `slot="title"`. This automatically labels the dialog for screen readers.
-- Use `DialogDescription` for supplementary text. It is positioned below the title inside the header.
-- Use `DialogBody` for the main scrollable content area.
-- Use `DialogFooter` for action buttons. Use `DialogClose` or any `Button` with `slot="close"` for custom close triggers.
-- Use `DialogClose` to render a `Button` with `slot="close"`. It automatically closes the nearest dialog when pressed.
+- Use `DialogTrigger` as the root for uncontrolled dialogs; it wraps the trigger and the dialog and manages the open state.
+- Use any pressable component (e.g. `Button`) as the first child of `DialogTrigger`.
+- Use `Dialog` as the second child. It wraps `ModalOverlay`, `Modal` and `Dialog` and renders the close button.
+- Use `DialogHeader` to group the title and description, `DialogTitle` (slot `title`) to label the dialog, and `DialogDescription` for supporting text.
+- Put the body content directly inside `Dialog`.
+- Use `DialogFooter` for action buttons, and `DialogClose` or any `Button` with `slot="close"` for close triggers.
 
 ## Accessibility
 
 - **Focus management:** The dialog keeps focus while open and returns focus to the trigger when it closes.
-- **Keyboard support:** Users can press the `Escape` key to close the dialog. You can turn off this behavior by setting `isKeyboardDismissDisabled` on `Backdrop`.
-- **Trigger behavior:** Users can open and close the dialog using a trigger or a close button with a mouse or keyboard.
+- **Keyboard support:** Press `Escape` to close the dialog. Turn this off with `isKeyboardDismissDisabled`.
+- **Trigger behavior:** Open and close the dialog with a trigger or a close button, using a mouse or keyboard.
 - **Screen reader support:** Screen readers announce the dialog as a modal, and background content stays hidden while it is open.
 - **ARIA labeling:** Use `DialogTitle` and `DialogDescription` to describe the dialog content clearly.
-- **Outside click:** Users can close the dialog by clicking outside when `isDismissable` is enabled on `Backdrop`.
-- **Dialog role:** The `Dialog` component renders with `role="dialog"` by default. Use `role="alertdialog"` for alert dialogs via the `role` prop.
+- **Outside click:** Click outside to close the dialog when `isDismissable` is enabled (the default).
+
+## Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. For Dialog it:
+
+- replaces an unmodified copied `dialog.tsx` with this version, and rewrites imports of `OverlayWrapper` / `Backdrop` from `overlay.tsx`.
+- wraps the trigger and content in `DialogTrigger` and removes the `Backdrop` wrapper.
+- removes `DialogBody`; put its children directly inside `Dialog`.
+- keeps `isOpen`, `defaultOpen`, `onOpenChange` and `showCloseButton` unchanged.
+- rewrites old token classes to the new semantic tokens (e.g. `bg-background-100` → `bg-popover`, `text-title-50` → `text-title`).
+
+The `Modal` component was removed: use `Dialog` (which now owns the overlay and panel) instead. Cases the codemod cannot resolve are listed in its report.

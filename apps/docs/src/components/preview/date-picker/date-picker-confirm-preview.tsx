@@ -1,17 +1,7 @@
 "use client";
 
-import { CalendarIcon, CheckmarkIcon, XIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
 import { Button } from "@/registry/core/button";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -19,9 +9,8 @@ import {
   DatePickerPopover,
   DatePickerTrigger
 } from "@/registry/core/date-picker";
-import {
-  FieldDescription
-} from "@/registry/core/field";
+import { FieldDescription } from "@/registry/core/field";
+import { CheckmarkIcon, XIcon } from "@/components/ui/icons";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
 import { useRef, useState } from "react";
 import { useDateFormatter } from "react-aria";
@@ -41,8 +30,8 @@ export default function DatePickerWithConfirmationPreview() {
   const formatter = useDateFormatter({ dateStyle: "full" });
 
   return (
-    <div className="flex flex-col items-center gap-6 w-full p-4">
-      <div className="max-w-xs w-full">
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="w-full max-w-xs">
         <DatePicker
           value={value}
           onChange={v => {
@@ -67,28 +56,13 @@ export default function DatePickerWithConfirmationPreview() {
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
 
           <DatePickerPopover>
-            <Calendar aria-label="Select appointment date">
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
+            <Calendar aria-label="Select appointment date" />
 
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
-
-            <div className="flex items-center justify-end gap-2 border-t border-base-100 px-4 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-border px-4 py-3">
               <Button
                 variant="ghost"
                 size="sm"
@@ -115,7 +89,7 @@ export default function DatePickerWithConfirmationPreview() {
         </DatePicker>
 
         {confirmedDate && (
-          <FieldDescription className="mt-4 text-sm text-text-50">
+          <FieldDescription className="mt-4 text-sm">
             Appointment confirmed for{" "}
             {formatter.format(confirmedDate.toDate(getLocalTimeZone()))}
           </FieldDescription>

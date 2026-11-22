@@ -1,13 +1,13 @@
 "use client";
 
-import { AlertDialog } from "@/registry/core/alert-dialog";
-import { Button } from "@/registry/core/button";
 import {
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/registry/core/dialog";
+  AlertDialog,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from "@/registry/core/alert-dialog";
+import { Button } from "@/registry/core/button";
 import { useState } from "react";
 
 export default function AlertDialogControlledPreview() {
@@ -15,18 +15,18 @@ export default function AlertDialogControlledPreview() {
 
   return (
     <div className="flex h-100 w-full items-center justify-center p-10 dark:bg-black/20">
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
+      <Button onPress={() => setIsOpen(true)}>Open</Button>
 
       <AlertDialog isOpen={isOpen} onOpenChange={setIsOpen}>
-        <DialogHeader>
-          <DialogTitle>Unlock Pro Insights</DialogTitle>
-          <DialogDescription>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Unlock Pro Insights</AlertDialogTitle>
+          <AlertDialogDescription>
             Join 10,000+ businesses using our Pro tools to scale.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button onClick={() => setIsOpen(false)}>Proceed</Button>
-        </DialogFooter>
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <Button onPress={() => setIsOpen(false)}>Proceed</Button>
+        </AlertDialogFooter>
       </AlertDialog>
     </div>
   );
