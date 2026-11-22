@@ -6,9 +6,9 @@ Spec: docs/specs/v3.1-token-refactor.md · Vocabulary: GLOSSARY.md
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Vitest runs from the root via turbo, and CI runs it
-- [ ] The contract check runs during the registry build and passes on the current code
-- [ ] Introducing a non-existent token class into a core component makes the check fail with a message naming the component and the class
-- [ ] The check can be pointed at a different theme stylesheet (needed by 02)
+- [x] Vitest runs from the root via turbo, and CI runs it
+- [x] The contract check runs during the registry build and passes on the current code
+- [x] Introducing a non-existent token class into a core component makes the check fail with a message naming the component and the class
+- [x] The check can be pointed at a different theme stylesheet (needed by 02)
