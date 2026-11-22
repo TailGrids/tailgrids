@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/tooltip.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`open` was renamed to `isOpen` and moved to `TooltipTrigger`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`initialOpen` was renamed to `defaultOpen` and moved to `TooltipTrigger`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`TooltipContent` was removed in v3.1: `Tooltip` is now the content and `TooltipTrigger` is the root. Move the trigger element and the tooltip inside one `TooltipTrigger`."
+    }
+  ]
+}

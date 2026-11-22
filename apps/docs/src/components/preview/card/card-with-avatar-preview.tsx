@@ -26,17 +26,17 @@ export default function CardWithAvatarPreview() {
             height={40}
           />
           <div>
-            <h3 className="text-base font-semibold text-title-50 leading-5">
+            <h3 className="text-base font-semibold text-title leading-5">
               Mosharof Chowdhury
             </h3>
-            <p className="text-sm text-text-100 leading-5">Enterpreneur</p>
+            <p className="text-sm text-muted-foreground leading-5">Enterpreneur</p>
           </div>
         </div>
       </CardHeader>
 
       {/* Content */}
       <CardContent className="mt-1 px-5 pb-5">
-        <p className="text-sm text-text-100 leading-6">
+        <p className="text-sm text-muted-foreground leading-6">
           Lorem Ipsum is simply dummy text of the printing and typesetting
           industry. Lorem Ipsum has been the
         </p>

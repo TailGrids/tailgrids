@@ -278,8 +278,7 @@ function ChartLegendContent({
   className,
   payload,
   hideIndicator,
-  indicator = "dot",
-  ...props
+  indicator = "dot"
 }: ChartLegendContentProps) {
   const { config } = useChart();
 

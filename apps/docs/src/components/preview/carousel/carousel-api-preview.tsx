@@ -34,7 +34,7 @@ export default function CarouselApiPreview() {
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index}>
-              <div className="flex aspect-video items-center justify-center rounded-2xl border border-color-base-100 bg-background-50 shadow-sm">
+              <div className="flex aspect-video items-center justify-center rounded-2xl border border-color-base-100 bg-background shadow-sm">
                 <span className="text-4xl font-bold text-primary">
                   {index + 1}
                 </span>
@@ -45,7 +45,7 @@ export default function CarouselApiPreview() {
         <CarouselPrevious />
         <CarouselNext />
       </Carousel>
-      <div className="py-2 text-center text-sm text-text-100 mt-4 tabular-nums">
+      <div className="py-2 text-center text-sm text-muted-foreground mt-4 tabular-nums">
         Slide {current} of {count}
       </div>
     </div>

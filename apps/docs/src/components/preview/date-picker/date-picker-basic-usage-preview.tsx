@@ -1,16 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -22,8 +12,8 @@ import { FieldDescription, FieldLabel } from "@/registry/core/field";
 
 export default function DatePickerBasicUsagePreview() {
   return (
-    <div className="flex flex-col items-center gap-6 w-full p-4">
-      <div className="max-w-xs w-full">
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="w-full max-w-xs">
         <DatePicker>
           <FieldLabel>Appointment Date</FieldLabel>
 
@@ -31,9 +21,7 @@ export default function DatePickerBasicUsagePreview() {
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon className="size-5" />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
 
           <FieldDescription>
@@ -41,19 +29,7 @@ export default function DatePickerBasicUsagePreview() {
           </FieldDescription>
 
           <DatePickerPopover>
-            <Calendar>
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
+            <Calendar aria-label="Appointment date" />
           </DatePickerPopover>
         </DatePicker>
       </div>

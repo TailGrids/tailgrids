@@ -1,8 +1,4 @@
-import {
-  ScrollArea,
-  ScrollAreaViewport,
-  ScrollBar
-} from "@/registry/core/scroll-area";
+import { ScrollArea } from "@/registry/core/scroll-area";
 
 const tags = Array.from({ length: 50 }).map(
   (_, i, a) => `v1.2.0-beta.${a.length - i}`
@@ -10,19 +6,18 @@ const tags = Array.from({ length: 50 }).map(
 
 export function ScrollAreaPreview() {
   return (
-    <ScrollArea className="h-72 w-48 rounded-md border border-stroke-dark dark:border-dark-3 bg-background-50 dark:bg-dark-2">
-      <ScrollAreaViewport className="p-4">
-        <div className="mb-4 text-sm font-medium text-title-50">Tags</div>
+    <ScrollArea className="h-72 w-48 rounded-md border bg-background">
+      <div className="p-4">
+        <div className="mb-4 text-sm font-medium text-title">Tags</div>
         {tags.map(tag => (
           <div
             key={tag}
-            className="text-sm py-2 border-b border-stroke-dark dark:border-dark-3 last:border-0 text-text-50"
+            className="border-b py-2 text-sm text-foreground last:border-0"
           >
             {tag}
           </div>
         ))}
-      </ScrollAreaViewport>
-      <ScrollBar orientation="vertical" />
+      </div>
     </ScrollArea>
   );
 }

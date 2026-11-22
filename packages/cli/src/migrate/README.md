@@ -36,21 +36,15 @@ const result = await migrate({ cwd, dryRun });
    name is exported.
 3. A detected copy that matches a `codemod.pristineV3` hash is replaced with the
    registry source (read from `dist/registry/<registryFile>`, falling back to
-   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A copy that
-   already matches the current registry source (a second run, or a copy
-   re-added by `tailgrids add`) is left alone and not reported. Any other
-   copy is left structurally intact, token-rewritten, and reported as
-   unresolved at line 1.
+   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A
+   customised copy is left structurally intact, token-rewritten, and reported
+   as unresolved at line 1.
 4. Imports that resolve to a detected copy get their call sites rewritten
    (`renameExports`, `elements`, `calls` + `propRules`). An alias import
    (`Button as B`) is handled by matching the local binding. Imports that do
    not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
 5. String literals, no-substitution templates and template text in every scanned
    file are token-rewritten.
-6. If any component copy was replaced and its registry item carries `cssVars`
-   (sidebar, chart), the variables missing from the consumer's main stylesheet
-   are written into it, using the same finding rule and writer as `add`
-   (`src/utils/css-vars.ts`). Re-running is a no-op.
 
 ## Adding a component (tickets 06–13)
 
@@ -61,15 +55,33 @@ Only add data and fixtures. Do not add code under `src/migrate`.
 ```jsonc
 {
   "ready": true,                       // only ready components run
-  "detect": { "exports": ["buttonStyles"] }, // all must be exported by the copy
+  "detect": { "exports": ["buttonStyles"], "absentExports": [] }, // all must be exported; none of absentExports may be
   "registryFile": "button.tsx",
   "pristineV3": ["<sha256 of the normalised pristine v3 file>"],
   "renameExports": { "buttonStyles": "buttonVariants" },
+  "reportExports": { "ScrollBar": "`ScrollBar` was removed from ScrollArea" }, // removed parts: name -> report message
+  "removed": null,                     // { "replaceWith": "dialog", "message": "..." } for a deleted component
   "elements": ["Button"],               // imported names that are JSX elements
   "calls": ["buttonStyles"],            // imported names whose first object arg is rewritten
   "propRules": [ /* see below */ ]
 }
 ```
+
+* `detect.absentExports`: names that must **not** be exported for the file to
+  count as a v3 copy. Use it when the v3 export names survive the rework (e.g.
+  `AlertDialog`, `Sheet`, `Toast`), naming a v3.1-only part (`AlertDialogTrigger`,
+  `Toaster`, …) so an already-migrated copy is never detected (and replaced)
+  again.
+* `reportExports`: parts that were removed from a component that still ships
+  (e.g. `DialogBody`, `SheetContent`, `PopoverArrow`, calendar sub-parts that
+  became internal). A call site that imports
+  one gets the message reported at each JSX usage (or at the import when the
+  name is never used as an element). Kept separate from `removed` so the
+  component itself is still replaced.
+* `removed`: the component no longer ships (e.g. `modal`, `overlay`). A detected
+  copy is never replaced — no `registryFile` source is needed — and both the
+  copy and every import/call site are reported. Set `ready: true` with an empty
+  `pristineV3` if the copy should only be reported.
 
 * `pristineV3`: one hash per **released** v3 version of the component (every
   version whose call-site API the `propRules` describe), so unmodified copies

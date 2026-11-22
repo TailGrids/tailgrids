@@ -13,7 +13,7 @@ export default function CollapsibleDisabledPreview() {
           <Locked3 size={16} className="shrink-0" />
           Team SSO
         </span>
-        <span className="rounded-full bg-alert-warning-background px-2.5 py-0.5 text-xs font-medium text-alert-warning-title">
+        <span className="rounded-full bg-warning/10 dark:bg-warning/15 px-2.5 py-0.5 text-xs font-medium text-warning">
           Pro
         </span>
       </CollapsibleTrigger>

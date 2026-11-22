@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { CalendarDate } from "@internationalized/date";
 import { useState } from "react";
 
@@ -25,22 +16,9 @@ export default function CalendarControlledPreview() {
           aria-label="Controlled event date"
           value={value}
           onChange={setValue}
-        >
-          <CalendarHeader>
-            <NavButton slot="previous" />
-            <CalendarHeading />
-            <NavButton slot="next" />
-          </CalendarHeader>
+        />
 
-          <CalendarGrid>
-            <CalendarGridHeader />
-            <CalendarGridBody>
-              {date => <CalendarCell date={date} />}
-            </CalendarGridBody>
-          </CalendarGrid>
-        </Calendar>
-
-        <p className="text-sm text-text-100 text-center">
+        <p className="text-center text-sm text-muted-foreground">
           Selected: {value ? value.toString() : "None"}
         </p>
       </div>

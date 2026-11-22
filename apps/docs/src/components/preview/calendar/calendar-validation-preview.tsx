@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton,
-  type DateValue
-} from "@/registry/core/calendar";
+import { Calendar, type DateValue } from "@/registry/core/calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { Check, InfoTriangle } from "@tailgrids/icons";
 import { useState } from "react";
@@ -57,40 +47,32 @@ export default function CalendarValidationPreview() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col items-start gap-4">
-        <Calendar value={selectedDate} onChange={handleDateChange}>
-          <CalendarHeader>
-            <NavButton slot="previous" />
-            <CalendarHeading />
-            <NavButton slot="next" />
-          </CalendarHeader>
-          <CalendarGrid>
-            <CalendarGridHeader />
-            <CalendarGridBody>
-              {date => <CalendarCell date={date} />}
-            </CalendarGridBody>
-          </CalendarGrid>
-        </Calendar>
+        <Calendar
+          aria-label="Validated appointment date"
+          value={selectedDate}
+          onChange={handleDateChange}
+        />
       </div>
 
-      <div className="flex flex-col gap-3 rounded-lg bg-base-50 p-4">
+      <div className="flex flex-col gap-3 rounded-lg bg-muted p-4">
         <div>
-          <label className="text-xs font-medium text-text-100">
+          <label className="text-xs font-medium text-muted-foreground">
             Selected Date:
           </label>
-          <p className="mt-1 text-sm font-semibold text-title-50">
+          <p className="mt-1 text-sm font-semibold text-title">
             {formattedDate}
           </p>
         </div>
 
         <div role="status" aria-live="polite" aria-atomic="true">
           {error && (
-            <div className="rounded-md flex items-center gap-2 bg-red-50 p-2 text-xs font-medium text-red-600">
+            <div className="flex items-center gap-2 rounded-md bg-destructive/10 p-2 text-xs font-medium text-destructive">
               <InfoTriangle size={20} /> {error}
             </div>
           )}
 
           {selectedDate && !error && (
-            <div className="rounded-md flex items-center gap-2 bg-green-50 p-2 text-xs font-medium text-green-600">
+            <div className="flex items-center gap-2 rounded-md bg-success/10 p-2 text-xs font-medium text-success">
               <Check size={20} /> Valid appointment date selected
             </div>
           )}

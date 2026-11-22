@@ -217,6 +217,10 @@ The collapsible panel that shows content when the trigger is activated. Maps to 
 
 The panel is hidden from the accessibility tree when collapsed. React Aria handles the `hidden` attribute automatically.
 
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. The parts and props are unchanged; the codemod replaces an unmodified copied `collapsible.tsx` with this version and rewrites old token classes inside it. Styling now uses the semantic tokens (`bg-card`, `text-title`, `text-muted-foreground`, `border`, `ring-ring/20`) and disabled state uses `opacity-50`. Use `--dry-run` to preview the diff.
+
 ## Accessibility
 
 - **Keyboard support:** Users can press `Enter` or `Space` on the trigger to expand or collapse the content.
@@ -224,4 +228,4 @@ The panel is hidden from the accessibility tree when collapsed. React Aria handl
 - **ARIA behavior:** The component automatically manages expanded (`aria-expanded`) and collapsed states so screen readers know when content is visible.
 - **Semantic structure:** The trigger is rendered as a button within a heading, helping screen readers understand the content hierarchy.
 - **Content visibility:** When collapsed, the content is hidden from assistive technologies and becomes available when expanded.
-- **Disabled state:** When `disabled`, the trigger cannot be focused or activated.
+- **Disabled state:** When `isDisabled` is set, the trigger cannot be focused or activated.

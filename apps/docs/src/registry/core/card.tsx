@@ -1,32 +1,58 @@
 import { cn } from "@/utils/cn";
-import { ComponentProps } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 
-export function Card({ children, className }: ComponentProps<"div">) {
+const cardVariants = cva(
+  "group/card flex w-full flex-col gap-3 rounded-2xl bg-card text-card-foreground md:min-w-sm [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+  {
+    variants: {
+      size: {
+        default: "",
+        sm: ""
+      }
+    },
+    defaultVariants: {
+      size: "default"
+    }
+  }
+);
+
+type CardProps = ComponentProps<"div"> & VariantProps<typeof cardVariants>;
+
+export function Card({ children, className, size = "default", ...props }: CardProps) {
   return (
     <div
-      className={cn(
-        "w-full md:min-w-sm bg-card-background-50 flex flex-col gap-3 rounded-2xl",
-        className
-      )}
+      data-slot="card"
+      data-size={size}
+      className={cn(cardVariants({ size }), className)}
+      {...props}
     >
       {children}
     </div>
   );
 }
 
-export function CardHeader({ children, className }: ComponentProps<"div">) {
+export function CardHeader({ children, className, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cn("w-full px-5 pt-5 relative", className)}>{children}</div>
+    <div
+      data-slot="card-header"
+      className={cn("relative w-full px-(--card-spacing) pt-(--card-spacing)", className)}
+      {...props}
+    >
+      {children}
+    </div>
   );
 }
 
-export function CardTitle({ children, className }: ComponentProps<"div">) {
+export function CardTitle({ children, className, ...props }: ComponentProps<"div">) {
   return (
     <div
+      data-slot="card-title"
       className={cn(
-        "text-xl md:text-2xl font-semibold text-title-50 leading-7 -tracking-[0.2px]",
+        "text-xl leading-7 font-semibold -tracking-[0.2px] text-title group-data-[size=sm]/card:text-lg md:text-2xl",
         className
       )}
+      {...props}
     >
       {children}
     </div>
@@ -35,32 +61,60 @@ export function CardTitle({ children, className }: ComponentProps<"div">) {
 
 export function CardDescription({
   children,
-  className
+  className,
+  ...props
 }: ComponentProps<"div">) {
   return (
     <div
+      data-slot="card-description"
       className={cn(
-        "mt-0.5 text-base text-text-100 leading-6 -tracking-[0.2px]",
+        "mt-0.5 text-base leading-6 -tracking-[0.2px] text-muted-foreground",
         className
       )}
+      {...props}
     >
       {children}
     </div>
   );
 }
 
-export function CardAction({ children, className }: ComponentProps<"div">) {
+export function CardAction({ children, className, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cn("absolute top-5 right-5 text-text-50", className)}>
+    <div
+      data-slot="card-action"
+      className={cn(
+        "absolute top-(--card-spacing) right-(--card-spacing) text-foreground",
+        className
+      )}
+      {...props}
+    >
       {children}
     </div>
   );
 }
 
-export function CardContent({ children, className }: ComponentProps<"div">) {
-  return <div className={cn("px-5 text-text-100", className)}>{children}</div>;
+export function CardContent({ children, className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("px-(--card-spacing) text-muted-foreground", className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
 }
 
-export function CardFooter({ children, className }: ComponentProps<"div">) {
-  return <div className={cn("px-5 pb-5", className)}>{children}</div>;
+export function CardFooter({ children, className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn("px-(--card-spacing) pb-(--card-spacing)", className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
 }
+
+export { cardVariants };

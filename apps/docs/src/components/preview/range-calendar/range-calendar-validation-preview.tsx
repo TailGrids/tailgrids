@@ -1,15 +1,8 @@
 "use client";
 
 import {
-  DateValue,
   RangeCalendar,
-  RangeCalendarCell,
-  RangeCalendarGrid,
-  RangeCalendarGridBody,
-  RangeCalendarGridHeader,
-  RangeCalendarHeader,
-  RangeCalendarHeading,
-  RangeNavButton,
+  type DateValue,
   type RangeValue
 } from "@/registry/core/range-calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
@@ -69,40 +62,27 @@ export default function RangeCalendarValidationPreview() {
         onChange={validateRange}
         minValue={now}
         maxValue={now.add({ days: 7 })}
-      >
-        <RangeCalendarHeader>
-          <RangeNavButton slot="previous" />
-          <RangeCalendarHeading />
-          <RangeNavButton slot="next" />
-        </RangeCalendarHeader>
+      />
 
-        <RangeCalendarGrid>
-          <RangeCalendarGridHeader />
-          <RangeCalendarGridBody>
-            {date => <RangeCalendarCell date={date} />}
-          </RangeCalendarGridBody>
-        </RangeCalendarGrid>
-      </RangeCalendar>
-
-      <div className="flex flex-col gap-3 rounded-lg bg-base-50 p-4">
+      <div className="flex flex-col gap-3 rounded-lg bg-muted p-4">
         <div>
-          <label className="text-xs font-medium text-text-100">
+          <label className="text-xs font-medium text-muted-foreground">
             Selected Range:
           </label>
-          <p className="mt-1 text-sm font-semibold text-title-50">
+          <p className="mt-1 text-sm font-semibold text-title">
             {formattedRange}
           </p>
         </div>
 
         <div role="status" aria-live="polite" aria-atomic="true">
           {error && (
-            <div className="flex items-center gap-2 rounded-md bg-red-50 p-2 text-xs font-medium text-red-600">
+            <div className="flex items-center gap-2 rounded-md bg-destructive/10 p-2 text-xs font-medium text-destructive">
               <InfoTriangle size={20} /> {error}
             </div>
           )}
 
           {value?.start && value?.end && !error && (
-            <div className="flex items-center gap-2 rounded-md bg-green-50 p-2 text-xs font-medium text-green-600">
+            <div className="flex items-center gap-2 rounded-md bg-success/10 p-2 text-xs font-medium text-success">
               <Check size={20} /> Valid date range selected
             </div>
           )}

@@ -1,0 +1,21 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 29,
+      "messageSubstring": "`orientation` was removed from TimeField: use `Field` for layout."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 36,
+      "messageSubstring": "spread props: cannot verify `invalid`/`required`/`disabled`/`readOnly`/`orientation` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/time-field.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of time-field"
+    }
+  ]
+}

@@ -1,16 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -28,15 +18,13 @@ export default function DatePickerControlledPreview() {
   const formatter = useDateFormatter({ dateStyle: "full" });
 
   return (
-    <div className="max-w-xs w-full">
+    <div className="w-full max-w-xs">
       <DatePicker value={date} onChange={setDate}>
         <FieldLabel>Event Date</FieldLabel>
 
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
-          <DatePickerTrigger>
-            <CalendarIcon className="size-5" />
-          </DatePickerTrigger>
+          <DatePickerTrigger />
         </DatePickerGroup>
 
         {date && (
@@ -46,19 +34,7 @@ export default function DatePickerControlledPreview() {
         )}
 
         <DatePickerPopover>
-          <Calendar>
-            <CalendarHeader>
-              <NavButton slot="previous" />
-              <CalendarHeading />
-              <NavButton slot="next" />
-            </CalendarHeader>
-            <CalendarGrid>
-              <CalendarGridHeader />
-              <CalendarGridBody>
-                {date => <CalendarCell date={date} />}
-              </CalendarGridBody>
-            </CalendarGrid>
-          </Calendar>
+          <Calendar aria-label="Event date" />
         </DatePickerPopover>
       </DatePicker>
     </div>

@@ -1,0 +1,16 @@
+{
+  "replaced": ["src/components/tailgrids/core/time-field.tsx"],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 29,
+      "messageSubstring": "`orientation` was removed from TimeField"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 36,
+      "messageSubstring": "spread props: cannot verify"
+    }
+  ]
+}

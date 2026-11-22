@@ -44,7 +44,7 @@
     ],
     "dependencies": ["react-aria-components"],
     "exampleCount": 3,
-    "requires": ["overlay", "dialog"]
+    "requires": ["button"]
   },
   {
     "id": "aspect-ratio",
@@ -324,7 +324,7 @@
         "targetPath": "/core/date-picker.tsx"
       }
     ],
-    "dependencies": ["react-aria-components"],
+    "dependencies": ["react-aria-components", "@tailgrids/icons"],
     "exampleCount": 11
   },
   {
@@ -354,7 +354,7 @@
       }
     ],
     "dependencies": ["react-aria-components", "@tailgrids/icons"],
-    "requires": ["button", "overlay"]
+    "requires": ["button"]
   },
   {
     "id": "drawer",
@@ -371,7 +371,8 @@
     "dependencies": [
       "react-aria-components",
       "@tailgrids/icons",
-      "class-variance-authority"
+      "class-variance-authority",
+      "framer-motion"
     ]
   },
   {
@@ -413,8 +414,8 @@
         "path": "/core/hover-card.tsx"
       }
     ],
-    "dependencies": ["@base-ui/react"],
-    "exampleCount": 4
+    "dependencies": ["react-aria-components"],
+    "exampleCount": 5
   },
   {
     "id": "input",
@@ -557,20 +558,6 @@
     "exampleCount": 5
   },
   {
-    "id": "overlay",
-    "name": "Overlay",
-    "description": "A component for displaying content in a floating container.",
-    "type": "component",
-    "files": [
-      {
-        "type": "core",
-        "path": "/core/overlay.tsx"
-      }
-    ],
-    "dependencies": ["react-aria-components"],
-    "exampleCount": 3
-  },
-  {
     "id": "pagination",
     "name": "Pagination",
     "description": "A component for navigating between pages.",
@@ -598,7 +585,7 @@
       }
     ],
     "dependencies": ["react-aria-components"],
-    "requires": ["button", "overlay"]
+    "requires": ["button"]
   },
   {
     "id": "progress",
@@ -935,9 +922,9 @@
         "path": "/core/toast.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority", "@tailgrids/icons"],
+    "dependencies": ["class-variance-authority", "@tailgrids/icons", "sonner"],
     "exampleCount": 5,
-    "requires": ["avatar", "button", "link"]
+    "requires": ["avatar", "button"]
   },
   {
     "id": "toggle",
@@ -964,6 +951,6 @@
         "path": "/core/tooltip.tsx"
       }
     ],
-    "dependencies": ["@floating-ui/react"]
+    "dependencies": ["react-aria-components"]
   }
 ]

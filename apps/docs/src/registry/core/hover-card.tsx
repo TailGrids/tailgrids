@@ -1,48 +1,69 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { PreviewCard } from "@base-ui/react/preview-card";
+import * as React from "react";
+import {
+  Focusable,
+  Tooltip as TooltipPrimitive,
+  TooltipTrigger as TooltipTriggerPrimitive
+} from "react-aria-components";
 
-function HoverCard({ ...props }: PreviewCard.Root.Props) {
-  return <PreviewCard.Root data-slot="hover-card" {...props} />;
-}
+export interface HoverCardTriggerProps extends React.ComponentProps<
+  typeof TooltipTriggerPrimitive
+> {}
 
-function HoverCardTrigger({ ...props }: PreviewCard.Trigger.Props) {
-  return <PreviewCard.Trigger data-slot="hover-card-trigger" {...props} />;
-}
-
-function HoverCardContent({
-  className,
-  side = "bottom",
-  sideOffset = 4,
-  align = "center",
-  alignOffset = 4,
+export function HoverCardTrigger({
+  delay = 200,
+  children,
   ...props
-}: PreviewCard.Popup.Props &
-  Pick<
-    PreviewCard.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+}: HoverCardTriggerProps) {
+  const [trigger, content] = React.Children.toArray(children);
+
   return (
-    <PreviewCard.Portal data-slot="hover-card-portal">
-      <PreviewCard.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        className="isolate z-50"
-      >
-        <PreviewCard.Popup
-          data-slot="hover-card-content"
-          className={cn(
-            "w-64 p-2.5 border border-base-50 bg-background-50 text-sm text-text-50 rounded-lg shadow-md duration-100 z-50 outline-hidden",
-            className
-          )}
-          {...props}
-        />
-      </PreviewCard.Positioner>
-    </PreviewCard.Portal>
+    <TooltipTriggerPrimitive
+      data-slot="hover-card-trigger"
+      delay={delay}
+      {...props}
+    >
+      <Focusable>
+        {trigger as React.ComponentProps<typeof Focusable>["children"]}
+      </Focusable>
+      {content}
+    </TooltipTriggerPrimitive>
   );
 }
 
-export { HoverCard, HoverCardContent, HoverCardTrigger };
+export interface HoverCardProps
+  extends
+    Omit<
+      React.ComponentProps<typeof TooltipPrimitive>,
+      "children" | "className"
+    > {
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export function HoverCard({
+  className,
+  placement = "bottom",
+  offset = 4,
+  crossOffset = 0,
+  children,
+  ...props
+}: HoverCardProps) {
+  return (
+    <TooltipPrimitive
+      data-slot="hover-card-content"
+      placement={placement}
+      offset={offset}
+      crossOffset={crossOffset}
+      className={cn(
+        "z-50 w-64 rounded-lg border border-border/50 bg-popover p-2.5 text-sm text-foreground shadow-md outline-none duration-100",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </TooltipPrimitive>
+  );
+}

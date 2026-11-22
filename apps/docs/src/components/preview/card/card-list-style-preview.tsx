@@ -13,10 +13,10 @@ export default function CardListStylePreview() {
   return (
     <Card className="md:max-w-115 w-full rounded-2xl gap-7">
       <CardHeader className="flex flex-col items-center pt-10 px-9">
-        <div className="mb-5 text-warning-500">
+        <div className="mb-5 text-warning">
           <StarFatFalling size={40} strokeWidth={1.5} />
         </div>
-        <CardTitle className="text-center text-xl md:text-2xl font-bold text-title-50 mb-0">
+        <CardTitle className="text-center text-xl md:text-2xl font-bold text-title mb-0">
           What Is the Importance of Social Media in Today's World?
         </CardTitle>
       </CardHeader>
@@ -28,10 +28,10 @@ export default function CardListStylePreview() {
               <CheckCircle1 className="size-5 " />
             </div>
             <div>
-              <h4 className="text-base font-semibold text-title-50 mb-1 -tracking-[0.2px]">
+              <h4 className="text-base font-semibold text-title mb-1 -tracking-[0.2px]">
                 Facebook
               </h4>
-              <p className="text-base text-text-100 leading-6">
+              <p className="text-base text-muted-foreground leading-6">
                 Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry.
               </p>
@@ -43,10 +43,10 @@ export default function CardListStylePreview() {
               <CheckCircle1 className="size-5 " />
             </div>
             <div>
-              <h4 className="text-base font-semibold text-title-50 mb-1 -tracking-[0.2px]">
+              <h4 className="text-base font-semibold text-title mb-1 -tracking-[0.2px]">
                 Instagram
               </h4>
-              <p className="text-base text-text-100 leading-6">
+              <p className="text-base text-muted-foreground leading-6">
                 Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry.
               </p>
@@ -56,7 +56,7 @@ export default function CardListStylePreview() {
       </CardContent>
 
       <CardFooter className="px-8 pb-8">
-        <button className="w-full bg-primary-600 hover:bg-primary-700 text-white-100 font-medium text-base py-3 rounded-lg transition-colors">
+        <button className="w-full bg-primary hover:bg-primary/70 text-primary-foreground font-medium text-base py-3 rounded-lg transition-colors">
           Got it
         </button>
       </CardFooter>

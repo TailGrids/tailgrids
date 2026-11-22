@@ -48,7 +48,7 @@ Install the required dependencies:
 npm i class-variance-authority
 ```
 
-Copy and paste the following component code into your project. The component includes `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`.
+Copy and paste the following component code into your project. The component includes `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, and `CardFooter`.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/card.tsx")}
@@ -66,6 +66,7 @@ Import the components and arrange them to build a card.
 ```tsx
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -79,6 +80,7 @@ export function CardDemo() {
       <CardHeader>
         <CardTitle>Create project</CardTitle>
         <CardDescription>Deploy your new project in one-click.</CardDescription>
+        <CardAction>...</CardAction>
       </CardHeader>
       <CardContent>
         <form>{/* Your form or content here */}</form>
@@ -193,9 +195,10 @@ The Card component and its subcomponents are built on top of the standard HTML `
 
 Displays a card with header, content, and footer.
 
-| Prop        | Type     | Default | Description                                           |
-| :---------- | :------- | :------ | :---------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the card container |
+| Prop        | Type                  | Default     | Description                                           |
+| :---------- | :-------------------- | :---------- | :---------------------------------------------------- |
+| `size`      | `'default' \| 'sm'`   | `'default'` | Card density; `sm` reduces the card's spacing        |
+| `className` | `string`              | -           | Additional CSS classes to apply to the card container |
 
 ### CardHeader
 
@@ -246,6 +249,10 @@ The footer of the card.
 | `className` | `string` | -       | Additional CSS classes to apply to the footer |
 
 **NOTE:** The `CardTitle`, `CardDescription`, and `CardAction` components are designed to be used within the `CardHeader` component.
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. The Card parts are unchanged, so the codemod only replaces an unmodified copied `card.tsx` with this version. Card now spreads its props onto the root element and adds `data-slot` attributes plus the optional `size` prop (`"default" | "sm"`). Use `--dry-run` to preview the diff.
 
 ## Accessibility
 
