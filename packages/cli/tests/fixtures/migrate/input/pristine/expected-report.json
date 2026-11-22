@@ -1,0 +1,33 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/input.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`state=\"error\"` on Input becomes `isInvalid` (D04); success is read from the Field."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "dynamic value for `state` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`label` was removed from Input; compose `FieldLabel` inside `TextField`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`hint` was removed from Input; compose `FieldDescription` inside `TextField`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "spread props: cannot verify `state`/`label`/`hint` in spread"
+    }
+  ]
+}

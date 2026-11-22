@@ -88,9 +88,11 @@ export const FieldAnatomy = () => (
 
       <FieldSeparator />
 
-      <TextField orientation="horizontal">
-        <FieldTitle>Title</FieldTitle>
-        {/* Input, Select, Textarea, etc. */}
+      <TextField>
+        <Field orientation="horizontal">
+          <FieldTitle>Title</FieldTitle>
+          {/* Input, Select, Textarea, etc. */}
+        </Field>
         <FieldDescription>Helper text.</FieldDescription>
       </TextField>
     </FieldGroup>
@@ -114,7 +116,7 @@ Compose a `TextField` with `FieldLabel`, `Input`, `FieldDescription`, and `Field
 
 ### Textarea
 
-The same composition pattern works with any form control, including `TextArea`.
+The same composition pattern works with any form control, including `Textarea`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -126,7 +128,7 @@ The same composition pattern works with any form control, including `TextArea`.
 
 ### Horizontal
 
-Use `TextField` with `orientation="horizontal"` to place the label and control side by side.
+Wrap the label and control in `Field` with `orientation="horizontal"` to place them side by side.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -138,7 +140,7 @@ Use `TextField` with `orientation="horizontal"` to place the label and control s
 
 ### Validation
 
-Pass a `validate` function and use `FieldError` to display error messages within any field components (i.e. `TextField`, `NumberField` etc.). Set `invalid` on the field to trigger the error state.
+Pass a `validate` function and use `FieldError` to display error messages within any field components (i.e. `TextField`, `NumberField` etc.). Set `isInvalid` on the field to trigger the error state.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -170,8 +172,6 @@ Semantic `<fieldset>` wrapper for grouping related form controls.
 
 | Prop               | Type              | Default | Description                                                       |
 | :----------------- | :---------------- | :------ | :---------------------------------------------------------------- |
-| `hasCheckboxGroup` | `boolean`         | `false` | Reduces gap when a checkbox group is present inside the fieldset. |
-| `hasRadioGroup`    | `boolean`         | `false` | Reduces gap when a radio group is present inside the fieldset.    |
 | `className`        | `string`          | —       | Additional CSS classes.                                           |
 | `children`         | `React.ReactNode` | —       | The field controls rendered inside the fieldset.                  |
 
@@ -187,14 +187,21 @@ Styled `<legend>` element for use inside `FieldSet`.
 
 ### FieldGroup
 
-Layout wrapper for related fields. It keeps field groups aligned and passes shared state to its children.
+Layout wrapper for related fields (a plain `div`). Set `isDisabled`/`isReadOnly` on each field instead.
 
 | Prop        | Type              | Default | Description                                      |
 | :---------- | :---------------- | :------ | :----------------------------------------------- |
 | `children`  | `React.ReactNode` | —       | The field controls rendered inside the group.    |
-| `disabled`  | `boolean`         | —       | Disables the grouped controls.                   |
-| `readOnly`  | `boolean`         | —       | Marks the grouped controls as read only.         |
 | `className` | `string`          | —       | Additional CSS classes applied to the container. |
+
+### Field
+
+The root of a single form control. Sets the layout of its label, control and description.
+
+| Prop          | Type                                       | Default      | Description                                  |
+| :------------ | :----------------------------------------- | :----------- | :------------------------------------------- |
+| `orientation` | `'vertical' \| 'horizontal' \| 'responsive'` | `'vertical'` | Layout direction of the label and control.   |
+| `className`   | `string`                                   | —            | Additional CSS classes.                      |
 
 ### FieldContent
 
@@ -278,7 +285,7 @@ FieldSet
 
 - Use `FieldSet` for section-level grouping, such as a billing address or account settings block.
 - Use `FieldLegend` for the section title inside a `FieldSet`.
-- Use `FieldGroup` to keep related fields together and preserve shared field state like disabled or read-only.
+- Use `FieldGroup` to keep related fields together and keep consistent spacing.
 - Use `TextField`, `NumberField`, `DateField`, or `TimeField` as the actual interactive control, depending on the value type you want to collect.
 - Use `FieldLabel` for the visible label attached to a field.
 - Use `FieldTitle` when you want label-like text that is not the primary interactive label, such as a row title in a horizontal layout.

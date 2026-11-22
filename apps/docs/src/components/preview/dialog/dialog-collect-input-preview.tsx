@@ -12,7 +12,7 @@ import {
 } from "@/registry/core/dialog";
 import { Input } from "@/registry/core/input";
 import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
+import { Textarea } from "@/registry/core/text-area";
 import { TextField } from "@/registry/core/text-field";
 
 export default function DialogCollectInputPreview() {
@@ -45,7 +45,7 @@ export default function DialogCollectInputPreview() {
 
           <TextField className="flex flex-col gap-1.5">
             <Label>Bio</Label>
-            <TextArea
+            <Textarea
               rows={3}
               placeholder="Tell us about yourself"
               className="w-full"

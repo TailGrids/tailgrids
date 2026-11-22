@@ -6686,6 +6686,9 @@
         "detect": {
           "exports": [
             "FieldSet"
+          ],
+          "absentExports": [
+            "Field"
           ]
         },
         "registryFile": "field.tsx",
@@ -6875,6 +6878,9 @@
         "detect": {
           "exports": [
             "Input"
+          ],
+          "absentExports": [
+            "inputVariants"
           ]
         },
         "registryFile": "input.tsx",
@@ -6992,6 +6998,9 @@
         "detect": {
           "exports": [
             "InputGroup"
+          ],
+          "absentExports": [
+            "InputGroupText"
           ]
         },
         "registryFile": "input-group.tsx",
@@ -7354,6 +7363,9 @@
         "detect": {
           "exports": [
             "NumberField"
+          ],
+          "absentExports": [
+            "numberFieldGroupVariants"
           ]
         },
         "registryFile": "number-field.tsx",
@@ -7430,7 +7442,7 @@
       "decisions": [
         "D13"
       ],
-      "notes": "Adopting shadcn structure adds a dependency (D13).",
+      "notes": "Adopting shadcn structure adds a dependency (D13). Ticket 07: `migrate` replaces a pristine v3 copy wholesale; the v3 `OtpInput` was a default export, which the codemod does not resolve at call sites, so `import OtpInput from …` usages must be rewritten by hand (the replaced file exports only the named `InputOTP*` parts). Docs/previews use `InputOTP`'s own `disabled` prop (a `TextField isDisabled` does not reach it).",
       "automation": "partial",
       "ticket": "07",
       "tailgridsOnly": false,
@@ -7446,7 +7458,6 @@
           "31d25cbc505334dbade4ff8873f4e21785ae75b5b4eb43ca2d7ea74f0a20290c",
           "2b8b36985719c0fee5c496363d8c6f3b65aeb6629981babd088af42db27c644c"
         ],
-        "defaultExport": "OtpInput",
         "renameExports": {},
         "elements": [
           "OtpInput"
@@ -8709,7 +8720,7 @@
         "D03",
         "D14"
       ],
-      "notes": "",
+      "notes": " Ticket 07: also gains the Tailgrids-only `state=\"success\"` (read by composed Input/Textarea via `group-data-[state=success]/field`).",
       "automation": "partial",
       "ticket": "07",
       "tailgridsOnly": true,
@@ -9210,10 +9221,67 @@
         "D03",
         "D13"
       ],
-      "notes": "Not yet committed upstream when the table was drafted; added after review.",
+      "notes": "Not yet committed upstream when the table was drafted; added after review. Ticket 07: plain React Aria SearchField with the Tailgrids `state` success variant (D04); codemod mirrors text-field (`invalid/required/disabled/readOnly` → `is*`, `orientation` reported). No v3 release shipped it, so the single pristine hash is the pre-07 development copy.",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "SearchField"
+          ]
+        },
+        "registryFile": "search-field.tsx",
+        "pristineV3": [
+          "e807ba7b33cbfb254c6b3feb4e34362b95fa505b54e25d313b48505ab13b37f8"
+        ],
+        "renameExports": {},
+        "elements": [
+          "SearchField"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              },
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              },
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "orientation": "$present"
+            },
+            "do": [
+              {
+                "report": "`orientation` was removed from SearchField; wrap the field in `Field orientation` (D03)."
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "decisions": [

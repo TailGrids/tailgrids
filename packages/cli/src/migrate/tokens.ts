@@ -1,8 +1,7 @@
-import type { TokenRow, VarRefRow } from "./mapping.ts";
+import type { TokenRow } from "./mapping.ts";
 
 export interface TokenContext {
   rows: TokenRow[];
-  varRefs?: VarRefRow[];
   readyComponents: Set<string>;
   /** Components this file was detected to be a copy of. */
   copyOf: Set<string>;
@@ -85,10 +84,7 @@ function splitOpacity(base: string): { name: string; suffix: string } {
   return { name: base, suffix: "" };
 }
 
-function rowApplies(
-  row: { usedBy: string[]; old?: string; ref?: string },
-  ctx: TokenContext
-): boolean {
+function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
   for (const component of ctx.copyOf) {
     if (row.usedBy.includes(component)) return true;
   }
@@ -97,9 +93,8 @@ function rowApplies(
   // component that used them is ready. Palette-named tokens (`primary-400`,
   // `white-100`) are also plain colours in consumer code, so their row `to` is
   // only valid inside the component it was written for.
-  const name = row.old ?? row.ref ?? "";
   const namespaced = row.usedBy.some((component) =>
-    name.startsWith(`${component}-`)
+    row.old.startsWith(`${component}-`)
   );
   return (
     namespaced &&
@@ -153,8 +148,6 @@ function expandTemplate(
 export class TokenRewriter {
   private readonly rowByOld = new Map<string, TokenRow>();
 
-  private readonly varRefByRef = new Map<string, VarRefRow>();
-
   private readonly ctx: TokenContext;
 
   constructor(rows: TokenRow[], ctx: TokenContext) {
@@ -162,42 +155,6 @@ export class TokenRewriter {
     for (const row of rows) {
       if (rowApplies(row, ctx)) this.rowByOld.set(row.old, row);
     }
-    for (const row of ctx.varRefs ?? []) {
-      if (rowApplies(row, ctx)) this.varRefByRef.set(row.ref, row);
-    }
-  }
-
-  /**
-   * Rewrites a utility class that carries an arbitrary CSS variable value such
-   * as `bg-(--border-color-base-200)` or `border-[var(--color-primary-500)]`.
-   * The row's `to` names a token variable (`var(--border)`); its name is
-   * re-emitted under the matched utility prefix.
-   */
-  private matchVarRef(
-    className: string
-  ): { prefix: string; chain: string; row: VarRefRow; variable: string } | undefined {
-    const { chain, base } = splitVariants(className);
-
-    let stripped = base;
-    while (stripped.startsWith("!") || stripped.startsWith("-")) {
-      stripped = stripped.slice(1);
-    }
-
-    for (const prefix of PREFIXES) {
-      const marker = `${prefix}-`;
-      if (!stripped.startsWith(marker)) continue;
-
-      const value = stripped.slice(marker.length);
-      const ref = value
-        .replace(/^\((--.*)\)$/, "$1")
-        .replace(/^\[var\((--.*)\)\]$/, "$1");
-      if (ref === value) continue;
-
-      const row = this.varRefByRef.get(ref);
-      if (row) return { prefix, chain, row, variable: ref };
-    }
-
-    return undefined;
   }
 
   private match(className: string): ClassMatch | undefined {
@@ -247,42 +204,7 @@ export class TokenRewriter {
 
       const matched = this.match(unit);
       if (!matched) {
-        const varMatched = this.matchVarRef(unit);
-        if (!varMatched) {
-          output.push(unit);
-          continue;
-        }
-
-        const { row, prefix, chain } = varMatched;
-        if (row.automation === "manual") {
-          issues.push({
-            message:
-              row.reason ||
-              `\`${unit}\` requires manual migration (see the mapping table).`,
-            line
-          });
-          output.push(unit);
-          continue;
-        }
-
-        const token = row.to.replace(/^var\(--/, "").replace(/\)$/, "");
-        const replacement = `${chain ? `${chain}:` : ""}${prefix}-${token}`;
-        if (seen.has(replacement)) {
-          if (units[index + 1] !== undefined && /^\s+$/.test(units[index + 1]!)) {
-            index += 1;
-          }
-          continue;
-        }
-        seen.add(replacement);
-
-        if (row.automation === "auto-review") {
-          reviews.push({
-            message: `${unit} → ${replacement} (derived value: verify visually)`,
-            line
-          });
-        }
-
-        output.push(replacement);
+        output.push(unit);
         continue;
       }
 

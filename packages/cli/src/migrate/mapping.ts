@@ -16,20 +16,6 @@ export interface TokenRow {
   reason?: string;
 }
 
-/**
- * A utility class written with an arbitrary CSS variable value, e.g.
- * `bg-(--border-color-base-200)` or `border-[var(--color-primary-500)]`.
- * `to` names the replacement token as a variable (`var(--border)`), and the
- * codemod re-emits it under the matched utility prefix (`bg-border`).
- */
-export interface VarRefRow {
-  ref: string;
-  to: string;
-  automation: Automation;
-  usedBy: string[];
-  reason?: string;
-}
-
 export type Condition = string | boolean | Array<string | boolean>;
 
 export type PropOp =
@@ -67,12 +53,6 @@ export interface Codemod {
    */
   removed?: RemovedComponent;
   pristineV3: string[];
-  /**
-   * For components whose v3 copy had a default export: the exported name a
-   * default import binds to, so `import OtpInput from "…"` resolves to that
-   * element. Omitted for named-export components.
-   */
-  defaultExport?: string;
   renameExports: Record<string, string>;
   reportExports?: Record<string, string>;
   elements: string[];
@@ -88,7 +68,6 @@ export interface ComponentRow {
 
 export interface Mapping {
   tokens: TokenRow[];
-  cssVariableRefs: VarRefRow[];
   components: ComponentRow[];
 }
 
@@ -115,8 +94,4 @@ export function getReadyComponents(): ReadyComponent[] {
 
 export function getTokenRows(): TokenRow[] {
   return mapping.tokens;
-}
-
-export function getVarRefRows(): VarRefRow[] {
-  return mapping.cssVariableRefs ?? [];
 }

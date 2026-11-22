@@ -439,7 +439,7 @@ export const REGISTRIES: Registry[] = [
         path: "/core/input-group.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"],
+    dependencies: ["react-aria-components"],
     exampleCount: 4,
     requires: ["input", "text-area", "button"]
   },
@@ -555,6 +555,7 @@ export const REGISTRIES: Registry[] = [
         path: "/core/otp-input.tsx"
       }
     ],
+    dependencies: ["input-otp", "@tailgrids/icons"],
     exampleCount: 5
   },
   {
@@ -852,7 +853,7 @@ export const REGISTRIES: Registry[] = [
         path: "/core/text-field.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "react-aria-components"]
+    dependencies: ["react-aria-components"]
   },
   {
     id: "time-field",
