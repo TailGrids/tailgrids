@@ -1,9 +1,11 @@
 "use client";
 
-import { Theme, useThemeStore } from "@/store/useThemeStore";
 import { cn } from "@/utils/cn";
 import { Check, ChevronDown } from "@tailgrids/icons";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
+
+type Theme = "light" | "dark";
 
 const themes: { value: Theme; label: string }[] = [
   { value: "light", label: "Light" },
@@ -14,8 +16,10 @@ export function SelectTheme() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const theme = useThemeStore(state => state.theme);
-  const setTheme = useThemeStore(state => state.setTheme);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const theme: Theme = mounted && resolvedTheme === "dark" ? "dark" : "light";
 
   // Close on outside click
   useEffect(() => {
