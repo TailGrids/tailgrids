@@ -39,7 +39,7 @@ npx @tailgrids/cli add breadcrumbs
 Install the required dependency:
 
 ```npm
-npm i @tailgrids/icons
+npm i react-aria-components @tailgrids/icons
 ```
 
 Copy and paste the following component code into your project.
@@ -55,19 +55,31 @@ Copy and paste the following component code into your project.
 
 ## Usage
 
-Import the component and pass the required props.
+Compose `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem`, with a `BreadcrumbLink` in each item and a `BreadcrumbPage` for the current page.
 
 ```tsx
-import { Breadcrumbs } from "@/components/tailgrids/core/breadcrumbs";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage
+} from "@/components/tailgrids/core/breadcrumbs";
 
 export const BreadcrumbsExample = () => (
-  <Breadcrumbs
-    items={[
-      { href: "/", label: "Home" },
-      { href: "/products", label: "Products" },
-      { href: "/products/laptop", label: "Laptop" }
-    ]}
-  />
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="/">Home</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="/products">Products</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbItem>
+        <BreadcrumbPage>Laptop</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
 );
 ```
 
@@ -75,7 +87,7 @@ export const BreadcrumbsExample = () => (
 
 ### With Icons
 
-Show navigation context by adding an `icon` to individual items within the `items` array.
+Show navigation context by rendering an icon inside a `BreadcrumbLink`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -89,7 +101,7 @@ Note: Icons are automatically sized to `16px` (1rem) via the `[&>svg]:size-4` cl
 
 ### Divider Types
 
-Use different divider styles between breadcrumb items using the `dividerType` prop.
+Each `BreadcrumbItem` renders a chevron separator by default. Style it with `separatorClassName`, or render your own `BreadcrumbSeparator` (for a slash or a dot) inside the item.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -99,28 +111,42 @@ Use different divider styles between breadcrumb items using the `dividerType` pr
   <BreadcrumbsStylesPreview />
 </ComponentPreview>
 
-Note: The last item in the breadcrumb trail is automatically styled with darker text to indicate the current page.
+Note: `BreadcrumbPage` marks the current page with darker text and `aria-current="page"`.
 
 ## API Reference
 
-### Breadcrumbs
+### Breadcrumb
 
-| Prop          | Type                            | Default   | Description                          |
-| :------------ | :------------------------------ | :-------- | :----------------------------------- |
-| `items`       | `BreadcrumbItem[]`              | -         | Array of breadcrumb items (required) |
-| `dividerType` | `'slash' \| 'chevron' \| 'dot'` | `'slash'` | Style of divider between items       |
+The `nav` landmark (`aria-label="breadcrumb"`). Extends `nav` element props.
 
-`BreadcrumbItem`
+### BreadcrumbList
 
-| Property | Type              | Description                    |
-| :------- | :---------------- | :----------------------------- |
-| `href`   | `string`          | Link destination (required)    |
-| `label`  | `string`          | Display text (required)        |
-| `icon`   | `React.ReactNode` | Optional icon before the label |
+The list of items. Wraps React Aria `Breadcrumbs`; extends `BreadcrumbsProps`.
+
+### BreadcrumbItem
+
+One item. Wraps React Aria `Breadcrumb`, and renders a chevron separator unless it is the current item.
+
+| Prop                 | Type     | Description                        |
+| :------------------- | :------- | :--------------------------------- |
+| `separatorClassName` | `string` | Additional CSS classes for the separator |
+| `className`          | `string` | Additional CSS classes             |
+
+### BreadcrumbLink
+
+A link to a parent page. Wraps React Aria `Link`; extends `LinkProps` (`href`, `onPress`, …).
+
+### BreadcrumbPage
+
+The current page. Renders a `span` with `aria-current="page"`.
+
+### BreadcrumbSeparator
+
+A custom separator. Defaults to a chevron; pass children to use another glyph.
 
 ## Accessibility
 
-- Uses semantic `<ol>` and `<li>` elements for navigation
-- The last item is visually distinguished with darker text color
+- Built on React Aria `Breadcrumbs`: a `nav` landmark with a list of items
+- The current page is marked with `aria-current="page"` and darker text
 - Icons inherit the current text color for consistent styling
 - All links support keyboard navigation

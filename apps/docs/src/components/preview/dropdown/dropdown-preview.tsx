@@ -3,7 +3,6 @@
 import { buttonVariants } from "@/registry/core/button";
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
@@ -11,14 +10,11 @@ import {
 
 export default function DropdownPreview() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        className={buttonVariants({ variant: "default", size: "sm" })}
-      >
+    <DropdownMenuTrigger>
+      <button className={buttonVariants({ variant: "default", size: "sm" })}>
         Open Menu
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent className={"p-1.5"}>
+      </button>
+      <DropdownMenu className="p-1.5">
         <DropdownMenuItem onAction={() => alert("Edit")}>Edit</DropdownMenuItem>
         <DropdownMenuItem onAction={() => alert("Duplicate")}>
           Duplicate
@@ -30,7 +26,7 @@ export default function DropdownPreview() {
         <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
 
         <DropdownMenuItem>Sign Out</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DropdownMenu>
+    </DropdownMenuTrigger>
   );
 }

@@ -1,38 +1,119 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { Menu } from "@base-ui/react/menu";
-import { Menubar as MenubarRootPrimitive } from "@base-ui/react/menubar";
-import { ChevronRight } from "@tailgrids/icons";
-import type { ComponentProps } from "react";
+import { Check, ChevronRight } from "@tailgrids/icons";
+import {
+  Button as ButtonPrimitive,
+  composeRenderProps,
+  Header as HeaderPrimitive,
+  MenuItem as MenuItemPrimitive,
+  Menu as MenuPrimitive,
+  MenuSection as MenuSectionPrimitive,
+  MenuTrigger as MenuTriggerPrimitive,
+  Popover as PopoverPrimitive,
+  Separator as SeparatorPrimitive,
+  SubmenuTrigger as SubmenuTriggerPrimitive,
+  Toolbar,
+  type MenuItemProps as MenuItemPrimitiveProps,
+  type MenuSectionProps as MenuSectionPrimitiveProps
+} from "react-aria-components";
+import {
+  createContext,
+  type ComponentProps,
+  type ReactNode,
+  useContext,
+  useId,
+  useState
+} from "react";
 
-export function Menubar({
-  className,
-  ...props
-}: ComponentProps<typeof MenubarRootPrimitive>) {
+type MenubarContextValue = {
+  openKey: string | null;
+  setOpenKey: (key: string | null) => void;
+};
+
+const MenubarContext = createContext<MenubarContextValue | null>(null);
+
+function useMenubarContext() {
+  const context = useContext(MenubarContext);
+
+  if (!context) {
+    throw new Error("Menubar parts must be used within a Menubar");
+  }
+
+  return context;
+}
+
+const MenubarMenuContext = createContext<string | null>(null);
+
+function useMenubarMenuContext() {
+  const context = useContext(MenubarMenuContext);
+
+  if (!context) {
+    throw new Error("MenubarMenu parts must be used within a MenubarMenu");
+  }
+
+  return context;
+}
+
+type MenubarProps = Omit<ComponentProps<typeof Toolbar>, "children"> & {
+  children?: ReactNode;
+};
+
+export function Menubar({ className, children, ...props }: MenubarProps) {
+  const [openKey, setOpenKey] = useState<string | null>(null);
+
   return (
-    <MenubarRootPrimitive
-      className={cn(
-        "flex h-10 items-center space-x-1 rounded-md border border-base-100 bg-background-50 p-1",
-        className
-      )}
-      {...props}
-    />
+    <MenubarContext.Provider value={{ openKey, setOpenKey }}>
+      <Toolbar
+        data-slot="menubar"
+        className={cn(
+          "flex h-10 items-center gap-1 rounded-md border border-border bg-popover p-1",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </Toolbar>
+    </MenubarContext.Provider>
   );
 }
 
-export function MenubarMenu(props: ComponentProps<typeof Menu.Root>) {
-  return <Menu.Root {...props} />;
+type MenubarMenuProps = Omit<
+  ComponentProps<typeof MenuTriggerPrimitive>,
+  "children" | "isOpen" | "onOpenChange"
+> & { children?: ReactNode };
+
+export function MenubarMenu({ children, ...props }: MenubarMenuProps) {
+  const { openKey, setOpenKey } = useMenubarContext();
+  const value = useId();
+
+  return (
+    <MenubarMenuContext.Provider value={value}>
+      <MenuTriggerPrimitive
+        data-slot="menubar-menu"
+        isOpen={openKey === value}
+        onOpenChange={isOpen => setOpenKey(isOpen ? value : null)}
+        {...props}
+      >
+        {children}
+      </MenuTriggerPrimitive>
+    </MenubarMenuContext.Provider>
+  );
 }
 
 export function MenubarTrigger({
   className,
   ...props
-}: ComponentProps<typeof Menu.Trigger>) {
+}: ComponentProps<typeof ButtonPrimitive>) {
+  const { openKey } = useMenubarContext();
+  const value = useMenubarMenuContext();
+
   return (
-    <Menu.Trigger
+    <ButtonPrimitive
+      data-slot="menubar-trigger"
+      data-state={openKey === value ? "open" : "closed"}
       className={cn(
-        "text-title-50 flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-hidden last-of-type:mr-0 focus-visible:bg-dropdown-hover-background data-highlighted:text-title-50 data-[state=open]:bg-dropdown-hover-background data-[state=open]:text-title-50",
+        "flex cursor-default items-center rounded-sm px-3 py-1.5 text-sm font-medium text-title outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       {...props}
@@ -40,120 +121,168 @@ export function MenubarTrigger({
   );
 }
 
-export function MenubarContent({
-  children,
-  className,
-  align = "start",
-  alignOffset = 0,
-  side = "bottom",
-  sideOffset = 4,
-  ...props
-}: ComponentProps<typeof Menu.Popup> &
+type MenubarContentProps = Omit<
+  ComponentProps<typeof MenuPrimitive<object>>,
+  "children" | "className"
+> &
   Pick<
-    ComponentProps<typeof Menu.Positioner>,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+    ComponentProps<typeof PopoverPrimitive>,
+    "placement" | "offset" | "crossOffset"
+  > & {
+    "data-slot"?: string;
+    className?: string;
+    children?: ReactNode;
+  };
+
+export function MenubarContent({
+  "data-slot": dataSlot = "menubar-content",
+  placement = "bottom start",
+  offset = 4,
+  crossOffset = 0,
+  className,
+  children,
+  ...props
+}: MenubarContentProps) {
   return (
-    <Menu.Portal>
-      <Menu.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
+    <PopoverPrimitive
+      data-slot={dataSlot}
+      placement={placement}
+      offset={offset}
+      crossOffset={crossOffset}
+      className={cn(
+        "z-50 min-w-48 origin-(--trigger-anchor-point) overflow-clip rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        className
+      )}
+    >
+      <MenuPrimitive
+        className="max-h-[inherit] overflow-x-hidden overflow-y-auto outline-hidden"
+        {...props}
       >
-        <Menu.Popup
-          {...props}
-          className={cn(
-            "z-50 min-w-48 overflow-hidden rounded-md border border-base-100 bg-dropdown-background p-1 text-text-50 shadow-md outline-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
-            className
-          )}
-        >
-          {children}
-        </Menu.Popup>
-      </Menu.Positioner>
-    </Menu.Portal>
+        {children}
+      </MenuPrimitive>
+    </PopoverPrimitive>
+  );
+}
+
+export function MenubarGroup({
+  ...props
+}: Omit<MenuSectionPrimitiveProps<object>, "children"> & {
+  children?: ReactNode;
+}) {
+  return <MenuSectionPrimitive data-slot="menubar-group" {...props} />;
+}
+
+export function MenubarLabel({
+  className,
+  ...props
+}: ComponentProps<typeof HeaderPrimitive>) {
+  return (
+    <HeaderPrimitive
+      data-slot="menubar-label"
+      className={cn("px-2 py-1.5 text-sm font-semibold text-title", className)}
+      {...props}
+    />
   );
 }
 
 export function MenubarItem({
   className,
+  variant = "default",
+  children,
   ...props
-}: ComponentProps<typeof Menu.Item>) {
+}: MenuItemPrimitiveProps<object> & {
+  variant?: "default" | "destructive";
+}) {
   return (
-    <Menu.Item
+    <MenuItemPrimitive
+      data-slot="menubar-item"
+      data-variant={variant}
+      textValue={typeof children === "string" ? children : props.textValue}
+      className={composeRenderProps(
+        className,
+        (className, { selectionMode, isSelected }) =>
+          cn(
+            "group/menubar-item relative flex cursor-default items-center gap-1.5 rounded-sm text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            selectionMode === "none"
+              ? "px-2 py-1.5 focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive"
+              : "py-1 pr-8 pl-2 focus:bg-accent focus:text-accent-foreground",
+            className
+          )
+      )}
+      {...props}
+    >
+      {composeRenderProps(children, (children, { selectionMode, isSelected }) => (
+        <>
+          {selectionMode !== "none" && isSelected ? (
+            <span className="pointer-events-none absolute right-2 flex items-center justify-center">
+              <Check />
+            </span>
+          ) : null}
+          {children}
+        </>
+      ))}
+    </MenuItemPrimitive>
+  );
+}
+
+export function MenubarSub(
+  props: ComponentProps<typeof SubmenuTriggerPrimitive>
+) {
+  return <SubmenuTriggerPrimitive data-slot="menubar-sub" {...props} />;
+}
+
+export function MenubarSubTrigger({
+  className,
+  children,
+  ...props
+}: MenuItemPrimitiveProps<object>) {
+  return (
+    <MenuItemPrimitive
+      data-slot="menubar-sub-trigger"
+      textValue={typeof children === "string" ? children : props.textValue}
       className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden data-highlighted:bg-dropdown-hover-background data-highlighted:text-title-50 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex cursor-default items-center gap-1.5 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
+      {...props}
+    >
+      {composeRenderProps(children, children => (
+        <>
+          {children}
+          <ChevronRight className="ml-auto size-4" />
+        </>
+      ))}
+    </MenuItemPrimitive>
+  );
+}
+
+export function MenubarSubContent({
+  placement = "end top",
+  crossOffset = -3,
+  offset = 0,
+  className,
+  ...props
+}: MenubarContentProps) {
+  return (
+    <MenubarContent
+      data-slot="menubar-sub-content"
+      className={cn("w-auto min-w-32 shadow-lg", className)}
+      placement={placement}
+      crossOffset={crossOffset}
+      offset={offset}
       {...props}
     />
-  );
-}
-
-export function MenubarCheckboxItem({
-  children,
-  className,
-  ...props
-}: ComponentProps<typeof Menu.CheckboxItem>) {
-  return (
-    <Menu.CheckboxItem
-      {...props}
-      className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden data-highlighted:bg-dropdown-hover-background data-highlighted:text-title-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-        className
-      )}
-    >
-      <Menu.CheckboxItemIndicator className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={14}
-          height={14}
-          viewBox="0 0 14 14"
-          fill="none"
-          className="stroke-current"
-        >
-          <path
-            d="M11.667 3.5L5.25 9.917 2.333 7"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </Menu.CheckboxItemIndicator>
-      {children}
-    </Menu.CheckboxItem>
-  );
-}
-
-export function MenubarRadioItem({
-  children,
-  className,
-  ...props
-}: ComponentProps<typeof Menu.RadioItem>) {
-  return (
-    <Menu.RadioItem
-      {...props}
-      className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden data-highlighted:bg-dropdown-hover-background data-highlighted:text-title-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-        className
-      )}
-    >
-      <Menu.RadioItemIndicator className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-        <div className="h-1.5 w-1.5 rounded-full bg-current" />
-      </Menu.RadioItemIndicator>
-      {children}
-    </Menu.RadioItem>
   );
 }
 
 export function MenubarSeparator({
   className,
   ...props
-}: ComponentProps<typeof Menu.Separator>) {
+}: ComponentProps<typeof SeparatorPrimitive>) {
   return (
-    <Menu.Separator
-      className={cn("-mx-1 my-1 h-px bg-dropdown-divider", className)}
+    <SeparatorPrimitive
+      data-slot="menubar-separator"
+      className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}
     />
   );
@@ -165,77 +294,12 @@ export function MenubarShortcut({
 }: ComponentProps<"span">) {
   return (
     <span
-      className={cn("ml-auto text-xs tracking-widest text-text-200", className)}
-      {...props}
-    />
-  );
-}
-
-export function MenubarLabel({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      className={cn("px-2 py-1.5 text-sm font-semibold", className)}
-      {...props}
-    />
-  );
-}
-
-export function MenubarSub(props: ComponentProps<typeof Menu.SubmenuRoot>) {
-  return <Menu.SubmenuRoot {...props} />;
-}
-
-export function MenubarSubTrigger({
-  children,
-  className,
-  ...props
-}: ComponentProps<typeof Menu.SubmenuTrigger>) {
-  return (
-    <Menu.SubmenuTrigger
+      data-slot="menubar-shortcut"
       className={cn(
-        "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-hidden data-highlighted:bg-dropdown-hover-background data-highlighted:text-title-50 data-[state=open]:bg-dropdown-hover-background data-[state=open]:text-title-50",
+        "ml-auto text-xs tracking-widest text-muted-foreground group-focus/menubar-item:text-accent-foreground",
         className
       )}
       {...props}
-    >
-      {children}
-      <ChevronRight className="ml-auto h-4 w-4" />
-    </Menu.SubmenuTrigger>
+    />
   );
-}
-
-export function MenubarSubContent({
-  children,
-  className,
-  sideOffset = 4,
-  alignOffset = -5,
-  ...props
-}: ComponentProps<typeof Menu.Popup> & {
-  sideOffset?: number;
-  alignOffset?: number;
-}) {
-  return (
-    <Menu.Portal>
-      <Menu.Positioner sideOffset={sideOffset} alignOffset={alignOffset}>
-        <Menu.Popup
-          {...props}
-          className={cn(
-            "z-50 min-w-32 overflow-hidden rounded-md border border-base-100 bg-dropdown-background p-1 text-text-50 shadow-md outline-hidden data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
-            className
-          )}
-        >
-          {children}
-        </Menu.Popup>
-      </Menu.Positioner>
-    </Menu.Portal>
-  );
-}
-
-export function MenubarGroup(props: ComponentProps<typeof Menu.Group>) {
-  return <Menu.Group {...props} />;
-}
-
-export function MenubarRadioGroup(
-  props: ComponentProps<typeof Menu.RadioGroup>
-) {
-  return <Menu.RadioGroup {...props} />;
 }

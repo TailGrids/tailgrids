@@ -3,39 +3,36 @@
 import { buttonVariants } from "@/registry/core/button";
 import {
   DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuHeader,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSection,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
 
 export default function DropdownWithSectionPreview() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        className={buttonVariants({ variant: "default", size: "sm" })}
-      >
+    <DropdownMenuTrigger>
+      <button className={buttonVariants({ variant: "default", size: "sm" })}>
         With Section
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="p-1.5">
-        <DropdownMenuSection>
-          <DropdownMenuHeader>Actions</DropdownMenuHeader>
+      </button>
+      <DropdownMenu className="p-1.5">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
 
           <DropdownMenuItem>Edit</DropdownMenuItem>
           <DropdownMenuItem>Delete</DropdownMenuItem>
-        </DropdownMenuSection>
+        </DropdownMenuGroup>
 
         <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
 
-        <DropdownMenuSection>
-          <DropdownMenuHeader>More</DropdownMenuHeader>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>More</DropdownMenuLabel>
 
           <DropdownMenuItem>Share</DropdownMenuItem>
           <DropdownMenuItem>Print</DropdownMenuItem>
-        </DropdownMenuSection>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuGroup>
+      </DropdownMenu>
+    </DropdownMenuTrigger>
   );
 }

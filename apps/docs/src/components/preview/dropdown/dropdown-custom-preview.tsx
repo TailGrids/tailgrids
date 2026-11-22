@@ -2,10 +2,9 @@
 
 import {
   DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuHeader,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSection,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
@@ -19,17 +18,17 @@ import {
 
 export default function DropdownCustomPreview() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="group flex items-center gap-2 rounded-full border border-base-200 bg-background-50 px-4 py-2 text-sm font-medium text-title-50 shadow-sm transition-all hover:bg-background-soft-50 focus-visible:bg-background-soft-50">
-        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-tr from-white-100 to-primary text-[10px] lowercase text-white-100">
+    <DropdownMenuTrigger>
+      <button className="group flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-title shadow-sm transition-all hover:bg-accent focus-visible:bg-accent">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-tr from-white to-primary text-[10px] lowercase text-white">
           jd
         </div>
         John Doe
-        <ChevronDown className="size-4 text-text-200 transition-transform group-data-[state=open]:rotate-180" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="min-w-56 min-h-30 p-1.5">
-        <DropdownMenuSection>
-          <DropdownMenuHeader>Account</DropdownMenuHeader>
+        <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
+      </button>
+      <DropdownMenu className="min-h-30 min-w-56 p-1.5">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Account</DropdownMenuLabel>
           <DropdownMenuItem className="cursor-pointer gap-2.5 py-2">
             <UserCircle1 className="size-5" />
             <span>My Profile</span>
@@ -42,13 +41,16 @@ export default function DropdownCustomPreview() {
             <CreditCard className="size-5" />
             <span>Billing</span>
           </DropdownMenuItem>
-        </DropdownMenuSection>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator className="-mx-1.5 my-1" />
-        <DropdownMenuItem className="cursor-pointer gap-2.5 py-2 text-alert-danger-button-text focus:text-alert-danger-title focus:bg-alert-danger-background">
+        <DropdownMenuItem
+          variant="destructive"
+          className="cursor-pointer gap-2.5 py-2"
+        >
           <Exit className="size-5" />
           <span>Log out</span>
         </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DropdownMenu>
+    </DropdownMenuTrigger>
   );
 }

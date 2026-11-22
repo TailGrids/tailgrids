@@ -1,6 +1,7 @@
+"use client";
+
 import {
   ContextMenu,
-  ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
@@ -19,11 +20,9 @@ import {
 
 export function ContextMenuFileManager() {
   return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border-color-base-100 text-sm">
-        Right click on file
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-64">
+    <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
+      Right click on file
+      <ContextMenu className="w-64">
         <ContextMenuGroup>
           <ContextMenuLabel>File Actions</ContextMenuLabel>
           <ContextMenuItem>
@@ -58,7 +57,7 @@ export function ContextMenuFileManager() {
             <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      </ContextMenu>
+    </ContextMenuTrigger>
   );
 }
