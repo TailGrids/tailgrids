@@ -1,0 +1,37 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/breadcrumbs.tsx",
+      "line": 25,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/breadcrumbs.tsx",
+      "line": 52,
+      "messageSubstring": "bg-text-200 → bg-muted-foreground/60 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    },
+    {
+      "file": "src/components/tailgrids/core/breadcrumbs.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of breadcrumbs: could not replace with the v3.1 source; re-add with `tailgrids add breadcrumbs --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

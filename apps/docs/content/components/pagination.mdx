@@ -75,6 +75,46 @@ const PaginationExample = () => (
 export default PaginationExample;
 ```
 
+### Composition
+
+`Pagination` is also a set of composable parts, following the shadcn React Aria structure. Pass children instead of `totalPages` to build link-based pagination.
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious
+} from "@/components/tailgrids/core/pagination";
+
+export const PaginationComposed = () => (
+  <Pagination>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationPrevious href="?page=1" />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="?page=1">1</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="?page=2" isActive>
+          2
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationEllipsis />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationNext href="?page=3" />
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
+);
+```
+
 ## Examples
 
 ### Compact Variant
@@ -152,6 +192,19 @@ The pagination component is fully responsive, seamlessly adapting its layout and
 | `onPageChange` | `(page: number) => void`      | -           | Callback function triggered when a page button is clicked.    |
 | `variant`      | `'default' \| 'compact'`      | `'default'` | Overall pagination style.                                     |
 | `sideLayout`   | `'full' \| 'label' \| 'icon'` | `'full'`    | Controls the appearance of the "Previous" and "Next" buttons. |
+
+### Composition parts
+
+| Part                 | Description                                                              |
+| :------------------- | :----------------------------------------------------------------------- |
+| `PaginationContent`  | The `ul` that holds the items.                                           |
+| `PaginationItem`     | An `li` wrapping one link or ellipsis.                                   |
+| `PaginationLink`     | A page link (React Aria `Link`). Set `isActive` for the current page.    |
+| `PaginationPrevious` | Link to the previous page.                                               |
+| `PaginationNext`     | Link to the next page.                                                   |
+| `PaginationEllipsis` | Marks skipped pages.                                                     |
+
+`currentPage`, `totalPages`, `onPageChange`, `variant` and `sideLayout` are Tailgrids-only conveniences on `Pagination`; they are ignored when you compose the parts yourself.
 
 ## Accessibility
 
