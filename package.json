@@ -8,6 +8,7 @@
     "build:packages": "turbo build --filter={./packages/*}",
     "start": "cd apps/docs && npm run start",
     "lint": "turbo run lint",
+    "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "changeset:add": "changeset add",
