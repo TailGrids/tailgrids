@@ -17,7 +17,7 @@
     "dev:link": "npm run build && npm link --local",
     "prebuild": "npm run registry:build",
     "build": "tsup",
-    "registry:build": "tsx ./scripts/token-contract.ts && tsx ./scripts/build-registries.ts && prettier --log-level silent --write ./registries.json"
+    "registry:build": "tsx ./scripts/token-contract.ts && tsx ./scripts/build-migration-docs.ts && tsx ./scripts/build-registries.ts && prettier --log-level silent --write ./registries.json"
   },
   "keywords": [
     "tailgrids",

@@ -1,0 +1,281 @@
+import { getMapping } from "./mapping.ts";
+
+/**
+ * Generators for the agent prompt and the migration guide. Both are pure
+ * functions of `docs/specs/v3.1-mapping/mapping.json`; nothing here is
+ * hand-maintained. `scripts/build-migration-docs.ts` writes the output into
+ * the docs app (and `tests/migration-docs.test.ts` fails if it is stale).
+ */
+
+export const AGENT_PROMPT_URL =
+  "https://tailgrids.com/docs/migrate/agent-prompt.md";
+export const GUIDE_URL = "https://tailgrids.com/docs/get-started/migration-guide";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const mapping = () => getMapping() as any;
+
+const cell = (value: unknown): string =>
+  String(value ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+
+/** Escape characters MDX would parse (`{`, `<`) outside inline code. */
+const mdx = (value: unknown): string =>
+  cell(value)
+    .split("`")
+    .map((part, i) =>
+      i % 2 === 1 ? part : part.replace(/[{}<>]/g, (c) => `\\${c}`)
+    )
+    .join("`");
+
+type Esc = (value: unknown) => string;
+
+function tokenTable(esc: Esc): string[] {
+  const lines = [
+    "| Old token | Replacement | Context overrides | Automation | Notes |",
+    "|---|---|---|---|---|"
+  ];
+  for (const t of mapping().tokens) {
+    const overrides = Object.entries(t.contextOverrides ?? {})
+      .map(
+        ([component, byPrefix]: [string, any]) =>
+          `${component}: ${Object.values(byPrefix).map((v) => `\`${v}\``).join(", ")}`
+      )
+      .join("; ");
+    const byPrefix = Object.entries(t.byPrefix ?? {})
+      .map(([prefix, to]) => `${prefix}: \`${to}\``)
+      .join("; ");
+    const replacement =
+      t.automation === "manual" ? "**manual**" : `\`${t.to}\``;
+    lines.push(
+      `| \`${t.old}\` | ${replacement}${byPrefix ? ` (by prefix — ${esc(byPrefix)})` : ""} | ${esc(overrides)} | ${esc(t.automation)} | ${esc(t.reason)} |`
+    );
+  }
+  return lines;
+}
+
+function variableTable(esc: Esc): string[] {
+  const m = mapping();
+  const lines = [
+    "| CSS variable reference | Replacement | Automation | Notes |",
+    "|---|---|---|---|"
+  ];
+  for (const r of m.cssVariableRefs) {
+    lines.push(
+      `| \`${r.ref}\` | \`${r.to}\` | ${esc(r.automation)} | ${esc(r.reason)} |`
+    );
+  }
+  lines.push("", "| Other theme dependency | Replacement | Automation | Notes |", "|---|---|---|---|");
+  for (const r of m.nonColorThemeDeps) {
+    lines.push(
+      `| \`${r.item}\` | ${esc(r.to)} | ${esc(r.automation)} | ${esc(r.reason)} |`
+    );
+  }
+  return lines;
+}
+
+function componentSection(c: any, esc: Esc, heading: string): string[] {
+  const lines = [`${heading} \`${c.name}\``, ""];
+  const status = c.codemod?.removed
+    ? "removed in v3.1"
+    : c.codemod?.ready
+      ? `codemod: ${c.automation}`
+      : "not codemod-ready — re-add with `--overwrite`";
+  lines.push(`Automation: ${esc(status)}.${c.notes ? ` ${esc(c.notes)}` : ""}`, "");
+  if (c.parts?.length) {
+    lines.push("| Old part | New part | Note |", "|---|---|---|");
+    for (const p of c.parts) {
+      lines.push(`| \`${p.old}\` | ${esc(p.new)} | ${esc(p.note)} |`);
+    }
+    lines.push("");
+  }
+  if (c.props?.length) {
+    lines.push("| Old prop | New prop | Value mapping | Automation | Note |", "|---|---|---|---|---|");
+    for (const p of c.props) {
+      const values = Object.entries(p.values ?? {})
+        .map(([from, to]) => `${from} → ${to}`)
+        .join("; ");
+      lines.push(
+        `| \`${p.old}\` | ${esc(p.new)} | ${esc(values)} | ${p.automation === "manual" ? "**manual**" : esc(p.automation)} | ${esc(p.note)} |`
+      );
+    }
+    lines.push("");
+  }
+  if (c.removedProps?.length) {
+    lines.push(
+      `Removed props: ${c.removedProps.map((r: any) => `\`${r.prop}\` (${esc(r.reason)})`).join("; ")}.`,
+      ""
+    );
+  }
+  return lines;
+}
+
+function caveats(esc: Esc, heading: string): string[] {
+  const lines: string[] = [];
+  for (const c of mapping().migrationCaveats) {
+    lines.push(`${heading} ${c.title}`, "");
+    lines.push(
+      `How \`migrate\` reports it: ${esc(c.report)}.${
+        c.components.length
+          ? ` Components: ${c.components.map((n: string) => `\`${n}\``).join(", ")}.`
+          : ""
+      }`,
+      ""
+    );
+    lines.push(esc(c.text), "");
+  }
+  return lines;
+}
+
+function decisions(esc: Esc): string[] {
+  const lines = ["| ID | Decision | Answer |", "|---|---|---|"];
+  for (const d of mapping().decisions) {
+    lines.push(`| ${d.id} | ${esc(d.title)} | ${esc(d.answer)} |`);
+  }
+  return lines;
+}
+
+export function renderAgentPrompt(): string {
+  const m = mapping();
+  const c = m.conventions;
+  const L: string[] = [];
+  const e = cell;
+
+  L.push(
+    "<!-- Generated from docs/specs/v3.1-mapping/mapping.json by packages/cli/scripts/build-migration-docs.ts. Do not edit by hand. -->",
+    "",
+    "# Tailgrids v3 → v3.1 migration: agent prompt",
+    "",
+    "You are migrating a project that uses Tailgrids core components (copied into the project's source) from v3 to v3.1. v3.1 replaces the ~320 component-specific colour tokens with ~31 shadcn-style semantic tokens (light values under `:root`, dark values under `.dark`) and reworks every component to the shadcn React Aria structure and API. This prompt is self-contained: the full mapping is below.",
+    "",
+    "## Workflow",
+    "",
+    "1. Make sure the project is committed to git, then run `npx @tailgrids/cli@latest migrate --dry-run` and read the report, then run `npx @tailgrids/cli@latest migrate` without `--dry-run`.",
+    "2. Ensure the project's main stylesheet has the v3.1 theme stylesheet (`npx @tailgrids/cli@latest init`, or copy `tailgrids.css` from https://tailgrids.com/docs/get-started/global-variables) and, while any component is not yet migrated, the compatibility stylesheet `tailgrids-compat.css` imported after it.",
+    "3. Resolve every entry under **Unresolved cases** in the report, file by file, using the tables below. Each line is `file:line  message`. Prefer the smallest edit; do not restyle anything the mapping does not mention.",
+    "4. Visit every entry under **Needs visual review**: the codemod applied a derived value (not a 1:1 Figma token). Check the result against the surrounding design in both light and dark mode, adjust with the semantic token / tint listed in the table if needed, and leave it otherwise.",
+    "5. Handle the caveats in the *Not rewritten by `migrate`* section even when the report does not list them: `migrate` cannot see all of them (e.g. default imports, raw `<button>` children, tabs layout).",
+    "6. Re-run `npx @tailgrids/cli@latest migrate --dry-run`: it must report no diff and no unresolved cases that you have not deliberately kept. Then run the project's type-check, lint and tests, and look at the pages in the browser in both modes.",
+    "",
+    "## Rules",
+    "",
+    "- Never invent tokens. Only the semantic tokens in the mapping exist: `background`, `foreground` (body text), `title` (headings and other strong text), `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info` (each with a `-foreground` pair), `border`, `input`, `ring`. Everything else comes from the Tailwind default palette.",
+    "- `-foreground` always means text/icon on a **solid fill** of that colour. Text on a tinted surface uses the main colour (`text-destructive` on `bg-destructive/10`).",
+    "- Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.",
+    "- Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.",
+    "- Keep React Aria behaviour props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.",
+    "- Customised component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customisation onto the new source instead of patching the old structure.",
+    "",
+    "## How the token mapping works",
+    ""
+  );
+  for (const [k, v] of Object.entries(c.placeholders)) L.push(`- \`${k}\`: ${v}`);
+  L.push(`- Variants: ${c.variantHandling}`, `- Opacity: ${c.opacity}`);
+  for (const [k, v] of Object.entries(c.automation)) L.push(`- \`${k}\`: ${v}`);
+  L.push(`- Context overrides: ${c.contextOverrides}`, "");
+
+  L.push(
+    "## Token mapping (old class → new class)",
+    "",
+    "The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the replacement with the same prefix and variant chain. `manual` rows have no mechanical replacement: read the reason and decide from context.",
+    "",
+    ...tokenTable(e),
+    "",
+    "## CSS variable references and other theme dependencies",
+    "",
+    ...variableTable(e),
+    "",
+    "## Component API mapping",
+    "",
+    "Parts and props per component. Rows marked **manual** are never rewritten by the codemod: resolve them yourself.",
+    ""
+  );
+  for (const comp of m.components) L.push(...componentSection(comp, e, "###"));
+
+  L.push("## Not rewritten by `migrate`", "", ...caveats(e, "###"));
+  L.push("## Maintainer decisions", "", ...decisions(e), "");
+
+  return `${L.join("\n").trimEnd()}\n`;
+}
+
+export function renderMigrationGuide(): string {
+  const m = mapping();
+  const L: string[] = [];
+  const e = mdx;
+
+  L.push(
+    "---",
+    "title: Migrating to v3.1",
+    "description: Upgrade a Tailgrids v3 project to the v3.1 token contract and component APIs with the migrate command, the compatibility stylesheet or an agent.",
+    "---",
+    "",
+    "{/* Generated from docs/specs/v3.1-mapping/mapping.json by packages/cli/scripts/build-migration-docs.ts. Do not edit by hand. */}",
+    "",
+    "# Migrating to v3.1",
+    "",
+    "v3.1 replaces the component-specific colour tokens with a short shadcn-style semantic token set and reworks every core component to the shadcn React Aria structure. This page lists every token and component change. Pick one of the upgrade paths, or stay on v3.",
+    "",
+    "## 1. Run `migrate`",
+    "",
+    "Commit your work, then preview the changes:",
+    "",
+    "```bash",
+    "npx @tailgrids/cli@latest migrate --dry-run",
+    "```",
+    "",
+    "`--dry-run` prints a diff and the report without writing any file. Run it without the flag to apply the changes:",
+    "",
+    "```bash",
+    "npx @tailgrids/cli@latest migrate",
+    "```",
+    "",
+    "`migrate` replaces unedited component copies with the v3.1 source, rewrites old token classes, and rewrites changed component props and values at your call sites. It ends with a report:",
+    "",
+    "- **Needs visual review**: values the codemod derived, not 1:1 tokens. Check them in light and dark mode.",
+    "- **Unresolved cases**: things it could not decide. Resolve them with the tables below, or hand them to an agent.",
+    "",
+    "### Hand the rest to an agent",
+    "",
+    `Give your coding agent the [agent prompt](${AGENT_PROMPT_URL}) together with the report. It contains the full mapping and a rule for every case \`migrate\` leaves unresolved.`,
+    "",
+    "## 2. Upgrade one component at a time: the compatibility stylesheet",
+    "",
+    "Import `tailgrids-compat.css` after the new `tailgrids.css`. It maps the v3 token names onto the new tokens, so components you have not migrated yet keep rendering. It is temporary and is removed in the next minor release. See [Global CSS Variables](/get-started/global-variables) for both files.",
+    "",
+    "## 3. Re-add unedited components with `--overwrite`",
+    "",
+    "If you never edited a copy, skip the codemod for it and install the v3.1 source over it:",
+    "",
+    "```bash",
+    "npx @tailgrids/cli@latest add button --overwrite",
+    "```",
+    "",
+    "Components that need extra stylesheet variables (`sidebar`, `chart`) get them written into your stylesheet by `add`. Edited copies: re-add, then port your edits onto the new source.",
+    "",
+    "## 4. Not upgrading? Stay on v3",
+    "",
+    "The `v3` branch is preserved. Existing 1.x versions of the CLI keep installing v3 components, and the docs and code for v3 stay available on the `v3` branch of the repository. Pin the CLI (`@tailgrids/cli@1`) if you want to be explicit.",
+    "",
+    "## 5. Foreground and title",
+    "",
+    "Tailgrids has two text tokens: `foreground` for body text and `title` for headings and other strong text. shadcn has only `foreground`, so components copied from the shadcn ecosystem render headings in `text-foreground`. Switch them to `text-title` where they are titles to match Tailgrids. `-foreground` tokens (`primary-foreground`, …) are always text on a solid fill of that colour.",
+    "",
+    "## 6. What `migrate` reports but does not rewrite",
+    "",
+    ...caveats(e, "###"),
+    "## 7. Token changes",
+    "",
+    "Old class → new class. Variants (`hover:`, `dark:`, `data-[…]:`) are carried over to the new classes. `manual` rows need a decision from context.",
+    "",
+    ...tokenTable(e),
+    "",
+    "### CSS variables and other theme dependencies",
+    "",
+    ...variableTable(e),
+    "",
+    "## 8. Component and prop changes",
+    ""
+  );
+  for (const comp of m.components) L.push(...componentSection(comp, e, "###"));
+  L.push("## Decisions", "", ...decisions(e), "");
+
+  return `${L.join("\n").trimEnd()}\n`;
+}
