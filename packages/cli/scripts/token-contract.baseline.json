@@ -3,6 +3,5 @@
   { "component": "command.tsx", "className": "border-border-color-base-100" },
   { "component": "command.tsx", "className": "text-tg-text-color-tertiary" },
   { "component": "command.tsx", "className": "bg-border-color-base-50" },
-  { "component": "command.tsx", "className": "selected:bg-background-soft-200" },
-  { "component": "sidebar.tsx", "className": "hover:text-title-100" }
+  { "component": "command.tsx", "className": "selected:bg-background-soft-200" }
 ]
