@@ -34,14 +34,13 @@ export default function InputGroupPreview() {
         <InputGroupAddon align="inline-end">
           {copied ? (
             <InputGroupButton size="icon-xs" aria-label="Link copied">
-              <Check className="size-5 text-current hover:text-current" />
+              <Check className="size-5" />
             </InputGroupButton>
           ) : (
             <InputGroupButton
               size="icon-xs"
               aria-label="Copy link"
-              className="hover:text-current"
-              onClick={handleCopy}
+              onPress={handleCopy}
             >
               <Copy4 className="size-5" />
             </InputGroupButton>

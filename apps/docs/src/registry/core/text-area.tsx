@@ -3,39 +3,40 @@
 import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
-  TextAreaProps as AriaTextAreaProps,
-  TextArea as AriaTextAria
+  TextArea as TextareaPrimitive,
+  type TextAreaProps as TextareaPrimitiveProps
 } from "react-aria-components";
 
-const textAreaStyles = cva(
-  "bg-input-background peer w-full border px-4 py-3.5 text-title-50 outline-none rounded-lg placeholder:text-input-placeholder-text focus:ring-4 disabled:border-base-200 disabled:cursor-not-allowed disabled:bg-background-soft-50 disabled:text-input-disabled-text disabled:placeholder:text-input-disabled-text data-invalid:border-input-error-focus-border data-invalid:ring-input-error-focus-border/20",
+export const textareaVariants = cva(
+  "peer flex h-32 w-full rounded-lg border border-input bg-background px-4 py-3.5 text-base text-title transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring/50 focus-visible:ring-4 focus-visible:ring-ring/20 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 group-data-[state=success]/field:border-success group-data-[state=success]/field:focus-visible:border-success group-data-[state=success]/field:focus-visible:ring-success/20 dark:bg-input/30",
   {
     variants: {
       state: {
-        default:
-          "focus:border-input-primary-focus-border focus:ring-input-primary-focus-border/20 border-base-200",
-        error:
-          "border-input-error-focus-border focus:ring-input-error-focus-border/20",
+        default: "",
         success:
-          "border-input-success-focus-border focus:ring-input-success-focus-border/20"
+          "border-success focus-visible:border-success focus-visible:ring-success/20"
       }
+    },
+    defaultVariants: {
+      state: "default"
     }
   }
 );
 
-export interface TextAreaProps
-  extends AriaTextAreaProps, VariantProps<typeof textAreaStyles> {}
+export interface TextareaProps
+  extends TextareaPrimitiveProps, VariantProps<typeof textareaVariants> {}
 
-export function TextArea({
+export function Textarea({
   className,
   rows = 4,
-  state = "default",
+  state,
   ...props
-}: TextAreaProps) {
+}: TextareaProps) {
   return (
-    <AriaTextAria
+    <TextareaPrimitive
       rows={rows}
-      className={cn(textAreaStyles({ state }), className)}
+      data-slot="textarea"
+      className={cn(textareaVariants({ state }), className)}
       {...props}
     />
   );

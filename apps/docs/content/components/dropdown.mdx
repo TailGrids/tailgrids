@@ -38,10 +38,10 @@ npx @tailgrids/cli add dropdown
 </Accordion>
 
 <Accordion title="Manual">
-Install the required dependency:
+Install the required dependencies:
 
 ```npm
-npm i react-aria-components
+npm i react-aria-components class-variance-authority @tailgrids/icons
 ```
 
 Copy and paste the following component code into your project.
@@ -57,72 +57,73 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-Import the component parts and combine them.
+`DropdownMenuTrigger` is the root (React Aria `MenuTrigger`): it holds the trigger element and the menu. `DropdownMenu` is the popover plus menu content.
 
 ```tsx
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSeparator
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/tailgrids/core/dropdown";
 
 export const DropdownExample = () => (
-  <DropdownMenu>
-    <DropdownMenuTrigger />
-    <DropdownMenuContent>
-      <DropdownMenuSection>
-        <DropdownMenuHeader />
+  <DropdownMenuTrigger>
+    <button />
+    <DropdownMenu>
+      <DropdownMenuGroup>
+        <DropdownMenuLabel />
         <DropdownMenuItem />
         <DropdownMenuItem />
-      </DropdownMenuSection>
+      </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuItem />
-    </DropdownMenuContent>
-  </DropdownMenu>
+    </DropdownMenu>
+  </DropdownMenuTrigger>
 );
 ```
 
 ## Usage
 
-Import the dropdown components and wrap a trigger with menu items.
+Wrap a trigger button and a `DropdownMenu` in `DropdownMenuTrigger`.
 
 ```tsx
+import { Button } from "@/components/tailgrids/core/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSection,
-  DropdownMenuHeader,
-  DropdownMenuSeparator
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
 } from "@/components/tailgrids/core/dropdown";
-import { Button } from "@/components/tailgrids/core/button";
 
 export const DropdownUsageExample = () => (
-  <DropdownMenu>
-    <DropdownMenuTrigger>
-      <Button>Open Menu</Button>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent>
-      <DropdownMenuSection>
-        <DropdownMenuHeader>Account</DropdownMenuHeader>
+  <DropdownMenuTrigger>
+    <Button>Open Menu</Button>
+    <DropdownMenu>
+      <DropdownMenuGroup>
+        <DropdownMenuLabel>Account</DropdownMenuLabel>
         <DropdownMenuItem onAction={() => console.log("Edit")}>
           Edit
         </DropdownMenuItem>
         <DropdownMenuItem onAction={() => console.log("Duplicate")}>
           Duplicate
         </DropdownMenuItem>
-      </DropdownMenuSection>
+      </DropdownMenuGroup>
       <DropdownMenuSeparator />
-      <DropdownMenuSection>
-        <DropdownMenuItem onAction={() => console.log("Delete")}>
+      <DropdownMenuGroup>
+        <DropdownMenuItem
+          variant="destructive"
+          onAction={() => console.log("Delete")}
+        >
           Delete
         </DropdownMenuItem>
-      </DropdownMenuSection>
-    </DropdownMenuContent>
-  </DropdownMenu>
+      </DropdownMenuGroup>
+    </DropdownMenu>
+  </DropdownMenuTrigger>
 );
 ```
 
@@ -178,62 +179,61 @@ Style the dropdown menu and items to match your design.
 
 ## API Reference
 
-### DropdownMenu
-
-The root component. Extends `MenuTriggerProps` from React Aria.
-
 ### DropdownMenuTrigger
 
-The button that opens the dropdown menu. Extends `ButtonProps` from React Aria.
+The root. Wraps React Aria `MenuTrigger`: it holds the trigger element and the `DropdownMenu`. Extends `MenuTriggerProps`.
 
-| Prop        | Type              | Description            |
-| ----------- | ----------------- | ---------------------- |
-| `className` | `string`          | Additional CSS classes |
-| `children`  | `React.ReactNode` | Trigger content        |
+| Prop           | Type                      | Description                     |
+| -------------- | ------------------------- | ------------------------------- |
+| `isOpen`       | `boolean`                 | Controlled open state           |
+| `defaultOpen`  | `boolean`                 | Initial open state              |
+| `onOpenChange` | `(isOpen: boolean) => void` | Called when the open state changes |
+| `children`     | `React.ReactNode`         | Trigger element and `DropdownMenu` |
 
-### DropdownMenuContent
+### DropdownMenu
 
-The popover container for menu items. Extends `PopoverProps` from React Aria.
+The popover and menu content. Extends `MenuProps` from React Aria.
 
-| Prop       | Type              | Description               |
-| ---------- | ----------------- | ------------------------- |
-| `children` | `React.ReactNode` | Menu items and separators |
+| Prop            | Type                           | Default          | Description                                  |
+| --------------- | ------------------------------ | ---------------- | -------------------------------------------- |
+| `placement`     | `Placement`                    | `'bottom start'` | Popover placement                            |
+| `offset`        | `number`                       | `4`              | Distance from the trigger                    |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'`   | Turns items into radio or checkbox items     |
+| `selectedKeys`  | `Selection`                    | -                | Selected item `id`s                          |
+| `className`     | `string`                       | -                | Additional CSS classes                       |
+| `children`      | `React.ReactNode`              | -                | Menu items, groups and separators            |
 
-### DropdownMenuSection
+### DropdownMenuGroup
 
-A section container for grouping related menu items. Extends `MenuSectionProps` from React Aria.
+A section for grouping related menu items. Extends `MenuSectionProps`.
 
-| Prop        | Type              | Description                    |
-| ----------- | ----------------- | ------------------------------ |
-| `className` | `string`          | Additional CSS classes         |
-| `children`  | `React.ReactNode` | Menu items within this section |
+### DropdownMenuLabel
 
-### DropdownMenuHeader
-
-A header label for a menu section. Extends `Header` component props from React Aria.
-
-| Prop        | Type              | Description            |
-| ----------- | ----------------- | ---------------------- |
-| `className` | `string`          | Additional CSS classes |
-| `children`  | `React.ReactNode` | Header text content    |
+A header label for a group. Extends `Header` props. Set `inset` to align with items that have an indicator.
 
 ### DropdownMenuItem
 
-An individual menu item. Extends `MenuItemProps` from React Aria.
+An individual menu item. Extends `MenuItemProps`.
 
-| Prop        | Type              | Description                    |
-| ----------- | ----------------- | ------------------------------ |
-| `onAction`  | `() => void`      | Callback when item is selected |
-| `className` | `string`          | Additional CSS classes         |
-| `children`  | `React.ReactNode` | Item content                   |
+| Prop        | Type                        | Default     | Description                    |
+| ----------- | --------------------------- | ----------- | ------------------------------ |
+| `id`        | `string`                    | -           | Item key, used by `selectedKeys` |
+| `variant`   | `'default' \| 'destructive'` | `'default'` | Visual style                   |
+| `inset`     | `boolean`                   | -           | Adds left padding for alignment |
+| `onAction`  | `() => void`                | -           | Callback when item is selected |
+| `className` | `string`                    | -           | Additional CSS classes         |
+
+### DropdownMenuShortcut
+
+A keyboard shortcut hint, rendered at the end of an item.
+
+### DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent
+
+Nested submenus. Wrap a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` in `DropdownMenuSub`.
 
 ### DropdownMenuSeparator
 
-A horizontal divider between menu items. Extends `hr` element props.
-
-| Prop        | Type     | Description            |
-| ----------- | -------- | ---------------------- |
-| `className` | `string` | Additional CSS classes |
+A horizontal divider between menu items.
 
 See [React Aria](https://react-spectrum.adobe.com/react-aria/Menu.html) for more details.
 

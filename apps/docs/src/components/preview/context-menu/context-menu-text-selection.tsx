@@ -1,6 +1,7 @@
+"use client";
+
 import {
   ContextMenu,
-  ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
@@ -12,11 +13,9 @@ import {
 
 export function ContextMenuTextSelection() {
   return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border-color-base-100 p-4 text-center text-sm">
-        Right click to format text
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-64">
+    <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border p-4 text-center text-sm">
+      Right click to format text
+      <ContextMenu className="w-64">
         <ContextMenuItem>
           Cut
           <ContextMenuShortcut>⌘X</ContextMenuShortcut>
@@ -50,7 +49,7 @@ export function ContextMenuTextSelection() {
         </ContextMenuSub>
         <ContextMenuSeparator />
         <ContextMenuItem>Search Google for...</ContextMenuItem>
-      </ContextMenuContent>
-    </ContextMenu>
+      </ContextMenu>
+    </ContextMenuTrigger>
   );
 }

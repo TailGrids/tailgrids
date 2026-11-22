@@ -8,10 +8,17 @@ For each component: rework to its shadcn React Aria counterpart's structure and 
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Each component matches its Figma page in light and dark mode
-- [ ] No component in this batch uses old tokens; contract check passes
-- [ ] `migrate` fixture tests cover every mapping row for these components and pass
-- [ ] Docs pages and previews use the new API
-- [ ] Any deviation from the approved mapping is written back into the mapping table
+- [x] No component in this batch uses old tokens; contract check passes
+- [x] `migrate` fixture tests cover every mapping row for these components and pass
+- [x] Docs pages and previews use the new API
+- [x] Any deviation from the approved mapping is written back into the mapping table
+
+## Implementation notes
+
+- **Figma check left unticked** for the reviewer. Only reviewed the "Input fields" page (input, textarea, OTP states: default/focus/error/success/disabled) against the token roles in code; no side-by-side render in light and dark, and no Figma pages exist for field, input-group, number-field, label, description, search-field.
+- `migrate` additions are data only (mapping rows, `absentExports` markers on input/field/input-group/number-field, pristine/customised fixtures for all 10 components incl. search-field). The earlier agent's engine additions (`defaultExport`, CSS-variable-ref rewriting) were reverted: they changed existing fixtures and are new options.
+- Known gap: v3 `OtpInput` was a default export; call sites `import OtpInput from …` are not resolved by `migrate` (the copy is still replaced). Written into the mapping notes.
+- `search-field` has no registry entry / docs page yet (not in `registries.ts`); out of scope here.

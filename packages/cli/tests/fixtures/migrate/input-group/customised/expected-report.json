@@ -1,0 +1,32 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/input-group.tsx",
+      "line": 18,
+      "messageSubstring": "focus-within:border-input-primary-focus-border → focus-within:border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/input-group.tsx",
+      "line": 76,
+      "messageSubstring": "focus-visible:ring-input-primary-focus-border → focus-visible:ring-ring (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/core/input-group.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of input-group: could not replace with the v3.1 source; re-add with `tailgrids add input-group --overwrite` and port your changes, or use the agent prompt"
+    },
+    {
+      "file": "src/components/tailgrids/core/input-group.tsx",
+      "line": 18,
+      "messageSubstring": "`focus-within:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

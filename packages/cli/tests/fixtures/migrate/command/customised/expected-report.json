@@ -1,0 +1,62 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 46,
+      "messageSubstring": "bg-background-50 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 46,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 125,
+      "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 132,
+      "messageSubstring": "placeholder:text-text-200 → placeholder:text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 137,
+      "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 137,
+      "messageSubstring": "hover:text-text-100 → hover:text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 137,
+      "messageSubstring": "focus-visible:ring-text-200 → focus-visible:ring-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 189,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 239,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 263,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/core/command.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of command: could not replace with the v3.1 source; re-add with `tailgrids add command --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

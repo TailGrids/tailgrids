@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/input.tsx",
+      "line": 16,
+      "messageSubstring": "focus:border-input-primary-focus-border → focus:border-ring/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`state=\"error\"` on Input becomes `isInvalid` (D04); success is read from the Field."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "dynamic value for `state` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`label` was removed from Input; compose `FieldLabel` inside `TextField`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`hint` was removed from Input; compose `FieldDescription` inside `TextField`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "spread props: cannot verify `state`/`label`/`hint` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/input.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of input: could not replace with the v3.1 source; re-add with `tailgrids add input --overwrite` and port your changes, or use the agent prompt"
+    },
+    {
+      "file": "src/components/tailgrids/core/input.tsx",
+      "line": 16,
+      "messageSubstring": "`focus:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/dropdown.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
+    }
+  ]
+}

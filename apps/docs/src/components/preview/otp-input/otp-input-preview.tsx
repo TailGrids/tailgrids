@@ -1,14 +1,26 @@
 "use client";
 
-import OtpInput from "@/registry/core/otp-input";
+import { Field, FieldLabel } from "@/registry/core/field";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot
+} from "@/registry/core/otp-input";
 
 export default function OtpInputPreview() {
   return (
-    <div className="flex flex-col items-center gap-4">
-      <OtpInput
-        label="4-Digit Code"
-        hint="Try typing or pasting a 4-digit number."
-      />
+    <div className="flex w-full max-w-sm flex-col items-center gap-4">
+      <Field>
+        <FieldLabel>4-Digit Code</FieldLabel>
+        <InputOTP maxLength={4} id="otp-preview">
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} className="ml-2" />
+            <InputOTPSlot index={2} className="ml-2" />
+            <InputOTPSlot index={3} className="ml-2" />
+          </InputOTPGroup>
+        </InputOTP>
+      </Field>
     </div>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/input-group.tsx"
+  ],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": []
+}

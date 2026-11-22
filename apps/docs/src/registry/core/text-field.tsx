@@ -1,55 +1,31 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { cva, type VariantProps } from "class-variance-authority";
 import {
-  TextField as AriaTextField,
-  type TextFieldProps as AriaTextFieldProps
+  TextField as TextFieldPrimitive,
+  type TextFieldProps as TextFieldPrimitiveProps
 } from "react-aria-components";
 
-const textFieldStyles = cva("flex gap-3", {
-  variants: {
-    orientation: {
-      vertical: "flex-col",
-      horizontal: "flex-row items-center",
-      responsive:
-        "flex-col @sm/field-group:flex-row @sm/field-group:items-start"
-    }
-  },
-  defaultVariants: {
-    orientation: "vertical"
-  }
-});
-
 export interface TextFieldProps
-  extends
-    Omit<
-      AriaTextFieldProps,
-      "isInvalid" | "isRequired" | "isDisabled" | "isReadOnly"
-    >,
-    VariantProps<typeof textFieldStyles> {
-  invalid?: boolean;
-  required?: boolean;
-  disabled?: boolean;
-  readOnly?: boolean;
+  extends Omit<TextFieldPrimitiveProps, "className"> {
+  className?: string;
+  /**
+   * Tailgrids-only success state. Controls composed inside (Input, Textarea)
+   * pick it up through field context; error state comes from `isInvalid`.
+   */
+  state?: "default" | "success";
 }
 
 export function TextField({
   className,
-  orientation,
-  invalid,
-  required,
-  disabled,
-  readOnly,
+  state,
   ...props
 }: TextFieldProps) {
   return (
-    <AriaTextField
-      className={cn(textFieldStyles({ orientation }), className)}
-      isInvalid={invalid}
-      isRequired={required}
-      isDisabled={disabled}
-      isReadOnly={readOnly}
+    <TextFieldPrimitive
+      data-slot="field"
+      data-state={state}
+      className={cn("group/field flex w-full flex-col gap-2", className)}
       {...props}
     />
   );

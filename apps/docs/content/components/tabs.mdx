@@ -17,7 +17,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Tabs components are used to organize related content into separate panels that share the same context. They are commonly used in dashboards, settings pages, profile views, and any interface where users need to switch between sections without leaving the page.
 
-This Tabs component is built with React and styled using Tailwind CSS. It supports multiple visual variants, icons, badges, and vertical or horizontal layouts while keeping tab behavior accessible and predictable.
+This Tabs component is built with React and `react-aria-components`, and styled with Tailwind CSS and the Tailgrids theme tokens. It supports multiple visual variants, icons, badges, and vertical or horizontal layouts while keeping tab behavior accessible and predictable.
 
 <ComponentPreview
   codeSnippet={getFileContent("/src/components/preview/tabs/tabs-preview.tsx")}
@@ -27,7 +27,7 @@ This Tabs component is built with React and styled using Tailwind CSS. It suppor
 
 ## Installation
 
-<Accordions defaultValue="CLI">
+<Accordions defaultSelectedKey="CLI">
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
@@ -40,7 +40,7 @@ npx @tailgrids/cli add tabs
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i class-variance-authority react-aria-components
 ```
 
 Copy and paste the following component code into your project. Make sure you have the Badge component installed as well.
@@ -67,21 +67,21 @@ Import the tab parts and compose them to build the layout.
 
 ```tsx
 import {
-  TabRoot,
-  TabList,
-  TabTrigger,
-  TabContent
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent
 } from "@/components/tailgrids/core/tabs";
 
 const TabsExample = () => (
-  <TabRoot defaultValue="tab1">
-    <TabList>
-      <TabTrigger value="tab1" />
-      <TabTrigger value="tab2" />
-    </TabList>
-    <TabContent value="tab1" />
-    <TabContent value="tab2" />
-  </TabRoot>
+  <Tabs defaultSelectedKey="tab1">
+    <TabsList>
+      <TabsTrigger id="tab1" />
+      <TabsTrigger id="tab2" />
+    </TabsList>
+    <TabsContent id="tab1" />
+    <TabsContent id="tab2" />
+  </Tabs>
 );
 
 export default TabsExample;
@@ -93,41 +93,41 @@ Import the components and use the default variant to create a standard tabbed in
 
 ```tsx
 import {
-  TabContent,
-  TabList,
-  TabRoot,
-  TabTrigger
+  TabsContent,
+  TabsList,
+  Tabs,
+  TabsTrigger
 } from "@/components/tailgrids/core/tabs";
 
 export default function TabsExample() {
   return (
-    <TabRoot defaultValue="overview">
-      <TabList>
-        <TabTrigger value="overview">Overview</TabTrigger>
-        <TabTrigger value="analytics">Analytics</TabTrigger>
-        <TabTrigger value="reports">Reports</TabTrigger>
-      </TabList>
-      <TabContent value="overview">
+    <Tabs defaultSelectedKey="overview">
+      <TabsList>
+        <TabsTrigger id="overview">Overview</TabsTrigger>
+        <TabsTrigger id="analytics">Analytics</TabsTrigger>
+        <TabsTrigger id="reports">Reports</TabsTrigger>
+      </TabsList>
+      <TabsContent id="overview">
         <p>Overview content goes here.</p>
-      </TabContent>
-      <TabContent value="analytics">
+      </TabsContent>
+      <TabsContent id="analytics">
         <p>Analytics content goes here.</p>
-      </TabContent>
-      <TabContent value="reports">
+      </TabsContent>
+      <TabsContent id="reports">
         <p>Reports content goes here.</p>
-      </TabContent>
-    </TabRoot>
+      </TabsContent>
+    </Tabs>
   );
 }
 ```
 
-Note: Only one tab panel is visible at a time. The `defaultValue` prop sets the initially active tab.
+Note: Only one tab panel is visible at a time. The `defaultSelectedKey` prop sets the initially active tab.
 
 ## Examples
 
 ### Variants
 
-Use the `variant` prop to control the visual style of the tab list. Supported values are `default` and `minimal`.
+Use the `variant` prop to control the visual style of the tab list. Supported values are `default` and `line`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -139,7 +139,7 @@ Use the `variant` prop to control the visual style of the tab list. Supported va
 
 ### With Icons
 
-You can pass an `icon` prop to the `TabTrigger` to display an icon before the tab label.
+Render an icon as a child of `TabsTrigger`, before the tab label.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -153,7 +153,7 @@ Note: Icons are automatically sized to `20px` (1.25rem).
 
 ### With Badges
 
-Use the `badge` prop on `TabTrigger` to display a notification count or status indicator next to the label.
+Render a `Badge` as a child of `TabsTrigger` to display a notification count or status indicator next to the label.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -165,9 +165,9 @@ Use the `badge` prop on `TabTrigger` to display a notification count or status i
 
 Note: Badges use the Badge component with primary color.
 
-### Horizontal Direction
+### Horizontal Orientation
 
-Set the `direction` prop to `horizontal` on `TabRoot` to stack the tab list and content vertically, with tabs arranged horizontally.
+Set the `orientation` prop to `horizontal` on `Tabs` to stack the tab list and content vertically, with tabs arranged horizontally.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -177,7 +177,7 @@ Set the `direction` prop to `horizontal` on `TabRoot` to stack the tab list and 
   <TabsHorizontalPreview />
 </ComponentPreview>
 
-Note: Horizontal direction is responsive and wraps on small screens. The tab list scrolls horizontally if tabs overflow.
+Note: Horizontal orientation is responsive and wraps on small screens. The tab list scrolls horizontally if tabs overflow.
 
 ### Custom
 
@@ -193,56 +193,58 @@ You can customize the tab appearance using standard Tailwind CSS classes.
 
 ## API Reference
 
-### TabRoot
+### Tabs
 
-The root container for tabs. Extends `div` element props.
+The root container. Wraps React Aria `Tabs`.
 
-| Prop           | Type                         | Default      | Description                     |
-| -------------- | ---------------------------- | ------------ | ------------------------------- |
-| `defaultValue` | `string`                     | -            | Initially active tab (required) |
-| `variant`      | `'default' \| 'minimal'`     | `'default'`  | Visual style variant            |
-| `direction`    | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction                |
-| `className`    | `string`                     | -            | Additional CSS classes          |
-| `children`     | `React.ReactNode`            | -            | Tab components                  |
+| Prop                 | Type                         | Default      | Description                                          |
+| -------------------- | ---------------------------- | ------------ | ---------------------------------------------------- |
+| `defaultSelectedKey` | `string`                     | -            | Initially selected tab (`id` of a `TabsTrigger`)     |
+| `selectedKey`        | `string`                     | -            | Controlled selected tab                              |
+| `onSelectionChange`  | `(key: Key) => void`         | -            | Called when the selected tab changes                 |
+| `variant`            | `'default' \| 'line'`        | `'default'`  | Visual style, forwarded to `TabsList`/`TabsTrigger` |
+| `orientation`        | `'vertical' \| 'horizontal'` | `'vertical'` | Layout orientation                                   |
+| `className`          | `string`                     | -            | Additional CSS classes                               |
 
-### TabList
+### TabsList
 
-Container for tab triggers. Extends `div` element props.
+Container for tab triggers. Wraps React Aria `TabList`.
 
-| Prop        | Type              | Description            |
-| ----------- | ----------------- | ---------------------- |
-| `className` | `string`          | Additional CSS classes |
-| `children`  | `React.ReactNode` | TabTrigger components  |
+| Prop        | Type                | Description                         |
+| ----------- | ------------------- | ----------------------------------- |
+| `variant`   | `'default' \| 'line'` | Overrides the variant set on `Tabs` |
+| `className` | `string`            | Additional CSS classes              |
+| `children`  | `React.ReactNode`   | `TabsTrigger` components            |
 
-### TabTrigger
+### TabsTrigger
 
-Individual tab button. Extends `button` element props.
+Individual tab. Wraps React Aria `Tab`. Render icons and badges as children.
 
-| Prop        | Type               | Description                      |
-| ----------- | ------------------ | -------------------------------- |
-| `value`     | `string`           | Unique tab identifier (required) |
-| `icon`      | `React.ReactNode`  | Optional icon before text        |
-| `badge`     | `string \| number` | Optional badge after text        |
-| `className` | `string`           | Additional CSS classes           |
-| `children`  | `React.ReactNode`  | Tab label content                |
+| Prop         | Type                | Description                                |
+| ------------ | ------------------- | ------------------------------------------ |
+| `id`         | `string`            | Unique tab identifier (required)           |
+| `isDisabled` | `boolean`           | Disables the tab                           |
+| `variant`    | `'default' \| 'line'` | Overrides the variant set on `Tabs`        |
+| `className`  | `string`            | Additional CSS classes                     |
+| `children`   | `React.ReactNode`   | Tab label, with optional icon and `Badge`  |
 
-| Data Attribute | Values              | Description                                    |
-| :------------- | :------------------ | :--------------------------------------------- |
-| `data-active`  | `"true" \| "false"` | Indicates whether the tab is currently active. |
+| Data Attribute  | Values              | Description                               |
+| :-------------- | :------------------ | :---------------------------------------- |
+| `data-selected` | `"true" \| "false"` | Indicates whether the tab is selected.    |
 
-### TabContent
+### TabsContent
 
-Content panel for each tab. Extends `div` element props.
+Content panel for each tab. Wraps React Aria `TabPanel`.
 
 | Prop        | Type              | Description                                |
 | ----------- | ----------------- | ------------------------------------------ |
-| `value`     | `string`          | Tab identifier matching trigger (required) |
+| `id`        | `string`          | Tab identifier matching trigger (required) |
 | `className` | `string`          | Additional CSS classes                     |
 | `children`  | `React.ReactNode` | Panel content                              |
 
 ## Accessibility
 
-- Uses proper ARIA attributes (`role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`)
+- Built on React Aria `Tabs`, with proper ARIA attributes (`role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`)
 - Keyboard accessible with standard tab navigation
 - Active tab is clearly indicated with visual styling
 - Content panels are properly associated with their triggers

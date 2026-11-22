@@ -6,7 +6,7 @@ import {
   InputGroupButton,
   InputGroupInput
 } from "@/registry/core/input-group";
-import { Label } from "@/registry/core/label";
+import { FieldLabel } from "@/registry/core/field";
 import { TextField } from "@/registry/core/text-field";
 import { Eye, EyeDisabled, Send4, Xmark } from "@tailgrids/icons";
 import { useState } from "react";
@@ -19,10 +19,8 @@ export default function InputGroupButtonPreview() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6 p-4">
       {/* Single Icon Button */}
-      <TextField className="flex flex-col gap-2">
-        <Label className="text-sm text-title-50 font-medium">
-          Password Visibility
-        </Label>
+      <TextField>
+        <FieldLabel>Password Visibility</FieldLabel>
 
         <InputGroup>
           <InputGroupInput
@@ -32,7 +30,7 @@ export default function InputGroupButtonPreview() {
           <InputGroupAddon align="inline-end">
             <InputGroupButton
               aria-label="Show password"
-              className="w-fit px-0 hover:bg-transparent opacity-75 data-hovered:opacity-100"
+              className="w-fit px-0 opacity-75 hover:bg-transparent hover:opacity-100"
               onPress={() => setShowPassword(current => !current)}
             >
               {showPassword ? <EyeDisabled /> : <Eye />}
@@ -42,10 +40,8 @@ export default function InputGroupButtonPreview() {
       </TextField>
 
       {/* Button with Text */}
-      <TextField className="flex flex-col gap-2">
-        <Label className="text-sm text-title-50 font-medium">
-          Newsletter Subscribe
-        </Label>
+      <TextField>
+        <FieldLabel>Newsletter Subscribe</FieldLabel>
         <InputGroup>
           <InputGroupInput
             placeholder="Enter your email"
@@ -71,10 +67,8 @@ export default function InputGroupButtonPreview() {
       </TextField>
 
       {/* Multiple Buttons */}
-      <TextField className="flex flex-col gap-2">
-        <Label className="text-sm text-title-50 font-medium">
-          Chat Message
-        </Label>
+      <TextField>
+        <FieldLabel>Chat Message</FieldLabel>
         <InputGroup>
           <InputGroupInput
             placeholder="Type a message..."
@@ -84,7 +78,7 @@ export default function InputGroupButtonPreview() {
           <InputGroupAddon align="inline-end" className="gap-1">
             {message && (
               <InputGroupButton
-                className="opacity-75 p-0 size-6 [&>svg]:size-6! hover:bg-transparent hover:opacity-100!"
+                className="size-6 p-0 opacity-75 hover:bg-transparent hover:opacity-100 [&>svg]:size-6!"
                 aria-label="Clear"
                 onPress={() => setMessage("")}
               >
@@ -94,7 +88,7 @@ export default function InputGroupButtonPreview() {
 
             <InputGroupButton
               size="icon-xs"
-              className="h-auto w-auto px-0 text-primary opacity-75 disabled:cursor-not-allowed hover:bg-transparent data-hovered:opacity-100"
+              className="h-auto w-auto px-0 text-primary opacity-75 hover:bg-transparent hover:opacity-100"
               aria-label="Send"
               isDisabled={!message.trim()}
               onPress={() => {
