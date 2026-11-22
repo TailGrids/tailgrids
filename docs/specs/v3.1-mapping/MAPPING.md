@@ -423,7 +423,7 @@ File: `aspect-ratio.tsx` · shadcn aria: `aspect-ratio` · Ticket 06 · Automati
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | partial | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
+| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | manual | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
 
 **Notes.** forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names cannot be rewritten to numeric expressions by the codemod, so they are reported; `customRatio={n}` is renamed to `ratio={n}`.
 

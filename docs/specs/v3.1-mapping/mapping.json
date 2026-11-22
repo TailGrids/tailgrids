@@ -4976,7 +4976,7 @@
             "square": "1",
             "customRatio=n": "ratio={n}"
           },
-          "automation": "partial",
+          "automation": "manual",
           "note": "shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers."
         }
       ],
