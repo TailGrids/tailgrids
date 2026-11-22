@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton,
-  type DateValue
-} from "@/registry/core/calendar";
+import { Calendar, type DateValue } from "@/registry/core/calendar";
 import { getLocalTimeZone } from "@internationalized/date";
 
 export default function CalendarMinMaxUnavailablePreview() {
@@ -24,20 +14,7 @@ export default function CalendarMinMaxUnavailablePreview() {
       <Calendar
         aria-label="Delivery date"
         isDateUnavailable={isDateUnavailable}
-      >
-        <CalendarHeader>
-          <NavButton slot="previous" />
-          <CalendarHeading />
-          <NavButton slot="next" />
-        </CalendarHeader>
-
-        <CalendarGrid>
-          <CalendarGridHeader />
-          <CalendarGridBody>
-            {date => <CalendarCell date={date} />}
-          </CalendarGridBody>
-        </CalendarGrid>
-      </Calendar>
+      />
     </div>
   );
 }

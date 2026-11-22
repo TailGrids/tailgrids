@@ -39,6 +39,8 @@ export interface Codemod {
   elements: string[];
   calls: string[];
   propRules: PropRule[];
+  /** Imported names that no longer exist; each is reported once per JSX use. */
+  removedParts?: Record<string, string>;
 }
 
 export interface ComponentRow {

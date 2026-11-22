@@ -1,16 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -18,10 +8,7 @@ import {
   DatePickerPopover,
   DatePickerTrigger
 } from "@/registry/core/date-picker";
-import {
-  FieldDescription,
-  FieldLabel
-} from "@/registry/core/field";
+import { FieldDescription, FieldLabel } from "@/registry/core/field";
 import {
   CalendarDate,
   DateValue,
@@ -41,7 +28,9 @@ const DELIVERY_OPTIONS = [
 export default function DatePickerDeliveryEstimatePreview() {
   const { locale } = useLocale();
   const [date, setDate] = useState<CalendarDate | null>(null);
-  const [delivery, setDelivery] = useState<typeof DELIVERY_OPTIONS[number] | null>(null);
+  const [delivery, setDelivery] = useState<
+    (typeof DELIVERY_OPTIONS)[number] | null
+  >(null);
   const formatter = useDateFormatter({ dateStyle: "long" });
 
   const now = today(getLocalTimeZone());
@@ -49,15 +38,15 @@ export default function DatePickerDeliveryEstimatePreview() {
   const maxDate = now.add({ months: 1 });
 
   const isDateUnavailable = (d: DateValue) =>
-    isWeekend(d, locale) || (d as CalendarDate).compare(now.add({ days: 3 })) < 0;
+    isWeekend(d, locale) ||
+    (d as CalendarDate).compare(now.add({ days: 3 })) < 0;
 
-  const deliveryEstimate = date && delivery
-    ? date.add({ days: delivery.minDays })
-    : null;
+  const deliveryEstimate =
+    date && delivery ? date.add({ days: delivery.minDays }) : null;
 
   return (
-    <div className="flex flex-col items-center gap-6 w-full p-4">
-      <div className="max-w-xs w-full">
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="w-full max-w-xs">
         <DatePicker
           value={date}
           onChange={v => {
@@ -73,9 +62,7 @@ export default function DatePickerDeliveryEstimatePreview() {
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon className="size-5" />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
 
           <DatePickerPopover>
@@ -84,26 +71,13 @@ export default function DatePickerDeliveryEstimatePreview() {
               minValue={minDate}
               maxValue={maxDate}
               isDateUnavailable={isDateUnavailable}
-            >
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
-
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
+            />
           </DatePickerPopover>
         </DatePicker>
 
         {date && (
           <div className="mt-6">
-            <FieldLabel className="mb-2 text-xs uppercase tracking-wide text-text-100">
+            <FieldLabel className="mb-2 text-xs tracking-wide text-muted-foreground uppercase">
               Shipping Speed
             </FieldLabel>
             <div className="flex flex-col gap-2">
@@ -115,20 +89,20 @@ export default function DatePickerDeliveryEstimatePreview() {
                   className={cn(
                     "flex items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-all",
                     delivery?.label === option.label
-                      ? "border-button-primary-focus-ring bg-primary/10 text-title-50"
-                      : "border-base-300 bg-background-50 text-text-50 hover:border-base-500"
+                      ? "border-ring bg-primary/10 text-title"
+                      : "border-input bg-background text-foreground hover:border-muted-foreground"
                   )}
                 >
                   <span
                     className={cn(
                       "flex size-4 shrink-0 items-center justify-center rounded-full border-2",
                       delivery?.label === option.label
-                        ? "border-button-primary-focus-ring bg-button-primary-focus-ring"
-                        : "border-base-400"
+                        ? "border-ring bg-ring"
+                        : "border-input"
                     )}
                   >
                     {delivery?.label === option.label && (
-                      <span className="size-1.5 rounded-full bg-white-100" />
+                      <span className="size-1.5 rounded-full bg-primary-foreground" />
                     )}
                   </span>
                   <span>{option.label}</span>
@@ -139,7 +113,7 @@ export default function DatePickerDeliveryEstimatePreview() {
         )}
 
         {deliveryEstimate && (
-          <FieldDescription className="mt-4 text-sm text-text-50">
+          <FieldDescription className="mt-4 text-sm">
             Arrives by{" "}
             {formatter.format(deliveryEstimate.toDate(getLocalTimeZone()))}
           </FieldDescription>

@@ -124,7 +124,7 @@ A disabled date field prevents user interaction.
   codeSnippet={getFileContent(
     "/src/components/preview/date-field/date-field-disabled.tsx"
   )}
-  highlightWords={["disabled"]}
+  highlightWords={["isDisabled"]}
 >
 
   <DateFieldDisabled />
@@ -138,7 +138,7 @@ Display error messages and validation states when the date value is outside the 
   codeSnippet={getFileContent(
     "/src/components/preview/date-field/date-field-with-validation.tsx"
   )}
-  highlightLines={[14, [21, 23], 28]}
+  highlightWords={["isInvalid"]}
 >
 
   <DateFieldWithValidation />
@@ -202,50 +202,22 @@ Wrap the `DateField` with an `I18nProvider` and set the `locale` prop to use a d
 
 ### DateField
 
-The field container that provides context for the date input and segments. Manages state, validation, and ARIA attributes.
+The field container that provides context for the date input and segments. Manages state, validation, and ARIA attributes. All React Aria `DateField` props are passed through (`isInvalid`, `isRequired`, `isDisabled`, `isReadOnly`, `value`, `defaultValue`, `onChange`, `minValue`, `maxValue`, `granularity`, `hourCycle`, `hideTimeZone`, `shouldForceLeadingZeros`, `placeholderValue`, `validate`, `validationBehavior`, …).
 
-| Prop                      | Type                                                                  | Default      | Description                                                  |
-| :------------------------ | :-------------------------------------------------------------------- | :----------- | :----------------------------------------------------------- |
-| `value`                   | `DateValue \| null`                                                   | -            | The current date value (controlled).                         |
-| `defaultValue`            | `DateValue \| null`                                                   | -            | The default date value (uncontrolled).                       |
-| `onChange`                | `(value: DateValue \| null) => void`                                  | -            | Handler called when the value changes.                       |
-| `name`                    | `string`                                                              | -            | The name of the input, used when submitting an HTML form.    |
-| `form`                    | `string`                                                              | -            | The `<form>` element to associate the input with.            |
-| `id`                      | `string`                                                              | -            | The element's unique identifier.                             |
-| `autoFocus`               | `boolean`                                                             | `false`      | Whether the input should receive focus on mount.             |
-| `granularity`             | `'day' \| 'hour' \| 'minute' \| 'second'`                             | `'day'`      | The smallest unit of date/time to display.                   |
-| `hourCycle`               | `12 \| 24`                                                            | -            | Whether to use 12-hour or 24-hour format.                    |
-| `hideTimeZone`            | `boolean`                                                             | `false`      | Whether to hide the time zone abbreviation.                  |
-| `shouldForceLeadingZeros` | `boolean`                                                             | `false`      | Whether to always show leading zeros in day and month.       |
-| `minValue`                | `DateValue`                                                           | -            | The minimum allowed date.                                    |
-| `maxValue`                | `DateValue`                                                           | -            | The maximum allowed date.                                    |
-| `placeholderValue`        | `DateValue`                                                           | -            | A placeholder date value when no value is set.               |
-| `orientation`             | `'vertical' \| 'horizontal' \| 'responsive'`                          | `'vertical'` | Layout direction of the field container.                     |
-| `disabled`                | `boolean`                                                             | `false`      | Whether the input is disabled.                               |
-| `readOnly`                | `boolean`                                                             | `false`      | Whether the input is read only.                              |
-| `required`                | `boolean`                                                             | `false`      | Whether the input is required.                               |
-| `invalid`                 | `boolean`                                                             | `false`      | Whether the input is shown in an invalid state.              |
-| `validate`                | `(value: DateValue) => ValidationResult \| true \| null \| undefined` | -            | Custom validation function for the date value.               |
-| `validationBehavior`      | `'aria' \| 'native'`                                                  | `'native'`   | Whether to use native HTML or ARIA form validation.          |
-| `aria-label`              | `string`                                                              | -            | Defines a string that labels the current element.            |
-| `aria-labelledby`         | `string`                                                              | -            | Identifies the element (or elements) that label the element. |
-| `aria-describedby`        | `string`                                                              | -            | Identifies the element that describes the object.            |
-| `aria-details`            | `string`                                                              | -            | Identifies the element providing extended description.       |
-| `onBlur`                  | `(e: FocusEvent) => void`                                             | -            | Handler called when the element loses focus.                 |
-| `onFocus`                 | `(e: FocusEvent) => void`                                             | -            | Handler called when the element receives focus.              |
-| `onFocusChange`           | `(isFocused: boolean) => void`                                        | -            | Handler called when the element's focus status changes.      |
-| `onKeyDown`               | `(e: KeyboardEvent) => void`                                          | -            | Handler called when a key is pressed.                        |
-| `onKeyUp`                 | `(e: KeyboardEvent) => void`                                          | -            | Handler called when a key is released.                       |
-| `className`               | `string`                                                              | -            | Additional CSS classes to apply to the container.            |
+| Prop         | Type     | Default | Description                                 |
+| :----------- | :------- | :------ | :------------------------------------------ |
+| `className`  | `string` | —       | Additional classes applied to the container |
 
 ### DateInput
 
-The styled input container that wraps date segments. Supports visual state variants for form feedback.
+The styled input container that wraps date segments.
 
-| Prop        | Type                                         | Default     | Description                                      |
-| :---------- | :------------------------------------------- | :---------- | :----------------------------------------------- |
-| `state`     | `'default' \| 'error' \| 'success'`          | `'default'` | Visual state variant for the input container.    |
-| `className` | `string \| ((props: RenderProps) => string)` | -           | Additional CSS classes or render-prop className. |
+| Prop        | Type                              | Default     | Description                                        |
+| :---------- | :-------------------------------- | :---------- | :------------------------------------------------- |
+| `state`     | `'default' \| 'success'`          | `'default'` | Visual state for the success styling.              |
+| `className` | `string \| ((props: RenderProps) => string)` | —  | Additional CSS classes or render-prop className.   |
+
+Validation errors are driven by the field: pass `isInvalid` on `DateField` and `DateInput` picks up `border-destructive` and the `ring-destructive/20` focus ring through React Aria's `data-invalid` state. There is no `state="error"` anymore.
 
 ### DateSegment
 
@@ -253,8 +225,7 @@ An individual editable segment of the date (day, month, year, hour, etc.).
 
 | Prop        | Type                                                    | Default | Description                                        |
 | :---------- | :------------------------------------------------------ | :------ | :------------------------------------------------- |
-| `segment`   | `DateSegment`                                           | -       | The segment object from the DateInput render prop. |
-| `className` | `string \| ((props: DateSegmentRenderProps) => string)` | -       | Additional CSS classes or render-prop className.   |
+| `className` | `string \| ((props: DateSegmentRenderProps) => string)` | —       | Additional CSS classes or render-prop className.   |
 
 See the [React Aria DateField documentation](https://react-aria.adobe.com/DateField) for more details.
 
@@ -270,12 +241,16 @@ DateField                                — Root container. Manages date state,
 └── Description                          — Helper text.
 ```
 
-- Use `DateField` as the root. It provides the date value, validation state, and keyboard context to all children.
+- Use `DateField` as the root. It provides the date value, validation state, and keyboard context to all children. The `orientation` prop was removed; put the layout on `Field` instead.
 - Use `Label` to label the field. It is automatically linked to the input.
 - Use `DateInput` to render the segment group. It accepts a render function that receives each `segment` and returns a `DateSegment`.
 - Use `DateSegment` inside `DateInput` to render each editable part of the date. It handles focus, typing, and arrow-key incrementing.
 - Use `Description` for helper text. It is automatically announced by screen readers.
-- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `invalid` is set.
+- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `isInvalid` is set.
+
+## Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `date-field.tsx` with this version, renames `invalid` / `required` / `disabled` / `readOnly` to their React Aria names (`isInvalid`, `isRequired`, `isDisabled`, `isReadOnly`), and reports `orientation` (moved to `Field`) and `state="error"` (use `isInvalid` on `DateField`) for you to resolve by hand. `state="success"` is kept. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 

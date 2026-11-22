@@ -9,7 +9,7 @@ export default function TimePickerCustomTriggerPreview() {
 
   return (
     <TimePicker onSelect={setSelectedTime}>
-      <TimePickerTrigger className="flex items-center gap-2 px-4 py-2 bg-primary text-white-100 rounded-full hover:bg-primary/70 transition outline-none focus:ring-2 focus:ring-button-primary-focus-ring focus:ring-offset-2">
+      <TimePickerTrigger className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-primary-foreground outline-none transition hover:bg-primary/70 focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:ring-offset-2">
         <ClockThree className="size-4" />
 
         <span className="font-medium">

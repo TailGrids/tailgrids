@@ -5413,7 +5413,70 @@
       "notes": "Cell `data-*`/render props: `selected/disabled/outsideMonth/pressed/focusVisible` → RAC render props (`isSelected`, …).",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "CalendarCell"
+          ]
+        },
+        "registryFile": "calendar.tsx",
+        "pristineV3": [
+          "81a38cc1bd2a4e0d1ebfd15e33ccb532e3642702ee9f580832de1ec34763cc26",
+          "77fde4ba485475f1a91c4ac7166c02813f68fac54df11ed31ccf5c530c2f0a88",
+          "577b26d568d879521dda7ae1f8f090e2f7d59b9cd6a684687b4246149f0cd392",
+          "0d0fa815ccb5800a239e99a0bc4c006d8d44191e5a04f9aedfb72908514d5690",
+          "9f68d34ba86044da68d5d7b19a0e64a62cf177af8c2ab806ef6986499140147b"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Calendar"
+        ],
+        "calls": [],
+        "removedParts": {
+          "CalendarHeader": "CalendarHeader was removed: Calendar renders its own header. Delete it.",
+          "NavButton": "NavButton was removed: Calendar renders month navigation itself. Delete it.",
+          "CalendarHeading": "CalendarHeading was removed: Calendar renders its caption itself. Delete it.",
+          "CalendarGrid": "CalendarGrid was removed: Calendar renders its grid itself. Delete it.",
+          "CalendarGridHeader": "CalendarGridHeader was removed: Calendar renders the weekday header itself. Delete it.",
+          "CalendarGridBody": "CalendarGridBody was removed: Calendar renders the day cells itself. Delete it.",
+          "CalendarCell": "CalendarCell was removed: pass `renderCell` to Calendar to customise cells. Delete it.",
+          "CalendarYearPicker": "CalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on Calendar. Delete it."
+        },
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "readonly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "visibleDuration": "$present"
+            },
+            "do": [
+              {
+                "report": "`visibleDuration` is now `numberOfMonths` (a number). Replace it by hand."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "card",
@@ -5816,7 +5879,93 @@
       "notes": "",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "DateField"
+          ]
+        },
+        "registryFile": "date-field.tsx",
+        "pristineV3": [
+          "1308a07ed43041c0651209e0fc73a277339c63d14f1f93d8fdf67774d0682643"
+        ],
+        "renameExports": {},
+        "elements": [
+          "DateField",
+          "DateInput",
+          "DateSegment"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "state": "error"
+            },
+            "do": [
+              {
+                "remove": [
+                  "state"
+                ]
+              },
+              {
+                "report": "`state=\"error\"` was removed from DateInput: pass `isInvalid` on DateField instead."
+              }
+            ]
+          },
+          {
+            "when": {
+              "orientation": "$present"
+            },
+            "do": [
+              {
+                "report": "`orientation` was removed from DateField: use `Field` for layout."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "date-picker",
@@ -5863,7 +6012,69 @@
       "notes": "shadcn documents Date Picker as Popover+Calendar composition, no dedicated component.",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "DatePicker"
+          ]
+        },
+        "registryFile": "date-picker.tsx",
+        "pristineV3": [
+          "b8b98941500f9c661c6d602bcb7f89150a0fa31fede56073cbb26830946d7d69"
+        ],
+        "renameExports": {},
+        "elements": [
+          "DatePicker",
+          "DatePickerGroup",
+          "DatePickerTrigger",
+          "DatePickerPopover"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "description",
@@ -6838,7 +7049,68 @@
       "notes": "",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "RangeCalendarCell"
+          ]
+        },
+        "registryFile": "range-calendar.tsx",
+        "pristineV3": [
+          "f7be6a1cc5e44686c4496eb4c1443c7e71f7329b83b0582b1041f4bb055f6579",
+          "0d9fe629f407ccc251c98504fdd0043834373839c727a556411b1125f34b8574",
+          "6ef784bd48a984b62bf3f1df2dab1718eb4e953f73f7acf3b4e6a9781a6acb4d"
+        ],
+        "renameExports": {},
+        "elements": [
+          "RangeCalendar"
+        ],
+        "calls": [],
+        "removedParts": {
+          "RangeCalendarHeader": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it.",
+          "RangeNavButton": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it.",
+          "RangeCalendarHeading": "RangeCalendarHeading was removed: RangeCalendar renders its caption itself. Delete it.",
+          "RangeCalendarGrid": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it.",
+          "RangeCalendarGridHeader": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it.",
+          "RangeCalendarGridBody": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it.",
+          "RangeCalendarCell": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customise cells. Delete it.",
+          "RangeCalendarYearPicker": "RangeCalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on RangeCalendar. Delete it."
+        },
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "readonly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "visibleDuration": "$present"
+            },
+            "do": [
+              {
+                "report": "`visibleDuration` is now `numberOfMonths` (a number). Replace it by hand."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "resizable",
@@ -7556,7 +7828,77 @@
       "notes": "",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TimeField"
+          ]
+        },
+        "registryFile": "time-field.tsx",
+        "pristineV3": [
+          "b5990199045b718275ad49a1038d62abc630cf68c728db49744e4a4a921a4b61",
+          "6a9d822ea6ea75be868d27789c1e7cc9f05f0ce1f0086728d6edb6560e226165"
+        ],
+        "renameExports": {},
+        "elements": [
+          "TimeField"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "orientation": "$present"
+            },
+            "do": [
+              {
+                "report": "`orientation` was removed from TimeField: use `Field` for layout."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "time-picker",
@@ -7584,7 +7926,32 @@
       "notes": "Tailgrids-only; uses react-stately.",
       "automation": "partial",
       "ticket": "09",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TimePicker"
+          ]
+        },
+        "registryFile": "time-picker.tsx",
+        "pristineV3": [
+          "f79b48f2ccbd044e153e8f95da438ffc7bb54fcc5c5fc8306b9b964ec4c33140",
+          "cbc900792728a8a6f4064db4ff2ef6f9f9822790888c44bfbcc6423c761c3f0d",
+          "e9adda4404d87fc0729f440b35a072c4653476a2a093f054ab2a916665710995",
+          "8c7ca7d0e47ead087de84a9a7e931293aeb6daab64201cff5b958d9da9ee35ea",
+          "9c9610f17a91820187c2f1ef5001d3e2acc897ef3b5601d0658c5ee315cf17f8",
+          "9e0cd615e29afbc57f553a1cb2367857db22737e31483fc281619fd18b87aa3e",
+          "34375c9066ecd6f5682c3e8ba451e20c1a5ec6882f4c9b745e41a01901eda95b"
+        ],
+        "renameExports": {},
+        "elements": [
+          "TimePicker",
+          "TimePickerTrigger"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "toast",

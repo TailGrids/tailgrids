@@ -428,6 +428,20 @@ function applyImportRewrites(
   for (const binding of bindings) {
     const { codemod } = binding.component;
 
+    const removedMessage = codemod.removedParts?.[binding.imported];
+    if (removedMessage !== undefined) {
+      for (const kind of JSX_TAG_KINDS) {
+        for (const element of sourceFile.getDescendantsOfKind(kind)) {
+          if (element.getTagNameNode().getText() !== binding.local) continue;
+          unresolved.push({
+            file: relative,
+            line: element.getStartLineNumber(),
+            message: removedMessage
+          });
+        }
+      }
+    }
+
     if (codemod.elements.includes(binding.imported)) {
       const rules: PropRule[] = codemod.propRules;
       for (const kind of JSX_TAG_KINDS) {

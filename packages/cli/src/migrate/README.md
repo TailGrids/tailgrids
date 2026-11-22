@@ -61,9 +61,16 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   "renameExports": { "buttonStyles": "buttonVariants" },
   "elements": ["Button"],               // imported names that are JSX elements
   "calls": ["buttonStyles"],            // imported names whose first object arg is rewritten
+  "removedParts": {},                   // optional: { "<oldExport>": "<message>" }
   "propRules": [ /* see below */ ]
 }
 ```
+
+* `removedParts`: exports that no longer exist in the new component (e.g. calendar
+  sub-parts that became internal). Each JSX use of an imported removed part emits
+  one unresolved item at its line with the given message; the import and the
+  element are left in place for the author to delete. Omit it when nothing was
+  removed.
 
 * `pristineV3`: one hash per **released** v3 version of the component (every
   version whose call-site API the `propRules` describe), so unmodified copies
