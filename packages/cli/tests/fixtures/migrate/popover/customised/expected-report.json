@@ -1,0 +1,32 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/popover.tsx",
+      "line": 17,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/popover.tsx",
+      "line": 17,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/popover.tsx",
+      "line": 34,
+      "messageSubstring": "fill-background-100 → fill-popover (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`PopoverArrow` was removed from Popover in v3.1: the arrow is rendered by `Popover` automatically. Delete the `<PopoverArrow />` element."
+    },
+    {
+      "file": "src/components/tailgrids/core/popover.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of popover: could not replace with the v3.1 source; re-add with `tailgrids add popover --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

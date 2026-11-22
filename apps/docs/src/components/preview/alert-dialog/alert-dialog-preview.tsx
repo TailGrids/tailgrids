@@ -1,34 +1,35 @@
 "use client";
 
-import { AlertDialog } from "@/registry/core/alert-dialog";
-import { Button } from "@/registry/core/button";
 import {
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/registry/core/dialog";
-import { OverlayWrapper } from "@/registry/core/overlay";
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from "@/registry/core/alert-dialog";
+import { Button } from "@/registry/core/button";
 
 export default function AlertDialogPreview() {
   return (
-    <OverlayWrapper>
+    <AlertDialogTrigger>
       <Button>Open Alert Dialog</Button>
 
       <AlertDialog>
-        <DialogHeader>
-          <DialogTitle>Are you absolutely sure?</DialogTitle>
-          <DialogDescription>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogDescription>
             This action cannot be undone. This will permanently delete your
             account and remove your data from our servers.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose appearance="outline">Cancel</DialogClose>
-          <Button>Continue</Button>
-        </DialogFooter>
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
+        </AlertDialogFooter>
       </AlertDialog>
-    </OverlayWrapper>
+    </AlertDialogTrigger>
   );
 }

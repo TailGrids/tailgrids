@@ -4,8 +4,8 @@ import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { Button, ButtonProps } from "react-aria-components";
-import { Sheet, SheetContent } from "./sheet";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
+import { Sheet } from "./sheet";
+import { Tooltip, TooltipTrigger } from "./tooltip";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -154,23 +154,23 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
 
     if (isMobile) {
       return (
-        <Sheet isOpen={openMobile} onOpenChange={setOpenMobile} {...props}>
-          <SheetContent
-            data-sidebar="sidebar"
-            data-mobile="true"
-            showCloseButton={showSheetCloseButton}
-            className="w-(--sidebar-width-mobile) bg-background-100 text-text-100"
-            style={
-              {
-                "--sidebar-width": "var(--sidebar-width-mobile)"
-              } as React.CSSProperties
-            }
-            side={side}
-          >
-            <div className={cn("flex h-full w-full flex-col", className)}>
-              {children}
-            </div>
-          </SheetContent>
+        <Sheet
+          isOpen={openMobile}
+          onOpenChange={setOpenMobile}
+          data-sidebar="sidebar"
+          data-mobile="true"
+          showCloseButton={showSheetCloseButton}
+          className="w-(--sidebar-width-mobile) bg-background-100 text-text-100"
+          style={
+            {
+              "--sidebar-width": "var(--sidebar-width-mobile)"
+            } as React.CSSProperties
+          }
+          side={side}
+        >
+          <div className={cn("flex h-full w-full flex-col", className)}>
+            {children}
+          </div>
         </Sheet>
       );
     }
@@ -386,7 +386,7 @@ const sidebarMenuButtonVariants = cva(
 export interface SidebarMenuButtonProps
   extends ButtonProps, VariantProps<typeof sidebarMenuButtonVariants> {
   isActive?: boolean;
-  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+  tooltip?: string | React.ComponentProps<typeof Tooltip>;
 }
 
 const SidebarMenuButton = React.forwardRef<
@@ -428,13 +428,12 @@ const SidebarMenuButton = React.forwardRef<
     }
 
     return (
-      <Tooltip placement="right">
-        <TooltipTrigger asChild>{button}</TooltipTrigger>
-        <TooltipContent
-          hidden={state !== "collapsed" || isMobile}
-          {...tooltip}
-        />
-      </Tooltip>
+      <TooltipTrigger
+        isOpen={state === "collapsed" && !isMobile ? undefined : false}
+      >
+        {button}
+        <Tooltip placement="right" offset={8} {...tooltip} />
+      </TooltipTrigger>
     );
   }
 );

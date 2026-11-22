@@ -6,150 +6,104 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import {
   Button as AriaButton,
-  type ButtonProps as AriaButtonProps,
-  Dialog as AriaDialog,
-  type DialogProps as AriaDialogProps,
-  DialogTrigger as AriaDialogTrigger,
-  type DialogTriggerProps as AriaDialogTriggerProps,
+  Dialog as SheetPrimitive,
+  DialogTrigger as SheetTriggerPrimitive,
   Heading,
-  type HeadingProps,
-  Modal,
-  ModalOverlay,
-  type ModalOverlayProps
+  Modal as ModalPrimitive,
+  ModalOverlay as ModalOverlayPrimitive,
+  Text,
+  type DialogProps as SheetPrimitiveProps,
+  type DialogTriggerProps as SheetTriggerPrimitiveProps,
+  type ModalOverlayProps as ModalOverlayPrimitiveProps
 } from "react-aria-components";
+import { Button, type ButtonProps } from "./button";
 
-// Sheet (root)
+export interface SheetTriggerProps extends SheetTriggerPrimitiveProps {}
 
-export interface SheetProps extends AriaDialogTriggerProps {}
-
-export function Sheet(props: SheetProps) {
-  return <AriaDialogTrigger {...props} />;
+export function SheetTrigger({ ...props }: SheetTriggerProps) {
+  return (
+    <SheetTriggerPrimitive data-slot="sheet-trigger" {...props} />
+  );
 }
 
-// Sheet Trigger
+export const sheetVariants = cva(
+  "fixed z-50 flex flex-col gap-4 bg-popover p-6 text-popover-foreground shadow-lg outline-none transition-transform duration-300 ease-in-out data-entering:translate-x-0 data-entering:translate-y-0",
+  {
+    variants: {
+      side: {
+        right:
+          "inset-y-0 right-0 h-full w-full min-w-xs border-l border-border pr-4 sm:max-w-sm data-entering:translate-x-full data-exiting:translate-x-full",
+        left: "inset-y-0 left-0 h-full w-full min-w-xs border-r border-border sm:max-w-sm data-entering:-translate-x-full data-exiting:-translate-x-full",
+        top: "inset-x-0 top-0 w-full border-b border-border data-entering:-translate-y-full data-exiting:-translate-y-full",
+        bottom:
+          "inset-x-0 bottom-0 w-full border-t border-border data-entering:translate-y-full data-exiting:translate-y-full"
+      }
+    },
+    defaultVariants: {
+      side: "right"
+    }
+  }
+);
 
-export interface SheetTriggerProps extends AriaButtonProps {}
-
-export function SheetTrigger({ className, ...props }: SheetTriggerProps) {
-  return <AriaButton className={cn("outline-none", className)} {...props} />;
-}
-
-// Sheet Overlay
-
-export interface SheetOverlayProps extends ModalOverlayProps {
+export interface SheetProps
+  extends
+    Omit<ModalOverlayPrimitiveProps, "className" | "children">,
+    VariantProps<typeof sheetVariants> {
   className?: string;
-  isDismissable?: boolean;
+  children: SheetPrimitiveProps["children"];
+  showCloseButton?: boolean;
 }
 
-export function SheetOverlay({
+export function Sheet({
   className,
+  children,
+  side = "right",
+  showCloseButton = true,
   isDismissable = true,
   ...props
-}: SheetOverlayProps) {
+}: SheetProps) {
   return (
-    <ModalOverlay
+    <ModalOverlayPrimitive
+      data-slot="sheet-overlay"
       isDismissable={isDismissable}
-      className={cn(
-        "fixed inset-0 z-50 bg-black/50 backdrop-blur-sm",
-        "transition-opacity duration-300",
-        "data-entering:opacity-0",
-        "data-exiting:opacity-0",
-        className
-      )}
       {...props}
-    />
-  );
-}
-
-// Sheet Content
-
-const sheetVariants = cva(
-  "fixed z-50 outline-none transition-transform duration-300 ease-in-out data-entering:translate-x-0 data-entering:translate-y-0",
-  {
-    variants: {
-      side: {
-        right:
-          "inset-y-0 right-0 h-full data-entering:translate-x-full data-exiting:translate-x-full",
-        left: "inset-y-0 left-0 h-full data-entering:-translate-x-full data-exiting:-translate-x-full",
-        top: "inset-x-0 top-0 data-entering:-translate-y-full data-exiting:-translate-y-full",
-        bottom:
-          "inset-x-0 bottom-0 data-entering:translate-y-full data-exiting:translate-y-full"
-      }
-    },
-    defaultVariants: {
-      side: "right"
-    }
-  }
-);
-
-const sheetDialogVariants = cva(
-  "relative flex flex-col gap-4 bg-background-100 p-6 shadow-lg outline-none",
-  {
-    variants: {
-      side: {
-        right:
-          "h-full w-full min-w-xs sm:max-w-sm pr-4 border-l border-base-100",
-        left: "h-full w-full min-w-xs sm:max-w-sm border-r border-base-100",
-        top: "w-full border-b border-base-100",
-        bottom: "w-full border-t border-base-100"
-      }
-    },
-    defaultVariants: {
-      side: "right"
-    }
-  }
-);
-
-export interface SheetContentProps
-  extends AriaDialogProps, VariantProps<typeof sheetVariants> {
-  modalProps?: ComponentProps<typeof Modal>;
-  showCloseButton?: boolean;
-  className?: string;
-}
-
-export function SheetContent({
-  children,
-  className,
-  side = "right",
-  modalProps,
-  showCloseButton = true,
-  ...props
-}: SheetContentProps) {
-  const { className: modalClassName, ...restModalProps } = modalProps || {};
-
-  return (
-    <Modal
-      className={cn(sheetVariants({ side }), modalClassName)}
-      {...restModalProps}
+      className={cn(
+        "fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-300 data-entering:opacity-0 data-exiting:opacity-0"
+      )}
     >
-      <AriaDialog
-        className={cn(sheetDialogVariants({ side }), className)}
-        {...props}
+      <ModalPrimitive
+        data-slot="sheet-content"
+        data-side={side}
+        className={cn(sheetVariants({ side }), className)}
       >
-        {({ close }) => (
-          <>
-            {typeof children === "function" ? children({ close }) : children}
-            {showCloseButton && (
-              <AriaButton
-                onPress={close}
-                aria-label="Close"
-                className={cn(
-                  "absolute top-4 right-4 flex size-7 items-center justify-center rounded-md text-text-100 opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none [&>svg]:size-5",
-                  side === "right" && "sm:right-0"
-                )}
-              >
-                <Close />
-                <span className="sr-only">Close</span>
-              </AriaButton>
-            )}
-          </>
-        )}
-      </AriaDialog>
-    </Modal>
+        <SheetPrimitive
+          data-slot="sheet"
+          className="relative flex flex-1 flex-col gap-4 outline-none"
+        >
+          {({ close }) => (
+            <>
+              {typeof children === "function" ? children({ close }) : children}
+              {showCloseButton && (
+                <AriaButton
+                  slot="close"
+                  aria-label="Close"
+                  data-slot="sheet-close"
+                  className={cn(
+                    "absolute top-4 right-4 flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&>svg]:size-5",
+                    side === "right" && "sm:right-0"
+                  )}
+                >
+                  <Close />
+                  <span className="sr-only">Close</span>
+                </AriaButton>
+              )}
+            </>
+          )}
+        </SheetPrimitive>
+      </ModalPrimitive>
+    </ModalOverlayPrimitive>
   );
 }
-
-// Sheet Header
 
 export interface SheetHeaderProps extends ComponentProps<"div"> {}
 
@@ -163,57 +117,40 @@ export function SheetHeader({ className, ...props }: SheetHeaderProps) {
   );
 }
 
-// Sheet Title
-
-export interface SheetTitleProps extends HeadingProps {
-  className?: string;
-}
+export interface SheetTitleProps extends Omit<
+  ComponentProps<typeof Heading>,
+  "slot"
+> {}
 
 export function SheetTitle({ className, ...props }: SheetTitleProps) {
   return (
     <Heading
       slot="title"
-      className={cn(
-        "text-lg font-semibold leading-none text-title-50",
-        className
-      )}
+      data-slot="sheet-title"
+      className={cn("text-lg leading-none font-semibold text-title", className)}
       {...props}
     />
   );
 }
 
-// Sheet Description
-
-export interface SheetDescriptionProps extends ComponentProps<"p"> {}
+export interface SheetDescriptionProps extends Omit<
+  ComponentProps<typeof Text>,
+  "slot"
+> {}
 
 export function SheetDescription({
   className,
   ...props
 }: SheetDescriptionProps) {
   return (
-    <p
+    <Text
+      slot="description"
       data-slot="sheet-description"
-      className={cn("text-sm text-text-100", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   );
 }
-
-// Sheet Body
-
-export interface SheetBodyProps extends ComponentProps<"div"> {}
-
-export function SheetBody({ className, ...props }: SheetBodyProps) {
-  return (
-    <div
-      data-slot="sheet-body"
-      className={cn("flex-1 overflow-y-auto px-1 -mx-1 text-sm text-text-100", className)}
-      {...props}
-    />
-  );
-}
-
-// Sheet Footer
 
 export interface SheetFooterProps extends ComponentProps<"div"> {
   showCloseButton?: boolean;
@@ -229,30 +166,30 @@ export function SheetFooter({
     <div
       data-slot="sheet-footer"
       className={cn(
-        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        "mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         className
       )}
       {...props}
     >
-      {showCloseButton && (
-        <SheetClose className="inline-flex h-10 items-center justify-center rounded-lg border border-base-100 bg-background-100 px-4 text-sm font-medium text-title-50 outline-none transition hover:bg-background-soft-50 focus-visible:ring-2 focus-visible:ring-primary-500">
-          Close
-        </SheetClose>
-      )}
+      {showCloseButton && <SheetClose>Close</SheetClose>}
       {children}
     </div>
   );
 }
 
-// Sheet Close
+export interface SheetCloseProps extends Omit<ButtonProps, "slot"> {}
 
-export interface SheetCloseProps extends AriaButtonProps {}
-
-export function SheetClose({ className, ...props }: SheetCloseProps) {
+export function SheetClose({
+  className,
+  appearance = "outline",
+  ...props
+}: SheetCloseProps) {
   return (
-    <AriaButton
+    <Button
       slot="close"
-      className={cn("outline-none", className)}
+      data-slot="sheet-close"
+      appearance={appearance}
+      className={cn(className)}
       {...props}
     />
   );

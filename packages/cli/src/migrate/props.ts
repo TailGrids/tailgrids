@@ -141,17 +141,15 @@ export function applyPropRulesToElement(
 ): void {
   const reportedDynamic = new Set<string>();
   const firstDynamicLine = new Map<string, number>();
+  const referenced = referencedProps(rules);
 
-  for (const spread of element.getAttributes()) {
-    if (spread.getKind() !== SyntaxKind.JsxSpreadAttribute) continue;
-    const props = referencedProps(rules)
-      .map((prop) => `\`${prop}\``)
-      .join("/");
-    sink(
-      `spread props: cannot verify ${props} in spread`,
-      lineOf(spread)
-    );
-    break;
+  if (referenced.length > 0) {
+    for (const spread of element.getAttributes()) {
+      if (spread.getKind() !== SyntaxKind.JsxSpreadAttribute) continue;
+      const props = referenced.map((prop) => `\`${prop}\``).join("/");
+      sink(`spread props: cannot verify ${props} in spread`, lineOf(spread));
+      break;
+    }
   }
 
   const dynamic = (prop: string, line: number) => {

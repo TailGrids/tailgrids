@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/sheet.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "`SheetOverlay` is internal in v3.1: render `Sheet` directly inside `SheetTrigger`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "`SheetContent` was removed from Sheet in v3.1 (D17): use `Sheet` with `side`/`showCloseButton`/`className`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "`SheetBody` was removed from Sheet in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
+    }
+  ]
+}

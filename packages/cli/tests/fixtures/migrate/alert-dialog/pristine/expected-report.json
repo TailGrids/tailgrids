@@ -1,0 +1,33 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/alert-dialog.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`<OverlayWrapper>` is from `overlay`, which was removed in v3.1. Recompose with `dialog`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`AlertDialog` was re-composed in v3.1 (D17): wrap it in `AlertDialogTrigger`, and use `AlertDialogHeader`/`AlertDialogTitle`/`AlertDialogDescription`/`AlertDialogFooter` with `AlertDialogAction`/`AlertDialogCancel`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 26,
+      "messageSubstring": "`AlertDialog` was re-composed in v3.1 (D17): wrap it in `AlertDialogTrigger`, and use `AlertDialogHeader`/`AlertDialogTitle`/`AlertDialogDescription`/`AlertDialogFooter` with `AlertDialogAction`/`AlertDialogCancel`."
+    },
+    {
+      "file": "src/components/tailgrids/core/overlay.tsx",
+      "line": 1,
+      "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
+    }
+  ]
+}
