@@ -17,7 +17,7 @@ export const switchVariants = cva(
           "bg-input group-data-[selected]/switch:bg-primary group-data-[hovered]/switch:bg-input/80 group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70",
         // TailAdmin v2.5 switch (Figma node 2499-31600): the track pads the
         // thumb by 1.5px (sm) / 2px (default) and the thumb is a wide pill.
-        new: "bg-input group-data-[hovered]/switch:bg-gray-300 group-data-[selected]/switch:bg-primary group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70 dark:group-data-[hovered]/switch:bg-input/80"
+        new: "bg-input group-data-[hovered]/switch:bg-input/80 group-data-[selected]/switch:bg-primary group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70"
       },
       size: {
         sm: "h-5 w-9",
@@ -41,8 +41,8 @@ const switchThumbVariants = cva(
     variants: {
       variant: {
         default:
-          "left-0.5 bg-white group-data-[selected]/switch:translate-x-full",
-        new: "left-[1.5px] bg-white shadow-[0_1px_3px_rgb(12_17_29/0.05),0_4px_12px_rgb(12_17_29/0.05)] group-data-[selected]/switch:translate-x-[15px]"
+          "left-0.5 bg-primary-foreground group-data-[selected]/switch:translate-x-full",
+        new: "left-[1.5px] bg-primary-foreground shadow-md group-data-[selected]/switch:translate-x-[15px]"
       },
       size: {
         sm: "size-4",
