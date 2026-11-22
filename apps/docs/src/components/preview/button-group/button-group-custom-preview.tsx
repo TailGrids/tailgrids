@@ -1,11 +1,12 @@
+import { Button } from "@/registry/core/button";
 import { ButtonGroup } from "@/registry/core/button-group";
 
 export default function ButtonGroupCustomPreview() {
   return (
-    <ButtonGroup className="bg-badge-orange-background text-badge-orange-text [&>button]:border-badge-orange-icon-color [&>button]:hover:bg-badge-orange-icon-color">
-      <button>Custom</button>
-      <button>Style</button>
-      <button>Group</button>
+    <ButtonGroup className="[&>[data-slot=button]]:bg-warning/10 [&>[data-slot=button]]:text-warning [&>[data-slot=button]]:inset-ring-warning/30">
+      <Button appearance="outline">Custom</Button>
+      <Button appearance="outline">Style</Button>
+      <Button appearance="outline">Group</Button>
     </ButtonGroup>
   );
 }

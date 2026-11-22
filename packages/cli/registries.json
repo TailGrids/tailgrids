@@ -57,8 +57,7 @@
         "type": "core",
         "path": "/core/aspect-ratio.tsx"
       }
-    ],
-    "dependencies": ["class-variance-authority"]
+    ]
   },
   {
     "id": "avatar",
@@ -128,7 +127,8 @@
         "path": "/core/button-group.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"]
+    "dependencies": ["class-variance-authority"],
+    "requires": ["separator"]
   },
   {
     "id": "calendar",
@@ -449,7 +449,7 @@
         "path": "/core/link.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"]
+    "dependencies": ["class-variance-authority", "react-aria-components"]
   },
   {
     "id": "list",
@@ -575,6 +575,7 @@
         "path": "/core/progress.tsx"
       }
     ],
+    "dependencies": ["react-aria-components"],
     "exampleCount": 3
   },
   {

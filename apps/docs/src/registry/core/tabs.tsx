@@ -227,7 +227,7 @@ export function TabTrigger({
       {icon}
       {children}
       {badge && (
-        <Badge size={"sm"} color="primary">
+        <Badge size={"sm"} variant="default">
           {badge}
         </Badge>
       )}

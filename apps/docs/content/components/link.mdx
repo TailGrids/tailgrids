@@ -39,7 +39,7 @@ npx @tailgrids/cli add link
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i react-aria-components class-variance-authority
 ```
 
 Copy and paste the following component code into your project.
@@ -128,12 +128,16 @@ Extends `a` element props.
 | Prop        | Type                  | Default  | Description                  |
 | ----------- | --------------------- | -------- | ---------------------------- |
 | `href`      | `string`              | -        | Link destination (required)  |
-| `variant`   | `'primary' \| 'dark'` | `'dark'` | Visual style variant         |
+| `variant`   | `'primary' \| 'default'` | `'default'` | Visual style variant      |
 | `size`      | `'sm' \| 'md'`        | `'sm'`   | Link size                    |
 | `className` | `string`              | -        | Additional CSS classes       |
 | `children`  | `React.ReactNode`     | -        | Link content                 |
 | `target`    | `string`              | -        | Link target (e.g., `_blank`) |
 | `rel`       | `string`              | -        | Link relationship            |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `link.tsx` and rewrites call sites: `variant="dark"` becomes `variant="default"` and `linkStyles` becomes `linkVariants`. `Link` now wraps React Aria's `Link`, so `onPress` and router integration work.
 
 ## Accessibility
 

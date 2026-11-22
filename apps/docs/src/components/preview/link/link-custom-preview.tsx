@@ -9,7 +9,7 @@ export default function LinkCustomPreview() {
         <ArrowRight />
       </Link>
 
-      <Link variant="dark" size="md" href="#">
+      <Link variant="default" size="md" href="#">
         <Download1 />
         Download Files
       </Link>

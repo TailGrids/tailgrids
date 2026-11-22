@@ -22,7 +22,7 @@ export default function AlertVariantsPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="success">
+      <Alert variant="success">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Success</AlertTitle>
@@ -32,7 +32,7 @@ export default function AlertVariantsPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="warning">
+      <Alert variant="warning">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Warning</AlertTitle>
@@ -42,7 +42,7 @@ export default function AlertVariantsPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="error">
+      <Alert variant="destructive">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Error</AlertTitle>
@@ -52,7 +52,7 @@ export default function AlertVariantsPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="info">
+      <Alert variant="info">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Information</AlertTitle>

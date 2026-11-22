@@ -125,8 +125,14 @@ Extends `button` element props and inherits all Button component props.
 | ----------- | ----------------- | ------- | ------------------------------ |
 | `children`  | `React.ReactNode` | -       | Button content (icon and text) |
 | `className` | `string`          | -       | Additional CSS classes         |
-| `disabled`  | `boolean`         | `false` | Disable button interaction     |
-| `onClick`   | `() => void`      | -       | Click event handler            |
+| `variant`   | Button `variant`  | -       | Inherited from `Button`        |
+| `size`      | Button `size`     | -       | Inherited from `Button`        |
+| `isDisabled` | `boolean`        | `false` | Disable button interaction     |
+| `onPress`   | `(e: PressEvent) => void` | - | Press handler            |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `social-button.tsx` and applies the Button rules to call sites (`variant="primary"` → `default`, `danger` → `destructive`, `appearance="fill"` → `appearance="default"`, `size="md"` → `default`, `iconOnly` → `icon*` sizes, `disabled` / `pending` → `isDisabled` / `isPending`).
 
 ## Accessibility
 

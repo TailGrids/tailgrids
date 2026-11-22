@@ -59,7 +59,7 @@ export function DefaultSpinner({
             C ${size * 0.266} ${size * 0.0768} ${size * 0.0768} ${size * 0.266} ${size * 0.0768} ${center}
             Z
           `}
-        stroke="var(--border-color-base-100)"
+        stroke="var(--border)"
         strokeWidth="20"
         mask={`url(#path-1-inside-1-${percentage})`}
       />
@@ -69,7 +69,7 @@ export function DefaultSpinner({
         cx={center}
         cy={center}
         r={radius}
-        stroke="var(--color-primary-500)"
+        stroke="var(--primary)"
         strokeWidth={strokeWidth}
         fill="none"
         strokeDasharray={circumference}

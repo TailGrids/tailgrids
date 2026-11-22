@@ -3,12 +3,14 @@
 import { cn } from "@/utils/cn";
 import { Button, type ButtonProps } from "./button";
 
-export function SocialButton({ className, ...props }: ButtonProps) {
+export type SocialButtonProps = ButtonProps;
+
+export function SocialButton({ className, ...props }: SocialButtonProps) {
   return (
     <Button
       appearance="outline"
       className={cn(
-        "w-full max-w-84 py-3 disabled:[&>svg]:opacity-60",
+        "w-full max-w-84 py-3 disabled:[&>svg]:opacity-60 dark:bg-input/30",
         className
       )}
       {...props}

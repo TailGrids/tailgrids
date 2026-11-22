@@ -7,8 +7,8 @@ export default function LinkVariantsPreview() {
         Primary Link
       </Link>
 
-      <Link variant="dark" href="#">
-        Dark Link
+      <Link variant="default" href="#">
+        Default Link
       </Link>
     </div>
   );

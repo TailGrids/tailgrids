@@ -1,0 +1,37 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/avatar.tsx",
+      "line": 122,
+      "messageSubstring": "ring-background-50 → ring-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/avatar.tsx",
+      "line": 151,
+      "messageSubstring": "*:data-[slot=avatar]:ring-background-50 → *:data-[slot=avatar]:ring-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/avatar.tsx",
+      "line": 178,
+      "messageSubstring": "ring-background-50 → ring-background (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 29,
+      "messageSubstring": "dynamic value for `size` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 30,
+      "messageSubstring": "spread props: cannot verify `size` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/avatar.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of avatar: could not replace with the v3.1 source; re-add with `tailgrids add avatar --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

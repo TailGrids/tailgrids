@@ -57,7 +57,7 @@ Copy and paste the following component code into your project. The component inc
 
 ## Anatomy
 
-Import the parts and combine them. The `AlertIndicator` automatically renders an icon that matches the `status` of the surrounding `Alert`.
+Import the parts and combine them. The `AlertIndicator` automatically renders an icon that matches the `variant` of the surrounding `Alert`.
 
 ```tsx
 import {
@@ -69,7 +69,7 @@ import {
 } from "@/components/tailgrids/core/alert";
 
 export default () => (
-  <Alert status="success">
+  <Alert variant="success">
     <AlertIndicator />
     <AlertContent>
       <AlertTitle>Success</AlertTitle>
@@ -97,7 +97,7 @@ Compose different parts to create an alert according to your needs.
 
 ### Variants
 
-The Alert component includes five semantic variants, each with their own color scheme: `default`, `success`, `warning`, `error`, and `info`.
+The Alert component includes five semantic variants, each with their own color scheme: `default`, `success`, `warning`, `destructive`, and `info`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -123,7 +123,7 @@ Render buttons or links inside `<AlertContent>` to give users a way to act on th
 
 ### Custom Icon
 
-Pass any icon as a child of `<AlertIndicator>` to override the default status icon.
+Pass any icon as a child of `<AlertIndicator>` to override the default variant icon.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -150,32 +150,32 @@ As each part is a separate sub-component, you can customize the layout and conte
 
 ### Alert
 
-The root container. Provides status context to all child parts.
+The root container. Provides variant context to all child parts.
 
 | Prop        | Type                                                       | Default     | Description                      |
 | :---------- | :--------------------------------------------------------- | :---------- | :------------------------------- |
-| `status`    | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'default'` | Sets the alert style and tone    |
+| `variant`   | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | `'default'` | Sets the alert style and tone    |
 | `className` | `string`                                                   | -           | Additional CSS classes           |
 | `children`  | `React.ReactNode`                                          | -           | `AlertIndicator`, `AlertContent` |
 
 | Data Attribute | Values                                                     | Description                        |
 | :------------- | :--------------------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'alert'`                                                  | Identifies the alert root element  |
-| `data-status`  | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | Reflects the current `status` prop |
+| `data-variant`  | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | Reflects the current `variant` prop |
 
 ### AlertIndicator
 
-Renders the status-aware icon. Pass `children` to override the default icon.
+Renders the variant-aware icon. Pass `children` to override the default icon.
 
 | Prop        | Type              | Default     | Description                      |
 | :---------- | :---------------- | :---------- | :------------------------------- |
 | `className` | `string`          | -           | Additional CSS classes           |
-| `children`  | `React.ReactNode` | status icon | Override the default status icon |
+| `children`  | `React.ReactNode` | variant icon | Override the default variant icon |
 
 | Data Attribute | Values                                                     | Description                        |
 | :------------- | :--------------------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'alert-indicator'`                                        | Identifies the alert indicator     |
-| `data-status`  | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | Reflects the current `status` prop |
+| `data-variant`  | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | Reflects the current `variant` prop |
 
 ### AlertContent
 
@@ -205,7 +205,20 @@ The alert heading.
 | Data Attribute | Values                                                     | Description                        |
 | :------------- | :--------------------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'alert-title'`                                            | Identifies the alert title         |
-| `data-status`  | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | Reflects the current `status` prop |
+| `data-variant`  | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | Reflects the current `variant` prop |
+
+### AlertAction
+
+Optional slot pinned to the top-right corner of the alert, for a close button or another action. The root adds right padding when an `AlertAction` is present.
+
+| Prop        | Type              | Description            |
+| :---------- | :---------------- | :--------------------- |
+| `className` | `string`          | Additional CSS classes |
+| `children`  | `React.ReactNode` | Action content         |
+
+| Data Attribute | Values           | Description                   |
+| :------------- | :--------------- | :---------------------------- |
+| `data-slot`    | `'alert-action'` | Identifies the alert action   |
 
 ### AlertDescription
 
@@ -219,13 +232,17 @@ The alert body.
 | Data Attribute | Values                                                     | Description                        |
 | :------------- | :--------------------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'alert-description'`                                      | Identifies the alert description   |
-| `data-status`  | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | Reflects the current `status` prop |
+| `data-variant`  | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | Reflects the current `variant` prop |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `alert.tsx` and rewrites call sites: `status` becomes `variant` and `status="error"` becomes `variant="destructive"`. Dynamic values and spread props are reported.
 
 ## Accessibility
 
 - **Live announcement**: The root renders with `role="alert"`, so assistive technologies announce it immediately when it appears in the DOM.
 - **Heading structure**: `AlertTitle` uses React Aria's `Heading` component. It defaults to `level={4}`, and you can pass a different `level` when you need another heading depth.
-- **Status is not color-only**: Each `status` is paired with a dedicated `AlertIndicator` icon, so the message still has a visual cue beyond color alone.
+- **Status is not color-only**: Each `variant` is paired with a dedicated `AlertIndicator` icon, so the message still has a visual cue beyond color alone.
 - **Indicator is decorative by default**: The indicator is intended to be decorative, so it's been hidden from assistive technologies using `aria-hidden="true"` and `role="presentation"`.
 - **Content semantics**: `AlertDescription` is a generic content wrapper in the implementation, so you can include plain text, links, lists, or action buttons inside it when needed.
-- **Testing hooks**: Every subcomponent exposes a `data-slot` attribute, and status-aware parts also expose `data-status`. These are useful for styling and for accessibility-related tests.
+- **Testing hooks**: Every subcomponent exposes a `data-slot` attribute, and variant-aware parts also expose `data-variant`. These are useful for styling and for accessibility-related tests.

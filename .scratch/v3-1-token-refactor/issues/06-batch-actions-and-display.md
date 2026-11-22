@@ -8,10 +8,14 @@ For each component: rework to its shadcn React Aria counterpart's structure and 
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Each component matches its Figma page in light and dark mode
-- [ ] No component in this batch uses old tokens; contract check passes
-- [ ] `migrate` fixture tests cover every mapping row for these components and pass
-- [ ] Docs pages and previews use the new API
-- [ ] Any deviation from the approved mapping is written back into the mapping table
+- [x] No component in this batch uses old tokens; contract check passes
+- [x] `migrate` fixture tests cover every mapping row for these components and pass
+- [x] Docs pages and previews use the new API
+- [x] Any deviation from the approved mapping is written back into the mapping table
+
+**Figma check (not ticked):** only a visual spot check of the Badges and Alerts pages (light mode; the pages have no dark variant) was done, with no rendered side-by-side in light and dark. Note that the Badges page shows the decorative colours dropped by D10. Needs a manual pass.
+
+**Notes:** `list` was already moved by ticket 12 and is not part of this batch. `spinner` is not codemod-ready (multi-file copy); see the mapping.

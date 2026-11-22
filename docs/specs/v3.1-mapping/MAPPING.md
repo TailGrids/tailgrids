@@ -422,9 +422,9 @@ File: `aspect-ratio.tsx` · shadcn aria: `aspect-ratio` · Ticket 06 · Automati
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | auto | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
+| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | partial | shadcn: `ratio` number → `--ratio` CSS var. Deviation: the codemod renames `customRatio` → `ratio` but only reports preset names (it cannot emit numeric expressions). |
 
-**Notes.** forwardRef + displayName removed (React 19 ref prop).
+**Notes.** forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names are reported, `customRatio={n}` is renamed to `ratio={n}`.
 
 <a id="c-avatar"></a>
 ### avatar
@@ -1266,7 +1266,7 @@ File: `social-button.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 06
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| (inherits Button props) | (inherits Button props) | appearance="outline" → variant="outline" | auto | Follows Button mapping. |
+| (inherits Button props) | (inherits Button props) | appearance="outline" → unchanged (kept, D01); variant primary→default, danger→destructive; fill→appearance="default" | auto | Deviation: `appearance` is kept (D01), so SocialButton still composes `<Button appearance="outline">`; call-site rules mirror Button, except `appearance="fill"` becomes `appearance="default"` because SocialButton defaults to outline. |
 
 <a id="c-spinner"></a>
 ### spinner
@@ -1282,7 +1282,7 @@ File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spi
 | size (sm\|md\|lg…) | className size utilities (`size-4` default); `size` prop kept as Tailgrids convenience |  | manual | shadcn Spinner takes only className. |
 | variant files default\|dotted\|dotted-round | kept as Tailgrids-only variants |  | manual | Decide whether to keep three styles (D13). |
 
-**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table).
+**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table). Deviation: not codemod-ready. A spinner copy is four files and `migrate` replaces one file by basename, so it cannot detect or replace the set; the call-site API is unchanged (`aria-label` added). Re-add with `tailgrids add spinner --overwrite`.
 
 <a id="c-table"></a>
 ### table

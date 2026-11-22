@@ -1,14 +1,19 @@
+"use client";
+
 import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
+import {
+  Link as LinkPrimitive,
+  type LinkProps as LinkPrimitiveProps
+} from "react-aria-components";
 
-export const linkStyles = cva(
-  "inline-flex items-center font-medium transition [&>svg]:size-5 [&>svg]:text-current!",
+export const linkVariants = cva(
+  "inline-flex items-center font-medium transition-colors outline-none focus-visible:underline focus-visible:underline-offset-4 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-current!",
   {
     variants: {
       variant: {
-        primary: "text-primary-500 hover:text-primary-600",
-        dark: "text-button-outline-text hover:text-text-100"
+        primary: "text-primary hover:text-primary/70",
+        default: "text-foreground hover:text-muted-foreground"
       },
       size: {
         sm: "gap-1.5 text-sm",
@@ -16,17 +21,24 @@ export const linkStyles = cva(
       }
     },
     defaultVariants: {
-      variant: "dark",
+      variant: "default",
       size: "sm"
     }
   }
 );
 
-type PropsType = ComponentProps<"a"> &
-  VariantProps<typeof linkStyles> & { href: string };
+export type LinkProps = LinkPrimitiveProps &
+  VariantProps<typeof linkVariants> & {
+    href: string;
+  };
 
-export function Link({ className, variant, size, ...props }: PropsType) {
+export function Link({ className, variant, size, ...props }: LinkProps) {
   return (
-    <a className={cn(linkStyles({ variant, size }), className)} {...props} />
+    <LinkPrimitive
+      data-slot="link"
+      data-variant={variant ?? "default"}
+      className={cn(linkVariants({ variant, size }), className)}
+      {...props}
+    />
   );
 }

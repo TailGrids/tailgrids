@@ -10,7 +10,7 @@ export default function AvatarGroupPreview() {
   return (
     <AvatarGroup aria-label="Team members">
       {teamMembersGroup.map((member, index) => (
-        <Avatar key={index} size="md">
+        <Avatar key={index} size="default">
           <AvatarImage src={member.src} alt={member.alt} />
           <AvatarFallback>
             {member.alt

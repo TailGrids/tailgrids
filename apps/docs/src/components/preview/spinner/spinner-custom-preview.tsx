@@ -7,14 +7,14 @@ export default function SpinnerCustomPreview() {
     <div className="flex flex-wrap items-end gap-8">
       {/* Primary Color Spinner */}
       <div className="flex flex-col items-center gap-2">
-        <Spinner className="text-primary-500" />
-        <span className="text-xs text-text-100">Brand Color</span>
+        <Spinner className="text-primary" />
+        <span className="text-xs text-muted-foreground">Brand Color</span>
       </div>
 
       {/* Slow Motion Spinner */}
       <div className="flex flex-col items-center gap-2">
         <Spinner className="animate-[spin_3s_linear_infinite]" />
-        <span className="text-xs text-text-100">Slow Motion</span>
+        <span className="text-xs text-muted-foreground">Slow Motion</span>
       </div>
 
       {/* Dual Spinner Style */}
@@ -23,7 +23,7 @@ export default function SpinnerCustomPreview() {
           <Spinner size="xxl" className="absolute inset-0 opacity-20" />
           <Spinner size="lg" className="absolute inset-0 m-auto" />
         </div>
-        <span className="text-xs text-text-100">Dual Track</span>
+        <span className="text-xs text-muted-foreground">Dual Track</span>
       </div>
     </div>
   );

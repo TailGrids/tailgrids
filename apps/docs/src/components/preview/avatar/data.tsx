@@ -18,7 +18,7 @@ export const teamMembersWithSize = [
     src: "/docs/images/avatar/avatar-1.webp",
     alt: "Johurul Haque",
     fallback: "JH",
-    size: "md"
+    size: "default"
   },
   {
     id: 4,

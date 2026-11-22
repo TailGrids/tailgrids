@@ -17,7 +17,7 @@ export default function CollapsibleOrderSummeryPreview() {
               Feb 24, 2026 · $94.00
             </p>
           </div>
-          <Badge color="success" size="sm">
+          <Badge variant="success" size="sm">
             Shipped
           </Badge>
         </div>

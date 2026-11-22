@@ -1,54 +1,119 @@
 "use client";
 
 import { cn } from "@/utils/cn";
+import * as React from "react";
+import {
+  Label as LabelPrimitive,
+  ProgressBar as ProgressPrimitive,
+  type LabelProps,
+  type ProgressBarProps as ProgressPrimitiveProps
+} from "react-aria-components";
 
-type ProgressProps = {
-  progress: number;
-  withLabel?: boolean;
-  className?: string;
-  trackColor?: string;
-  barColor?: string;
+type ProgressContextValue = {
+  percentage?: number;
+  isIndeterminate: boolean;
+  valueText?: string;
 };
 
-export function Progress({
-  progress,
-  withLabel,
-  className,
-  trackColor,
-  barColor
-}: ProgressProps) {
-  return (
-    <div className={cn("flex max-w-80 items-center gap-3", className)}>
-      <div
-        className="relative h-2 w-full rounded-full"
-        style={{
-          // Fix overflow clipping in Safari
-          // https://gist.github.com/domske/b66047671c780a238b51c51ffde8d3a0
-          transform: "translateZ(0)",
-          backgroundColor: trackColor || "var(--border-color-base-200)"
-        }}
-        aria-valuemax={100}
-        aria-valuemin={0}
-        aria-valuenow={progress}
-        aria-valuetext={`${progress}%`}
-        role="progressbar"
-      >
-        <div className="size-full overflow-hidden rounded-full">
-          <div
-            className="size-full rounded-full text-center"
-            style={{
-              transform: `translateX(-${100 - progress}%)`,
-              backgroundColor: barColor || "var(--color-primary-500)"
-            }}
-          />
-        </div>
-      </div>
+const ProgressContext = React.createContext<ProgressContextValue | null>(null);
 
-      {withLabel && (
-        <div className="text-text-50 text-sm leading-none font-medium">
-          {progress}%
-        </div>
+function useProgress() {
+  const context = React.useContext(ProgressContext);
+  if (!context) {
+    throw new Error("useProgress must be used within a Progress.");
+  }
+
+  return context;
+}
+
+type ProgressProps = Omit<ProgressPrimitiveProps, "children" | "className"> & {
+  children?: React.ReactNode;
+  className?: string;
+};
+
+export function Progress({ className, children, ...props }: ProgressProps) {
+  return (
+    <ProgressPrimitive
+      data-slot="progress"
+      className={cn("flex max-w-80 flex-wrap items-center gap-3", className)}
+      {...props}
+    >
+      {({ percentage, valueText, isIndeterminate }) => (
+        <ProgressContext value={{ percentage, valueText, isIndeterminate }}>
+          {children}
+        </ProgressContext>
       )}
-    </div>
+    </ProgressPrimitive>
+  );
+}
+
+export function ProgressTrack({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="progress-track"
+      className={cn(
+        "relative flex h-2 w-full items-center overflow-x-hidden rounded-full bg-muted",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function ProgressIndicator({
+  className,
+  style,
+  ...props
+}: React.ComponentProps<"span">) {
+  const { percentage, isIndeterminate } = useProgress();
+
+  return (
+    <span
+      data-slot="progress-indicator"
+      className={cn("h-full bg-primary transition-all", className)}
+      style={{
+        ...style,
+        width: `${isIndeterminate ? 100 : (percentage ?? 0)}%`
+      }}
+      {...props}
+    />
+  );
+}
+
+export function ProgressLabel({ className, ...props }: LabelProps) {
+  return (
+    <LabelPrimitive
+      data-slot="progress-label"
+      className={cn("text-sm font-medium", className)}
+      {...props}
+    />
+  );
+}
+
+type ProgressValueProps = Omit<React.ComponentProps<"span">, "children"> & {
+  children?: (value: string) => React.ReactNode;
+};
+
+export function ProgressValue({
+  className,
+  children,
+  ...props
+}: ProgressValueProps) {
+  const { valueText } = useProgress();
+
+  return (
+    <span
+      data-slot="progress-value"
+      className={cn(
+        "text-sm font-medium leading-none text-foreground tabular-nums",
+        className
+      )}
+      {...props}
+    >
+      {children && valueText != null ? children(valueText) : valueText}
+    </span>
   );
 }

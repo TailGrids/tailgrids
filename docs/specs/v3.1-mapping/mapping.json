@@ -4810,7 +4810,51 @@
       "notes": "",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "alert.tsx",
+        "pristineV3": [
+          "ce4832f90454efba6e98019149d315f84d0ea18bc646ffc6a906e6862ec22e30",
+          "260d7c04d441278caeb522e15527a9ee3e2fbe67b2933835e4dfb1cfb9cafae7"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Alert"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "status": "$present"
+            },
+            "do": [
+              {
+                "rename": {
+                  "from": "status",
+                  "to": "variant"
+                }
+              },
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "error": "destructive"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "Alert"
+          ],
+          "absentExports": [
+            "AlertAction"
+          ]
+        }
+      }
     },
     {
       "name": "alert-dialog",
@@ -4932,16 +4976,80 @@
             "square": "1",
             "customRatio=n": "ratio={n}"
           },
-          "automation": "auto",
+          "automation": "partial",
           "note": "shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers."
         }
       ],
       "removedProps": [],
       "decisions": [],
-      "notes": "forwardRef + displayName removed (React 19 ref prop).",
+      "notes": "forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names cannot be rewritten to numeric expressions by the codemod, so they are reported; `customRatio={n}` is renamed to `ratio={n}`.",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "aspect-ratio.tsx",
+        "pristineV3": [
+          "a39b2f17b55582a082192721ed24e8e39fcf767a7bfcb591ad69134ba24b9beb",
+          "e6dd4dc0f6ab1939b84c50035fa41074ea5281ed70e6df62801ea15a75be30eb"
+        ],
+        "renameExports": {},
+        "elements": [
+          "AspectRatio"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "ratio": [
+                "video",
+                "square",
+                "4/3",
+                "3/4",
+                "21/9",
+                "9/16",
+                "3/2",
+                "2/3"
+              ]
+            },
+            "do": [
+              {
+                "report": "`ratio` preset names were removed: pass a number, e.g. `ratio={16 / 9}` (video 16/9, square 1, 4/3, 3/4, 21/9, 9/16, 3/2, 2/3)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "customRatio": "$present",
+              "ratio": "$absent"
+            },
+            "do": [
+              {
+                "rename": {
+                  "from": "customRatio",
+                  "to": "ratio"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "customRatio": "$present",
+              "ratio": "$present"
+            },
+            "do": [
+              {
+                "report": "`customRatio` and `ratio` are both set; `ratio` is now a single number — keep the intended value and delete `customRatio`."
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "AspectRatio"
+          ]
+        }
+      }
     },
     {
       "name": "avatar",
@@ -5006,7 +5114,41 @@
       "notes": "Exported parts already match shadcn; engine swap only.",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "avatar.tsx",
+        "pristineV3": [
+          "b6f4bd52df2cd55a2cf5833f923cb1b207e43ca8a89d4aa46bab9f0e378c7f4d",
+          "996474d4044aca556dd719a7189b18b86e7a23fad03bc329b607df0674fc8084"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Avatar",
+          "AvatarBadge",
+          "AvatarGroupCount"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "size",
+                  "values": {
+                    "md": "default"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "Avatar"
+          ]
+        }
+      }
     },
     {
       "name": "badge",
@@ -5056,10 +5198,91 @@
       "decisions": [
         "D10"
       ],
-      "notes": "Gains shadcn variants `outline|ghost|link` only if the maintainer wants them (D10).",
+      "notes": "Variants `outline|ghost|link` are added (D10). Decorative colours are reported by the codemod (no automatic replacement).",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "badge.tsx",
+        "pristineV3": [
+          "d18ff65ce3e37f7770143360c65ec2e6744b017ed625061c49814344feff8d4c",
+          "55c1fbe38c56016c16afe56d886e3df68816e49f0ee546f1b74ecd8e9927f192"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Badge"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "color": "$present"
+            },
+            "do": [
+              {
+                "rename": {
+                  "from": "color",
+                  "to": "variant"
+                }
+              },
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "gray": "secondary",
+                    "primary": "default",
+                    "error": "destructive"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": [
+                "cyan",
+                "sky",
+                "blue",
+                "violet",
+                "purple",
+                "pink",
+                "rose",
+                "orange"
+              ]
+            },
+            "do": [
+              {
+                "report": "decorative Badge colour was removed (D10); use a semantic variant (`default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`) or a Tailwind palette class."
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "prefixIcon",
+                  "to": "leadingIcon"
+                }
+              },
+              {
+                "rename": {
+                  "from": "suffixIcon",
+                  "to": "trailingIcon"
+                }
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "Badge"
+          ],
+          "absentExports": [
+            "badgeVariants"
+          ]
+        }
+      }
     },
     {
       "name": "breadcrumbs",
@@ -5497,10 +5720,56 @@
       "decisions": [
         "D16"
       ],
-      "notes": "",
+      "notes": "Raw `<button>` children are no longer styled as segments: v3.1 styles `[data-slot]` children, so children must be `Button`s. The codemod cannot detect this; it reports `variant`/`size` only.",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "button-group.tsx",
+        "pristineV3": [
+          "dd62c8e5d960f706e8f811aa073641f04e1aa015851cc573d2b323513f8046ae",
+          "c9a65a5bac1ea5f4ae919cacb2f7a7ac976cca2f6533a5eaf5bd1b39ab1f9972",
+          "9b2c20695bc7c740fa872ec765b5d68fc8794bcc29b60f270b14ed189c347d5f",
+          "475caeee50bfe96332273cdca48fa62c8dbbf4c649f75ff9e2a014ae0f9101d9",
+          "6b7eb1d8fc4e37afebeb90da168e522805be9444aac95dd51894e2c69f735186"
+        ],
+        "renameExports": {},
+        "elements": [
+          "ButtonGroup"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "variant": "$present"
+            },
+            "do": [
+              {
+                "report": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "size": "$present"
+            },
+            "do": [
+              {
+                "report": "ButtonGroup `size` was removed (D16); give each child Button its own `size`."
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "ButtonGroup"
+          ],
+          "absentExports": [
+            "ButtonGroupText"
+          ]
+        }
+      }
     },
     {
       "name": "calendar",
@@ -6922,7 +7191,47 @@
       "notes": "No shadcn counterpart as a component; closest is `Button variant=\"link\"` / `LinkButton`. Keep as Tailgrids-only on the same conventions.",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "registryFile": "link.tsx",
+        "pristineV3": [
+          "6d739c987cb52936e1578d70726bb309e3d9add560c8474823190dea7fc376c8",
+          "f1b7f72b4db87f5e0e9d2208954c70a7b779b4964ecb0e807df0971297740b34",
+          "a343a66104bd25b50ce8ebd682d8c68666e001bdc4717b2e886415621f86998b"
+        ],
+        "renameExports": {
+          "linkStyles": "linkVariants"
+        },
+        "elements": [
+          "Link"
+        ],
+        "calls": [
+          "linkStyles"
+        ],
+        "propRules": [
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "dark": "default"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "Link"
+          ],
+          "absentExports": [
+            "linkVariants"
+          ]
+        }
+      }
     },
     {
       "name": "list",
@@ -7459,7 +7768,72 @@
       "notes": "",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "progress.tsx",
+        "pristineV3": [
+          "3a38a21fdf581fd125ace14463fd27878f73635898d3c0ea97f6616336a69250",
+          "8b4862cf1937c6e19be2f9740b54a6d6d52419aa9945b0d9326759eb9a5af428",
+          "7f72983f8732352627bb0c686fa0a64b63415a5be318e9010d0e457423945fcc",
+          "8803dcd4f290bb35a76e3d3e0127a24108e6f60fccd905a1e0d81fc7a40952b4"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Progress"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "progress": "$present"
+            },
+            "do": [
+              {
+                "report": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "withLabel": "$present"
+            },
+            "do": [
+              {
+                "report": "`withLabel` became a `<ProgressValue/>` child (D07)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "trackColor": "$present"
+            },
+            "do": [
+              {
+                "report": "`trackColor` was removed; style `<ProgressTrack className>` instead."
+              }
+            ]
+          },
+          {
+            "when": {
+              "barColor": "$present"
+            },
+            "do": [
+              {
+                "report": "`barColor` was removed; style `<ProgressIndicator className>` instead."
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "Progress"
+          ],
+          "absentExports": [
+            "ProgressTrack"
+          ]
+        }
+      }
     },
     {
       "name": "radio-input",
@@ -7830,7 +8204,28 @@
       "notes": "Uses `bg-(--border-color-base-200)` → `bg-border`.",
       "automation": "full",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "separator.tsx",
+        "pristineV3": [
+          "5e1803dc4de01a1ce7633bf7cfb925033bbb30665dbbe367607f1ad5208f4c54"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Separator"
+        ],
+        "calls": [],
+        "propRules": [],
+        "detect": {
+          "exports": [
+            "Separator"
+          ],
+          "absentExports": [
+            "separatorVariants"
+          ]
+        }
+      }
     },
     {
       "name": "sheet",
@@ -8002,7 +8397,26 @@
       "notes": "Only token change (`bg-skeleton-gradient-50`→`bg-muted`) and `animate-pulse-custom`→`animate-pulse`. Default shape `h-3 rounded-full` stays Tailgrids visual.",
       "automation": "full",
       "ticket": "06",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "registryFile": "skeleton.tsx",
+        "pristineV3": [
+          "e0f8052ae15abf87a9ca2917eb8549967bac8c879176f80e90e2df6b37f342f5",
+          "e3294ab2b2e32fe2f6c608d88453f084e41f6b21e34d13d7c7d5397267314747"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Skeleton"
+        ],
+        "calls": [],
+        "propRules": [],
+        "detect": {
+          "exports": [
+            "Skeleton"
+          ]
+        }
+      }
     },
     {
       "name": "slider",
@@ -8067,7 +8481,7 @@
           "old": "(inherits Button props)",
           "new": "(inherits Button props)",
           "values": {
-            "appearance=\"outline\"": "variant=\"outline\""
+            "appearance=\"outline\"": "unchanged (kept, D01); `variant=\"primary\"`→`default`, `danger`→`destructive`, `iconOnly`/size as Button"
           },
           "automation": "auto",
           "note": "Follows Button mapping."
@@ -8078,10 +8492,207 @@
         "D01",
         "D13"
       ],
-      "notes": "",
+      "notes": "Deviation: the mapping originally said `appearance=\"outline\"`→`variant=\"outline\"`; D01 keeps `appearance`, so SocialButton still composes `<Button appearance=\"outline\">`. Call-site rules mirror Button. `appearance=\"fill\"` becomes `appearance=\"default\"` (not removed) because SocialButton defaults to `outline`.",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "registryFile": "social-button.tsx",
+        "pristineV3": [
+          "2cff8f518bf6b4a7c749a2ca250475a9ebef90aa728d285e053b149f57101cbc",
+          "c1ab2a4fa90769bd1df1b17c25b8bc492a34e76b9b63c8d0c97a1ca15dad1ad2"
+        ],
+        "renameExports": {},
+        "elements": [
+          "SocialButton"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "variant": "ghost"
+            },
+            "do": [
+              {
+                "remove": [
+                  "appearance"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "appearance",
+                  "values": {
+                    "fill": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "primary": "default",
+                    "danger": "destructive"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "$absent"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "xs"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-xs"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "sm"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-sm"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "md"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "lg"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-lg"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": false
+            },
+            "do": [
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "size",
+                  "values": {
+                    "md": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "pending",
+                  "to": "isPending"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "readOnly": "$present"
+            },
+            "do": [
+              {
+                "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
+              }
+            ]
+          }
+        ],
+        "detect": {
+          "exports": [
+            "SocialButton"
+          ]
+        }
+      }
     },
     {
       "name": "spinner",
@@ -8116,8 +8727,8 @@
       "decisions": [
         "D13"
       ],
-      "notes": "Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table).",
-      "automation": "partial",
+      "notes": "Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table). Not codemod-ready: a spinner copy is four files (`spinner/index.tsx`, `default`, `dotted`, `dotted-round`) and `migrate` replaces one file by basename, so it cannot detect or replace the set; the `Spinner` call-site API is unchanged (`aria-label` added). Re-add with `tailgrids add spinner --overwrite`.",
+      "automation": "manual",
       "ticket": "06",
       "tailgridsOnly": false
     },
