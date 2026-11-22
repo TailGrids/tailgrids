@@ -17,7 +17,7 @@ The React Drawer component shows a panel that slides in from the edge of the scr
 
 It is useful for quick actions like settings, filters, or profile views without leaving the current page. For example, you can open a drawer from the bottom and swipe it down to close.
 
-Built with React Aria, Framer Motion, and Tailwind CSS, it supports smooth animations, accessibility, and works well across different screen sizes.
+Built with React Aria and Framer Motion, and styled using Tailwind CSS and the Tailgrids theme tokens. It supports smooth animations, accessibility, and works well across different screen sizes.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -46,7 +46,7 @@ The Drawer component relies on `react-aria-components` and `framer-motion`. Inst
 npm i react-aria-components framer-motion @tailgrids/icons class-variance-authority
 ```
 
-Copy and paste the following component code into your project. The component includes `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter`, and `DrawerClose`.
+Copy and paste the following component code into your project. The component includes `Drawer`, `DrawerTrigger`, `DrawerPortal`, `DrawerOverlay`, `DrawerContent`, `DrawerSwipeHandle`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerFooter` and `DrawerClose`.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/drawer.tsx")}
@@ -59,19 +59,18 @@ Copy and paste the following component code into your project. The component inc
 
 ## Anatomy
 
-The Drawer follows a composable pattern similar to the Sheet, but with built-in gesture support and a drag handle.
+The Drawer keeps the React Aria dialog behaviour and adds Framer Motion drag gestures on the panel.
 
 ```tsx
 import {
   Drawer,
-  DrawerTrigger,
+  DrawerClose,
   DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-  DrawerDescription,
-  DrawerBody,
-  DrawerFooter,
-  DrawerClose
+  DrawerTrigger
 } from "@/components/tailgrids/core/drawer";
 
 export default function DrawerAnatomy() {
@@ -83,7 +82,7 @@ export default function DrawerAnatomy() {
           <DrawerTitle />
           <DrawerDescription />
         </DrawerHeader>
-        <DrawerBody />
+        {/* content */}
         <DrawerFooter>
           <DrawerClose />
         </DrawerFooter>
@@ -100,11 +99,11 @@ Create a drawer by composing the necessary components inside a root `Drawer`.
 ```tsx
 import {
   Drawer,
-  DrawerTrigger,
   DrawerContent,
+  DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-  DrawerDescription
+  DrawerTrigger
 } from "@/components/tailgrids/core/drawer";
 
 export default function DrawerExample() {
@@ -126,9 +125,22 @@ export default function DrawerExample() {
 
 ## Examples
 
+### Swipe Handle
+
+Pass `showSwipeHandle` to the root `Drawer` to render a drag handle on the panel; or render `DrawerSwipeHandle` yourself where you want it.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/drawer/drawer-preview.tsx"
+  )}
+  highlightWords={["showSwipeHandle"]}
+>
+  <DrawerPreview />
+</ComponentPreview>
+
 ### Custom Sides
 
-The `side` prop on `DrawerContent` allows you to control the entry point of the drawer. Options are `top`, `right`, `bottom`, and `left`. The drag handle and gesture axis automatically adapt to the chosen side.
+The `side` prop on `DrawerContent` controls the entry point of the drawer. Options are `top`, `right`, `bottom` and `left`. The drag handle and gesture axis automatically adapt.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -164,7 +176,7 @@ Drawers are excellent for quick settings or filters that users might want to twe
 
 ### Long Scrollable Content
 
-Use `DrawerBody` for content that might exceed the screen height. The body will automatically scroll while keeping the header and footer fixed. The drag gesture intelligently handles the difference between scrolling the content and dragging the drawer itself.
+Make the body scroll independently so the header and footer stay in place. The drag gesture handles the difference between scrolling the content and dragging the drawer itself.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -180,94 +192,70 @@ Use `DrawerBody` for content that might exceed the screen height. The body will 
 
 The root component that manages the open/close state of the drawer.
 
-| Prop           | Type                        | Default | Description                        |
-| :------------- | :-------------------------- | :------ | :--------------------------------- |
-| `children`     | `React.ReactNode`           | -       | The trigger and content elements   |
-| `isOpen`       | `boolean`                   | -       | Controlled open state              |
-| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state    |
-| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes |
+| Prop              | Type                        | Default | Description                                              |
+| :---------------- | :-------------------------- | :------ | :------------------------------------------------------- |
+| `children`        | `React.ReactNode`           | -       | The trigger and content elements                         |
+| `isOpen`          | `boolean`                   | -       | Controlled open state                                    |
+| `defaultOpen`     | `boolean`                   | -       | Uncontrolled default open state                          |
+| `onOpenChange`    | `(isOpen: boolean) => void` | -       | Called when the open state changes                       |
+| `showSwipeHandle` | `boolean`                   | `false` | Renders the `DrawerSwipeHandle` at the edge of the panel |
 
 ### DrawerTrigger
 
-The element that opens the drawer when pressed.
+The element that opens the drawer when pressed (React Aria `Button`).
 
-| Prop        | Type              | Default | Description                  |
-| :---------- | :---------------- | :------ | :--------------------------- |
-| `children`  | `React.ReactNode` | -       | The trigger label or element |
-| `className` | `string`          | -       | Additional CSS classes       |
+### DrawerPortal / DrawerOverlay
+
+Lower-level parts. `DrawerContent` already wraps itself in `DrawerPortal` and `DrawerOverlay`; use them directly only for custom compositions.
 
 ### DrawerContent
 
-The primary layout component for the drawer panel. It handles the drag gestures, animations, and renders the drag handle automatically.
+The primary layout component for the drawer panel. It handles the drag gestures, animations and the close button.
 
 | Prop              | Type                                                                  | Default    | Description                                                                          |
 | :---------------- | :-------------------------------------------------------------------- | :--------- | :----------------------------------------------------------------------------------- |
 | `side`            | `top \| right \| bottom \| left`                                      | `"bottom"` | The edge of the screen the drawer slides from                                        |
-| `children`        | `React.ReactNode \| (opts: { close: () => void }) => React.ReactNode` | -          | Content of the drawer. Supports render props for `close()` access                    |
+| `children`        | `React.ReactNode`                                                     | -          | Content of the drawer                                                                |
 | `showCloseButton` | `boolean`                                                             | `true`     | Whether to show the default close button in the top-right                            |
 | `snapThreshold`   | `number`                                                              | -          | Threshold (in px) at which the drawer snaps closed. Defaults to 30% of viewport size |
 | `className`       | `string`                                                              | -          | Additional CSS classes for the drawer panel                                          |
 
-### DrawerHeader
+### DrawerSwipeHandle
 
-A wrapper for the title and description at the top of the drawer.
+The drag handle bar. Accepts `side` and `className`; it is `aria-hidden`.
 
-| Prop        | Type              | Default | Description            |
-| :---------- | :---------------- | :------ | :--------------------- |
-| `children`  | `React.ReactNode` | -       | Header content         |
-| `className` | `string`          | -       | Additional CSS classes |
+### DrawerHeader / DrawerTitle / DrawerDescription
 
-### DrawerTitle
-
-The accessible heading for the drawer.
-
-| Prop        | Type              | Default | Description            |
-| :---------- | :---------------- | :------ | :--------------------- |
-| `children`  | `React.ReactNode` | -       | Title text             |
-| `className` | `string`          | -       | Additional CSS classes |
-
-### DrawerDescription
-
-Secondary text for the drawer header.
-
-| Prop        | Type              | Default | Description            |
-| :---------- | :---------------- | :------ | :--------------------- |
-| `children`  | `React.ReactNode` | -       | Description text       |
-| `className` | `string`          | -       | Additional CSS classes |
-
-### DrawerBody
-
-A scrollable container for the main content of the drawer.
-
-| Prop        | Type              | Default | Description            |
-| :---------- | :---------------- | :------ | :--------------------- |
-| `children`  | `React.ReactNode` | -       | Body content           |
-| `className` | `string`          | -       | Additional CSS classes |
+Header container, accessible heading (`slot="title"`) and description.
 
 ### DrawerFooter
 
-An action bar section at the bottom of the drawer.
+An action bar at the bottom of the drawer.
 
 | Prop              | Type              | Default | Description                                 |
 | :---------------- | :---------------- | :------ | :------------------------------------------ |
 | `children`        | `React.ReactNode` | -       | Footer content                              |
 | `showCloseButton` | `boolean`         | `false` | Whether to render a built-in "Close" button |
-| `className`       | `string`          | -       | Additional CSS classes                      |
 
 ### DrawerClose
 
-A specialized button that automatically closes the nearest drawer.
-
-| Prop        | Type              | Default | Description                    |
-| :---------- | :---------------- | :------ | :----------------------------- |
-| `children`  | `React.ReactNode` | -       | The close button label/content |
-| `className` | `string`          | -       | Additional CSS classes         |
+A button with `slot="close"` that closes the nearest drawer.
 
 ## Accessibility
 
 - **Focus management:** Focus stays inside the drawer when open and returns to the trigger when closed.
-- **Keyboard support:** Users can close the drawer using the `Escape` key or a close button.
-- **Trigger behavior:** The drawer opens via a trigger element and supports both mouse and keyboard interaction.
+- **Keyboard support:** Press `Escape` or use the close button to close the drawer.
 - **Screen reader support:** The drawer is announced as a modal, and background content is hidden while it is open.
 - **ARIA labeling:** Use `DrawerTitle` and `DrawerDescription` to provide clear context for screen readers.
 - **Gesture support:** Users can close the drawer with drag or swipe gestures, improving usability on touch devices.
+
+## Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. For Drawer it:
+
+- replaces an unmodified copied `drawer.tsx` with this version.
+- removes `DrawerBody`; make the body element `flex-1 overflow-y-auto` instead.
+- moves the drag handle: `showHandle` on `DrawerContent` became `showSwipeHandle` on `Drawer` (or render `DrawerSwipeHandle` directly). The codemod reports this prop change.
+- keeps `side` values unchanged and rewrites old token classes (`bg-background-100` → `bg-popover`, `border-base-100` → `border-border`, `text-title-50` → `text-title`, `text-text-100` → `text-muted-foreground`, `bg-foreground-soft-50` → `bg-muted-foreground`).
+
+New parts `DrawerPortal`, `DrawerOverlay` and `DrawerSwipeHandle` are available for custom compositions.

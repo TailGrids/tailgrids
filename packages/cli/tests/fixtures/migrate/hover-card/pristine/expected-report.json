@@ -1,0 +1,13 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/hover-card.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "`HoverCardContent` was removed in v3.1: `HoverCard` is now the content and `HoverCardTrigger` is the root. Move the trigger element and the hover card inside one `HoverCardTrigger`."
+    }
+  ]
+}

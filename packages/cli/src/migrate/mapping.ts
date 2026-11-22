@@ -14,12 +14,6 @@ export interface TokenRow {
   opacitySuffix: OpacitySuffix;
   automation: Automation;
   reason?: string;
-  /**
-   * Extra old prefixes that make the row component-namespaced at call sites.
-   * Needed when a component was renamed but its old tokens kept the old name
-   * (e.g. `toggle-active-background` for the component now called `switch`).
-   */
-  namespacedPrefixes?: string[];
 }
 
 export type Condition = string | boolean | Array<string | boolean>;
@@ -36,57 +30,35 @@ export interface PropRule {
   do?: PropOp[];
 }
 
+export interface RemovedComponent {
+  /** Registry component that replaces it, if any (e.g. `dialog` for `modal`). */
+  replaceWith?: string;
+  /** Report message. Defaults to a generated "removed" message. */
+  message?: string;
+}
+
 export interface Codemod {
   ready: boolean;
   /**
-   * Names that must all be exported by a copy for it to be detected.
+   * A file is a copy when every `exports` name is exported and every
+   * `absentExports` name is not. `absentExports` lets a component whose v3
+   * export names survive the v3.1 rework (e.g. `AlertDialog`) use a v3.1-only
+   * part as the marker, so a migrated copy is never detected again.
    */
-  detect: {
-    exports: string[];
-    /**
-     * The v3 file basename to look for, when the component file was renamed
-     * (`toggle.tsx` → `switch.tsx`). Defaults to the registry file's basename.
-     */
-    file?: string;
-  };
-  /** v3.1 registry source that replaces a pristine copy. */
+  detect: { exports: string[]; absentExports?: string[] };
   registryFile: string;
   /**
-   * Further files installed with the component, for components composed of
-   * several files. Each is detected and replaced independently, so a whole
-   * pristine folder is upgraded.
+   * The component no longer ships. Copies are detected and reported instead of
+   * replaced; no registry source is needed.
    */
-  files?: Array<{
-    detect: { exports: string[]; file?: string };
-    registryFile: string;
-    pristineV3: string[];
-  }>;
+  removed?: RemovedComponent;
   pristineV3: string[];
   renameExports: Record<string, string>;
+  reportExports?: Record<string, string>;
   elements: string[];
   calls: string[];
-  /**
-   * Exports that no longer exist. Importing one is reported as unresolved,
-   * with this message explaining what replaced it.
-   */
-  removedExports?: Record<string, string>;
   propRules: PropRule[];
-}
-
-/** One file of a component: the top-level fields plus any `files[]` entries. */
-export interface ComponentFile {
-  detect: { exports: string[]; file?: string };
-  registryFile: string;
-  pristineV3: string[];
-}
-
-export function componentFiles(codemod: Codemod): ComponentFile[] {
-  const primary: ComponentFile = {
-    detect: codemod.detect,
-    registryFile: codemod.registryFile,
-    pristineV3: codemod.pristineV3
-  };
-  return [primary, ...(codemod.files ?? [])];
+  /** Imported names that no longer exist; each is reported once per JSX use. */
 }
 
 export interface ComponentRow {

@@ -49,7 +49,7 @@ export const REGISTRIES: Registry[] = [
     ],
     dependencies: ["react-aria-components"],
     exampleCount: 3,
-    requires: ["overlay", "dialog"]
+    requires: ["button"]
   },
   {
     id: "aspect-ratio",
@@ -316,7 +316,7 @@ export const REGISTRIES: Registry[] = [
         targetPath: "/core/date-picker.tsx"
       }
     ],
-    dependencies: ["react-aria-components"],
+    dependencies: ["react-aria-components", "@tailgrids/icons"],
     exampleCount: 11
   },
   {
@@ -348,7 +348,7 @@ export const REGISTRIES: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
-    requires: ["button", "overlay"]
+    requires: ["button"]
   },
   {
     id: "drawer",
@@ -366,7 +366,8 @@ export const REGISTRIES: Registry[] = [
     dependencies: [
       "react-aria-components",
       "@tailgrids/icons",
-      "class-variance-authority"
+      "class-variance-authority",
+      "framer-motion"
     ]
   },
   {
@@ -411,8 +412,8 @@ export const REGISTRIES: Registry[] = [
         path: "/core/hover-card.tsx"
       }
     ],
-    dependencies: ["@base-ui/react"],
-    exampleCount: 4
+    dependencies: ["react-aria-components"],
+    exampleCount: 5
   },
   {
     id: "input",
@@ -560,20 +561,6 @@ export const REGISTRIES: Registry[] = [
     exampleCount: 5
   },
   {
-    id: "overlay",
-    name: "Overlay",
-    description: "A component for displaying content in a floating container.",
-    type: "component",
-    files: [
-      {
-        type: "core",
-        path: "/core/overlay.tsx"
-      }
-    ],
-    dependencies: ["react-aria-components"],
-    exampleCount: 3
-  },
-  {
     id: "pagination",
     name: "Pagination",
     description: "A component for navigating between pages.",
@@ -602,7 +589,7 @@ export const REGISTRIES: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components"],
-    requires: ["button", "overlay"]
+    requires: ["button"]
   },
   {
     id: "progress",
@@ -909,9 +896,9 @@ export const REGISTRIES: Registry[] = [
         path: "/core/toast.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"],
+    dependencies: ["class-variance-authority", "@tailgrids/icons", "sonner"],
     exampleCount: 5,
-    requires: ["avatar", "button", "link"]
+    requires: ["avatar", "button"]
   },
   {
     id: "switch",
@@ -939,6 +926,6 @@ export const REGISTRIES: Registry[] = [
         path: "/core/tooltip.tsx"
       }
     ],
-    dependencies: ["@floating-ui/react"]
+    dependencies: ["react-aria-components"]
   }
 ];

@@ -1,0 +1,21 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`Modal` was removed in v3.1 (D17). Use `Dialog` (it composes ModalOverlay + Modal + Dialog); `open` → `isOpen`, `onClose` → `onOpenChange(false)`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`<Modal>` is from `modal`, which was removed in v3.1. Recompose with `dialog`."
+    },
+    {
+      "file": "src/components/tailgrids/core/modal.tsx",
+      "line": 1,
+      "messageSubstring": "`Modal` was removed in v3.1 (D17). Use `Dialog` (it composes ModalOverlay + Modal + Dialog); `open` → `isOpen`, `onClose` → `onOpenChange(false)`."
+    }
+  ]
+}

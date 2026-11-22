@@ -1,16 +1,17 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { buttonVariants, type ButtonProps } from "@/registry/core/button";
 import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
+import { getLocalTimeZone, type CalendarDate } from "@internationalized/date";
 import { cva } from "class-variance-authority";
 import {
   useContext,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  type ComponentProps
+  type ComponentProps,
+  type ReactNode
 } from "react";
 import {
   Button as AriaButton,
@@ -19,82 +20,102 @@ import {
   CalendarGrid as AriaCalendarGrid,
   CalendarGridBody as AriaCalendarGridBody,
   CalendarGridHeader as AriaCalendarGridHeader,
-  Heading as AriaHeading,
-  CalendarCellRenderProps,
   CalendarHeaderCell,
   CalendarStateContext,
   ListBox,
   ListBoxItem,
   Popover,
   useLocale,
-  type CalendarCellProps as AriaCalendarCellProps,
-  type CalendarGridHeaderProps as AriaCalendarGridHeaderProps,
+  type CalendarCellRenderProps,
   type CalendarProps as AriaCalendarProps,
-  type HeadingProps as AriaHeadingProps,
   type DateValue
 } from "react-aria-components";
 
-const calendarStyles = cva(
-  "flex w-full flex-col rounded-3xl border border-base-100 bg-background-50 p-4 shadow-[0_20px_45px_rgba(15,23,42,0.08)] sm:p-5"
+export const calendarVariants = cva(
+  "flex w-full flex-col rounded-3xl border border-border bg-popover p-4 shadow-xl sm:p-5"
 );
 
-export interface CalendarProps<T extends DateValue> extends Omit<
-  AriaCalendarProps<T>,
-  "visibleDuration" | "isDisabled" | "isReadOnly"
-> {
-  className?: string;
-  disabled?: boolean;
-  readonly?: boolean;
-}
+const calendarMonthsVariants = cva(
+  "flex w-full flex-col gap-6 sm:flex-row sm:items-start"
+);
 
-export function Calendar<T extends DateValue>({
-  className,
-  children,
-  disabled,
-  readonly,
-  ...props
-}: CalendarProps<T>) {
-  return (
-    <AriaCalendar
-      {...props}
-      className={cn(calendarStyles(), className)}
-      isDisabled={disabled}
-      isReadOnly={readonly}
-    >
-      {children}
-    </AriaCalendar>
-  );
-}
+const calendarMonthVariants = cva("flex w-full min-w-0 flex-col");
 
-const calendarHeaderStyles = cva("mb-4 flex items-center gap-2 px-1");
+const calendarHeaderVariants = cva("mb-4 flex items-center gap-2 px-1");
 
-export interface CalendarHeaderProps extends ComponentProps<"header"> {}
+const calendarGridVariants = cva("w-full border-collapse border-spacing-0");
 
-export function CalendarHeader({ className, ...props }: CalendarHeaderProps) {
-  return (
-    <header className={cn(calendarHeaderStyles(), className)} {...props}>
-      {props.children}
-    </header>
-  );
-}
+const calendarGridHeaderCellVariants = cva(
+  "table-grid-header-cell pb-2 text-center text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-xs"
+);
 
-export interface NavButtonProps extends ComponentProps<typeof AriaButton> {
+const calendarNavButtonVariants = cva(
+  "size-9 shrink-0 rounded-full text-foreground"
+);
+
+export const calendarCellVariants = cva(
+  "flex size-10 items-center justify-center rounded-full text-sm font-medium text-title outline-none transition sm:size-11",
+  {
+    variants: {
+      isHovered: {
+        true: "bg-accent"
+      },
+      isToday: {
+        true: "bg-primary/90 text-primary-foreground"
+      },
+      isSelected: {
+        true: "bg-primary text-primary-foreground"
+      },
+      isOutsideMonth: {
+        true: "pointer-events-none text-muted-foreground"
+      },
+      isUnavailable: {
+        true: "text-muted-foreground line-through"
+      },
+      isDisabled: {
+        true: "cursor-not-allowed text-muted-foreground line-through opacity-50"
+      },
+      isPressed: {
+        true: "scale-95"
+      },
+      isFocusVisible: {
+        true: "ring-2 ring-ring/20 ring-offset-2 ring-offset-popover"
+      }
+    },
+    defaultVariants: {
+      isHovered: false,
+      isToday: false,
+      isSelected: false,
+      isOutsideMonth: false,
+      isUnavailable: false,
+      isDisabled: false,
+      isPressed: false,
+      isFocusVisible: false
+    }
+  }
+);
+
+interface NavButtonProps extends ComponentProps<typeof AriaButton> {
   slot: "previous" | "next";
+  variant?: ButtonProps["variant"];
 }
 
-export function NavButton({ slot, className, ...props }: NavButtonProps) {
+function NavButton({
+  slot,
+  variant = "ghost",
+  className,
+  ...props
+}: NavButtonProps) {
   const { direction } = useLocale();
 
   return (
     <AriaButton
       slot={slot}
       type="button"
+      data-slot="calendar-nav-button"
       className={cn(
-        buttonVariants({
-          variant: "ghost",
-          size: "icon-sm"
-        }),
-        "size-9 shrink-0 rounded-full text-text-50",
+        buttonVariants({ variant, size: "icon-sm" }),
+        calendarNavButtonVariants(),
         className
       )}
       aria-label={slot === "previous" ? "Previous month" : "Next month"}
@@ -115,98 +136,42 @@ export function NavButton({ slot, className, ...props }: NavButtonProps) {
   );
 }
 
-export interface YearPickerProps {
-  className?: string;
-}
-
-export function CalendarYearPicker({ className }: YearPickerProps) {
-  const state = useContext(CalendarStateContext);
-  const { locale } = useLocale();
+function CaptionTrigger({
+  label,
+  value,
+  onChange,
+  items
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  items: Array<{ id: number; label: string }>;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const listboxRef = useRef<HTMLDivElement>(null);
-
-  const currentMonth = state?.focusedDate.month ?? new Date().getMonth() + 1;
-  const currentYear = state?.focusedDate.year ?? new Date().getFullYear();
-
-  const years = useMemo(() => {
-    const yearStart = currentYear - 20;
-    return Array.from({ length: 40 }, (_, index) => yearStart + index);
-  }, [currentYear]);
-
-  const monthFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: "short" }),
-    [locale]
-  );
-
-  const currentMonthLabel = monthFormatter.format(
-    new Date(Date.UTC(2000, currentMonth - 1, 1))
-  );
-
-  useLayoutEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const frame = requestAnimationFrame(() => {
-      const listboxElement = listboxRef.current;
-      const selectedItem = listboxElement?.querySelector<HTMLElement>(
-        "[data-selected='true']"
-      );
-
-      if (!listboxElement || !selectedItem) {
-        return;
-      }
-
-      const targetScrollTop =
-        selectedItem.offsetTop -
-        listboxElement.clientHeight / 2 +
-        selectedItem.clientHeight / 2;
-
-      listboxElement.scrollTop = Math.max(0, targetScrollTop);
-    });
-
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [isOpen, currentYear]);
-
-  if (!state) {
-    return;
-  }
-
-  const focusedDate = state.focusedDate;
-  const currentDay = focusedDate.day;
-  const clampFocusedDateToYear = (year: number) => {
-    const safeDate = focusedDate.set({ day: 1, year });
-    const maxDay = safeDate.calendar.getDaysInMonth(safeDate);
-    return safeDate.set({ day: Math.min(currentDay, maxDay) });
-  };
 
   return (
     <>
       <button
         ref={triggerRef}
         type="button"
-        aria-label="Select year"
+        aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        data-slot="calendar-caption-trigger"
         onClick={() => {
           setIsOpen(open => !open);
         }}
         className={cn(
-          buttonVariants({
-            variant: "ghost",
-            size: "sm"
-          }),
-          "h-10 min-w-24 justify-between rounded-full border border-base-100 bg-background-100 px-3 text-sm font-medium text-title-50 hover:bg-background-100 hover:text-title-50 focus:ring-button-primary-focus-ring sm:h-11",
-          className
+          buttonVariants({ variant: "ghost", size: "sm" }),
+          "h-10 justify-between gap-2 rounded-full border border-border bg-background px-3 text-sm font-medium text-title hover:bg-accent hover:text-accent-foreground focus-visible:ring-4 focus-visible:ring-ring/20 sm:h-11"
         )}
       >
-        <span>
-          {currentMonthLabel} {currentYear}
-        </span>
-        <ChevronDown aria-hidden className="size-4 shrink-0 text-text-100" />
+        <span>{items.find(item => item.id === value)?.label}</span>
+        <ChevronDown
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground"
+        />
       </button>
 
       <Popover
@@ -215,14 +180,13 @@ export function CalendarYearPicker({ className }: YearPickerProps) {
         triggerRef={triggerRef}
         placement="bottom"
         offset={8}
-        className="w-56 overflow-hidden rounded-xl border border-base-100 bg-dropdown-background p-0 shadow-md"
+        className="max-h-60 w-40 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 shadow-md"
       >
         <ListBox
-          ref={listboxRef}
-          aria-label="Select year"
+          aria-label={label}
           autoFocus
           selectionMode="single"
-          selectedKeys={[String(currentYear)]}
+          selectedKeys={[String(value)]}
           disallowEmptySelection
           shouldFocusWrap
           onSelectionChange={keys => {
@@ -230,28 +194,28 @@ export function CalendarYearPicker({ className }: YearPickerProps) {
               return;
             }
 
-            const selectedYear = Number([...keys][0]);
-            if (Number.isNaN(selectedYear)) {
+            const selected = Number([...keys][0]);
+            if (Number.isNaN(selected)) {
               return;
             }
 
-            state.setFocusedDate(clampFocusedDateToYear(selectedYear));
+            onChange(selected);
             setIsOpen(false);
           }}
-          className="max-h-60 overflow-y-auto p-1.5 outline-none"
+          className="outline-none"
         >
-          {years.map(year => (
+          {items.map(item => (
             <ListBoxItem
-              key={year}
-              id={String(year)}
-              textValue={String(year)}
+              key={item.id}
+              id={String(item.id)}
+              textValue={item.label}
               className={cn(
-                "flex w-full text-text-50 justify-between rounded-md px-3 py-2 text-left text-sm outline-hidden",
-                "data-[selected=true]:bg-dropdown-hover-background data-[selected=true]:text-title-50",
-                "data-[focused=true]:bg-dropdown-hover-background data-[focused=true]:text-title-50"
+                "flex w-full justify-between rounded-md px-3 py-2 text-left text-sm text-foreground outline-hidden",
+                "data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground",
+                "data-[focused=true]:bg-accent data-[focused=true]:text-accent-foreground"
               )}
             >
-              {year}
+              {item.label}
             </ListBoxItem>
           ))}
         </ListBox>
@@ -260,114 +224,224 @@ export function CalendarYearPicker({ className }: YearPickerProps) {
   );
 }
 
-const calendarGridStyles = cva("w-full border-collapse border-spacing-0");
+function CalendarCaption({
+  offset = 0,
+  layout,
+  format
+}: {
+  offset?: number;
+  layout: "label" | "dropdown";
+  format?: Intl.DateTimeFormatOptions;
+}) {
+  const state = useContext(CalendarStateContext);
+  const { locale } = useLocale();
 
-export interface CalendarGridProps extends ComponentProps<
-  typeof AriaCalendarGrid
-> {}
+  const formatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(
+        locale,
+        format ?? { month: "long", year: "numeric" }
+      ),
+    [locale, format]
+  );
 
-export function CalendarGrid({ className, ...props }: CalendarGridProps) {
+  const monthFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: format?.month ?? "short" }),
+    [locale, format?.month]
+  );
+
+  const months = useMemo(() => {
+    const base = new Date(Date.UTC(2000, 0, 1));
+    return Array.from({ length: 12 }, (_, index) => {
+      const date = new Date(base);
+      date.setUTCMonth(index);
+      return { id: index + 1, label: monthFormatter.format(date) };
+    });
+  }, [monthFormatter]);
+
+  const focusedDate = state?.focusedDate;
+  if (!focusedDate) {
+    return <span className="flex flex-1" />;
+  }
+
+  if (layout === "label") {
+    return (
+      <h2
+        data-slot="calendar-heading"
+        className="flex-1 text-center text-title"
+      >
+        {formatter.format(
+          focusedDate.add({ months: offset }).toDate(getLocalTimeZone())
+        )}
+      </h2>
+    );
+  }
+
+  const visibleDate = focusedDate.add({ months: offset });
+  const yearItems = Array.from({ length: 40 }, (_, index) => {
+    const year = visibleDate.year - 20 + index;
+    return { id: year, label: String(year) };
+  });
+
+  return (
+    <div className="flex flex-1 items-center justify-center gap-1">
+      <CaptionTrigger
+        label="Select month"
+        value={visibleDate.month}
+        items={months}
+        onChange={month => {
+          const safeDate = visibleDate.set({ day: 1, month });
+          const maxDay = safeDate.calendar.getDaysInMonth(safeDate);
+          state.setFocusedDate(
+            safeDate.set({ day: Math.min(visibleDate.day, maxDay) })
+          );
+        }}
+      />
+      <CaptionTrigger
+        label="Select year"
+        value={visibleDate.year}
+        items={yearItems}
+        onChange={year => {
+          const safeDate = visibleDate.set({ day: 1, year });
+          const maxDay = safeDate.calendar.getDaysInMonth(safeDate);
+          state.setFocusedDate(
+            safeDate.set({ day: Math.min(visibleDate.day, maxDay) })
+          );
+        }}
+      />
+    </div>
+  );
+}
+
+function CalendarCellContent({
+  children,
+  className,
+  ...renderProps
+}: CalendarCellRenderProps & {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      data-slot="calendar-cell"
+      className={cn(calendarCellVariants(renderProps), className)}
+    >
+      {children}
+    </span>
+  );
+}
+
+export type CalendarRenderCell = (
+  renderProps: CalendarCellRenderProps & { defaultChildren: ReactNode }
+) => ReactNode;
+
+function CalendarCell({
+  date,
+  renderCell
+}: {
+  date: CalendarDate;
+  renderCell?: CalendarRenderCell;
+}) {
+  return (
+    <AriaCalendarCell date={date} className="group p-0 outline-none">
+      {renderProps => {
+        const defaultChildren = renderProps.formattedDate;
+
+        return (
+          <CalendarCellContent {...renderProps}>
+            {renderCell
+              ? renderCell({ ...renderProps, defaultChildren })
+              : defaultChildren}
+          </CalendarCellContent>
+        );
+      }}
+    </AriaCalendarCell>
+  );
+}
+
+function CalendarGrid({
+  offset = 0,
+  renderCell
+}: {
+  offset?: number;
+  renderCell?: CalendarRenderCell;
+}) {
   return (
     <AriaCalendarGrid
-      className={cn(calendarGridStyles(), className)}
-      {...props}
-    />
+      data-slot="calendar-grid"
+      offset={{ months: offset }}
+      className={calendarGridVariants()}
+    >
+      <AriaCalendarGridHeader>
+        {(day: string) => (
+          <CalendarHeaderCell className={calendarGridHeaderCellVariants()}>
+            {day}
+          </CalendarHeaderCell>
+        )}
+      </AriaCalendarGridHeader>
+      <AriaCalendarGridBody>
+        {date => <CalendarCell date={date} renderCell={renderCell} />}
+      </AriaCalendarGridBody>
+    </AriaCalendarGrid>
   );
 }
 
-export interface CalendarGridBodyProps extends ComponentProps<
-  typeof AriaCalendarGridBody
-> {}
-
-export function CalendarGridBody({ ...props }: CalendarGridBodyProps) {
-  return <AriaCalendarGridBody {...props} />;
-}
-
-export interface CalendarHeadingProps extends AriaHeadingProps {}
-
-export function CalendarHeading({ className, ...props }: CalendarHeadingProps) {
-  return (
-    <AriaHeading
-      {...props}
-      className={cn("flex-1 text-title-50 text-center", className)}
-    />
-  );
-}
-
-const calendarGridHeaderCellStyles = cva(
-  "table-grid-header-cell pb-2 text-center text-[0.7rem] font-medium uppercase tracking-[0.16em] bg-background-50 text-text-100 sm:text-xs"
-);
-
-export interface CalendarGridHeaderProps extends AriaCalendarGridHeaderProps {}
-
-export function CalendarGridHeader({ className }: { className?: string }) {
-  return (
-    <AriaCalendarGridHeader>
-      {(day: string) => (
-        <CalendarHeaderCell
-          className={cn(calendarGridHeaderCellStyles(), className)}
-        >
-          {day}
-        </CalendarHeaderCell>
-      )}
-    </AriaCalendarGridHeader>
-  );
-}
-
-const calendarCellButtonStyles = cva(
-  "flex size-10 items-center justify-center rounded-full text-sm font-medium text-title-50 outline-none transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent] hover:bg-datepicker-selected-hover-background group-data-[outside-month=true]:pointer-events-none group-data-[outside-month=true]:text-text-200 group-data-[disabled=true]:cursor-not-allowed group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100 group-[[data-unavailable=true]:not([data-today=true])]:text-text-100 group-data-[today=true]:bg-datepicker-selected-background/90 group-data-[today=true]:text-white data-[selected=true]:bg-datepicker-selected-background data-[selected=true]:text-white-100 group-data-[pressed=true]:scale-95 data-[focus-visible=true]:ring-2 group-data-[focus-visible=true]:ring-button-primary-focus-ring group-data-[focus-visible=true]:ring-offset-2 group-data-[focus-visible=true]:ring-offset-background-50 sm:size-11 [&[data-disabled=true]:not([data-outside-month])]:line-through group-data-[today=true]:hover:bg-datepicker-selected-background/90"
-);
-
-interface CalendarCellProps extends Omit<
-  AriaCalendarCellProps,
-  | "isDisabled"
-  | "isFocusVisible"
-  | "isOutsideMonth"
-  | "isPressed"
-  | "isSelected"
+export interface CalendarProps<T extends DateValue> extends Omit<
+  AriaCalendarProps<T>,
+  "visibleDuration" | "className"
 > {
   className?: string;
-  disabled?: boolean;
-  focusVisible?: boolean;
-  outsideMonth?: boolean;
-  pressed?: boolean;
-  selected?: boolean;
+  numberOfMonths?: number;
+  captionLayout?: "label" | "dropdown";
+  buttonVariant?: ButtonProps["variant"];
+  headerFormat?: Intl.DateTimeFormatOptions;
+  renderCell?: CalendarRenderCell;
 }
 
-export function CalendarCell({
+export function Calendar<T extends DateValue>({
   className,
-  disabled,
-  focusVisible,
-  outsideMonth,
-  pressed,
-  selected,
+  numberOfMonths = 1,
+  captionLayout = "label",
+  buttonVariant = "ghost",
+  headerFormat,
+  renderCell,
   ...props
-}: CalendarCellProps) {
+}: CalendarProps<T>) {
+  const months = Math.max(1, numberOfMonths);
+
   return (
-    <AriaCalendarCell
+    <AriaCalendar
       {...props}
-      className="group p-0 outline-none bg-background-50"
+      data-slot="calendar"
+      data-caption-layout={captionLayout}
+      visibleDuration={{ months }}
+      className={cn(calendarVariants(), className)}
     >
-      {({
-        formattedDate,
-        isDisabled,
-        isFocusVisible,
-        isOutsideMonth,
-        isPressed,
-        isSelected
-      }: CalendarCellRenderProps) => (
-        <span
-          data-disabled={(disabled ?? isDisabled) || undefined}
-          data-focus-visible={(focusVisible ?? isFocusVisible) || undefined}
-          data-outside-month={(outsideMonth ?? isOutsideMonth) || undefined}
-          data-pressed={(pressed ?? isPressed) || undefined}
-          data-selected={(selected ?? isSelected) || undefined}
-          className={cn(calendarCellButtonStyles(), className)}
-        >
-          {formattedDate}
-        </span>
-      )}
-    </AriaCalendarCell>
+      <div className={calendarMonthsVariants()}>
+        {Array.from({ length: months }, (_, index) => (
+          <div key={index} className={calendarMonthVariants()}>
+            <header className={calendarHeaderVariants()}>
+              {index === 0 ? (
+                <NavButton slot="previous" variant={buttonVariant} />
+              ) : (
+                <span aria-hidden className="size-9 shrink-0" />
+              )}
+              <CalendarCaption
+                offset={index}
+                layout={captionLayout}
+                format={headerFormat}
+              />
+              {index === months - 1 ? (
+                <NavButton slot="next" variant={buttonVariant} />
+              ) : (
+                <span aria-hidden className="size-9 shrink-0" />
+              )}
+            </header>
+            <CalendarGrid offset={index} renderCell={renderCell} />
+          </div>
+        ))}
+      </div>
+    </AriaCalendar>
   );
 }
 

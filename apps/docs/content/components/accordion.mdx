@@ -17,7 +17,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Accordion components let users show and hide sections of related content on a page. They are often used for FAQs, menus and submenus, settings panels, and other layouts where content needs to stay organized.
 
-This Accordion component is styled using Tailwind CSS, giving developers control over structure, layout, and styling.
+This Accordion component is built on React Aria's `DisclosureGroup` and styled with Tailwind CSS and the Tailgrids theme tokens. It follows the shadcn React Aria API (`Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`, `data-slot` attributes).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -41,7 +41,7 @@ npx @tailgrids/cli add accordion
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority @tailgrids/icons
+npm i react-aria-components class-variance-authority @tailgrids/icons
 ```
 
 Copy and paste the following component code into your project.
@@ -61,19 +61,19 @@ Import the component parts and combine them.
 
 ```tsx
 import {
-  AccordionRoot,
+  Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent
 } from "@/components/accordion";
 
 export const AccordionExample = () => (
-  <AccordionRoot>
+  <Accordion>
     <AccordionItem>
       <AccordionTrigger />
       <AccordionContent />
     </AccordionItem>
-  </AccordionRoot>
+  </Accordion>
 );
 ```
 
@@ -93,7 +93,7 @@ This is the default style for the accordion. No `variant` prop is required.
 
 ### Style Two
 
-Set `variant="style_two"` on `AccordionRoot` for this visual style.
+Set `variant="style_two"` on `Accordion` for this visual style.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -105,7 +105,7 @@ Set `variant="style_two"` on `AccordionRoot` for this visual style.
 
 ### Style Three
 
-Set `variant="style_three"` on `AccordionRoot` for this variation.
+Set `variant="style_three"` on `Accordion` for this variation.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -117,7 +117,7 @@ Set `variant="style_three"` on `AccordionRoot` for this variation.
 
 ### Style Four
 
-Set `variant="style_four"` on `AccordionRoot` for this layout.
+Set `variant="style_four"` on `Accordion` for this layout.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -129,7 +129,7 @@ Set `variant="style_four"` on `AccordionRoot` for this layout.
 
 ### Style Five
 
-Set `variant="style_five"` on `AccordionRoot` for this design.
+Set `variant="style_five"` on `Accordion` for this design.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -153,58 +153,69 @@ Use `className` to give a custom look to the component.
 
 ## API Reference
 
-### AccordionRoot
+### Accordion
 
-Wraps all accordion items and controls the overall layout and style.
+Wraps all accordion items and controls the overall layout and style. Extends React Aria's `DisclosureGroup` props.
 
-| Prop        | Type                                                                          | Default       | Description                            |
-| ----------- | ----------------------------------------------------------------------------- | ------------- | -------------------------------------- |
-| `variant`   | `'style_one' \| 'style_two' \| 'style_three' \| 'style_four' \| 'style_five'` | `'style_one'` | Visual style variant for the accordion |
-| `className` | `string`                                                                      | -             | Additional CSS classes                 |
-| `children`  | `React.ReactNode`                                                             | -             | Accordion items                        |
+| Prop                       | Type                                                                          | Default       | Description                                          |
+| -------------------------- | ----------------------------------------------------------------------------- | ------------- | ---------------------------------------------------- |
+| `variant`                  | `'style_one' \| 'style_two' \| 'style_three' \| 'style_four' \| 'style_five'` | `'style_one'` | Tailgrids-only visual style for the accordion        |
+| `allowsMultipleExpanded`   | `boolean`                                                                     | `false`       | Allow more than one item to be expanded at once      |
+| `defaultExpandedKeys`      | `Iterable<Key>`                                                               | -             | Item `id`s expanded initially (uncontrolled)         |
+| `expandedKeys`             | `Iterable<Key>`                                                               | -             | Controlled set of expanded item `id`s                |
+| `onExpandedChange`         | `(keys: Set<Key>) => void`                                                    | -             | Called when the expanded items change                |
+| `className`                | `string`                                                                      | -             | Additional CSS classes                               |
+| `children`                 | `React.ReactNode`                                                             | -             | Accordion items                                      |
 
 ### AccordionItem
 
-A single accordion item that groups a trigger and its content.
+A single accordion item that groups a trigger and its content. Extends React Aria's `Disclosure` props; give each item an `id` when using `defaultExpandedKeys` or `expandedKeys`.
 
 | Prop        | Type              | Description                    |
 | ----------- | ----------------- | ------------------------------ |
+| `id`        | `Key`             | Unique item identifier         |
 | `className` | `string`          | Additional CSS classes         |
 | `children`  | `React.ReactNode` | Trigger and content components |
 
-| Data Attribute | Values               | Description                                          |
-| :------------- | :------------------- | :--------------------------------------------------- |
-| `data-state`   | `"open" \| "closed"` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute | Values    | Description                                          |
+| :------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
 
 ### AccordionTrigger
 
-Toggles the visibility of the accordion content.
+Toggles the visibility of the accordion content. Renders a semantic heading wrapping a React Aria button with `slot="trigger"`. Extends React Aria's `Button` props.
 
-| Prop        | Type              | Description                      |
-| ----------- | ----------------- | -------------------------------- |
-| `className` | `string`          | Additional CSS classes           |
-| `children`  | `React.ReactNode` | Trigger content (typically text) |
+| Prop        | Type                         | Default | Description                                 |
+| ----------- | ---------------------------- | ------- | ------------------------------------------- |
+| `level`     | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | Heading level rendered around the trigger   |
+| `className` | `string`                     | -       | Additional CSS classes                      |
+| `children`  | `React.ReactNode`            | -       | Trigger content (typically text)            |
 
-| Data Attribute | Values               | Description                                          |
-| :------------- | :------------------- | :--------------------------------------------------- |
-| `data-state`   | `"open" \| "closed"` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute | Values    | Description                                          |
+| :------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
 
 ### AccordionContent
 
-Holds the collapsible content for an accordion item.
+Holds the collapsible content for an accordion item. Maps to React Aria's `DisclosurePanel`.
 
 | Prop        | Type              | Description                      |
 | ----------- | ----------------- | -------------------------------- |
 | `className` | `string`          | Additional CSS classes           |
 | `children`  | `React.ReactNode` | Content to display when expanded |
 
-| Data Attribute | Values               | Description                                          |
-| :------------- | :------------------- | :--------------------------------------------------- |
-| `data-state`   | `"open" \| "closed"` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute | Values    | Description                                          |
+| :------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. It renames `AccordionRoot` to `Accordion`, renames `AccordionItem`'s `value` prop to `id`, and replaces an unmodified copied `accordion.tsx` with this version. The five Tailgrids styles are kept as a Tailgrids-only `variant` (`style_one` … `style_five`). The old `type` / `collapsible` root props are replaced by React Aria's `allowsMultipleExpanded` and `defaultExpandedKeys`; the codemod reports them for manual review. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 
-- Uses semantic HTML with a clear heading structure (`h3` elements)
-- Applies ARIA attributes (`aria-controls`, `aria-expanded`, `aria-labelledby`)
-- Supports keyboard interaction with focus handling
-- Associates each trigger with its content using `role="region"`
+- Built on React Aria's `DisclosureGroup`, `Disclosure` and `DisclosurePanel`, which manage `aria-expanded`, `aria-controls` and `aria-labelledby`
+- Uses a semantic heading structure (`h3` by default) around each trigger
+- Supports keyboard interaction with visible focus rings
+- Associates each trigger with its content using React Aria's disclosure relationships
+- `data-expanded` on items, triggers and panels can be used for styling

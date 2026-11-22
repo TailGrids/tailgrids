@@ -37,11 +37,7 @@ export async function copyTemplates(srcTemplates: string, destDir: string) {
 
 interface MappingFile {
   components: Array<{
-    codemod?: {
-      ready?: boolean;
-      registryFile?: string;
-      files?: Array<{ registryFile: string }>;
-    };
+    codemod?: { ready?: boolean; registryFile?: string; removed?: unknown };
   }>;
 }
 
@@ -59,18 +55,10 @@ export async function copyRegistries(destDir: string) {
 
   for (const component of mapping.components) {
     const codemod = component.codemod;
-    if (!codemod?.ready) continue;
-    const registryFiles = [
-      ...(codemod.registryFile ? [codemod.registryFile] : []),
-      ...(codemod.files ?? []).map((file) => file.registryFile)
-    ];
-    for (const registryFile of registryFiles) {
-      const destination = path.join(destDir, registryFile);
-      await fs.mkdir(path.dirname(destination), { recursive: true });
-      await fs.copyFile(
-        path.join(CORE_REGISTRY_DIR, registryFile),
-        destination
-      );
-    }
+    if (!codemod?.ready || !codemod.registryFile || codemod.removed) continue;
+    await fs.copyFile(
+      path.join(CORE_REGISTRY_DIR, codemod.registryFile),
+      path.join(destDir, codemod.registryFile)
+    );
   }
 }

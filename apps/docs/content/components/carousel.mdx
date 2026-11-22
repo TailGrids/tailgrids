@@ -177,14 +177,17 @@ A single slide within the carousel.
 
 Navigation buttons for the carousel. They accept all props of the `Button` component.
 
-| Prop         | Type                                            | Default     | Description                            |
-| ------------ | ----------------------------------------------- | ----------- | -------------------------------------- |
-| `variant`    | `'primary' \| 'danger' \| 'success' \| 'ghost'` | `'ghost'`   | The visual variant of the button.      |
-| `appearance` | `'outline' \| 'fill'`                           | `'outline'` | The visual appearance of the button.   |
-| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'`                  | `'sm'`      | The size of the navigation button.     |
-| `className`  | `string`                                        | -           | Additional CSS classes for the button. |
+| Prop         | Type                                                                           | Default    | Description                          |
+| ------------ | ------------------------------------------------------------------------------ | ---------- | ------------------------------------ |
+| `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`   | `'ghost'`  | The visual variant of the button.    |
+| `size`       | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'icon-sm'` | The size of the navigation button.   |
+| `className`  | `string`                                                                       | -          | Additional CSS classes for the button. |
 
 See the [Embla Cacrousel Guides](https://www.embla-carousel.com/docs/v8/guides) for more information.
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. The parts and props are unchanged; the codemod replaces an unmodified copied `carousel.tsx` with this version. Prev/next buttons now use the v3.1 `Button` (`variant="ghost"`, `size="icon-sm"`) and React Aria's `onPress`. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 

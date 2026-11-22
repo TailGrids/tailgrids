@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/drawer.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`showHandle` was renamed: pass `showSwipeHandle` to `Drawer` (or render `DrawerSwipeHandle`)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`DrawerBody` was removed from Drawer in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
+    }
+  ]
+}

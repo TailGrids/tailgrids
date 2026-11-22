@@ -10,10 +10,10 @@ import { Phone } from "@tailgrids/icons";
 
 export default function CardResponsivenessPreview() {
   return (
-    <Card className="w-full max-w-full md:max-w-md bg-background-50 gap-y-9">
+    <Card className="w-full max-w-full md:max-w-md bg-background gap-y-9">
       <CardHeader className="px-7 pt-8 text-center">
-        <span className="size-16 mx-auto flex items-center justify-center rounded-full bg-primary-50">
-          <Phone className="text-xl text-primary-500" />
+        <span className="size-16 mx-auto flex items-center justify-center rounded-full bg-primary/10 dark:bg-primary/15">
+          <Phone className="text-xl text-primary" />
         </span>
         <CardTitle className="mt-7">Fully Responsive</CardTitle>
         <CardDescription className="mt-3">

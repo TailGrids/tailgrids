@@ -10,10 +10,8 @@ import {
   ts
 } from "ts-morph";
 import {
-  componentFiles,
   getReadyComponents,
   getTokenRows,
-  type ComponentFile,
   type PropRule,
   type ReadyComponent
 } from "./mapping.ts";
@@ -99,10 +97,10 @@ function exportedNames(sourceFile: SourceFile): Set<string> {
 
   return names;
 }
+
 function resolveImport(
   importer: string,
   specifier: string,
-
   copies: Map<string, ReadyComponent>
 ): ReadyComponent | undefined {
   if (specifier.startsWith(".")) {
@@ -273,24 +271,25 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   }
 
   const copies = new Map<string, ReadyComponent>();
-  const fileCopies = new Map<string, { component: ReadyComponent; file: ComponentFile }>();
+  const fileCopies = new Map<string, ReadyComponent>();
 
   for (const file of files) {
     const sourceFile = project.getSourceFileOrThrow(file);
     const basename = path.basename(file);
 
     for (const component of readyComponents) {
-      const match = componentFiles(component.codemod).find(
-        (entry) => basename === (entry.detect.file ?? entry.registryFile)
-      );
-      if (!match) continue;
+      if (basename !== component.codemod.registryFile) continue;
 
       const exports = exportedNames(sourceFile);
-      const detected = match.detect.exports.every((name) => exports.has(name));
+      const detected =
+        component.codemod.detect.exports.every((name) => exports.has(name)) &&
+        (component.codemod.detect.absentExports ?? []).every(
+          (name) => !exports.has(name)
+        );
       if (!detected) continue;
 
       copies.set(toPosix(withoutExtension(file)), component);
-      fileCopies.set(file, { component, file: match });
+      fileCopies.set(file, component);
       break;
     }
   }
@@ -304,20 +303,32 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   for (const file of files) {
     const relative = relativeFile(cwd, file);
     const original = contents.get(file) ?? "";
-    const copyEntry = fileCopies.get(file);
-    const copy = copyEntry?.component;
+    const copy = fileCopies.get(file);
 
-    if (copyEntry) {
-      const pristine = copyEntry.file.pristineV3.includes(
+    if (copy) {
+      if (copy.codemod.removed) {
+        const { replaceWith, message } = copy.codemod.removed;
+        unresolved.push({
+          file: relative,
+          line: 1,
+          message:
+            message ??
+            `\`${copy.name}\` was removed in v3.1${
+              replaceWith ? `; use \`${replaceWith}\` instead` : ""
+            }. Replace this copy and its call sites by hand.`
+        });
+        continue;
+      }
+
+      const pristine = copy.codemod.pristineV3.includes(
         hashNormalised(original)
       );
 
       if (pristine) {
-        const registryFile = copyEntry.file.registryFile;
-        let registry = registryCache.get(registryFile);
+        let registry = registryCache.get(copy.codemod.registryFile);
         if (registry === undefined) {
-          registry = readRegistrySource(registryFile);
-          registryCache.set(registryFile, registry);
+          registry = readRegistrySource(copy.codemod.registryFile);
+          registryCache.set(copy.codemod.registryFile, registry);
         }
         output.set(file, registry);
         replaced.push(relative);
@@ -327,7 +338,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       unresolved.push({
         file: relative,
         line: 1,
-        message: `customised copy of ${copyEntry.component.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copyEntry.component.name} --overwrite\` and port your changes, or use the agent prompt`
+        message: `customised copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
       });
     }
 
@@ -432,13 +443,35 @@ function applyImportRewrites(
 
   for (const binding of bindings) {
     const { codemod } = binding.component;
-    const removed = codemod.removedExports?.[binding.imported];
-    if (removed) {
+    const removal = codemod.removed;
+
+    if (removal) {
+      const replace = removal.replaceWith
+        ? ` Use \`${removal.replaceWith}\` instead.`
+        : "";
       unresolved.push({
         file: relative,
         line: binding.specifier.getStartLineNumber(),
-        message: `\`${binding.imported}\` was removed: ${removed}`
+        message:
+          removal.message ??
+          `\`${binding.imported}\` was removed in v3.1.${replace}`
       });
+
+      for (const kind of JSX_TAG_KINDS) {
+        for (const element of sourceFile.getDescendantsOfKind(kind)) {
+          if (element.getTagNameNode().getText() !== binding.local) continue;
+          unresolved.push({
+            file: relative,
+            line: element.getStartLineNumber(),
+            message: `\`<${binding.local}>\` is from \`${binding.component.name}\`, which was removed in v3.1.${
+              removal.replaceWith
+                ? ` Recompose with \`${removal.replaceWith}\`.`
+                : ""
+            }`
+          });
+        }
+      }
+      continue;
     }
 
     if (codemod.elements.includes(binding.imported)) {
@@ -469,6 +502,33 @@ function applyImportRewrites(
   }
 
   for (const binding of bindings) {
+    if (binding.component.codemod.removed) continue;
+    const message = binding.component.codemod.reportExports?.[binding.imported];
+    if (message === undefined) continue;
+
+    let reported = false;
+    for (const kind of JSX_TAG_KINDS) {
+      for (const element of sourceFile.getDescendantsOfKind(kind)) {
+        if (element.getTagNameNode().getText() !== binding.local) continue;
+        unresolved.push({
+          file: relative,
+          line: element.getStartLineNumber(),
+          message
+        });
+        reported = true;
+      }
+    }
+    if (!reported) {
+      unresolved.push({
+        file: relative,
+        line: binding.specifier.getStartLineNumber(),
+        message
+      });
+    }
+  }
+
+  for (const binding of bindings) {
+    if (binding.component.codemod.removed) continue;
     const next = binding.component.codemod.renameExports[binding.imported];
     if (next === undefined) continue;
 
