@@ -1,4 +1,4 @@
-import { confirm, input, select } from "@inquirer/prompts";
+import { confirm, input } from "@inquirer/prompts";
 import chalk from "chalk";
 import ora from "ora";
 import { installDependencies } from "../../utils/installing-dependencies.ts";
@@ -7,13 +7,11 @@ import {
   createCNUtility,
   createConfigFile,
   createCSSFile,
-  getAvailableThemesChoices,
   getProjectInfo,
   replaceMainCSSFile
 } from "./helpers.ts";
 
 export type Config = {
-  theme: string;
   alias: string;
   framework: "Next.js" | "Vite" | "Unknown";
   mainCssFile: string | null;
@@ -24,14 +22,7 @@ export async function handleInitCommand() {
   logger.title("Welcome to Tailgrids CLI!");
   logger.break();
 
-  const themes = await getAvailableThemesChoices();
-
   try {
-    const theme = await select({
-      message: "Which theme would you like to use?",
-      choices: themes
-    });
-
     const alias = await input({
       message: "Configure import alias:",
       default: "@",
@@ -68,7 +59,6 @@ export async function handleInitCommand() {
     }
 
     const config: Config = {
-      theme,
       alias: alias.trim(),
       framework,
       mainCssFile: cssPath
@@ -79,21 +69,20 @@ export async function handleInitCommand() {
     const shouldReplaceCss = await confirm({
       message: `Would you like to replace ${
         config.mainCssFile ? chalk.cyan(config.mainCssFile) : "your main CSS file"
-      } with the ${theme} theme variables?`,
+      } with the Tailgrids theme variables?`,
       default: true
     });
 
     if (shouldReplaceCss) {
-      await replaceMainCSSFile(theme, config.mainCssFile, spinner);
+      await replaceMainCSSFile(config.mainCssFile, spinner);
     } else {
-      await createCSSFile(theme, spinner);
+      await createCSSFile(spinner);
     }
 
     await createCNUtility(alias.trim(), spinner);
 
     await installDependencies({
-      dependencies: ["clsx", "tailwind-merge"],
-      devDependencies: ["@tailwindcss/forms"]
+      dependencies: ["clsx", "tailwind-merge"]
     });
 
     logger.break();
@@ -129,6 +118,13 @@ export async function handleInitCommand() {
         )}`
       );
     }
+    logger.break();
+    logger.dim(
+      `  The theme sets ${chalk.cyan("DM Sans")} as the default sans font. Load it`
+    );
+    logger.dim(
+      "  in your app (e.g. next/font or a Google Fonts link) to match the design."
+    );
     logger.break();
   } catch (error) {
     logger.break();

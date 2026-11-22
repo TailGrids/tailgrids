@@ -8,49 +8,27 @@ import type { Config } from "./index.ts";
 
 const __dirname = getDirname();
 
-export async function getAvailableThemesChoices() {
-  const files = await fs.readdir(path.resolve(__dirname, "./templates/themes"));
+const THEME_TEMPLATE = "tailgrids.css";
 
-  const choices: { name: string; value: string }[] = [];
-
-  for (const file of files) {
-    const themeName = file.split(".")[0]!;
-
-    const capitalizedThemeName = themeName
-      .split("-")
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-
-    choices.push({
-      name: capitalizedThemeName,
-      value: themeName
-    });
+function getThemeTemplatePath() {
+  const templatePath = path.resolve(
+    __dirname,
+    "./templates/themes",
+    THEME_TEMPLATE
+  );
+  if (!existsSync(templatePath)) {
+    throw new Error("Theme stylesheet template not found");
   }
-
-  return choices;
+  return templatePath;
 }
 
-export async function createCSSFile(theme: string, spinner: Ora) {
+export async function createCSSFile(spinner: Ora) {
   const fileName = "tailgrids.css";
 
   try {
     spinner.text = `Creating ${fileName}...`;
-
-    const templatePath = path.resolve(
-      __dirname,
-      "./templates/themes",
-      `${theme}.css`
-    );
-
-    if (!existsSync(templatePath)) {
-      throw new Error(`Theme template not found for: "${theme}"`);
-    }
-
-    await fs.copyFile(templatePath, fileName);
-
-    spinner.succeed(
-      `Created ${chalk.cyan(fileName)} with ${theme} theme variables`
-    );
+    await fs.copyFile(getThemeTemplatePath(), fileName);
+    spinner.succeed(`Created ${chalk.cyan(fileName)} with theme variables`);
   } catch (error) {
     spinner.fail(`Failed to create ${fileName}`);
     if (error instanceof Error) {
@@ -61,39 +39,28 @@ export async function createCSSFile(theme: string, spinner: Ora) {
 }
 
 export async function replaceMainCSSFile(
-  theme: string,
   cssPath: string | null,
   spinner: Ora
 ) {
   if (!cssPath) {
     spinner.warn("No main CSS file found. Falling back to creating tailgrids.css");
-    return createCSSFile(theme, spinner);
+    return createCSSFile(spinner);
   }
 
   try {
     spinner.text = `Updating ${cssPath}...`;
 
-    const templatePath = path.resolve(
-      __dirname,
-      "./templates/themes",
-      `${theme}.css`
-    );
-
-    if (!existsSync(templatePath)) {
-      throw new Error(`Theme template not found for: "${theme}"`);
-    }
-
+    const templatePath = getThemeTemplatePath();
     const targetPath = path.resolve(process.cwd(), cssPath);
 
     if (!existsSync(targetPath)) {
       spinner.warn(`${cssPath} not found. Falling back to creating tailgrids.css`);
-      return createCSSFile(theme, spinner);
+      return createCSSFile(spinner);
     }
 
-    const templateContent = await fs.readFile(templatePath, "utf-8");
-    await fs.writeFile(targetPath, templateContent, "utf-8");
+    await fs.copyFile(templatePath, targetPath);
 
-    spinner.succeed(`Replaced ${chalk.cyan(cssPath)} with ${theme} theme variables`);
+    spinner.succeed(`Replaced ${chalk.cyan(cssPath)} with theme variables`);
   } catch (error) {
     spinner.fail(`Failed to update ${cssPath}`);
     if (error instanceof Error) {
@@ -102,7 +69,6 @@ export async function replaceMainCSSFile(
     throw new Error("Could not update CSS file. Check write permissions.");
   }
 }
-
 
 export async function createCNUtility(alias: string, spinner: Ora) {
   try {
