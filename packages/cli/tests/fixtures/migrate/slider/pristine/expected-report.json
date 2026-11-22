@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/slider.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`thumbLabels` → an `aria-label` on each thumb is now automatic for multi-thumb sliders; `thumbLabels` is still accepted"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`thumbValueType` is Tailgrids-only and still `hidden | text | tooltip`; verify the value"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/select.tsx",
+      "line": 206,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/select.tsx",
+      "line": 279,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/select.tsx",
+      "line": 315,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/select.tsx",
+      "line": 357,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`label` → `<FieldLabel>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`description` → `<FieldDescription>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`errorMessage` → `<FieldError>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`items` now goes on `<SelectList>`/its children"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`SelectLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `SelectLabel` is the group heading, formerly `SelectHeader`)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "`SelectIndicator` was removed: the trigger renders its own chevron; delete the `SelectIndicator` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`SelectDescription` was removed: use `FieldDescription` from `field`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
+    },
+    {
+      "file": "src/components/tailgrids/core/select.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of select: could not replace with the v3.1 source; re-add with `tailgrids add select --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

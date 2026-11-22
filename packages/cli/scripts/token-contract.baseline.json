@@ -1,5 +1,4 @@
 [
-  { "component": "combobox/combobox.tsx", "className": "hover:border-base-400" },
   { "component": "command.tsx", "className": "border-border-color-base-100" },
   { "component": "command.tsx", "className": "text-tg-text-color-tertiary" },
   { "component": "command.tsx", "className": "bg-border-color-base-50" },

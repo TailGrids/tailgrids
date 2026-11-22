@@ -9,7 +9,7 @@
 ## Summary
 
 - **156** old tokens used by core components → 128 auto, 25 auto + review, 3 manual; plus 10 CSS-variable references and 6 non-colour theme dependencies.
-- **63** core components → 47 with a shadcn React Aria counterpart, 16 Tailgrids-only (no aria counterpart).
+- **64** core components → 47 with a shadcn React Aria counterpart, 17 Tailgrids-only (no aria counterpart).
 - **18** decisions flagged for the maintainer (section 1).
 
 ### How to read
@@ -297,7 +297,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [chart](#c-chart) | `chart` | — | partial | D12 | 13 |
 | [checkbox](#c-checkbox) | `checkbox` | native <input type=checkbox> → RAC Checkbox | partial | D05 | 08 |
 | [collapsible](#c-collapsible) | `collapsible` | — | mostly | — | 11 |
-| [combobox](#c-combobox) | `combobox` | — | partial | D14 | 10 |
+| [combobox](#c-combobox) | `combobox` | — | partial | D14 | 08 |
 | [command](#c-command) | `command` | — | mostly | — | 11 |
 | [context-menu](#c-context-menu) | `context-menu` | Base UI ContextMenu → RAC (D06) | partial | D06, D18 | 11 |
 | [date-field](#c-date-field) | none | — | partial | D03, D04, D13 | 09 |
@@ -315,7 +315,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [list](#c-list) | none | — | partial | D13 | 06 |
 | [menubar](#c-menubar) | none | Base UI Menubar → RAC (D06) | partial | D06, D13 | 11 |
 | [modal](#c-modal) | none | custom React portal → RAC ModalOverlay (replaced by Dialog) | partial | D17 | 10 |
-| [native-select](#c-native-select) | `native-select` | — | partial | D04 | 07 |
+| [native-select](#c-native-select) | `native-select` | — | partial | D04 | 08 |
 | [navigation-menu](#c-navigation-menu) | none | Base UI NavigationMenu (kept, D06) | partial | D06, D13 | 11 |
 | [number-field](#c-number-field) | none | — | partial | D03, D13 | 07 |
 | [otp-input](#c-otp-input) | `input-otp` | native inputs → `input-otp` dependency | partial | D13 | 07 |
@@ -327,7 +327,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [range-calendar](#c-range-calendar) | `calendar` | — | partial | D03 | 09 |
 | [resizable](#c-resizable) | `resizable` | — | mostly | — | 12 |
 | [scroll-area](#c-scroll-area) | `scroll-area` | Base UI ScrollArea (kept, D06) | partial | D06 | 12 |
-| [select](#c-select) | `select` | — | partial | D14 | 10 |
+| [select](#c-select) | `select` | — | partial | D14 | 08 |
 | [separator](#c-separator) | `separator` | — | full | — | 06 |
 | [sheet](#c-sheet) | `sheet` | — | partial | D17 | 10 |
 | [sidebar](#c-sidebar) | `sidebar` | — | partial | D12 | 13 |
@@ -342,7 +342,8 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [time-field](#c-time-field) | none | — | partial | D03, D13 | 09 |
 | [time-picker](#c-time-picker) | none | — | partial | D13 | 09 |
 | [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 10 |
-| [toggle](#c-toggle) | `switch` | native input → RAC Switch | partial | D05 | 08 |
+| [switch](#c-switch) | `switch` | native input → RAC Switch | partial | D05 | 08 |
+| [toggle](#c-toggle) | none | native input + custom box (replaced by Switch) | partial | D05 | 08 |
 | [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip (D06) | partial | D11, D06 | 10 |
 | [search-field](#c-search-field) | none | RAC SearchField, used as-is | partial | D03, D13 | 07 |
 
@@ -627,7 +628,7 @@ File: `collapsible.tsx` · shadcn aria: `collapsible` · Ticket 11 · Automation
 <a id="c-combobox"></a>
 ### combobox
 
-File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · Ticket 10 · Automation: partial · Decisions: D14
+File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · Ticket 08 · Automation: partial · Decisions: D14
 
 | Old part | New part | Note |
 |---|---|---|
@@ -645,7 +646,7 @@ File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · 
 | MultiCombobox + MultiComboboxDisplay | ComboboxChips family |  |
 | (none) | ComboboxValue, ComboboxCollection, useComboboxAnchor |  |
 
-**Notes.** Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13).
+**Notes.** Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).
 
 <a id="c-command"></a>
 ### command
@@ -960,7 +961,7 @@ File: `modal.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Auto
 <a id="c-native-select"></a>
 ### native-select
 
-File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automation: partial · Decisions: D04
+File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 08 · Automation: partial · Decisions: D04
 
 | Old part | New part | Note |
 |---|---|---|
@@ -971,7 +972,7 @@ File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automa
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | variant (default\|error\|success) | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
-| (none) | size | sm\|default → new (shadcn) | auto |  |
+| (none) | size |  | auto | New: `size` `sm \| default` (shadcn). |
 
 <a id="c-navigation-menu"></a>
 ### navigation-menu
@@ -1152,7 +1153,7 @@ File: `scroll-area.tsx` · shadcn aria: `scroll-area` · Ticket 12 · Automation
 <a id="c-select"></a>
 ### select
 
-File: `select.tsx` · shadcn aria: `select` · Ticket 10 · Automation: partial · Decisions: D14
+File: `select.tsx` · shadcn aria: `select` · Ticket 08 · Automation: partial · Decisions: D14
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1406,26 +1407,41 @@ File: `toast.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Auto
 
 **Notes.** D06: raw components built with Sonner; Toast/AvatarToast props unchanged, Toaster added. Ticket file (10-batch-overlays) puts toast in this batch.
 
-<a id="c-toggle"></a>
-### toggle
+<a id="c-switch"></a>
+### switch
 
-File: `toggle.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial · Decisions: D05
+File: `switch.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial · Decisions: D05
 
 **Engine:** native input → RAC Switch
 
 | Old part | New part | Note |
 |---|---|---|
-| Toggle (switch) | Switch (RAC Switch; `switch-thumb`) | Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components. |
+| Toggle (native input + custom box) | Switch (RAC Switch; `switch-track` + `switch-thumb`; children = label) | Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components. |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | size sm\|md | size sm\|default | md → default | auto |  |
-| label | children |  | manual |  |
-| checked/onChange | isSelected/onChange(isSelected) |  | manual |  |
+| label | children |  | manual | Pass the label as children; `aria-label` still works for label-less switches. |
+| checked/onChange | isSelected/onChange(isSelected) |  | manual | Event signature changes (boolean, not event). |
 | disabled | isDisabled |  | auto |  |
 | (none) | variant default\|new |  | auto | New Tailgrids-only variant; design per TailAdmin v2.5 Figma (D05). |
 
-**Notes.** Optionally add shadcn `Toggle`/`ToggleGroup` as new components (D05).
+**Notes.** Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`);; the codemod reports `Toggle` copies and call sites (see the `toggle` row). `variant="new"` is the Tailgrids-only TailAdmin v2.5 design, checked against Figma node 2499-31600: track 44x20 (sm) / 52x24 (default), radius 12, padding 1.5px / 2px, thumb a white pill 26x17 / 30x20 with the Figma two-layer shadow, off `bg-input` (hover gray-300), on `bg-primary` (hover `/70`). The `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11). Deviation: Figma shows a darker brand-600 for hover-on; the code uses `bg-primary/70` per D09.
+
+<a id="c-toggle"></a>
+### toggle
+
+File: `toggle.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 08 · Automation: partial · Decisions: D05
+
+**Engine:** native input + custom box (replaced by Switch)
+
+| Old part | New part | Note |
+|---|---|---|
+| Toggle (native input + custom box) | removed — use Switch | D05: renamed `Switch`. No registry source ships under the old name. |
+
+**Removed:** `Toggle` (Renamed Switch (D05))
+
+**Notes.** Renamed in v3.1 (D05). The codemod detects `toggle.tsx` copies and reports every import/call site with the prop changes; it needs no registry source. Props are documented on the `switch` row.
 
 <a id="c-tooltip"></a>
 ### tooltip

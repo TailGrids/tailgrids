@@ -17,7 +17,7 @@ The React Slider component lets users select a value from a range by dragging a 
 
 It allows users to move the slider to set a value or select a range using two handles. For example, users can choose a price range from 0 to 100.
 
-Built with React and styled using Tailwind CSS. It supports single and range sliders, step values, keyboard navigation, and accessible interactions.
+Built with React Aria Components' `Slider` and styled using Tailwind CSS and the Tailgrids theme tokens. It supports single and range sliders, step values, keyboard navigation, and accessible interactions.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -39,10 +39,10 @@ npx @tailgrids/cli add slider
 </Accordion>
 
 <Accordion title="Manual">
-Install the required dependencies:
+Install the required dependency:
 
 ```npm
-npm i react-aria react-stately
+npm i react-aria-components
 ```
 
 Copy and paste the following component code into your project.
@@ -142,8 +142,13 @@ The disabled state of the slider.
 | `step`           | `number`                              | `1`        | The increment between allowed values.                    |
 | `isDisabled`     | `boolean`                             | `false`    | Whether the slider is disabled.                          |
 | `thumbValueType` | `'hidden' \| 'text' \| 'tooltip'`     | `'hidden'` | How to display the current value next to the thumb.      |
+| `thumbLabels`    | `string[]`                            | -          | Accessible label for each thumb, in order.               |
 | `onChange`       | `(value: number \| number[]) => void` | -          | Handler that is called when the value changes.           |
 | `className`      | `string`                              | -          | Additional CSS classes to apply to the slider container. |
+
+## Migrating from v3
+
+The slider now uses React Aria Components' `Slider`, `SliderTrack` and `SliderThumb`; its props are unchanged. `npx @tailgrids/cli migrate` reports `thumbLabels` and `thumbValueType` for review.
 
 ## Accessibility
 

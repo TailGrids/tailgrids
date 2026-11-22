@@ -18,7 +18,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 # Select
 
-Displays a list of options for the user to pick from—triggered by a button.
+Displays a list of options for the user to pick from, triggered by a button. Built with React Aria Components' `Select` and styled with Tailwind CSS and the Tailgrids theme tokens. Labels, descriptions and error messages come from the shared `Field` parts (`FieldLabel`, `FieldDescription`, `FieldError`).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -66,17 +66,15 @@ import {
   Select,
   SelectContent,
   SelectValue,
-  SelectIndicator,
   SelectItem,
   SelectTrigger
 } from "@/components/tailgrids/core/select";
 
 export default function SelectExample() {
   return (
-    <Select>
+    <Select aria-label="Fruit" placeholder="Select a fruit">
       <SelectTrigger>
         <SelectValue />
-        <SelectIndicator />
       </SelectTrigger>
       <SelectContent>
         <SelectItem id="apple">Apple</SelectItem>
@@ -92,7 +90,7 @@ export default function SelectExample() {
 
 ### With label and description
 
-You can add a label and description to the select component using `SelectLabel` and `SelectDescription`.
+Add a label and description with `FieldLabel` and `FieldDescription` from the `field` component.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -104,7 +102,7 @@ You can add a label and description to the select component using `SelectLabel` 
 
 ### Sections
 
-You can group options into sections using `SelectSection` and `SelectHeader`. Use `SelectSeparator` to visually separate sections.
+Group options with `SelectGroup` and `SelectLabel`. Use `SelectSeparator` to visually separate groups.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -138,9 +136,9 @@ The `Select` component supports multiple selection using the `selectionMode="mul
   <SelectMultiplePreview />
 </ComponentPreview>
 
-### Custom indicator
+### Custom icon
 
-You can customize the selection indicator by passing a child to `SelectIndicator`.
+The trigger renders its own chevron. Put any extra element, such as a leading icon, inside `SelectTrigger`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -152,7 +150,7 @@ You can customize the selection indicator by passing a child to `SelectIndicator
 
 ### Required
 
-The `isRequired` prop can be used to mark the select as required. You can use `SelectErrorMessage` to display validation errors.
+The `isRequired` prop marks the select as required. Use `FieldError` to display validation errors.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -207,9 +205,6 @@ You can disable the entire select component or individual items using the `isDis
 | `selectionMode` | `'single' \| 'multiple'`                  | `'single'` | Whether single or multiple selection is enabled.                  |
 | `value`         | `Key \| Iterable<Key>`                    | -          | The currently selected key(s) (controlled).                       |
 | `onChange`      | `(value: any) => void`                    | -          | Handler that is called when the value changes.                    |
-| `label`         | `string`                                  | -          | The label for the select (convenience prop).                      |
-| `description`   | `string`                                  | -          | The description for the select (convenience prop).                |
-| `errorMessage`  | `string \| ((validation: any) => string)` | -          | The error message for the select (convenience prop).              |
 | `items`         | `Iterable<T>`                             | -          | The items to display in the select.                               |
 | `name`          | `string`                                  | -          | The name of the input element, used when submitting an HTML form. |
 | `isDisabled`    | `boolean`                                 | -          | Whether the select is disabled.                                   |
@@ -233,28 +228,10 @@ The `Select` component supports the following state attributes on its container:
 
 ### SelectTrigger
 
-| Prop        | Type      | Default | Description                                            |
-| :---------- | :-------- | :------ | :----------------------------------------------------- |
-| `isInvalid` | `boolean` | -       | Whether the trigger is in an invalid state.            |
-| `className` | `string`  | -       | Additional CSS classes to apply to the trigger button. |
-
-### SelectLabel
-
-| Prop        | Type     | Default | Description                                   |
-| :---------- | :------- | :------ | :-------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the label. |
-
-### SelectDescription
-
-| Prop        | Type     | Default | Description                                         |
-| :---------- | :------- | :------ | :-------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the description. |
-
-### SelectErrorMessage
-
-| Prop        | Type     | Default | Description                                           |
-| :---------- | :------- | :------ | :---------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the error message. |
+| Prop        | Type                | Default     | Description                                            |
+| :---------- | :------------------ | :---------- | :----------------------------------------------------- |
+| `size`      | `'sm' \| 'default'` | `'default'` | The size of the trigger.                               |
+| `className` | `string`            | -           | Additional CSS classes to apply to the trigger button. |
 
 ### SelectContent
 
@@ -277,59 +254,18 @@ The `Select` component supports the following state attributes on its container:
 | :---------- | :------- | :------ | :------------------------------------------------------------ |
 | `className` | `string` | -       | Additional CSS classes to apply to the selected value output. |
 
-### SelectIndicator
+### SelectGroup, SelectLabel, SelectSeparator, SelectList, SelectInput, SelectEmpty
 
-| Prop        | Type     | Default | Description                                                      |
-| :---------- | :------- | :------ | :--------------------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the dropdown indicator.       |
-| `children`  | `node`   | -       | Custom indicator icon or element. Defaults to `<ChevronDown />`. |
-
-### SelectLabel
-
-| Prop        | Type     | Default | Description                                   |
-| :---------- | :------- | :------ | :-------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the label. |
-
-### SelectDescription
-
-| Prop        | Type     | Default | Description                                         |
-| :---------- | :------- | :------ | :-------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the description. |
-
-### SelectErrorMessage
-
-| Prop        | Type     | Default | Description                                           |
-| :---------- | :------- | :------ | :---------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the error message. |
-
-### SelectContent
-
-| Prop        | Type     | Default | Description                                             |
-| :---------- | :------- | :------ | :------------------------------------------------------ |
-| `className` | `string` | -       | Additional CSS classes to apply to the popover content. |
-
-### SelectSection
-
-| Prop        | Type     | Default | Description                                               |
-| :---------- | :------- | :------ | :-------------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the section container. |
-
-### SelectHeader
-
-| Prop        | Type     | Default | Description                                    |
-| :---------- | :------- | :------ | :--------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the header. |
-
-### SelectSeparator
-
-| Prop        | Type     | Default | Description                                       |
-| :---------- | :------- | :------ | :------------------------------------------------ |
-| `className` | `string` | -       | Additional CSS classes to apply to the separator. |
+Each accepts `className`. `SelectGroup` groups items, `SelectLabel` is the group heading, `SelectList` renders the list box, `SelectInput` adds a search field and `SelectEmpty` shows content when nothing matches.
 
 See [React Aria's Select](https://react-aria.adobe.com/Select) for more details.
+
+## Migrating from v3
+
+`label`, `description` and `errorMessage` props, `SelectLabel` (the field label), `SelectDescription` and `SelectErrorMessage` are replaced by `FieldLabel`, `FieldDescription` and `FieldError` from `field`. `SelectSection` is now `SelectGroup`, `SelectHeader` is now `SelectLabel`, and `SelectIndicator` is removed because the trigger renders its own chevron. `npx @tailgrids/cli migrate` reports these changes.
 
 ## Accessibility
 
 - **Keyboard Navigation**: Supports arrow keys to navigate options, Enter/Space to select, and Escape to close the menu.
 - **Screen Reader Support**: Uses ARIA attributes (e.g., `aria-expanded`, `aria-activedescendant`) to provide context to screen readers.
-- **Labeling**: Supports labeling via `aria-label` or `aria-labelledby`.
+- **Labeling**: Supports labeling via `FieldLabel`, `aria-label` or `aria-labelledby`.

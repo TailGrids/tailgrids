@@ -217,6 +217,7 @@
       "description": "A checkbox component with label and multiple states.",
       "registryDependencies": [],
       "dependencies": [
+        "react-aria-components",
         "class-variance-authority",
         "@tailgrids/icons"
       ],
@@ -262,9 +263,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "description": "A combobox component with multiple variants.",
-      "registryDependencies": [
-        "badge"
-      ],
+      "registryDependencies": [],
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons"
@@ -528,10 +527,9 @@
     {
       "name": "native-select",
       "type": "registry:ui",
-      "description": "A native select component with multiple variants.",
+      "description": "A native select component with success and error states.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority",
         "@tailgrids/icons"
       ],
       "files": [
@@ -637,9 +635,10 @@
     {
       "name": "radio-input",
       "type": "registry:ui",
-      "description": "A radio button component with label and multiple states.",
+      "description": "A radio group component with labels and multiple states.",
       "registryDependencies": [],
       "dependencies": [
+        "react-aria-components",
         "class-variance-authority"
       ],
       "files": [
@@ -756,11 +755,13 @@
       "type": "registry:ui",
       "description": "A reusable, responsive, and accessible sidebar component.",
       "registryDependencies": [
-        "sheet",
-        "tooltip"
+        "input",
+        "separator",
+        "skeleton"
       ],
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "react-aria-components"
       ],
       "files": [
         {
@@ -788,8 +789,7 @@
       "description": "A slider component to select a value from a range.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components",
-        "react-stately"
+        "react-aria-components"
       ],
       "files": [
         {
@@ -953,14 +953,17 @@
       ]
     },
     {
-      "name": "toggle",
+      "name": "switch",
       "type": "registry:ui",
-      "description": "A toggle switch component.",
+      "description": "A switch component for toggling a setting on or off.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "react-aria-components",
+        "class-variance-authority"
+      ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/toggle.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/switch.tsx",
           "type": "registry:ui"
         }
       ]

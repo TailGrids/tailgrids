@@ -15,14 +15,19 @@ export const switchVariants = cva(
       variant: {
         default:
           "bg-input group-data-[selected]/switch:bg-primary group-data-[hovered]/switch:bg-input/80 group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70",
-        // TailAdmin v2.5 switch: a pill track with the thumb inset into it.
-        new: "bg-input/70 shadow-inner group-data-[selected]/switch:bg-primary group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70 dark:bg-input/50"
+        // TailAdmin v2.5 switch (Figma node 2499-31600): the track pads the
+        // thumb by 1.5px (sm) / 2px (default) and the thumb is a wide pill.
+        new: "bg-input group-data-[hovered]/switch:bg-gray-300 group-data-[selected]/switch:bg-primary group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70 dark:group-data-[hovered]/switch:bg-input/80"
       },
       size: {
         sm: "h-5 w-9",
         default: "h-6 w-11"
       }
     },
+    compoundVariants: [
+      { variant: "new", size: "sm", className: "h-5 w-11" },
+      { variant: "new", size: "default", className: "h-6 w-13" }
+    ],
     defaultVariants: {
       variant: "default",
       size: "sm"
@@ -37,14 +42,22 @@ const switchThumbVariants = cva(
       variant: {
         default:
           "left-0.5 bg-white group-data-[selected]/switch:translate-x-full",
-        new: "left-[3px] bg-white group-data-[selected]/switch:translate-x-[calc(100%+2px)]"
+        new: "left-[1.5px] bg-white shadow-[0_1px_3px_rgb(12_17_29/0.05),0_4px_12px_rgb(12_17_29/0.05)] group-data-[selected]/switch:translate-x-[15px]"
       },
       size: {
         sm: "size-4",
         default: "size-5"
       }
     },
-    compoundVariants: [{ variant: "new", size: "sm", className: "size-3.5" }],
+    compoundVariants: [
+      { variant: "new", size: "sm", className: "h-[17px] w-[26px]" },
+      {
+        variant: "new",
+        size: "default",
+        className:
+          "left-0.5 h-5 w-[30px] group-data-[selected]/switch:translate-x-[18px]"
+      }
+    ],
     defaultVariants: {
       variant: "default",
       size: "sm"
@@ -77,11 +90,14 @@ export function Switch({
     >
       {composeRenderProps(children, (children, { isSelected }) => (
         <>
-          <span data-slot="switch-track" className={switchVariants({ variant, size })}>
+          <span
+            data-slot="switch-track"
+            className={cn(switchVariants({ variant, size }))}
+          >
             <span
               data-slot="switch-thumb"
               data-selected={isSelected || undefined}
-              className={switchThumbVariants({ variant, size })}
+              className={cn(switchThumbVariants({ variant, size }))}
             />
           </span>
           {children}

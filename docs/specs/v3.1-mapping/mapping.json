@@ -4096,7 +4096,7 @@
         "menubar",
         "range-calendar",
         "sidebar",
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "bg",
@@ -4152,7 +4152,7 @@
         "range-calendar",
         "select",
         "slider",
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "text"
@@ -4241,7 +4241,7 @@
         "dark": "#3758f9"
       },
       "usedBy": [
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "bg",
@@ -4269,7 +4269,7 @@
         "dark": "#4b5563"
       },
       "usedBy": [
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "bg"
@@ -4293,7 +4293,7 @@
         "dark": "#1f2937"
       },
       "usedBy": [
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "bg"
@@ -4319,7 +4319,7 @@
         "dark": "#ffffff66"
       },
       "usedBy": [
-        "switch"
+        "toggle"
       ],
       "utilitiesObserved": [
         "bg"
@@ -5818,11 +5818,24 @@
         "detect": {
           "exports": [
             "Checkbox"
+          ],
+          "absentExports": [
+            "checkboxVariants"
           ]
         },
         "registryFile": "checkbox.tsx",
         "pristineV3": [
-          "25f1df8eab2513b6e64b7501bdd7dead87a56204ade707f2fc58ce3f4bbbb744"
+          "25f1df8eab2513b6e64b7501bdd7dead87a56204ade707f2fc58ce3f4bbbb744",
+          "1dd95a0bb31bea58f2534d27413622b86dba5dd053f1e0959cc21aa4f4a5b239",
+          "52210a956a4bd70d872a12bff90e41291c64591b9765f813fbd5b6ca93cbec31",
+          "d5e9dcbc8e2944cac7c52c6075c4551ad3b671a713c97c3b1ca750c74988b53f",
+          "a417ce3049db44bdbf41a228618e40633d96cd222d89f7fc7aa269570afa587a",
+          "aa5455b6bb92de2aaabba319c06a3c66d87840e2b3068de20cdeff2bce5f045d",
+          "ecb1e33c0d4e47dba3941555212d49964f7a80929ea2362429be8e8b47272fc8",
+          "219c04bb2143993da61ae49907a6801dcd7c4a6771e65a29c80fe3858c021256",
+          "6145020595ea410dd967815f5386393d04f6c307555ed80beaca7e2e8d7018f6",
+          "d8abb2fba072b40d91b0c45dbc63a8a33c0cf6aa25e5e6555a955938a34fd6c3",
+          "83cf905bba8762de53a9b17822e0de2757d62f3bfefe1dc8e76b8bc5fd120052"
         ],
         "renameExports": {},
         "elements": [
@@ -6013,7 +6026,7 @@
       "decisions": [
         "D14"
       ],
-      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13).",
+      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).",
       "automation": "partial",
       "ticket": "08",
       "tailgridsOnly": false,
@@ -6021,60 +6034,19 @@
         "ready": true,
         "detect": {
           "exports": [
-            "Combobox"
+            "ComboboxInputWrapper"
           ]
         },
-        "registryFile": "combobox/combobox.tsx",
-        "files": [
-          {
-            "detect": {
-              "exports": [
-                "MultiCombobox"
-              ]
-            },
-            "registryFile": "combobox/multi-combobox.tsx",
-            "pristineV3": [
-              "02b46074ae6840d7f4b3f73b93da975805352a34b1edd2dd68ef3fc2d9179146",
-              "41c897e9c6ffcd240c22d2160f78cebc6fc640c1c912af67099d4e6bebc67a9b"
-            ]
-          }
-        ],
-        "pristineV3": [
-          "6c5be0d38af387b82bdbf5e8ea18e86c98bd0b8d1f8b3d63a330d673c8f1e780",
-          "0b1847d43fbf979eb5d2f7223145a74944999daf64679b48a31f55d301853e2d",
-          "e03262b6c88a64c6c0803dcb16b8eab32e886e192892046be0556cea63ace7ff",
-          "5ce1e9c0ffa921b56b7e04eb53d7a9ddb15dc0984d39ef76b923f85e510189bf"
-        ],
+        "registryFile": "combobox.tsx",
+        "pristineV3": [],
         "renameExports": {
-          "ComboboxInputWrapper": "ComboboxInput",
-          "ComboboxSection": "ComboboxGroup",
-          "ComboboxHeader": "ComboboxLabel",
-          "ComboboxDescription": "FieldDescription",
-          "ComboboxErrorMessage": "FieldError",
-          "ComboboxLabel": "FieldLabel",
-          "MultiComboboxDisplay": "MultiComboboxDisplay"
+          "ComboboxSection": "ComboboxGroup"
         },
         "elements": [
           "Combobox",
-          "ComboboxInput",
-          "ComboboxTrigger",
-          "ComboboxContent",
-          "ComboboxList",
-          "ComboboxItem",
-          "ComboboxGroup",
-          "ComboboxLabel",
-          "ComboboxEmpty",
-          "ComboboxSeparator",
-          "ComboboxValue",
-          "ComboboxChips",
-          "ComboboxChip",
-          "ComboboxChipList",
-          "ComboboxChipsInput",
-          "MultiCombobox",
-          "MultiComboboxDisplay"
+          "MultiCombobox"
         ],
         "calls": [],
-        "removedExports": {},
         "propRules": [
           {
             "when": {
@@ -6106,7 +6078,15 @@
               }
             ]
           }
-        ]
+        ],
+        "reportExports": {
+          "ComboboxInputWrapper": "`ComboboxInputWrapper` was merged into `ComboboxInput` (D14): delete the wrapper and render `ComboboxTrigger` as a child of `ComboboxInput`",
+          "ComboboxInput": "`ComboboxInput` now renders the whole input group (the v3 `ComboboxInputWrapper`): render `ComboboxTrigger` as its child instead of nesting it beside the input",
+          "ComboboxHeader": "`ComboboxHeader` was renamed `ComboboxLabel` (the group heading)",
+          "ComboboxLabel": "`ComboboxLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `ComboboxLabel` is the group heading, formerly `ComboboxHeader`)",
+          "ComboboxDescription": "`ComboboxDescription` was removed: use `FieldDescription` from `field`",
+          "ComboboxErrorMessage": "`ComboboxErrorMessage` was removed: use `FieldError` from `field`"
+        }
       }
     },
     {
@@ -7278,11 +7258,9 @@
         {
           "old": "(none)",
           "new": "size",
-          "values": {
-            "sm|default": "new (shadcn)"
-          },
+          "values": {},
           "automation": "auto",
-          "note": ""
+          "note": "New: `size` `sm | default` (shadcn)."
         }
       ],
       "removedProps": [],
@@ -7763,7 +7741,13 @@
         "registryFile": "radio-input.tsx",
         "pristineV3": [
           "0cb24d05eb05c6bd19f3f8e65f824e37c1c2631e5124cc90fb805c7e80022a27",
-          "d25b53cc38f745572593280effe072ee82d57fa7563be036bb5954e503d2f457"
+          "d25b53cc38f745572593280effe072ee82d57fa7563be036bb5954e503d2f457",
+          "b8e8d4d62970d32437178c5cc08f55bab3c62668e6652f3f8d456d885b027632",
+          "07ee41bf75f2932ad98dd4804fc606d99ced1995f08a81982ad75a4cf203e775",
+          "9d08ecaa2a4041822e54c333853c08e71f1fafb848cfa877668fad0056cd8eed",
+          "39759379bee0ec228bede754691534da63a68bb53135898a30e233c896c7573b",
+          "055be328bdffbb7bb420d904a7ad073cca00178aa664f0f3102e5396d02370fb",
+          "922ef93c474a1cf1480f7b058f46041c6397ba3a682b7cb5e59cb46ca94f44ce"
         ],
         "renameExports": {
           "RadioInput": "RadioGroupItem"
@@ -8135,7 +8119,8 @@
         "ready": true,
         "detect": {
           "exports": [
-            "Select"
+            "Select",
+            "SelectIndicator"
           ]
         },
         "registryFile": "select.tsx",
@@ -8145,9 +8130,7 @@
           "f659e1d0b56b1dfbbf6dd20a951d7155fe8f51a19257266fc477e54dc84f404e"
         ],
         "renameExports": {
-          "SelectSection": "SelectGroup",
-          "SelectHeader": "SelectLabel",
-          "SelectDisplayValue": "SelectValue"
+          "SelectSection": "SelectGroup"
         },
         "elements": [
           "Select",
@@ -8161,18 +8144,9 @@
           "SelectList",
           "SelectPopover",
           "SelectEmpty",
-          "SelectInput",
-          "SelectTrigger"
+          "SelectInput"
         ],
         "calls": [],
-        "removedExports": {
-          "SelectIndicator": "the trigger renders its own chevron; delete the `SelectIndicator` child",
-          "SelectDescription": "use `FieldDescription` from `field`",
-          "SelectErrorMessage": "use `FieldError` from `field`",
-          "SelectLabel": "use `FieldLabel` from `field`",
-          "SelectHeader": "renamed `SelectLabel`",
-          "SelectSection": "renamed `SelectGroup`"
-        },
         "propRules": [
           {
             "when": {
@@ -8214,7 +8188,14 @@
               }
             ]
           }
-        ]
+        ],
+        "reportExports": {
+          "SelectIndicator": "`SelectIndicator` was removed: the trigger renders its own chevron; delete the `SelectIndicator` child",
+          "SelectDescription": "`SelectDescription` was removed: use `FieldDescription` from `field`",
+          "SelectErrorMessage": "`SelectErrorMessage` was removed: use `FieldError` from `field`",
+          "SelectLabel": "`SelectLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `SelectLabel` is the group heading, formerly `SelectHeader`)",
+          "SelectHeader": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
+        }
       }
     },
     {
@@ -9158,7 +9139,35 @@
       "decisions": [
         "D05"
       ],
-      "notes": "Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`); the codemod detects the old file with `codemod.detect.file`. `variant=\"new\"` is a Tailgrids-only design: a pill track with the thumb inset (`bg-input/70` off, `bg-primary` on, thumb inset by 3px and translated by `calc(100% + 2px)`); the `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11) with `bg-input` off and `bg-primary` on. Exact new-variant paddings/thumb size need a Figma check (D05, node 2499-31600).",
+      "notes": "Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`);; the codemod reports `Toggle` copies and call sites (see the `toggle` row). `variant=\"new\"` is the Tailgrids-only TailAdmin v2.5 design, checked against Figma node 2499-31600: track 44x20 (sm) / 52x24 (default), radius 12, padding 1.5px / 2px, thumb a white pill 26x17 / 30x20 with the Figma two-layer shadow, off `bg-input` (hover gray-300), on `bg-primary` (hover `/70`). The `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11). Deviation: Figma shows a darker brand-600 for hover-on; the code uses `bg-primary/70` per D09.",
+      "automation": "partial",
+      "ticket": "08",
+      "tailgridsOnly": false
+    },
+    {
+      "name": "toggle",
+      "file": "toggle.tsx",
+      "shadcn": null,
+      "shadcnHasReactAria": false,
+      "engine": "native input + custom box (replaced by Switch)",
+      "parts": [
+        {
+          "old": "Toggle (native input + custom box)",
+          "new": "removed — use Switch",
+          "note": "D05: renamed `Switch`. No registry source ships under the old name."
+        }
+      ],
+      "props": [],
+      "removedProps": [
+        {
+          "prop": "Toggle",
+          "reason": "Renamed Switch (D05)"
+        }
+      ],
+      "decisions": [
+        "D05"
+      ],
+      "notes": "Renamed in v3.1 (D05). The codemod detects `toggle.tsx` copies and reports every import/call site with the prop changes; it needs no registry source. Props are documented on the `switch` row.",
       "automation": "partial",
       "ticket": "08",
       "tailgridsOnly": false,
@@ -9167,89 +9176,18 @@
         "detect": {
           "exports": [
             "Toggle"
-          ],
-          "file": "toggle.tsx"
+          ]
         },
-        "registryFile": "switch.tsx",
-        "pristineV3": [
-          "873bb82df048d918eb13f295e80d154d1fcd17299a6e478b0cc2b4e4da6bda1d",
-          "0821f765ba00b7cde5b19b26ac33bfcc0b2df5dff3efdc12884ce9d718d46d0e"
-        ],
-        "renameExports": {
-          "Toggle": "Switch"
+        "registryFile": "toggle.tsx",
+        "removed": {
+          "replaceWith": "switch",
+          "message": "`Toggle` was renamed `Switch` in v3.1 (D05): re-add it with `tailgrids add switch`; `label` → children, `checked` → `isSelected`, `onChange` receives a boolean, `disabled` → `isDisabled`, `size=\"md\"` → `\"default\"`."
         },
-        "elements": [
-          "Toggle",
-          "Switch"
-        ],
+        "pristineV3": [],
+        "renameExports": {},
+        "elements": [],
         "calls": [],
-        "propRules": [
-          {
-            "when": {
-              "size": "md"
-            },
-            "do": [
-              {
-                "map": {
-                  "prop": "size",
-                  "values": {
-                    "md": "default"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "when": {
-              "label": "$present"
-            },
-            "do": [
-              {
-                "report": "`label` → children (`<Switch>Label</Switch>`)"
-              }
-            ]
-          },
-          {
-            "when": {
-              "checked": "$present"
-            },
-            "do": [
-              {
-                "report": "`checked` → `isSelected`"
-              }
-            ]
-          },
-          {
-            "when": {
-              "defaultChecked": "$present"
-            },
-            "do": [
-              {
-                "report": "`defaultChecked` → `defaultSelected`"
-              }
-            ]
-          },
-          {
-            "when": {
-              "onChange": "$present"
-            },
-            "do": [
-              {
-                "report": "`onChange` now receives a boolean (`isSelected`), not an event"
-              }
-            ]
-          },
-          {
-            "do": [
-              {
-                "rename": {
-                  "from": "disabled",
-                  "to": "isDisabled"
-                }
-              }
-            ]
-          }
-        ]
+        "propRules": []
       }
     },
     {

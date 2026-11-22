@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/radio-input.tsx",
+      "line": 6,
+      "messageSubstring": "peer-focus:border-primary-300 → peer-focus:border-ring/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`checked` → `RadioGroup value` (controlled)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`onChange` → `RadioGroup onChange(value)`, called with the selected string"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`defaultChecked` → `RadioGroup defaultValue`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`size` is still `sm | md` (Tailgrids-only); verify the value"
+    },
+    {
+      "file": "src/components/tailgrids/core/radio-input.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of radio-input: could not replace with the v3.1 source; re-add with `tailgrids add radio-input --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

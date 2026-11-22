@@ -24,7 +24,7 @@ The React Combobox component combines an input field with a dropdown list, allow
 
 It is useful when you have a large list of options. For example, users can search for a country, user, or category instead of scrolling through a long list. It also supports selecting multiple options with MultiCombobox, with selected items displayed as tags.
 
-Built with React and styled using Tailwind CSS. It supports filtering, keyboard navigation, and accessible selection patterns.
+Built with React Aria Components' `ComboBox` and styled with Tailwind CSS and the Tailgrids theme tokens. It supports filtering, keyboard navigation, and accessible selection patterns.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -81,7 +81,6 @@ Import the component and pass the required props.
 import {
   Combobox,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxContent,
@@ -91,11 +90,10 @@ import {
 
 export default function ComboboxExample() {
   return (
-    <Combobox>
-      <ComboboxInputWrapper>
-        <ComboboxInput placeholder="Select fruit" />
+    <Combobox aria-label="Fruit">
+      <ComboboxInput placeholder="Select fruit">
         <ComboboxTrigger />
-      </ComboboxInputWrapper>
+      </ComboboxInput>
       <ComboboxContent>
         <ComboboxList>
           <ComboboxItem id="apple">Apple</ComboboxItem>
@@ -112,7 +110,7 @@ export default function ComboboxExample() {
 
 ### With Label and Description
 
-Add a label and description to providing additional context for the selection.
+Add a label and description with `FieldLabel` and `FieldDescription` from the `field` component.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -124,7 +122,7 @@ Add a label and description to providing additional context for the selection.
 
 ### Sections
 
-Group related items together using `ComboboxSection` and `ComboboxHeader`.
+Group related items together using `ComboboxGroup` and `ComboboxLabel`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -160,7 +158,7 @@ Manage the selection state externally using the `value` and `onChange` props.
 
 ### Validation
 
-Mark the combobox as required and display error messages using `ComboboxErrorMessage`.
+Mark the combobox as required and display error messages using `FieldError` from the `field` component.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -242,30 +240,20 @@ The root component that manages the selection state and coordinates between the 
 | `defaultValue`          | `Key`                                     | -       | The initial selected key (uncontrolled).                   |
 | `onChange`              | `(key: Key) => void`                      | -       | Handler that is called when the selection changes.         |
 | `allowsEmptyCollection` | `boolean`                                 | `true`  | Whether the combobox allows an empty collection.           |
-| `label`                 | `string`                                  | -       | The label for the combobox (convenience prop).             |
-| `description`           | `string`                                  | -       | The description for the combobox (convenience prop).       |
-| `errorMessage`          | `string \| ((validation: any) => string)` | -       | The error message for the combobox (convenience prop).     |
 | `items`                 | `Iterable<T>`                             | -       | The items to display in the combobox.                      |
 | `isDisabled`            | `boolean`                                 | -       | Whether the combobox is disabled.                          |
 | `isInvalid`             | `boolean`                                 | -       | Whether the combobox is in an invalid state.               |
 | `isRequired`            | `boolean`                                 | -       | Whether the combobox is required.                          |
 | `className`             | `string`                                  | -       | Additional CSS classes to apply to the combobox container. |
 
-### ComboboxInputWrapper
-
-The wrapper for the input field and trigger button, providing consistent styling.
-
-| Prop        | Type     | Default | Description                                                   |
-| :---------- | :------- | :------ | :------------------------------------------------------------ |
-| `className` | `string` | -       | Additional CSS classes to apply to the input wrapper element. |
-
 ### ComboboxInput
 
-The text input field where users type to filter options.
+Renders the input group: the text field where users type to filter options. Render `ComboboxTrigger` as its child to add the toggle button.
 
-| Prop        | Type     | Default | Description                                         |
-| :---------- | :------- | :------ | :-------------------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes to apply to the input field. |
+| Prop          | Type        | Default | Description                                         |
+| :------------ | :---------- | :------ | :-------------------------------------------------- |
+| `children`    | `ReactNode` | -       | Elements shown at the end of the group, such as `ComboboxTrigger`. |
+| `className`   | `string`    | -       | Additional CSS classes to apply to the input field. |
 
 ### ComboboxTrigger
 
@@ -316,7 +304,7 @@ An individual option within the listbox.
 | `isDisabled` | `boolean`          | -       | Whether the item is disabled.                                                                |
 | `className`  | `string`           | -       | Additional CSS classes to apply to the item.                                                 |
 
-### ComboboxSection
+### ComboboxGroup
 
 A container for grouping related items within the listbox.
 
@@ -324,9 +312,9 @@ A container for grouping related items within the listbox.
 | :---------- | :------- | :------ | :-------------------------------------------------------- |
 | `className` | `string` | -       | Additional CSS classes to apply to the section container. |
 
-### ComboboxHeader
+### ComboboxLabel
 
-The header for a group of items within a section.
+The heading for a group of items.
 
 | Prop        | Type     | Default | Description                                    |
 | :---------- | :------- | :------ | :--------------------------------------------- |
@@ -353,6 +341,10 @@ Renders the selected items as tags above or below the combobox.
 | `className` | `string`             | -       | Additional CSS classes to apply to the tags container. |
 
 The `Key` type supports `string` and `number`. See [React Aria's Combobox](https://react-aria.adobe.com/ComboBox) for more details.
+
+## Migrating from v3
+
+`ComboboxInputWrapper` is merged into `ComboboxInput`; render `ComboboxTrigger` as its child. `ComboboxSection` is now `ComboboxGroup` and `ComboboxHeader` is now `ComboboxLabel`. The `label`, `description` and `errorMessage` props and `ComboboxLabel` (the field label), `ComboboxDescription` and `ComboboxErrorMessage` are replaced by `FieldLabel`, `FieldDescription` and `FieldError` from `field`. `npx @tailgrids/cli migrate` reports these changes in your code, but cannot replace a combobox copy automatically; re-add it with `npx @tailgrids/cli add combobox --overwrite`.
 
 ## Accessibility
 
