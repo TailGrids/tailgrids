@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { TimePicker, TimePickerTrigger } from "@/registry/core/time-picker";
 import { useState } from "react";
 
@@ -9,7 +9,7 @@ export default function TimePickerPreview() {
 
   return (
     <TimePicker onSelect={date => setSelectedTime(date)}>
-      <TimePickerTrigger className={buttonStyles({ appearance: "outline" })}>
+      <TimePickerTrigger className={buttonVariants({ appearance: "outline" })}>
         Select Time {selectedTime && `: ${selectedTime.toLocaleTimeString()}`}
       </TimePickerTrigger>
     </TimePicker>

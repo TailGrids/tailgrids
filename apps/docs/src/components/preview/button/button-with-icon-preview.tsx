@@ -9,7 +9,7 @@ export default function ButtonWithIconPreview() {
         Add Item
       </Button>
 
-      <Button iconOnly>
+      <Button size="icon" aria-label="Download">
         <Download1 />
       </Button>
     </div>

@@ -26,7 +26,7 @@ import {
   Text,
   type TextProps
 } from "react-aria-components";
-import { buttonStyles } from "./button";
+import { buttonVariants } from "./button";
 
 interface SelectContextValue {
   selectionMode?: "single" | "multiple";
@@ -160,7 +160,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   return (
     <Button
       className={cn(
-        buttonStyles({
+        buttonVariants({
           appearance: "outline"
         }),
         "p-2 pl-2.5 text-sm data-invalid:border-input-error-focus-border data-invalid:focus:ring-input-error-focus-border/20 justify-between",

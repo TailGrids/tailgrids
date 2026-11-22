@@ -2085,7 +2085,7 @@
       "classesObserved": [
         "hover:bg-button-error-hover-background"
       ],
-      "to": "{p}-destructive/90",
+      "to": "{p}-destructive/70",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
@@ -2185,7 +2185,7 @@
       "classesObserved": [
         "hover:bg-button-error-outline-hover-background"
       ],
-      "to": "{p}-destructive/20 dark:{p}-destructive/25",
+      "to": "{p}-destructive/30",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
@@ -2209,10 +2209,10 @@
       "classesObserved": [
         "hover:text-button-error-outline-hover-text"
       ],
-      "to": "{p}-destructive",
+      "to": "{p}-destructive/70",
       "byPrefix": {},
       "contextOverrides": {},
-      "opacitySuffix": "carries",
+      "opacitySuffix": "manual-if-present",
       "automation": "auto",
       "reason": "",
       "decisions": []
@@ -2233,10 +2233,10 @@
       "classesObserved": [
         "text-button-error-outline-text"
       ],
-      "to": "{p}-destructive",
+      "to": "{p}-destructive/70",
       "byPrefix": {},
       "contextOverrides": {},
-      "opacitySuffix": "carries",
+      "opacitySuffix": "manual-if-present",
       "automation": "auto",
       "reason": "Text on tint uses the main colour (glossary).",
       "decisions": []
@@ -2730,12 +2730,12 @@
       "classesObserved": [
         "hover:bg-button-primary-hover-background"
       ],
-      "to": "{p}-primary/90",
+      "to": "{p}-primary/70",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto-review",
-      "reason": "Hover on solid fill → opacity.",
+      "reason": "Hover on solid fill → 70% of the color (Figma \"Primary/Error/Success Accent\" variables, #xxxxxxb2, same in light and dark).",
       "decisions": [
         "D09"
       ]
@@ -2830,7 +2830,7 @@
       "classesObserved": [
         "hover:bg-button-success-hover-background"
       ],
-      "to": "{p}-success/90",
+      "to": "{p}-success/70",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
@@ -2930,7 +2930,7 @@
       "classesObserved": [
         "hover:bg-button-success-outline-hover-background"
       ],
-      "to": "{p}-success/20 dark:{p}-success/25",
+      "to": "{p}-success/30",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
@@ -2954,10 +2954,10 @@
       "classesObserved": [
         "text-button-success-outline-text"
       ],
-      "to": "{p}-success",
+      "to": "{p}-success/70",
       "byPrefix": {},
       "contextOverrides": {},
-      "opacitySuffix": "carries",
+      "opacitySuffix": "manual-if-present",
       "automation": "auto",
       "reason": "",
       "decisions": []
@@ -3869,12 +3869,12 @@
       "classesObserved": [
         "hover:text-primary-600"
       ],
-      "to": "hover:{p}-primary/80",
+      "to": "hover:{p}-primary/70",
       "byPrefix": {},
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto-review",
-      "reason": "Link hover (darker brand) → `primary/80`.",
+      "reason": "Link hover (darker brand) → `primary/70` (Figma Link/Primary/Hover = Primary Accent, confirmed in ticket 05).",
       "decisions": [
         "D09"
       ]
@@ -5022,12 +5022,14 @@
         },
         {
           "old": "appearance",
-          "new": "removed (folded into variant)",
+          "new": "appearance (default | outline)",
           "values": {
-            "fill|outline": "see variant"
+            "fill": "removed (default)",
+            "outline": "appearance outline",
+            "ghost + any": "removed (ghost has no appearance)"
           },
           "automation": "auto",
-          "note": "D01"
+          "note": "D01: appearance is kept; only `fill` (the new default) is dropped. Neutral outline = v3 primary+outline."
         },
         {
           "old": "size",
@@ -5084,8 +5086,8 @@
       ],
       "removedProps": [
         {
-          "prop": "appearance",
-          "reason": "folded into `variant`"
+          "prop": "iconOnly",
+          "reason": "replaced by the `icon*` sizes"
         },
         {
           "prop": "readOnly",
@@ -5101,7 +5103,212 @@
       "notes": "Tracer-bullet component (ticket 05). Focus: `ring-4 ring-ring/20` (destructive: `ring-destructive/20`, success: `ring-success/20`, outline: `ring-border`).",
       "automation": "partial",
       "ticket": "05",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+      "ready": true,
+      "detect": {
+        "exports": [
+          "buttonStyles"
+        ]
+      },
+      "registryFile": "button.tsx",
+      "pristineV3": [
+          "1e8f88433cec6d94cc95896d46e64eeaa4822a7a8c4c2dd136054f80bcb01906",
+          "2f76e8c2b52f6833fef2df0cf4350f98fdb1c88bdc1ebd24ba1c909d47bb2eb7",
+          "29e6f14b88c10630c139cd7d5b9c4c307e96c01b552e35491acd1ea54fa55da2",
+          "f49380bd1f4fc72741e303745ac6f9403ffd89f04f5120a29296a2bdf23b4e56",
+          "f37000157d5474021e32dac500e868428440e250989dafde27f3063482c12a9e",
+          "b6ad0c64753a9e9a6c51c1bafd83e583285b952db6c66b06ef65424a0420ae5e"
+        ],
+      "renameExports": {
+        "buttonStyles": "buttonVariants"
+      },
+      "elements": [
+        "Button"
+      ],
+      "calls": [
+        "buttonStyles"
+      ],
+      "propRules": [
+        {
+          "when": {
+            "variant": "ghost"
+          },
+          "do": [
+            {
+              "remove": [
+                "appearance"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "appearance": "fill"
+          },
+          "do": [
+            {
+              "remove": [
+                "appearance"
+              ]
+            }
+          ]
+        },
+        {
+          "do": [
+            {
+              "map": {
+                "prop": "variant",
+                "values": {
+                  "primary": "default",
+                  "danger": "destructive"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": true,
+            "size": "$absent"
+          },
+          "do": [
+            {
+              "set": {
+                "size": "icon"
+              }
+            },
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": true,
+            "size": "xs"
+          },
+          "do": [
+            {
+              "set": {
+                "size": "icon-xs"
+              }
+            },
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": true,
+            "size": "sm"
+          },
+          "do": [
+            {
+              "set": {
+                "size": "icon-sm"
+              }
+            },
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": true,
+            "size": "md"
+          },
+          "do": [
+            {
+              "set": {
+                "size": "icon"
+              }
+            },
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": true,
+            "size": "lg"
+          },
+          "do": [
+            {
+              "set": {
+                "size": "icon-lg"
+              }
+            },
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {
+            "iconOnly": false
+          },
+          "do": [
+            {
+              "remove": [
+                "iconOnly"
+              ]
+            }
+          ]
+        },
+        {
+          "do": [
+            {
+              "map": {
+                "prop": "size",
+                "values": {
+                  "md": "default"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "do": [
+            {
+              "rename": {
+                "from": "disabled",
+                "to": "isDisabled"
+              }
+            },
+            {
+              "rename": {
+                "from": "pending",
+                "to": "isPending"
+              }
+            }
+          ]
+        },
+        {
+          "when": {
+            "readOnly": "$present"
+          },
+          "do": [
+            {
+              "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
+            }
+          ]
+        }
+      ]
+    }
     },
     {
       "name": "button-group",
@@ -7705,6 +7912,7 @@
         "B: shadcn literals (`/80`, `border-ring`)."
       ],
       "recommendation": "A — closest to v3 pixels; confirm against Figma in ticket 05 and write the final values back here.",
+      "confirmed": "Ticket 05, checked against Figma (Buttons page, file mPWfHeGv0ufMWl7qtKu3u5): hover on solid fills = `/70` (Figma \"Primary/Error/Success Accent\" = brand/red-600/green-600 at 70%, identical in light and dark), not `/90`; tinted (appearance=outline) hover background = `/30`, tinted text and hover border = `/70`; link hover = `text-primary/80` → `/70` (Figma Link/Primary/Hover uses Primary Accent). Focus ring = `ring-4` at 20% of ring/destructive/success (Figma Focus-brand/-error 20%). Button has no focus border in Figma, so `border-ring/50` is deferred to the input ticket. Dark values: Figma's Accent variables are mode-independent, so the same alphas apply.",
       "mapping": "see rows button-*-hover-background, input-primary-focus-border, primary-300/400/600.",
       "affects": [
         "button",

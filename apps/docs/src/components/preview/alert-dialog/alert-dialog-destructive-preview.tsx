@@ -14,7 +14,7 @@ import { OverlayWrapper } from "@/registry/core/overlay";
 export default function AlertDialogDestructivePreview() {
   return (
     <OverlayWrapper>
-      <Button variant="danger">Delete Account</Button>
+      <Button variant="destructive">Delete Account</Button>
 
       <AlertDialog>
         <DialogHeader>
@@ -28,7 +28,7 @@ export default function AlertDialogDestructivePreview() {
           <DialogClose appearance="outline" autoFocus>
             Cancel
           </DialogClose>
-          <Button variant="danger" size="sm">
+          <Button variant="destructive" size="sm">
             Delete
           </Button>
         </DialogFooter>

@@ -1,0 +1,32 @@
+{
+  "replaced": ["src/components/tailgrids/core/button.tsx"],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 30,
+      "messageSubstring": "hover:bg-button-primary-hover-background → hover:bg-primary/70"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 34,
+      "messageSubstring": "`readOnly` was removed from Button"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 35,
+      "messageSubstring": "dynamic value for `variant`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 36,
+      "messageSubstring": "dynamic value for `iconOnly`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 37,
+      "messageSubstring": "spread props: cannot verify"
+    }
+  ]
+}

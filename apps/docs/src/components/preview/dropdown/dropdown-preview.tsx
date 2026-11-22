@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +13,7 @@ export default function DropdownPreview() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className={buttonStyles({ variant: "primary", size: "sm" })}
+        className={buttonVariants({ variant: "default", size: "sm" })}
       >
         Open Menu
       </DropdownMenuTrigger>

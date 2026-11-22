@@ -12,7 +12,7 @@ export default function PopoverCustomAnchorPreview() {
   return (
     <OverlayWrapper>
       <div className="flex items-center gap-5">
-        <Button variant="primary">Open Popover</Button>
+        <Button variant="default">Open Popover</Button>
 
         <p ref={triggerRef}>
           <InfoCircle size={16} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { Link } from "@/registry/core/link";
 import {
   Sheet,
@@ -24,7 +24,7 @@ export default function SheetMobileNavPreview() {
   return (
     <Sheet>
       <SheetTrigger
-        className={buttonStyles({ appearance: "outline", size: "sm" })}
+        className={buttonVariants({ appearance: "outline", size: "sm" })}
       >
         Open Mobile Menu
       </SheetTrigger>

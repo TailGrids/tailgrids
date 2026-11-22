@@ -94,7 +94,7 @@ export default function DatePickerServiceBookingPreview() {
                   className={cn(
                     "rounded-lg border px-4 py-2 text-sm font-medium transition-all",
                     time === slot
-                      ? "border-button-primary-focus-ring bg-button-primary-background text-white-100"
+                      ? "border-button-primary-focus-ring bg-primary text-white-100"
                       : "border-base-300 bg-background-50 text-title-50 hover:border-base-500"
                   )}
                 >

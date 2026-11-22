@@ -40,7 +40,7 @@ export default function SidebarVariantsPreview() {
             <Button
               key={v}
               onClick={() => setVariant(v)}
-              appearance={v === variant ? "fill" : "outline"}
+              appearance={v === variant ? "default" : "outline"}
               className="py-1 capitalize"
             >
               {v}

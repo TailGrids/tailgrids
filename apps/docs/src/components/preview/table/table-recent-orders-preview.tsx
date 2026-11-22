@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   TableBody,
   TableCell,
@@ -91,7 +91,7 @@ export default function TableRecentOrdersPreview() {
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              className={buttonStyles({
+              className={buttonVariants({
                 appearance: "outline",
                 size: "xs",
                 className: "pl-3.25 py-1 font-semibold gap-2"

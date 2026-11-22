@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonStyles } from "@/registry/core/button";
+import { Button, buttonVariants } from "@/registry/core/button";
 import {
   Dialog,
   DialogBody,
@@ -17,7 +17,7 @@ import { Backdrop, OverlayWrapper } from "@/registry/core/overlay";
 export default function DialogWithoutClosePreview() {
   return (
     <OverlayWrapper>
-      <Button className={buttonStyles({ appearance: "outline" })}>Share</Button>
+      <Button className={buttonVariants({ appearance: "outline" })}>Share</Button>
 
       <Backdrop>
         <Dialog showCloseButton={false} className="w-sm">
@@ -43,7 +43,7 @@ export default function DialogWithoutClosePreview() {
 
           <DialogFooter className="sm:justify-start">
             <DialogClose
-              className={buttonStyles({ appearance: "outline", size: "sm" })}
+              className={buttonVariants({ appearance: "outline", size: "sm" })}
             >
               Close
             </DialogClose>

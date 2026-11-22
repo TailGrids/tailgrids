@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Drawer,
   DrawerBody,
@@ -17,7 +17,7 @@ import { Gear1 } from "@tailgrids/icons";
 export default function DrawerSettingsPreview() {
   return (
     <Drawer>
-      <DrawerTrigger className={buttonStyles({ appearance: "outline" })}>
+      <DrawerTrigger className={buttonVariants({ appearance: "outline" })}>
         <Gear1 className="mr-2 size-4" />
         Quick Settings
       </DrawerTrigger>

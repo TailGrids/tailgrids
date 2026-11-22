@@ -173,8 +173,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 function CarouselPrevious({
   className,
   variant = "ghost",
-  appearance = "outline",
-  size = "sm",
+  size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
@@ -183,9 +182,7 @@ function CarouselPrevious({
     <Button
       data-slot="carousel-previous"
       variant={variant}
-      appearance={appearance}
       size={size}
-      iconOnly={true}
       className={cn(
         "rounded-full absolute touch-manipulation disabled:opacity-50",
         orientation === "horizontal"
@@ -193,7 +190,7 @@ function CarouselPrevious({
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
+      isDisabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
@@ -206,8 +203,7 @@ function CarouselPrevious({
 function CarouselNext({
   className,
   variant = "ghost",
-  appearance = "outline",
-  size = "sm",
+  size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
@@ -216,9 +212,7 @@ function CarouselNext({
     <Button
       data-slot="carousel-next"
       variant={variant}
-      appearance={appearance}
       size={size}
-      iconOnly={true}
       className={cn(
         "rounded-full absolute touch-manipulation disabled:opacity-50",
         orientation === "horizontal"
@@ -226,7 +220,7 @@ function CarouselNext({
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollNext}
+      isDisabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >

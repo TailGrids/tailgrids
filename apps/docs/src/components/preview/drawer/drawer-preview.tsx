@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Drawer,
   DrawerBody,
@@ -15,7 +15,7 @@ import {
 export default function DrawerPreview() {
   return (
     <Drawer>
-      <DrawerTrigger className={buttonStyles()}>Open Drawer</DrawerTrigger>
+      <DrawerTrigger className={buttonVariants()}>Open Drawer</DrawerTrigger>
       <DrawerContent side="bottom">
         <DrawerHeader>
           <DrawerTitle>Drawer Title</DrawerTitle>

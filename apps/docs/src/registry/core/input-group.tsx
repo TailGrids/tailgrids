@@ -100,15 +100,10 @@ function InputGroupButton({
   variant = "ghost",
   ...props
 }: InputGroupButtonProps) {
-  const iconOnly = size === "icon-xs" || size === "icon-sm";
-  const buttonSize =
-    size === "icon-xs" ? "xs" : size === "icon-sm" ? "sm" : size;
-
   return (
     <Button
       type="button"
-      size={buttonSize}
-      iconOnly={iconOnly}
+      size={size ?? "xs"}
       variant={variant}
       data-slot="input-group-button"
       className={cn(inputGroupButtonStyles({ size }), className)}

@@ -20,7 +20,7 @@ export default function PaginationMobilePreview() {
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-lg border border-button-outline-border bg-button-outline-background text-button-outline-text outline-none transition hover:bg-button-outline-hover-background hover:text-button-outline-hover-text focus:ring-3 focus:ring-button-outline-focus-ring disabled:bg-button-outline-disabled-background disabled:border-button-disabled-border disabled:text-button-outline-disabled-text"
+          "flex h-10 w-10 items-center justify-center rounded-lg border border-button-outline-border bg-button-outline-background text-button-outline-text outline-none transition hover:bg-button-outline-hover-background hover:text-button-outline-hover-text focus:ring-3 focus:ring-border disabled:bg-button-outline-disabled-background disabled:border-button-disabled-border disabled:opacity-50"
         )}
         aria-label="Previous Page"
       >
@@ -35,7 +35,7 @@ export default function PaginationMobilePreview() {
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-lg border border-button-outline-border bg-button-outline-background text-button-outline-text outline-none transition hover:bg-button-outline-hover-background hover:text-button-outline-hover-text focus:ring-3 focus:ring-button-outline-focus-ring disabled:bg-button-outline-disabled-background disabled:border-button-disabled-border disabled:text-button-outline-disabled-text"
+          "flex h-10 w-10 items-center justify-center rounded-lg border border-button-outline-border bg-button-outline-background text-button-outline-text outline-none transition hover:bg-button-outline-hover-background hover:text-button-outline-hover-text focus:ring-3 focus:ring-border disabled:bg-button-outline-disabled-background disabled:border-button-disabled-border disabled:opacity-50"
         )}
         aria-label="Next Page"
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Collapsible,
   CollapsibleContent,
@@ -41,7 +41,7 @@ export default function CollapsibleControlledPreview() {
           <button
             type="button"
             onClick={() => setOpen(v => !v)}
-            className={buttonStyles({ appearance: "outline", size: "sm" })}
+            className={buttonVariants({ appearance: "outline", size: "sm" })}
           >
             {open ? "Hide trace" : "View trace"}
           </button>

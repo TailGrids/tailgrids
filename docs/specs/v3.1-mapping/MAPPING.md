@@ -164,6 +164,8 @@ Each decision lists options, the original recommendation, and the maintainer's a
 
 **Answer (maintainer).** A
 
+**Confirmed against Figma.** Ticket 05, checked against Figma (Buttons page, file mPWfHeGv0ufMWl7qtKu3u5): hover on solid fills = `/70` (Figma "Primary/Error/Success Accent" = brand/red-600/green-600 at 70%, identical in light and dark), not `/90`; tinted (appearance=outline) hover background = `/30`, tinted text and hover border = `/70`; link hover = `text-primary/80` → `/70` (Figma Link/Primary/Hover uses Primary Accent). Focus ring = `ring-4` at 20% of ring/destructive/success (Figma Focus-brand/-error 20%). Button has no focus border in Figma, so `border-ring/50` is deferred to the input ticket. Dark values: Figma's Accent variables are mode-independent, so the same alphas apply.
+
 **Encoded as.** see rows button-*-hover-background, input-primary-focus-border, primary-300/400/600.
 
 ### D10 — Badge API and decorative colours
@@ -483,7 +485,7 @@ File: `button.tsx` · shadcn aria: `button` · Ticket 05 · Automation: partial 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | variant | variant + appearance | primary+fill → variant default; primary+outline → variant default + appearance outline; danger+fill → variant destructive; danger+outline → variant destructive + appearance outline; success+fill → variant success; success+outline → variant success + appearance outline; ghost → variant ghost; (none) → secondary, link (new) | auto | v3 `variant`+`appearance` pair maps to new `variant` + `appearance` (default\|outline). `appearance` is kept (D01). |
-| appearance | removed (folded into variant) | fill\|outline → see variant | auto | D01 |
+| appearance | appearance (default \| outline) | fill → removed (default); outline → appearance outline; ghost + any → removed (ghost has no appearance) | auto | D01: appearance is kept; only `fill` (the new default) is dropped. Neutral outline = v3 primary+outline. |
 | size | size | xs → xs; sm → sm; md → default; lg → lg | auto | D02 (pixel sizes stay Tailgrids) |
 | iconOnly | size icon \| icon-xs \| icon-sm \| icon-lg | iconOnly + md → icon; iconOnly + xs → icon-xs; iconOnly + sm → icon-sm; iconOnly + lg → icon-lg | auto | D02 |
 | disabled | isDisabled |  | auto | D03 |
@@ -491,7 +493,7 @@ File: `button.tsx` · shadcn aria: `button` · Ticket 05 · Automation: partial 
 | readOnly | removed |  | manual | RAC Button has no read-only; was a no-op. |
 | onPress / other RAC props | unchanged |  | auto | Behaviour props kept. |
 
-**Removed:** `appearance` (folded into `variant`); `readOnly` (no RAC equivalent)
+**Removed:** `iconOnly` (replaced by the `icon*` sizes); `readOnly` (no RAC equivalent)
 
 **Notes.** Tracer-bullet component (ticket 05). Focus: `ring-4 ring-ring/20` (destructive: `ring-destructive/20`, success: `ring-success/20`, outline: `ring-border`).
 
@@ -1494,13 +1496,13 @@ Every old token referenced by a core component (`apps/docs/src/registry/core`). 
 | `button-disabled-text` | #9ca3af / #4b5563 | `{v}:opacity-50` |  | auto | button | Disabled convention. (D15) |
 | `button-error-background` | #dc2626 / #dc2626 | `{p}-destructive` |  | auto | button | Solid red → `destructive`. (D01) |
 | `button-error-focus-ring` | rgba(220, 38, 38, 0.2) / rgba(220, 38, 38, 0.2) | `{p}-destructive/20` |  | auto | button |  |
-| `button-error-hover-background` | #b91c1c / #b91c1c | `{p}-destructive/90` |  | auto + review | button |  (D09) |
+| `button-error-hover-background` | #b91c1c / #b91c1c | `{p}-destructive/70` |  | auto + review | button |  (D09) |
 | `button-error-outline-background` | #fef2f2 / #ef44440d | `{p}-destructive/10 dark:{p}-destructive/15` |  | auto | button | Tint (spec example). (D01) |
 | `button-error-outline-border` | #ef4444 / #7f1d1d | `{p}-destructive` |  | auto | button | Dark old value #7f1d1d (darker); Figma check. |
 | `button-error-outline-focus-ring` | rgba(220, 38, 38, 0.2) / rgba(220, 38, 38, 0.2) | `{p}-destructive/20` |  | auto | button |  |
-| `button-error-outline-hover-background` | #fecaca / #ef444426 | `{p}-destructive/20 dark:{p}-destructive/25` |  | auto + review | button | Hover on tint; hover variant is prepended to each emitted class (`hover:bg-… hover:dark:bg-…`). |
-| `button-error-outline-hover-text` | #b91c1c / #f87171 | `{p}-destructive` |  | auto | button |  |
-| `button-error-outline-text` | #b91c1c / #ef4444 | `{p}-destructive` |  | auto | button | Text on tint uses the main colour (glossary). |
+| `button-error-outline-hover-background` | #fecaca / #ef444426 | `{p}-destructive/30` |  | auto + review | button | Hover on tint; hover variant is prepended to each emitted class (`hover:bg-… hover:dark:bg-…`). |
+| `button-error-outline-hover-text` | #b91c1c / #f87171 | `{p}-destructive/70` |  | auto | button |  |
+| `button-error-outline-text` | #b91c1c / #ef4444 | `{p}-destructive/70` |  | auto | button | Text on tint uses the main colour (glossary). |
 | `button-error-text` | #ffffff / #ffffff | `{p}-destructive-foreground` |  | auto | button |  |
 | `button-ghost-hover-background` | #f3f4f6 / #111827 | `{p}-accent` |  | auto | button |  |
 | `button-ghost-hover-text` | #6b7280 / #d1d5db | `{p}-accent-foreground` |  | auto | button |  |
@@ -1519,16 +1521,16 @@ Every old token referenced by a core component (`apps/docs/src/registry/core`). 
 | `button-outline-text` | #1f2937 / #e5e7eb | `{p}-title` | link: text `text-foreground` | auto + review | button, button-group, link | Outline label (gray-800) → `title`; in `link` → `text-foreground`. |
 | `button-primary-background` | #3758f9 / #3758f9 | `{p}-primary` |  | auto | button | Button primary fill. (D01) |
 | `button-primary-focus-ring` | rgba(55, 88, 249, 0.2) / rgba(55, 88, 249, 0.2) | `{p}-ring/20` |  | auto | button, calendar, number-field, range-calendar | Focus ring tint (`ring-4 ring-ring/20`). |
-| `button-primary-hover-background` | #2237ee / #2237ee | `{p}-primary/90` |  | auto + review | button | Hover on solid fill → opacity. (D09) |
+| `button-primary-hover-background` | #2237ee / #2237ee | `{p}-primary/70` |  | auto + review | button | Hover on solid fill → 70% of the color (Figma "Primary/Error/Success Accent" variables, #xxxxxxb2, same in light and dark). (D09) |
 | `button-primary-text` | #ffffff / #ffffff | `{p}-primary-foreground` |  | auto | button |  |
 | `button-success-background` | #16a34a / #16a34a | `{p}-success` |  | auto | button |  (D01) |
 | `button-success-focus-ring` | rgba(22, 163, 74, 0.2) / rgba(22, 163, 74, 0.2) | `{p}-success/20` |  | auto | button |  |
-| `button-success-hover-background` | #15803d / #15803d | `{p}-success/90` |  | auto + review | button |  (D09) |
+| `button-success-hover-background` | #15803d / #15803d | `{p}-success/70` |  | auto + review | button |  (D09) |
 | `button-success-outline-background` | #f0fdf4 / #22c55e0d | `{p}-success/10 dark:{p}-success/15` |  | auto | button |  (D01) |
 | `button-success-outline-border` | #22c55e / #14532d | `{p}-success` |  | auto | button |  |
 | `button-success-outline-focus-ring` | rgba(22, 163, 74, 0.2) / rgba(22, 163, 74, 0.2) | `{p}-success/20` |  | auto | button |  |
-| `button-success-outline-hover-background` | #bbf7d0 / #22c55e26 | `{p}-success/20 dark:{p}-success/25` |  | auto + review | button |  |
-| `button-success-outline-text` | #15803d / #22c55e | `{p}-success` |  | auto | button |  |
+| `button-success-outline-hover-background` | #bbf7d0 / #22c55e26 | `{p}-success/30` |  | auto + review | button |  |
+| `button-success-outline-text` | #15803d / #22c55e | `{p}-success/70` |  | auto | button |  |
 | `button-success-text` | #ffffff / #ffffff | `{p}-success-foreground` |  | auto | button |  |
 | `card-background-50` | #ffffff / #030712 | `{p}-card` |  | auto | card, collapsible | Card surface → `card`. |
 | `checkbox-background` | #ffffff / #ffffff00 | `{p}-background dark:{p}-input/30` |  | auto | checkbox, radio-input | Unchecked control fill. |
@@ -1558,7 +1560,7 @@ Every old token referenced by a core component (`apps/docs/src/registry/core`). 
 | `primary-400` | #5e84fc / #5e84fc | `{p}-ring/20` |  | auto | button | Ghost-button focus ring → standard focus ring tint. (D09) |
 | `primary-50` | #eff3ff / #eff3ff | `{p}-primary/10 dark:{p}-primary/15` |  | auto | avatar, list, sidebar | Soft primary surface → tint. A `/N` suffix on this class → manual. |
 | `primary-500` | #3758f9 / #3758f9 | `{p}-primary` | chart: `MANUAL` | auto | accordion, avatar, button-group, chart, collapsible, dialog, drawer, link, list, navigation-menu, sheet, sidebar, slider, tabs, toast | Brand → `primary` (opacity suffix carries over). Chart series colours → manual. |
-| `primary-600` | #2237ee / #2237ee | `hover:{p}-primary/80` |  | auto + review | link | Link hover (darker brand) → `primary/80`. (D09) |
+| `primary-600` | #2237ee / #2237ee | `hover:{p}-primary/70` |  | auto + review | link | Link hover (darker brand) → `primary/70` (Figma Link/Primary/Hover = Primary Accent, confirmed in ticket 05). (D09) |
 | `primary-700` | #1a25db / #1a25db | `MANUAL` |  | manual | chart | Chart series colour (ticket 13). (D12) |
 | `primary-900` | #1c228c / #1c228c | `MANUAL` |  | manual | chart | Chart series colour (ticket 13). (D12) |
 | `skeleton-gradient-50` | #e5e7eb / #ffffff26 | `{p}-muted` |  | auto | skeleton | Skeleton fill → `muted` (animation: see non-colour deps). |
