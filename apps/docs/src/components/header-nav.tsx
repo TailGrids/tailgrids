@@ -215,10 +215,10 @@ export default function HeaderNav() {
                   href={menuItem.path}
                   target={menuItem.external ? "_blank" : "_self"}
                   className={cn(
-                    "inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-sm font-medium text-tg-text-color duration-200 hover:bg-gray-100 hover:text-tg-title-color dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white",
+                    "inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-sm font-medium text-gray-700 duration-200 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white",
                     (pathname === menuItem.path ||
                       pathname?.startsWith(menuItem.path + "/")) &&
-                      "bg-gray-100 text-tg-title-color dark:bg-gray-900 dark:text-white"
+                      "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-white"
                   )}
                 >
                   {menuItem.title}
@@ -227,9 +227,9 @@ export default function HeaderNav() {
                 <>
                   <button
                     className={cn(
-                      "inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-sm font-medium text-tg-text-color duration-200 hover:bg-gray-100 hover:text-tg-title-color dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white",
+                      "inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 text-sm font-medium text-gray-700 duration-200 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white",
                       isOpen &&
-                        "bg-gray-100 text-tg-title-color dark:bg-gray-900 dark:text-white"
+                        "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-white"
                     )}
                     onClick={() =>
                       setOpenDropdown(isOpen ? null : menuItem.title)
@@ -330,7 +330,7 @@ export default function HeaderNav() {
                         />
                         <div className="relative z-10">
                           <div className="mb-2 flex justify-between">
-                            <span className="text-sm font-medium tracking-tight text-primary-500">
+                            <span className="text-sm font-medium tracking-tight text-primary">
                               What&apos;s new in version 3.0
                             </span>
                             <LongArrowUpRightIcon className="size-5 text-gray-600 dark:text-gray-400" />

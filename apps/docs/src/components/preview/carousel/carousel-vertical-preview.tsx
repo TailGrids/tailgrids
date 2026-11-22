@@ -20,7 +20,7 @@ export default function CarouselVerticalPreview() {
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index} className="pt-1 basis-1/2">
               <div className="p-1 h-full">
-                <div className="p-6 flex items-center justify-center rounded-xl border border-color-base-100 bg-background h-full transition-colors">
+                <div className="p-6 flex items-center justify-center rounded-xl border border-border bg-background h-full transition-colors">
                   <span className="text-3xl font-semibold text-muted-foreground">
                     Slide {index + 1}
                   </span>

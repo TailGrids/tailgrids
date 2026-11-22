@@ -90,7 +90,7 @@ export function PageHeaderButtons() {
   ];
 
   const buttonClasses =
-    "group flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 -tracking-[0.2px] bg-white dark:bg-white/5 leading-5 rounded-[10px] shadow-navbar-icon dark:shadow-none hover:text-title-50 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:shadow-none transition-colors outline-none dark:border-[#111827] border border-transparent";
+    "group flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 -tracking-[0.2px] bg-white dark:bg-white/5 leading-5 rounded-[10px] shadow-navbar-icon dark:shadow-none hover:text-title hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:shadow-none transition-colors outline-none dark:border-[#111827] border border-transparent";
 
   return (
     <div className="flex items-center gap-2">

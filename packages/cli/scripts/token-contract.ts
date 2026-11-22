@@ -50,7 +50,7 @@ export interface TokenContractOptions {
   themePath?: string;
   /** Raw theme stylesheet content (resolved from `componentsDir`'s repo). */
   themeCss?: string;
-  /** Path to the compatibility stylesheet, compiled together with the theme. */
+  /** Path to the compatibility stylesheet. Only checked for legacy-token coverage; core components must not depend on it. */
   compatPath?: string;
   /** Raw compatibility stylesheet content. Ignored when `compatPath` is given. */
   compatCss?: string;
@@ -191,7 +191,10 @@ export async function checkTokenContract(
     .map(renderCssVars)
     .filter(Boolean)
     .join("\n");
-  const css = [themeCss, compatCss, componentCss].filter(Boolean).join("\n");
+  // Core components resolve against the theme alone: the compatibility
+  // stylesheet exists for consumers, so an old token in core is a violation.
+  const css = [themeCss, componentCss].filter(Boolean).join("\n");
+  const compatFullCss = [themeCss, compatCss].filter(Boolean).join("\n");
   const base = options.themeCss ? repoRoot : path.dirname(themePath);
   const legacyTokens =
     options.legacyTokens ??
@@ -230,8 +233,11 @@ export async function checkTokenContract(
       .replace(/^--color-/, "bg-")
       .replace(/^--border-color-/, "border-")
       .replace(/^--animate-/, "animate-");
-  const generatedLegacy = legacyTokens.length
-    ? compiler.build(legacyTokens.map(legacyClass))
+  const compatCompiler = legacyTokens.length
+    ? await compile(compatFullCss, { base, onDependency: () => {} })
+    : undefined;
+  const generatedLegacy = compatCompiler
+    ? compatCompiler.build(legacyTokens.map(legacyClass))
     : "";
   const missingLegacy = legacyTokens.filter(
     t => !generatedLegacy.includes(`.${escapeSelector(legacyClass(t))} {`)

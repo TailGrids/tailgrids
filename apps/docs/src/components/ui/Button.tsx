@@ -67,13 +67,13 @@ const ButtonComponent = React.forwardRef<
 
   const variants = {
     default:
-      "bg-white hover:bg-gray-50 text-tg-title-color shadow-default-button",
+      "bg-white hover:bg-gray-50 text-gray-800",
     primary:
-      "bg-primary-500 hover:bg-primary-600 text-white shadow-primary-button",
+      "bg-primary hover:bg-primary/90 text-white",
     secondary:
-      "bg-gray-800 hover:bg-gray-900 text-white shadow-secondary-button",
+      "bg-gray-800 hover:bg-gray-900 text-white",
     outline:
-      "border border-dark-3 bg-transparent text-lp-gray-950 dark:text-white",
+      "border border-gray-700 bg-transparent text-gray-950 dark:text-white",
     "danger-outline":
       "border border-red-100 bg-transparent text-red-500 hover:text-red-700 hover:bg-red-50 hover:border-red-100"
   };

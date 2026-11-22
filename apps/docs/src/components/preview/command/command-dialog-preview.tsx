@@ -24,17 +24,17 @@ export function CommandDialogPreview() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex w-full max-w-lg flex-col items-center justify-center rounded-lg border border-border-color-base-100 bg-background-50 p-10 shadow-sm">
-      <p className="text-text-50 text-sm">
+    <div className="flex w-full max-w-lg flex-col items-center justify-center rounded-lg border border-border bg-popover p-10 shadow-sm">
+      <p className="text-foreground text-sm">
         Press{" "}
-        <kbd className="bg-background-soft-50 text-text-100 pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border-color-base-100 px-1.5 font-mono text-[10px] font-medium opacity-100">
+        <kbd className="bg-muted/50 text-muted-foreground pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-border px-1.5 font-mono text-[10px] font-medium opacity-100">
           <span className="text-xs">⌘</span>J
         </kbd>
       </p>
       <CommandDialog
         isOpen={open}
         onOpenChange={setOpen}
-        className="rounded-xl border border-border-color-base-100 shadow-2xl"
+        className="rounded-xl border border-border shadow-2xl"
       >
         <CommandInput placeholder="Type a command or search..." />
         <CommandList>

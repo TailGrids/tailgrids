@@ -1,5 +1,4 @@
 @import "../../content/get-started/themes/tailgrids.css";
-@import "../../content/get-started/themes/tailgrids-compat.css";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 
@@ -96,45 +95,6 @@
     0 24px 24px -12px rgba(51, 51, 51, 0.04),
     0 48px 48px -24px rgba(51, 51, 51, 0.04), 0 0 0 1px #111827,
     0 -1px 1px -0.5px rgba(51, 51, 51, 0.06) inset;
-}
-
-/*
- * Tokens used only by docs pages and previews (not by core components, so
- * not in the compatibility stylesheet). Values are the v3 ones, per mode.
- */
-:root {
-  --docs-color-foreground-50: #030712;
-  --docs-color-text-white: #ffffff;
-  --docs-color-input-success: #22c55e;
-  --docs-color-alert-danger-description: #b91c1c;
-  --docs-color-alert-danger-button-text: #b91c1c;
-  --docs-color-background-soft-400: #e5e7eb;
-}
-
-.dark {
-  --docs-color-foreground-50: #ffffff;
-  --docs-color-text-white: #000000;
-  --docs-color-input-success: #16a34a;
-  --docs-color-alert-danger-description: #ef4444;
-  --docs-color-alert-danger-button-text: #ef4444;
-  --docs-color-background-soft-400: #1f2937;
-}
-
-@theme inline {
-  --color-foreground-50: var(--docs-color-foreground-50);
-  --color-text-white: var(--docs-color-text-white);
-  --color-input-success: var(--docs-color-input-success);
-  --color-alert-danger-description: var(--docs-color-alert-danger-description);
-  --color-alert-danger-button-text: var(--docs-color-alert-danger-button-text);
-  --color-background-soft-400: var(--docs-color-background-soft-400);
-
-  /* Website colors */
-  --color-tg-border-1: var(--color-gray-200);
-  --color-tg-border-2: var(--color-gray-800);
-  --color-tg-title-color: var(--color-gray-800);
-  --color-tg-text-color: var(--color-gray-700);
-  --color-tg-text-color-secondary: var(--color-gray-500);
-  --color-tg-text-color-tertiary: var(--color-gray-400);
 }
 
 @layer base {
@@ -324,7 +284,7 @@ aside#nd-sidebar-mobile > div:first-child > button {
 }
 
 #nd-page article .fd-step {
-  @apply relative before:absolute before:-left-10 md:before:-left-11 before:-top-[0.2rem] before:content-[counter(step)] before:text-title-50 before:font-semibold before:bg-white before:border before:border-base-100 before:z-9 after:absolute after:content-[''] after:size-10 after:bg-white after:-top-[0.45rem] after:-left-11 md:after:-left-12;
+  @apply relative before:absolute before:-left-10 md:before:-left-11 before:-top-[0.2rem] before:content-[counter(step)] before:text-title before:font-semibold before:bg-white before:border before:border-border before:z-9 after:absolute after:content-[''] after:size-10 after:bg-white after:-top-[0.45rem] after:-left-11 md:after:-left-12;
 }
 
 #nd-page article figure.shiki {
@@ -333,7 +293,7 @@ aside#nd-sidebar-mobile > div:first-child > button {
 
 #nd-page article > div:last-of-type {
   & a > p {
-    @apply text-text-100!;
+    @apply text-muted-foreground!;
   }
 }
 
@@ -421,11 +381,11 @@ aside#nd-sidebar-mobile > div:first-child > button {
   transition-duration: 200ms;
 
   &:hover {
-    background-color: var(--color-primary-600);
+    background-color: color-mix(in oklab, var(--primary) 90%, transparent);
   }
 
   &:focus-visible {
-    background-color: var(--color-primary-600);
+    background-color: color-mix(in oklab, var(--primary) 90%, transparent);
   }
 }
 

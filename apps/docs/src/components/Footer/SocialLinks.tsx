@@ -13,7 +13,7 @@ export default function SocialLinks({ className }: { className?: string }) {
           rel={social.external ? "noopener noreferrer" : undefined}
           aria-label={social.title}
           className={cn(
-            "flex cursor-pointer items-center justify-center dark:hover:text-gray-200 dark:hover:bg-white/10 dark:bg-white/0.5 rounded-lg text-gray-500 dark:shadow-icon-dark shadow-navbar-icon duration-200 hover:bg-gray-100 hover:text-tg-title-color hover:shadow-none",
+            "flex cursor-pointer items-center justify-center dark:hover:text-gray-200 dark:hover:bg-white/10 dark:bg-white/0.5 rounded-lg text-gray-500 dark:shadow-icon-dark shadow-navbar-icon duration-200 hover:bg-gray-100 hover:text-gray-800 hover:shadow-none",
             social.title === "Github" ? "h-8 w-[63px] gap-1.5" : "size-8"
           )}
         >
