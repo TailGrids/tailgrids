@@ -7,11 +7,11 @@ import {
   type SeparatorProps as AriaSeparatorProps
 } from "react-aria-components";
 
-const separatorStyles = cva("shrink-0 bg-(--border-color-base-200)", {
+export const separatorVariants = cva("shrink-0 bg-border", {
   variants: {
     orientation: {
-      horizontal: "h-[1px] w-full",
-      vertical: "h-full w-[1px]"
+      horizontal: "h-px w-full",
+      vertical: "h-full w-px"
     }
   },
   defaultVariants: {
@@ -28,8 +28,9 @@ export function Separator({
 }: SeparatorProps) {
   return (
     <AriaSeparator
+      data-slot="separator"
       orientation={orientation}
-      className={cn(separatorStyles({ orientation }), className)}
+      className={cn(separatorVariants({ orientation }), className)}
       {...props}
     />
   );

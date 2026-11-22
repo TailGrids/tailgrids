@@ -334,7 +334,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [skeleton](#c-skeleton) | `skeleton` | — | full | — | 06 |
 | [slider](#c-slider) | `slider` | react-aria hooks → RAC Slider components | partial | D13 | 08 |
 | [social-button](#c-social-button) | none | — | partial | D01, D13 | 06 |
-| [spinner](#c-spinner) | `spinner` | — | partial | D13 | 06 |
+| [spinner](#c-spinner) | `spinner` | — | manual | D13 | 06 |
 | [table](#c-table) | `table` | — | partial | — | 12 |
 | [tabs](#c-tabs) | `tabs` | custom context + state → RAC Tabs | partial | D07 | 11 |
 | [text-area](#c-text-area) | `textarea` | — | partial | D04 | 07 |
@@ -423,9 +423,9 @@ File: `aspect-ratio.tsx` · shadcn aria: `aspect-ratio` · Ticket 06 · Automati
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | auto | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
+| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | partial | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
 
-**Notes.** forwardRef + displayName removed (React 19 ref prop).
+**Notes.** forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names cannot be rewritten to numeric expressions by the codemod, so they are reported; `customRatio={n}` is renamed to `ratio={n}`.
 
 <a id="c-avatar"></a>
 ### avatar
@@ -465,7 +465,7 @@ File: `badge.tsx` · shadcn aria: `badge` · Ticket 06 · Automation: partial ·
 | size | size | sm\|md\|lg → unchanged (Tailgrids-only; shadcn has none) | auto | Kept; shadcn Badge has no size. |
 | prefixIcon / suffixIcon | leadingIcon / trailingIcon (ReactNode props, renamed) |  | auto | D10 |
 
-**Notes.** Gains shadcn variants `outline|ghost|link` only if the maintainer wants them (D10).
+**Notes.** Variants `outline|ghost|link` are added (D10). Decorative colours are reported by the codemod (no automatic replacement).
 
 <a id="c-breadcrumbs"></a>
 ### breadcrumbs
@@ -530,6 +530,8 @@ File: `button-group.tsx` · shadcn aria: `button-group` · Ticket 06 · Automati
 | (none) | orientation | horizontal\|vertical → new, default horizontal | auto |  |
 
 **Removed:** `variant` (shadcn ButtonGroup has no variant); `size` (shadcn ButtonGroup has no size)
+
+**Notes.** Raw `<button>` children are no longer styled as segments: v3.1 styles `[data-slot]` children, so children must be `Button`s. The codemod cannot detect this; it reports `variant`/`size` only.
 
 <a id="c-calendar"></a>
 ### calendar
@@ -1276,12 +1278,14 @@ File: `social-button.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 06
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| (inherits Button props) | (inherits Button props) | appearance="outline" → variant="outline" | auto | Follows Button mapping. |
+| (inherits Button props) | (inherits Button props) | appearance="outline" → unchanged (kept, D01); `variant="primary"`→`default`, `danger`→`destructive`, `iconOnly`/size as Button | auto | Follows Button mapping. |
+
+**Notes.** Deviation: the mapping originally said `appearance="outline"`→`variant="outline"`; D01 keeps `appearance`, so SocialButton still composes `<Button appearance="outline">`. Call-site rules mirror Button. `appearance="fill"` becomes `appearance="default"` (not removed) because SocialButton defaults to `outline`.
 
 <a id="c-spinner"></a>
 ### spinner
 
-File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spinner` · Ticket 06 · Automation: partial · Decisions: D13
+File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spinner` · Ticket 06 · Automation: manual · Decisions: D13
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1292,7 +1296,7 @@ File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spi
 | size (sm\|md\|lg…) | className size utilities (`size-4` default); `size` prop kept as Tailgrids convenience |  | manual | shadcn Spinner takes only className. |
 | variant files default\|dotted\|dotted-round | kept as Tailgrids-only variants |  | manual | Decide whether to keep three styles (D13). |
 
-**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table).
+**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table). Not codemod-ready: a spinner copy is four files (`spinner/index.tsx`, `default`, `dotted`, `dotted-round`) and `migrate` replaces one file by basename, so it cannot detect or replace the set; the `Spinner` call-site API is unchanged (`aria-label` added). Re-add with `tailgrids add spinner --overwrite`.
 
 <a id="c-table"></a>
 ### table

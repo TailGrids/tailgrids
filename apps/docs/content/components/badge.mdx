@@ -60,9 +60,9 @@ Copy and paste the following component code into your project.
 Import the component and pass the required props.
 
 ```tsx
-import { Badge } from "@/components/badge";
+import { Badge } from "@/components/tailgrids/core/badge";
 
-export const BadgeExample = () => <Badge color="primary">New</Badge>;
+export const BadgeExample = () => <Badge variant="default">New</Badge>;
 ```
 
 ## Examples
@@ -77,9 +77,9 @@ Badge component supports three predefined sizes: `sm`, `md`, and `lg`.
   <BadgeSizes />
 </ComponentPreview>
 
-### Colors
+### Variants
 
-The Badge component supports a wide range of semantic and vibrant color options like `primary`, `error`, and `success` etc.
+The `variant` prop selects the badge style: `default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost` and `link`. For other colors, pass Tailwind palette classes through `className`.
 
 <ComponentPreview
   codeSnippet={getFileContent("/src/components/preview/badge/badge-colors.tsx")}
@@ -89,7 +89,7 @@ The Badge component supports a wide range of semantic and vibrant color options 
 
 ### With Icons
 
-Add icons before or after your text using the `prefixIcon` and `suffixIcon` props.
+Add icons before or after your text using the `leadingIcon` and `trailingIcon` props.
 
 <ComponentPreview
   codeSnippet={getFileContent("/src/components/preview/badge/badge-icons.tsx")}
@@ -116,11 +116,15 @@ Extends `span` element props.
 | Prop         | Type                                                                                                                                            | Default     | Description            |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------- |
 | `size`       | `'sm' \| 'md' \| 'lg'`                                                                                                                          | `'sm'`      | Sets the badge size    |
-| `color`      | `'gray' \| 'primary' \| 'error' \| 'warning' \| 'success' \| 'cyan' \| 'sky' \| 'blue' \| 'violet' \| 'purple' \| 'pink' \| 'rose' \| 'orange'` | `'primary'` | Sets the color scheme  |
-| `prefixIcon` | `React.ReactNode`                                                                                                                               | -           | Icon before the text   |
-| `suffixIcon` | `React.ReactNode`                                                                                                                               | -           | Icon after the text    |
+| `variant`      | `'default' \| 'secondary' \| 'destructive' \| 'success' \| 'warning' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Sets the badge style |
+| `leadingIcon` | `React.ReactNode`                                                                                                                               | -           | Icon before the text   |
+| `trailingIcon` | `React.ReactNode`                                                                                                                               | -           | Icon after the text    |
 | `className`  | `string`                                                                                                                                        | -           | Additional CSS classes |
 | `children`   | `React.ReactNode`                                                                                                                               | -           | Badge content          |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It rewrites `color` to `variant` (`gray` → `secondary`, `primary` → `default`, `error` → `destructive`) and `prefixIcon` / `suffixIcon` to `leadingIcon` / `trailingIcon`. The decorative colors (`cyan`, `sky`, `blue`, `violet`, `purple`, `pink`, `rose`, `orange`) were removed and are reported: use a semantic variant or Tailwind palette classes.
 
 ## Notes
 

@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 25,
+      "messageSubstring": "bg-alert-default-background → bg-muted/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 26,
+      "messageSubstring": "border-alert-success-border → border-success/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 27,
+      "messageSubstring": "border-alert-warning-border → border-warning/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 28,
+      "messageSubstring": "border-alert-danger-border → border-destructive/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 29,
+      "messageSubstring": "border-alert-info-border → border-info/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 202,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 31,
+      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 32,
+      "messageSubstring": "spread props: cannot verify `status`/`variant` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/alert.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of alert: could not replace with the v3.1 source; re-add with `tailgrids add alert --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

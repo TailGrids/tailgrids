@@ -58,9 +58,7 @@
       "type": "registry:ui",
       "description": "Aspect ratio component to maintain the aspect ratio of an element.",
       "registryDependencies": [],
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "files": [
         {
           "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/aspect-ratio.tsx",
@@ -133,7 +131,9 @@
       "name": "button-group",
       "type": "registry:ui",
       "description": "A component with multiple buttons grouped together.",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "separator"
+      ],
       "dependencies": [
         "class-variance-authority"
       ],
@@ -507,7 +507,8 @@
       "description": "A link component with multiple variants.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "react-aria-components"
       ],
       "files": [
         {
@@ -650,7 +651,9 @@
       "type": "registry:ui",
       "description": "A progress bar component with multiple variants.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
           "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/progress.tsx",

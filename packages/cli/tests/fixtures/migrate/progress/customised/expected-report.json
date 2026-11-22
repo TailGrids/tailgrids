@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/progress.tsx",
+      "line": 48,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`withLabel` became a `<ProgressValue/>` child (D07)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`trackColor` was removed; style `<ProgressTrack className>` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`barColor` was removed; style `<ProgressIndicator className>` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "spread props: cannot verify `progress`/`withLabel`/`trackColor`/`barColor` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/progress.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of progress: could not replace with the v3.1 source; re-add with `tailgrids add progress --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

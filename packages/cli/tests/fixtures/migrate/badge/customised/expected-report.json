@@ -1,0 +1,31 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "decorative Badge colour was removed (D10); use a semantic variant (`default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`) or a Tailwind palette class."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "decorative Badge colour was removed (D10); use a semantic variant (`default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`) or a Tailwind palette class."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 23,
+      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 24,
+      "messageSubstring": "spread props: cannot verify `color`/`variant`/`prefixIcon`/`suffixIcon` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/badge.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of badge: could not replace with the v3.1 source; re-add with `tailgrids add badge --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

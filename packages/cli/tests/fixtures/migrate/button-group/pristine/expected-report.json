@@ -1,0 +1,38 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/button-group.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "ButtonGroup `size` was removed (D16); give each child Button its own `size`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "ButtonGroup `size` was removed (D16); give each child Button its own `size`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 27,
+      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 28,
+      "messageSubstring": "spread props: cannot verify `variant`/`size` in spread"
+    }
+  ]
+}

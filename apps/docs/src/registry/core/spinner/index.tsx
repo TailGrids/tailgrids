@@ -4,9 +4,9 @@ import { DefaultSpinner } from "./default";
 import { DottedSpinner } from "./dotted";
 import { DottedRoundSpinner } from "./dotted-round";
 
-type SpinnerType = "default" | "dotted" | "dotted-round";
+export type SpinnerType = "default" | "dotted" | "dotted-round";
 
-const spinnerStyles = cva("animate-spin", {
+export const spinnerVariants = cva("animate-spin", {
   variants: {
     size: {
       sm: "size-5",
@@ -21,33 +21,31 @@ const spinnerStyles = cva("animate-spin", {
   }
 });
 
-type PropsType = {
+export type SpinnerProps = {
   className?: string;
   type?: SpinnerType;
-} & VariantProps<typeof spinnerStyles>;
+  "aria-label"?: string;
+} & VariantProps<typeof spinnerVariants>;
 
 export function Spinner({
   className,
   size = "md",
-  type = "default"
-}: PropsType) {
+  type = "default",
+  "aria-label": ariaLabel = "Loading"
+}: SpinnerProps) {
+  const props = {
+    "data-slot": "spinner",
+    role: "status",
+    "aria-label": ariaLabel,
+    className: cn(spinnerVariants({ size }), className)
+  };
+
   switch (type) {
     case "dotted":
-      return (
-        <DottedSpinner className={cn(spinnerStyles({ size }), className)} />
-      );
+      return <DottedSpinner {...props} />;
     case "dotted-round":
-      return (
-        <DottedRoundSpinner
-          className={cn(spinnerStyles({ size }), className)}
-        />
-      );
+      return <DottedRoundSpinner {...props} />;
     default:
-      return (
-        <DefaultSpinner
-          className={cn(spinnerStyles({ size }), className)}
-          percentage={50}
-        />
-      );
+      return <DefaultSpinner {...props} percentage={50} />;
   }
 }

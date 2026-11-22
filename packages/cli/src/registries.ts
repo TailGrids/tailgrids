@@ -63,8 +63,7 @@ export const REGISTRIES: Registry[] = [
         type: "core",
         path: "/core/aspect-ratio.tsx"
       }
-    ],
-    dependencies: ["class-variance-authority"]
+    ]
   },
   {
     id: "avatar",
@@ -137,7 +136,8 @@ export const REGISTRIES: Registry[] = [
         path: "/core/button-group.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"]
+    dependencies: ["class-variance-authority"],
+    requires: ["separator"]
   },
   {
     id: "calendar",
@@ -495,7 +495,7 @@ export const REGISTRIES: Registry[] = [
         path: "/core/link.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"]
+    dependencies: ["class-variance-authority", "react-aria-components"]
   },
   {
     id: "list",
@@ -626,6 +626,7 @@ export const REGISTRIES: Registry[] = [
         path: "/core/progress.tsx"
       }
     ],
+    dependencies: ["react-aria-components"],
     exampleCount: 3
   },
   {

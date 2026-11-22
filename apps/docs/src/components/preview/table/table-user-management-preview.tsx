@@ -125,14 +125,15 @@ export default function TableUserManagementPreview() {
 
               <TableCell>
                 <Badge
-                  color={
+                  variant="outline"
+                  className={
                     item.role === "Admin"
-                      ? "purple"
+                      ? "border-purple-200 bg-purple-50 text-purple-700 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-400"
                       : item.role === "Editor"
-                        ? "blue"
+                        ? "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-400"
                         : item.role === "Viewer"
-                          ? "orange"
-                          : "gray"
+                          ? "border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-400"
+                          : "border-border bg-muted text-foreground"
                   }
                 >
                   {item.role}
@@ -141,16 +142,16 @@ export default function TableUserManagementPreview() {
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Active"
                       ? "success"
                       : item.status === "Suspended"
-                        ? "error"
+                        ? "destructive"
                         : item.status === "Pending"
                           ? "warning"
-                          : "gray"
+                          : "secondary"
                   }
-                  prefixIcon={
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
                         item.status === "Active"
