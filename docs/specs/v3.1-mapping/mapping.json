@@ -7502,6 +7502,38 @@
       "automation": "partial",
       "ticket": "10",
       "tailgridsOnly": false
+    },
+    {
+      "name": "search-field",
+      "file": "search-field.tsx",
+      "shadcn": null,
+      "shadcnHasReactAria": false,
+      "engine": "RAC SearchField, used as-is",
+      "parts": [
+        {
+          "old": "SearchField",
+          "new": "SearchField",
+          "note": "same as React Aria's SearchField"
+        }
+      ],
+      "props": [
+        {
+          "old": "invalid/required/disabled/readOnly wrappers, orientation",
+          "new": "React Aria SearchField props (isInvalid, isRequired, isDisabled, isReadOnly)",
+          "values": {},
+          "automation": "auto",
+          "note": "Maintainer: keep search-field the same as React Aria's search field (D03); layout comes from Field."
+        }
+      ],
+      "removedProps": [],
+      "decisions": [
+        "D03",
+        "D13"
+      ],
+      "notes": "Not yet committed upstream when the table was drafted; added after review.",
+      "automation": "partial",
+      "ticket": "07",
+      "tailgridsOnly": true
     }
   ],
   "decisions": [

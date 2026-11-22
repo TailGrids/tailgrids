@@ -9,7 +9,7 @@
 ## Summary
 
 - **156** old tokens used by core components → 128 auto, 25 auto + review, 3 manual; plus 10 CSS-variable references and 6 non-colour theme dependencies.
-- **62** core components → 47 with a shadcn React Aria counterpart, 15 Tailgrids-only (no aria counterpart).
+- **63** core components → 47 with a shadcn React Aria counterpart, 16 Tailgrids-only (no aria counterpart).
 - **18** decisions flagged for the maintainer (section 1).
 
 ### How to read
@@ -342,6 +342,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 12 |
 | [toggle](#c-toggle) | `switch` | native input → RAC Switch | partial | D05 | 08 |
 | [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip (D06) | partial | D11, D06 | 10 |
+| [search-field](#c-search-field) | none | RAC SearchField, used as-is | partial | D03, D13 | 07 |
 
 <a id="c-accordion"></a>
 ### accordion
@@ -1396,6 +1397,23 @@ File: `tooltip.tsx` · shadcn aria: `tooltip` · Ticket 10 · Automation: partia
 | placement/open/onOpenChange/initialOpen | TooltipTrigger isOpen/onOpenChange/defaultOpen/delay + Tooltip placement |  | manual |  |
 
 **Notes.** Visual: keep white popover + border (D11).
+
+<a id="c-search-field"></a>
+### search-field
+
+File: `search-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 07 · Automation: partial · Decisions: D03, D13
+
+**Engine:** RAC SearchField, used as-is
+
+| Old part | New part | Note |
+|---|---|---|
+| SearchField | SearchField | same as React Aria's SearchField |
+
+| Old prop | New prop | Values (old → new) | Auto | Note |
+|---|---|---|---|---|
+| invalid/required/disabled/readOnly wrappers, orientation | React Aria SearchField props (isInvalid, isRequired, isDisabled, isReadOnly) |  | auto | Maintainer: keep search-field the same as React Aria's search field (D03); layout comes from Field. |
+
+**Notes.** Not yet committed upstream when the table was drafted; added after review.
 
 ## 3. Token mapping
 

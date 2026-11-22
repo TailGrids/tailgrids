@@ -1,8 +1,8 @@
-# 09: Batch — date, time and color
+# 09: Batch — date and time
 
 Spec: docs/specs/v3.1-token-refactor.md · Vocabulary: GLOSSARY.md
 
-**What to build:** Move these core components to the new system, following the pattern set by the Button tracer bullet: date-field, time-field, calendar, range-calendar, date-picker, time-picker, color-field.
+**What to build:** Move these core components to the new system, following the pattern set by the Button tracer bullet: date-field, time-field, calendar, range-calendar, date-picker, time-picker.
 
 For each component: rework to its shadcn React Aria counterpart's structure and API per the approved mapping (or the same conventions if it has none, keeping its features); style only through semantic tokens, tints and the palette; update its docs page and previews; add its codemod rules and test fixtures.
 
