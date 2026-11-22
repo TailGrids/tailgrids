@@ -18,7 +18,7 @@ export default function DateFieldWithValidation() {
       <DateField
         value={value}
         onChange={setValue}
-        invalid={isInvalid}
+        isInvalid={isInvalid}
         minValue={new CalendarDate(2026, 6, 10)}
         maxValue={new CalendarDate(2026, 6, 20)}
       >

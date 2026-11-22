@@ -9,8 +9,8 @@ export default function TimePickerLabelPreview() {
   const [selectedTime, setSelectedTime] = useState<Date | null>(null);
 
   return (
-    <div className="flex flex-col gap-2 w-full max-w-xs mx-auto">
-      <Label className="text-sm font-medium text-text-50">
+    <div className="mx-auto flex w-full max-w-xs flex-col gap-2">
+      <Label className="text-sm font-medium text-title">
         Select Meeting Time
       </Label>
 
@@ -25,7 +25,7 @@ export default function TimePickerLabelPreview() {
         </TimePickerTrigger>
       </TimePicker>
 
-      <p className="text-sm text-text-100">
+      <p className="text-sm text-muted-foreground">
         Selected: {selectedTime ? formatTime(selectedTime) : "No time selected"}
       </p>
     </div>

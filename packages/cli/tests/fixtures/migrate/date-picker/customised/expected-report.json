@@ -1,0 +1,16 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 47,
+      "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/date-picker.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of date-picker"
+    }
+  ]
+}

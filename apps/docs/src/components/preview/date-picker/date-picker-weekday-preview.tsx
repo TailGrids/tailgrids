@@ -1,16 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -18,10 +8,7 @@ import {
   DatePickerPopover,
   DatePickerTrigger
 } from "@/registry/core/date-picker";
-import {
-  FieldDescription,
-  FieldLabel
-} from "@/registry/core/field";
+import { FieldDescription, FieldLabel } from "@/registry/core/field";
 import {
   CalendarDate,
   DateValue,
@@ -56,8 +43,8 @@ export default function DatePickerWeekdayOnlyPreview() {
     unavailableDates.some(u => u.compare(d as CalendarDate) === 0);
 
   return (
-    <div className="flex flex-col items-center gap-6 w-full p-4">
-      <div className="max-w-xs w-full">
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="w-full max-w-xs">
         <DatePicker
           value={date}
           onChange={setDate}
@@ -70,9 +57,7 @@ export default function DatePickerWeekdayOnlyPreview() {
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon className="size-5" />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
 
           <DatePickerPopover>
@@ -81,25 +66,12 @@ export default function DatePickerWeekdayOnlyPreview() {
               minValue={now}
               maxValue={maxDate}
               isDateUnavailable={isDateUnavailable}
-            >
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
-
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
+            />
           </DatePickerPopover>
         </DatePicker>
 
         {date && (
-          <FieldDescription className="mt-3 text-sm text-text-50">
+          <FieldDescription className="mt-3 text-sm">
             {formatter.format(date.toDate(getLocalTimeZone()))}
           </FieldDescription>
         )}

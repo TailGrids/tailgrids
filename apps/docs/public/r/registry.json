@@ -322,7 +322,8 @@
       "description": "A component to select a date.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "@tailgrids/icons"
       ],
       "files": [
         {

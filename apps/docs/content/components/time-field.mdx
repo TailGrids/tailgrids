@@ -165,41 +165,11 @@ Display error messages and validation states when the time value is invalid.
 
 ### TimeField
 
-The segment-based time input component. Wraps React Aria's `TimeField` and maps boolean props (`disabled`, `readOnly`, `required`, `invalid`) to their `is-*` equivalents.
+The segment-based time input component. Wraps React Aria's `TimeField` and passes every React Aria prop through (`isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`, `value`, `defaultValue`, `onChange`, `minValue`, `maxValue`, `granularity`, `hourCycle`, `hideTimeZone`, `shouldForceLeadingZeros`, `placeholderValue`, `validate`, `validationBehavior`, …).
 
-| Prop                      | Type                                                                  | Default      | Description                                                  |
-| :------------------------ | :-------------------------------------------------------------------- | :----------- | :----------------------------------------------------------- |
-| `value`                   | `TimeValue \| null`                                                   | -            | The current time value (controlled).                         |
-| `defaultValue`            | `TimeValue \| null`                                                   | -            | The default time value (uncontrolled).                       |
-| `onChange`                | `(value: TimeValue \| null) => void`                                  | -            | Handler called when the value changes.                       |
-| `name`                    | `string`                                                              | -            | The name of the input, used when submitting an HTML form.    |
-| `form`                    | `string`                                                              | -            | The `<form>` element to associate the input with.            |
-| `id`                      | `string`                                                              | -            | The element's unique identifier.                             |
-| `autoFocus`               | `boolean`                                                             | `false`      | Whether the input should receive focus on mount.             |
-| `hourCycle`               | `12 \| 24`                                                            | -            | Whether to use 12-hour or 24-hour format.                    |
-| `granularity`             | `'hour' \| 'minute' \| 'second'`                                      | `'minute'`   | The smallest unit of time to display.                        |
-| `hideTimeZone`            | `boolean`                                                             | `false`      | Whether to hide the time zone abbreviation.                  |
-| `shouldForceLeadingZeros` | `boolean`                                                             | `false`      | Whether to always show leading zeros in the hour field.      |
-| `minValue`                | `TimeValue`                                                           | -            | The minimum allowed time.                                    |
-| `maxValue`                | `TimeValue`                                                           | -            | The maximum allowed time.                                    |
-| `placeholderValue`        | `TimeValue`                                                           | -            | A placeholder time value when no value is set.               |
-| `orientation`             | `'vertical' \| 'horizontal' \| 'responsive'`                          | `'vertical'` | Layout direction of the field container.                     |
-| `disabled`                | `boolean`                                                             | `false`      | Whether the input is disabled.                               |
-| `readOnly`                | `boolean`                                                             | `false`      | Whether the input is read only.                              |
-| `required`                | `boolean`                                                             | `false`      | Whether the input is required.                               |
-| `invalid`                 | `boolean`                                                             | `false`      | Whether the input is shown in an invalid state.              |
-| `validate`                | `(value: TimeValue) => ValidationResult \| true \| null \| undefined` | -            | Custom validation function for the time value.               |
-| `validationBehavior`      | `'aria' \| 'native'`                                                  | `'native'`   | Whether to use native HTML or ARIA form validation.          |
-| `aria-label`              | `string`                                                              | -            | Defines a string that labels the current element.            |
-| `aria-labelledby`         | `string`                                                              | -            | Identifies the element (or elements) that label the element. |
-| `aria-describedby`        | `string`                                                              | -            | Identifies the element that describes the object.            |
-| `aria-details`            | `string`                                                              | -            | Identifies the element providing extended description.       |
-| `onBlur`                  | `(e: FocusEvent) => void`                                             | -            | Handler called when the element loses focus.                 |
-| `onFocus`                 | `(e: FocusEvent) => void`                                             | -            | Handler called when the element receives focus.              |
-| `onFocusChange`           | `(isFocused: boolean) => void`                                        | -            | Handler called when the element's focus status changes.      |
-| `onKeyDown`               | `(e: KeyboardEvent) => void`                                          | -            | Handler called when a key is pressed.                        |
-| `onKeyUp`                 | `(e: KeyboardEvent) => void`                                          | -            | Handler called when a key is released.                       |
-| `className`               | `string`                                                              | -            | Additional CSS classes to apply to the container.            |
+| Prop        | Type     | Default | Description                                 |
+| :---------- | :------- | :------ | :------------------------------------------ |
+| `className` | `string` | —       | Additional classes applied to the container |
 
 See the [React Aria TimeField documentation](https://react-aria.adobe.com/TimeField#timefield) for more details.
 
@@ -215,12 +185,16 @@ TimeField                                  — Root container. Manages time stat
 └── Description                            — Helper text.
 ```
 
-- Use `TimeField` as the root. It provides the time value, validation state, and keyboard context to all children.
+- Use `TimeField` as the root. It provides the time value, validation state, and keyboard context to all children. The `orientation` prop was removed; put the layout on `Field` instead.
 - Use `Label` to label the field. It is automatically linked to the input.
 - Use `DateInput` to render the segment group. It accepts a render function that receives each `segment` and returns a `DateSegment`.
 - Use `DateSegment` inside `DateInput` to render each editable part of the time. It handles focus, typing, and arrow-key incrementing.
 - Use `Description` for helper text. It is automatically announced by screen readers.
-- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `invalid` is set.
+- Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `isInvalid` is set.
+
+## Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `time-field.tsx` with this version, renames `invalid` / `required` / `disabled` / `readOnly` to their React Aria names (`isInvalid`, `isRequired`, `isDisabled`, `isReadOnly`), and reports `orientation` (moved to `Field`) for you to resolve by hand. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 

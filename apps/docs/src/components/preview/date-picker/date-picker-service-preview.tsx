@@ -1,17 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import { ClockThree } from "@tailgrids/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/core/calendar";
 import { DateInput, DateSegment } from "@/registry/core/date-field";
 import {
   DatePicker,
@@ -19,11 +8,9 @@ import {
   DatePickerPopover,
   DatePickerTrigger
 } from "@/registry/core/date-picker";
-import {
-  FieldDescription,
-  FieldLabel
-} from "@/registry/core/field";
-import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
+import { FieldDescription, FieldLabel } from "@/registry/core/field";
+import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
+import { ClockThree } from "@tailgrids/icons";
 import { useState } from "react";
 import { useDateFormatter } from "react-aria";
 import { cn } from "@/utils/cn";
@@ -45,43 +32,31 @@ export default function DatePickerServiceBookingPreview() {
   const formatter = useDateFormatter({ dateStyle: "long" });
 
   return (
-    <div className="flex flex-col items-center gap-8 w-full p-4">
-      <div className="max-w-xs w-full">
-        <DatePicker value={date} onChange={v => {
-          setDate(v as CalendarDate | null);
-          setTime(null);
-        }}>
+    <div className="flex w-full flex-col items-center gap-8 p-4">
+      <div className="w-full max-w-xs">
+        <DatePicker
+          value={date}
+          onChange={v => {
+            setDate(v as CalendarDate | null);
+            setTime(null);
+          }}
+        >
           <FieldLabel>Select Service Date</FieldLabel>
           <DatePickerGroup>
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon className="size-5" />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
 
           <DatePickerPopover>
-            <Calendar aria-label="Service date">
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
-
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
+            <Calendar aria-label="Service date" />
           </DatePickerPopover>
         </DatePicker>
 
         {date && (
           <div className="mt-6">
-            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-title-50">
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-title">
               <ClockThree className="size-4" />
               Available Time Slots
             </div>
@@ -94,8 +69,8 @@ export default function DatePickerServiceBookingPreview() {
                   className={cn(
                     "rounded-lg border px-4 py-2 text-sm font-medium transition-all",
                     time === slot
-                      ? "border-button-primary-focus-ring bg-primary text-white-100"
-                      : "border-base-300 bg-background-50 text-title-50 hover:border-base-500"
+                      ? "border-ring bg-primary text-primary-foreground"
+                      : "border-input bg-background text-title hover:border-muted-foreground"
                   )}
                 >
                   {slot}
@@ -106,7 +81,7 @@ export default function DatePickerServiceBookingPreview() {
         )}
 
         {date && time && (
-          <FieldDescription className="mt-4 text-sm text-text-50">
+          <FieldDescription className="mt-4 text-sm">
             Service scheduled for{" "}
             {formatter.format(date.toDate(getLocalTimeZone()))} at {time}
           </FieldDescription>

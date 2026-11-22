@@ -313,7 +313,7 @@ export const REGISTRIES: Registry[] = [
         targetPath: "/core/date-picker.tsx"
       }
     ],
-    dependencies: ["react-aria-components"],
+    dependencies: ["react-aria-components", "@tailgrids/icons"],
     exampleCount: 11
   },
   {

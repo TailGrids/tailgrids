@@ -73,7 +73,8 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   `Toaster`, …) so an already-migrated copy is never detected (and replaced)
   again.
 * `reportExports`: parts that were removed from a component that still ships
-  (e.g. `DialogBody`, `SheetContent`, `PopoverArrow`). A call site that imports
+  (e.g. `DialogBody`, `SheetContent`, `PopoverArrow`, calendar sub-parts that
+  became internal). A call site that imports
   one gets the message reported at each JSX usage (or at the import when the
   name is never used as an element). Kept separate from `removed` so the
   component itself is still replaced.

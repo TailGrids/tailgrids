@@ -58,6 +58,7 @@ export interface Codemod {
   elements: string[];
   calls: string[];
   propRules: PropRule[];
+  /** Imported names that no longer exist; each is reported once per JSX use. */
 }
 
 export interface ComponentRow {
