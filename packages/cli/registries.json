@@ -190,7 +190,30 @@
       }
     ],
     "dependencies": ["class-variance-authority", "recharts"],
-    "exampleCount": 5
+    "exampleCount": 5,
+    "cssVars": {
+      "theme": {
+        "color-chart-1": "var(--chart-1)",
+        "color-chart-2": "var(--chart-2)",
+        "color-chart-3": "var(--chart-3)",
+        "color-chart-4": "var(--chart-4)",
+        "color-chart-5": "var(--chart-5)"
+      },
+      "light": {
+        "chart-1": "oklch(0.544 0.241 267.876)",
+        "chart-2": "oklch(0.725 0.143 168.741)",
+        "chart-3": "oklch(0.667 0.169 53.381)",
+        "chart-4": "oklch(0.606 0.219 292.717)",
+        "chart-5": "oklch(0.593 0.151 245.368)"
+      },
+      "dark": {
+        "chart-1": "oklch(0.646 0.183 267.813)",
+        "chart-2": "oklch(0.773 0.153 163.223)",
+        "chart-3": "oklch(0.772 0.173 65.367)",
+        "chart-4": "oklch(0.709 0.159 293.541)",
+        "chart-5": "oklch(0.692 0.16 240.379)"
+      }
+    }
   },
   {
     "id": "checkbox",
@@ -710,9 +733,41 @@
         "path": "/core/sidebar.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"],
-    "requires": ["sheet", "tooltip"],
-    "exampleCount": 4
+    "dependencies": ["class-variance-authority", "react-aria-components"],
+    "requires": ["input", "separator", "skeleton"],
+    "exampleCount": 4,
+    "cssVars": {
+      "theme": {
+        "color-sidebar": "var(--sidebar)",
+        "color-sidebar-foreground": "var(--sidebar-foreground)",
+        "color-sidebar-primary": "var(--sidebar-primary)",
+        "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+        "color-sidebar-accent": "var(--sidebar-accent)",
+        "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+        "color-sidebar-border": "var(--sidebar-border)",
+        "color-sidebar-ring": "var(--sidebar-ring)"
+      },
+      "light": {
+        "sidebar": "oklch(1 0 0)",
+        "sidebar-foreground": "oklch(0.52 0.017 264.418)",
+        "sidebar-primary": "oklch(0.544 0.241 267.876)",
+        "sidebar-primary-foreground": "oklch(1 0 0)",
+        "sidebar-accent": "oklch(0.21 0.034 263.436 / 5%)",
+        "sidebar-accent-foreground": "oklch(0.21 0.034 263.436)",
+        "sidebar-border": "oklch(0.928 0.006 264.531)",
+        "sidebar-ring": "oklch(0.544 0.241 267.876)"
+      },
+      "dark": {
+        "sidebar": "oklch(0.21 0.032 264.665)",
+        "sidebar-foreground": "oklch(0.707 0.022 261.749)",
+        "sidebar-primary": "oklch(0.544 0.241 267.876)",
+        "sidebar-primary-foreground": "oklch(1 0 0)",
+        "sidebar-accent": "oklch(1 0 0 / 7%)",
+        "sidebar-accent-foreground": "oklch(1 0 0 / 90%)",
+        "sidebar-border": "oklch(0.373 0.034 260.169 / 70%)",
+        "sidebar-ring": "oklch(0.646 0.183 267.813)"
+      }
+    }
   },
   {
     "id": "skeleton",

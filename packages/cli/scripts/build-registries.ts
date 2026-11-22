@@ -29,6 +29,7 @@ async function main() {
         description: item.description,
         registryDependencies: item.requires || [],
         dependencies: item.dependencies || [],
+        ...(item.cssVars ? { cssVars: item.cssVars } : {}),
         files: item.files.map(f => ({
           path: `${COMPONENT_REGISTRY_RAW_BASE_URL}${f.path}`,
           type: "registry:ui"

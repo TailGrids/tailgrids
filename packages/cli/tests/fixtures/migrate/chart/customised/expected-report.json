@@ -1,0 +1,77 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 131,
+      "messageSubstring": "bg-background-soft-50 → bg-muted/50"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`indicator=\"square\"` was removed from ChartTooltipContent"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "dynamic value for `indicator`"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of chart"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 61,
+      "messageSubstring": "Chart series colours"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 62,
+      "messageSubstring": "Chart uses"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 63,
+      "messageSubstring": "Chart series colour"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 64,
+      "messageSubstring": "Chart series colour"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 65,
+      "messageSubstring": "Chart series colour"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 182,
+      "messageSubstring": "Chart series colours"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 183,
+      "messageSubstring": "Chart uses"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 184,
+      "messageSubstring": "Chart series colour"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 185,
+      "messageSubstring": "Chart series colour"
+    },
+    {
+      "file": "src/components/tailgrids/core/chart.tsx",
+      "line": 186,
+      "messageSubstring": "Chart series colour"
+    }
+  ]
+}

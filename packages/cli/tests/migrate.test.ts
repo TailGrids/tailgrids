@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { DEFAULT_THEME_PATH } from "../scripts/token-contract.ts";
 import { migrate, type Item, type MigrateReport } from "../src/migrate/index.ts";
 import { getMapping } from "../src/migrate/mapping.ts";
 
@@ -227,5 +228,35 @@ describe("tailgrids migrate", () => {
     expect(stdout).toContain("Unresolved cases (");
     expect(stdout).toContain("dynamic value for `variant`");
     expect(readTree(project)).toEqual(before);
+  });
+
+  it("writes a replaced component's CSS variables into the consumer stylesheet", async () => {
+    const project = tempProject("sidebar/pristine");
+    created.push(project);
+
+    fs.mkdirSync(path.join(project, "src/app"), { recursive: true });
+    fs.writeFileSync(
+      path.join(project, "src/app/globals.css"),
+      fs.readFileSync(DEFAULT_THEME_PATH, "utf-8")
+    );
+
+    await migrate({ cwd: project });
+
+    const css = fs.readFileSync(
+      path.join(project, "src/app/globals.css"),
+      "utf-8"
+    );
+    expect(css).toContain("--sidebar-foreground:");
+    expect(css).toMatch(
+      /@theme inline\s*{[^}]*--color-sidebar: var\(--sidebar\)/s
+    );
+
+    // Re-running does not duplicate the variables.
+    await migrate({ cwd: project });
+    const again = fs.readFileSync(
+      path.join(project, "src/app/globals.css"),
+      "utf-8"
+    );
+    expect(again).toBe(css);
   });
 });

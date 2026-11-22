@@ -581,7 +581,7 @@ File: `chart.tsx` · shadcn aria: `chart` · Ticket 13 · Automation: partial ·
 |---|---|---|---|---|
 | ChartTooltipContent indicator dot\|line\|square | indicator (dot\|line\|dashed) | square → dot (decision) | manual |  |
 
-**Notes.** Uses old `chart-grid/tick/legend` tokens and primary-100…900 for series → `--chart-1…5` (ticket 13).
+**Notes.** Chart series colours come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.
 
 <a id="c-checkbox"></a>
 ### checkbox
@@ -1183,8 +1183,9 @@ File: `sidebar.tsx` · shadcn aria: `sidebar` · Ticket 13 · Automation: partia
 |---|---|---|---|---|
 | SidebarMenuButton isActive/tooltip | unchanged |  | auto |  |
 | variant default\|outline, size default\|sm\|lg | unchanged |  | auto |  |
+| SidebarTrigger onClick | onPress |  | manual | onClick was removed from SidebarTrigger; use React Aria's onPress with the same handler. |
 
-**Notes.** Uses `--sidebar-*` CSS vars; shipped with docs page per spec (ticket 13). Hardcoded `hsl(var(--sidebar-border))` is a v3 bug (vars not defined in theme).
+**Notes.** Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customised copies are reported.
 
 <a id="c-skeleton"></a>
 ### skeleton
@@ -1589,11 +1590,11 @@ Every old token referenced by a core component (`apps/docs/src/registry/core`). 
 | `--border-color-base-100` | `var(--border)` | auto | spinner, navigation-menu, dropdown, select, combobox |  |
 | `--border-color-base-200` | `var(--border)` | auto | progress, field, resizable, separator |  |
 | `--border-color-base-300` | `var(--input)` | auto | radio-input |  |
-| `--color-chart-grid` | `var(--border)` | manual | chart | Chart variables ship with chart docs page (ticket 13). |
-| `--color-chart-tick` | `var(--muted-foreground)` | manual | chart | Ticket 13. |
-| `--color-chart-legend` | `var(--foreground)` | manual | chart | Ticket 13. |
-| `--sidebar-border` | `var(--sidebar-border)` | manual | sidebar | v3 references it as `hsl(var(--sidebar-border))` but the old stylesheet does not define it; fix in ticket 13. |
-| `--sidebar-accent` | `var(--sidebar-accent)` | manual | sidebar | Same. |
+| `--color-chart-grid` | `var(--border)` | manual | chart | Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customised copies. |
+| `--color-chart-tick` | `var(--muted-foreground)` | manual | chart | Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customised copies. |
+| `--color-chart-legend` | `var(--foreground)` | manual | chart | Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customised copies. |
+| `--sidebar-border` | `var(--sidebar-border)` | manual | sidebar | Fixed in ticket 13: `--sidebar-border` now ships in the component's `cssVars` (the `add`/`migrate` writer), so the v3 `hsl(var(--sidebar-border))` resolves. |
+| `--sidebar-accent` | `var(--sidebar-accent)` | manual | sidebar | Fixed in ticket 13: `--sidebar-accent` now ships in the component's `cssVars`. |
 
 ### Non-colour theme dependencies and hard-coded values
 

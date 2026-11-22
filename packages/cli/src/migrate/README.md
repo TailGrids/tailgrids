@@ -36,15 +36,21 @@ const result = await migrate({ cwd, dryRun });
    name is exported.
 3. A detected copy that matches a `codemod.pristineV3` hash is replaced with the
    registry source (read from `dist/registry/<registryFile>`, falling back to
-   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A
-   customised copy is left structurally intact, token-rewritten, and reported
-   as unresolved at line 1.
+   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A copy that
+   already matches the current registry source (a second run, or a copy
+   re-added by `tailgrids add`) is left alone and not reported. Any other
+   copy is left structurally intact, token-rewritten, and reported as
+   unresolved at line 1.
 4. Imports that resolve to a detected copy get their call sites rewritten
    (`renameExports`, `elements`, `calls` + `propRules`). An alias import
    (`Button as B`) is handled by matching the local binding. Imports that do
    not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
 5. String literals, no-substitution templates and template text in every scanned
    file are token-rewritten.
+6. If any component copy was replaced and its registry item carries `cssVars`
+   (sidebar, chart), the variables missing from the consumer's main stylesheet
+   are written into it, using the same finding rule and writer as `add`
+   (`src/utils/css-vars.ts`). Re-running is a no-op.
 
 ## Adding a component (tickets 06–13)
 

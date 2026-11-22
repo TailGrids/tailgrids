@@ -15,6 +15,8 @@ import {
   type PropRule,
   type ReadyComponent
 } from "./mapping.ts";
+import { REGISTRIES } from "../registries.ts";
+import { applyCssVars, findStylesheet } from "../utils/css-vars.ts";
 import { hashNormalised } from "./normalise.ts";
 import { readRegistrySource } from "./registry.ts";
 import {
@@ -295,6 +297,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   const unresolved: Item[] = [];
   const review: Item[] = [];
   const replaced: string[] = [];
+  const replacedComponents = new Set<string>();
   const output = new Map<string, string>();
   const registryCache = new Map<string, string>();
 
@@ -308,14 +311,22 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         hashNormalised(original)
       );
 
+      let registry = registryCache.get(copy.codemod.registryFile);
+      if (registry === undefined) {
+        registry = readRegistrySource(copy.codemod.registryFile);
+        registryCache.set(copy.codemod.registryFile, registry);
+      }
+
       if (pristine) {
-        let registry = registryCache.get(copy.codemod.registryFile);
-        if (registry === undefined) {
-          registry = readRegistrySource(copy.codemod.registryFile);
-          registryCache.set(copy.codemod.registryFile, registry);
-        }
         output.set(file, registry);
         replaced.push(relative);
+        replacedComponents.add(copy.name);
+        continue;
+      }
+
+      // Already at the current source (e.g. a second `migrate` run, or a copy
+      // re-added by `tailgrids add`): nothing to do, and not a customisation.
+      if (hashNormalised(original) === hashNormalised(registry)) {
         continue;
       }
 
@@ -365,6 +376,25 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
 
     const updated = sourceFile.getFullText();
     if (updated !== original) output.set(file, updated);
+  }
+
+  // A replaced component may carry its own CSS variables (sidebar, chart).
+  // Write any that are missing into the consumer's stylesheet, driven purely
+  // by the registry item's `cssVars`.
+  if (replacedComponents.size > 0) {
+    const cssVars = [...replacedComponents]
+      .map(name => REGISTRIES.find(item => item.id === name)?.cssVars)
+      .filter((value): value is NonNullable<typeof value> => Boolean(value));
+
+    if (cssVars.length > 0) {
+      const stylesheet = await findStylesheet(cwd);
+      if (stylesheet) {
+        const original = contents.get(stylesheet) ?? fs.readFileSync(stylesheet, "utf8");
+        contents.set(stylesheet, original);
+        const updated = cssVars.reduce(applyCssVars, original);
+        if (updated !== original) output.set(stylesheet, updated);
+      }
+    }
   }
 
   const changedFiles = [...output.keys()]
