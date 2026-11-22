@@ -2,7 +2,7 @@
 
 # Tailgrids v3 → v3.1 migration: agent prompt
 
-You are migrating a project that uses Tailgrids core components (copied into the project's source) from v3 to v3.1. v3.1 replaces the ~320 component-specific colour tokens with ~31 shadcn-style semantic tokens (light values under `:root`, dark values under `.dark`) and reworks every component to the shadcn React Aria structure and API. This prompt is self-contained: the full mapping is below.
+You are migrating a project that uses Tailgrids core components (copied into the project's source) from v3 to v3.1. v3.1 replaces the ~320 component-specific color tokens with ~31 shadcn-style semantic tokens (light values under `:root`, dark values under `.dark`) and reworks every component to the shadcn React Aria structure and API. This prompt is self-contained: the full mapping is below.
 
 ## Workflow
 
@@ -16,11 +16,11 @@ You are migrating a project that uses Tailgrids core components (copied into the
 ## Rules
 
 - Never invent tokens. Only the semantic tokens in the mapping exist: `background`, `foreground` (body text), `title` (headings and other strong text), `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info` (each with a `-foreground` pair), `border`, `input`, `ring`. Everything else comes from the Tailwind default palette.
-- `-foreground` always means text/icon on a **solid fill** of that colour. Text on a tinted surface uses the main colour (`text-destructive` on `bg-destructive/10`).
+- `-foreground` always means text/icon on a **solid fill** of that color. Text on a tinted surface uses the main color (`text-destructive` on `bg-destructive/10`).
 - Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.
 - Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.
-- Keep React Aria behaviour props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.
-- Customised component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customisation onto the new source instead of patching the old structure.
+- Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.
+- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure.
 
 ## How the token mapping works
 
@@ -42,7 +42,7 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `alert-danger-background` | `{p}-destructive/10 dark:{p}-destructive/15` |  | auto | Alert surface = tint. |
 | `alert-danger-border` | `{p}-destructive/30` |  | auto-review | Alert border = tint (old tone-200 border). |
 | `alert-danger-icon-background` | `{p}-destructive` |  | auto | Indicator fill (text on it: `destructive-foreground`). |
-| `alert-danger-title` | `{p}-destructive` |  | auto | Title colour = main colour (tint rule). |
+| `alert-danger-title` | `{p}-destructive` |  | auto | Title color = main color (tint rule). |
 | `alert-default-background` | `{p}-muted/50` |  | auto-review |  |
 | `alert-default-border` | `{p}-border` |  | auto |  |
 | `alert-default-icon-background` | `{p}-muted-foreground` |  | auto |  |
@@ -50,25 +50,25 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `alert-info-background` | `{p}-info/10 dark:{p}-info/15` |  | auto | Alert surface = tint. |
 | `alert-info-border` | `{p}-info/30` |  | auto-review | Alert border = tint (old tone-200 border). |
 | `alert-info-icon-background` | `{p}-info` |  | auto | Indicator fill (text on it: `info-foreground`). |
-| `alert-info-title` | `{p}-info` |  | auto | Title colour = main colour (tint rule). |
+| `alert-info-title` | `{p}-info` |  | auto | Title color = main color (tint rule). |
 | `alert-success-background` | `{p}-success/10 dark:{p}-success/15` |  | auto | Alert surface = tint. |
 | `alert-success-border` | `{p}-success/30` |  | auto-review | Alert border = tint (old tone-200 border). |
 | `alert-success-icon-background` | `{p}-success` |  | auto | Indicator fill (text on it: `success-foreground`). |
-| `alert-success-title` | `{p}-success` |  | auto | Title colour = main colour (tint rule). |
+| `alert-success-title` | `{p}-success` |  | auto | Title color = main color (tint rule). |
 | `alert-warning-background` | `{p}-warning/10 dark:{p}-warning/15` |  | auto | Alert surface = tint. |
 | `alert-warning-border` | `{p}-warning/30` |  | auto-review | Alert border = tint (old tone-200 border). |
 | `alert-warning-icon-background` | `{p}-warning` |  | auto | Indicator fill (text on it: `warning-foreground`). |
-| `alert-warning-title` | `{p}-warning` |  | auto | Title colour = main colour (tint rule). |
+| `alert-warning-title` | `{p}-warning` |  | auto | Title color = main color (tint rule). |
 | `background-100` | `{p}-background` | alert-dialog: `bg-popover`, `fill-popover`; dialog: `bg-popover`, `fill-popover`; popover: `bg-popover`, `fill-popover`; sheet: `bg-popover`, `fill-popover`; drawer: `bg-popover`, `fill-popover`; tooltip: `bg-popover`, `fill-popover`; toast: `bg-popover`, `fill-popover`; calendar: `bg-popover`, `fill-popover`; range-calendar: `bg-popover`, `fill-popover`; sidebar: `bg-sidebar`; accordion: `bg-background` | auto-review | Default page-level surface → `background`; floating surfaces → `popover`; sidebar → `sidebar` (ticket 13). |
 | `background-50` | `{p}-background` | calendar: `bg-popover`; range-calendar: `bg-popover`; command: `bg-popover`; hover-card: `bg-popover`; menubar: `bg-popover`; time-picker: `bg-popover` | auto-review | Same role as background-100 (old light/dark values differ slightly). Floating surfaces → `popover`; avatar ring → `ring-background`. |
 | `background-soft-100` | `{p}-muted` | command: `bg-accent`; pagination: `bg-accent`; scroll-area: `bg-muted` | auto | Light gray surface (#f3f4f6) → `muted`. Hover/active on interactive items → `accent`. |
 | `background-soft-200` | `{p}-accent` |  | auto | Hover/focus/selected highlight → `accent`. |
 | `background-soft-50` | `{p}-muted/50` |  | auto-review | Very light gray surface (#f9fafb): tint of `muted` (gray-100 at 50%). |
 | `background-soft-500` | `{p}-border` |  | auto-review | Scrollbar thumb / OTP separator (#d1d5db) → `border` (gray-200); may need `input` (gray-300) if too faint. |
-| `badge-blue-background` | `{p}-blue-50 dark:{p}-blue-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-blue-background` | `{p}-blue-50 dark:{p}-blue-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-blue-icon-color` | `{p}-blue-500 dark:{p}-blue-400` |  | auto |  |
 | `badge-blue-text` | `{p}-blue-700 dark:{p}-blue-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
-| `badge-cyan-background` | `{p}-cyan-50 dark:{p}-cyan-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-cyan-background` | `{p}-cyan-50 dark:{p}-cyan-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-cyan-icon-color` | `{p}-cyan-500 dark:{p}-cyan-400` |  | auto |  |
 | `badge-cyan-text` | `{p}-cyan-700 dark:{p}-cyan-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
 | `badge-error-background` | `{p}-destructive/10 dark:{p}-destructive/15` |  | auto | Semantic status badge = tint. |
@@ -77,28 +77,28 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `badge-neutral-background` | `{p}-muted` |  | auto | Neutral gray badge → `muted`. |
 | `badge-neutral-icon-color` | `{p}-muted-foreground` |  | auto |  |
 | `badge-neutral-text` | `{p}-foreground` |  | auto |  |
-| `badge-orange-background` | `{p}-orange-50 dark:{p}-orange-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-orange-background` | `{p}-orange-50 dark:{p}-orange-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-orange-icon-color` | `{p}-orange-500 dark:{p}-orange-400` |  | auto |  |
 | `badge-orange-text` | `{p}-orange-700 dark:{p}-orange-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
-| `badge-pink-background` | `{p}-pink-50 dark:{p}-pink-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-pink-background` | `{p}-pink-50 dark:{p}-pink-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-pink-icon-color` | `{p}-pink-500 dark:{p}-pink-400` |  | auto |  |
 | `badge-pink-text` | `{p}-pink-700 dark:{p}-pink-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
 | `badge-primary-background` | `{p}-primary/10 dark:{p}-primary/15` |  | auto | Badge tint. |
 | `badge-primary-icon-color` | `{p}-primary` |  | auto |  |
 | `badge-primary-text` | `{p}-primary` |  | auto |  |
-| `badge-purple-background` | `{p}-purple-50 dark:{p}-purple-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-purple-background` | `{p}-purple-50 dark:{p}-purple-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-purple-icon-color` | `{p}-purple-500 dark:{p}-purple-400` |  | auto |  |
 | `badge-purple-text` | `{p}-purple-700 dark:{p}-purple-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
-| `badge-rose-background` | `{p}-rose-50 dark:{p}-rose-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-rose-background` | `{p}-rose-50 dark:{p}-rose-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-rose-icon-color` | `{p}-rose-500 dark:{p}-rose-400` |  | auto |  |
 | `badge-rose-text` | `{p}-rose-700 dark:{p}-rose-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
-| `badge-sky-background` | `{p}-sky-50 dark:{p}-sky-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-sky-background` | `{p}-sky-50 dark:{p}-sky-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-sky-icon-color` | `{p}-sky-500 dark:{p}-sky-400` |  | auto |  |
 | `badge-sky-text` | `{p}-sky-700 dark:{p}-sky-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
 | `badge-success-background` | `{p}-success/10 dark:{p}-success/15` |  | auto | Semantic status badge = tint. |
 | `badge-success-icon-color` | `{p}-success` |  | auto |  |
 | `badge-success-text` | `{p}-success` |  | auto |  |
-| `badge-violet-background` | `{p}-violet-50 dark:{p}-violet-500/15` |  | auto | Decorative colour: Tailwind palette in component (spec). |
+| `badge-violet-background` | `{p}-violet-50 dark:{p}-violet-500/15` |  | auto | Decorative color: Tailwind palette in component (spec). |
 | `badge-violet-icon-color` | `{p}-violet-500 dark:{p}-violet-400` |  | auto |  |
 | `badge-violet-text` | `{p}-violet-700 dark:{p}-violet-400` |  | auto | Old light text = palette 700-class; dark = 400-class. |
 | `badge-warning-background` | `{p}-warning/10 dark:{p}-warning/15` |  | auto | Semantic status badge = tint. |
@@ -118,7 +118,7 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `button-error-outline-focus-ring` | `{p}-destructive/20` |  | auto |  |
 | `button-error-outline-hover-background` | `{p}-destructive/30` |  | auto-review | Hover on tint; hover variant is prepended to each emitted class (`hover:bg-… hover:dark:bg-…`). |
 | `button-error-outline-hover-text` | `{p}-destructive/70` |  | auto |  |
-| `button-error-outline-text` | `{p}-destructive/70` |  | auto | Text on tint uses the main colour (glossary). |
+| `button-error-outline-text` | `{p}-destructive/70` |  | auto | Text on tint uses the main color (glossary). |
 | `button-error-text` | `{p}-destructive-foreground` |  | auto |  |
 | `button-ghost-hover-background` | `{p}-accent` |  | auto |  |
 | `button-ghost-hover-text` | `{p}-accent-foreground` |  | auto |  |
@@ -162,7 +162,7 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `foreground-soft-50` | `{p}-muted-foreground` |  | auto-review | Drawer swipe handle (near-black bar) → muted-foreground; Figma check. |
 | `info-500` | `{p}-info` |  | auto | → `info`. |
 | `input-background` | `{p}-background dark:{p}-input/30` |  | auto | Control fill → `background`; dark = `input` at 30% (≈ Figma 5% white, spec). |
-| `input-disabled-text` | `{v}:opacity-50` |  | auto | Disabled convention: replace with `opacity-50` on the same state variant (`disabled:`/`data-disabled:`); dedupe when several disabled-* classes collapse. Do NOT carry the colour. |
+| `input-disabled-text` | `{v}:opacity-50` |  | auto | Disabled convention: replace with `opacity-50` on the same state variant (`disabled:`/`data-disabled:`); dedupe when several disabled-* classes collapse. Do NOT carry the color. |
 | `input-error` | `{p}-destructive` |  | auto | Error text → `destructive`. |
 | `input-error-focus-border` | `{p}-destructive` |  | auto | Error border → `border-destructive`; ring → `ring-destructive/20` (opacity carries). |
 | `input-label-text` | `{p}-foreground` |  | auto | Field labels → `foreground` (same as old text-50 role). |
@@ -171,15 +171,15 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `input-success-focus-border` | `{p}-success` |  | auto | Success border → `border-success`; ring → `ring-success/20`. |
 | `neutral-brand-color` | `{p}-primary` |  | auto | Active tab text (brand). |
 | `popover-border` | `{p}-border` |  | auto | Popover border → `border` (token dropped). |
-| `primary-100` | **manual** |  | manual | Chart series colour → `--chart-*` variables (ticket 13). |
+| `primary-100` | **manual** |  | manual | Chart series color → `--chart-*` variables (ticket 13). |
 | `primary-300` | `{p}-ring/50` | chart: `MANUAL` | auto-review | Light brand (#91aeff): focus border on checkbox/radio/resizable → `ring` at 50%. Chart uses → manual. |
 | `primary-400` | `{p}-ring/20` |  | auto | Ghost-button focus ring → standard focus ring tint. |
 | `primary-50` | `{p}-primary/10 dark:{p}-primary/15` |  | auto | Soft primary surface → tint. A `/N` suffix on this class → manual. |
-| `primary-500` | `{p}-primary` | chart: `MANUAL` | auto | Brand → `primary` (opacity suffix carries over). Chart series colours → manual. |
+| `primary-500` | `{p}-primary` | chart: `MANUAL` | auto | Brand → `primary` (opacity suffix carries over). Chart series colors → manual. |
 | `primary-600` | `hover:{p}-primary/70` |  | auto-review | Link hover (darker brand) → `primary/70` (Figma Link/Primary/Hover = Primary Accent, confirmed in ticket 05). |
-| `primary-700` | **manual** |  | manual | Chart series colour (ticket 13). |
-| `primary-900` | **manual** |  | manual | Chart series colour (ticket 13). |
-| `skeleton-gradient-50` | `{p}-muted` |  | auto | Skeleton fill → `muted` (animation: see non-colour deps). |
+| `primary-700` | **manual** |  | manual | Chart series color (ticket 13). |
+| `primary-900` | **manual** |  | manual | Chart series color (ticket 13). |
+| `skeleton-gradient-50` | `{p}-muted` |  | auto | Skeleton fill → `muted` (animation: see non-color deps). |
 | `success-500` | `{p}-success` |  | auto | → `success`. |
 | `tab-active-background` | `{p}-background dark:{p}-input/30` |  | auto | Active tab on muted track → `background` (dark: `input/30`). |
 | `tab-secondary-active-background` | `{p}-primary/10 dark:{p}-primary/15` |  | auto | Soft primary tint. |
@@ -194,20 +194,20 @@ The class is `{prefix}-{old}` (e.g. `bg-button-primary-background`); apply the r
 | `tooltip-border` | `{p}-border` |  | auto | Tooltip border → `border`. |
 | `tooltip-text` | `{p}-popover-foreground` | slider: `text-foreground` | auto | Tooltip text → `popover-foreground`. |
 | `warning-500` | `{p}-warning` |  | auto | → `warning`. |
-| `white-100` | `{p}-white` | button: `text-primary-foreground`; alert: `text-primary-foreground`; calendar: `bg-background`, `text-primary-foreground`; range-calendar: `bg-background`, `text-primary-foreground`; time-picker: `text-primary-foreground`; slider: `bg-background` | auto | Text/bg on a solid coloured fill. Tailwind palette `white`. Where the fill is a semantic colour, prefer its `-foreground` (button, alert indicator). |
+| `white-100` | `{p}-white` | button: `text-primary-foreground`; alert: `text-primary-foreground`; calendar: `bg-background`, `text-primary-foreground`; range-calendar: `bg-background`, `text-primary-foreground`; time-picker: `text-primary-foreground`; slider: `bg-background` | auto | Text/bg on a solid colored fill. Tailwind palette `white`. Where the fill is a semantic color, prefer its `-foreground` (button, alert indicator). |
 
 ## CSS variable references and other theme dependencies
 
 | CSS variable reference | Replacement | Automation | Notes |
 |---|---|---|---|
-| `--color-primary-500` | `var(--primary)` | auto | Brand colour. |
+| `--color-primary-500` | `var(--primary)` | auto | Brand color. |
 | `--border-color-base-50` | `var(--muted)` | auto | Faintest gray (track/divider); `bg-(--border-color-base-50)`→`bg-muted`, `border-(--…)`/`divide-(--…)`→`border-border/50`. |
 | `--border-color-base-100` | `var(--border)` | auto |  |
 | `--border-color-base-200` | `var(--border)` | auto |  |
 | `--border-color-base-300` | `var(--input)` | auto |  |
-| `--color-chart-grid` | `var(--border)` | manual | Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customised copies. |
-| `--color-chart-tick` | `var(--muted-foreground)` | manual | Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customised copies. |
-| `--color-chart-legend` | `var(--foreground)` | manual | Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customised copies. |
+| `--color-chart-grid` | `var(--border)` | manual | Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customized copies. |
+| `--color-chart-tick` | `var(--muted-foreground)` | manual | Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customized copies. |
+| `--color-chart-legend` | `var(--foreground)` | manual | Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customized copies. |
 | `--sidebar-border` | `var(--sidebar-border)` | manual | Fixed in ticket 13: `--sidebar-border` now ships in the component's `cssVars` (the `add`/`migrate` writer), so the v3 `hsl(var(--sidebar-border))` resolves. |
 | `--sidebar-accent` | `var(--sidebar-accent)` | manual | Fixed in ticket 13: `--sidebar-accent` now ships in the component's `cssVars`. |
 
@@ -310,7 +310,7 @@ Automation: codemod: partial. Exported parts already match shadcn; engine swap o
 
 ### `badge`
 
-Automation: codemod: partial. Variants `outline\|ghost\|link` are added (D10). Decorative colours are reported by the codemod (no automatic replacement).
+Automation: codemod: partial. Variants `outline\|ghost\|link` are added (D10). Decorative colors are reported by the codemod (no automatic replacement).
 
 | Old part | New part | Note |
 |---|---|---|
@@ -318,13 +318,13 @@ Automation: codemod: partial. Variants `outline\|ghost\|link` are added (D10). D
 
 | Old prop | New prop | Value mapping | Automation | Note |
 |---|---|---|---|---|
-| `color` | variant | gray → secondary; primary → default; error → destructive; success → success; warning → warning | auto | Single `variant` prop; the 8 decorative palette colours are dropped (D10). |
+| `color` | variant | gray → secondary; primary → default; error → destructive; success → success; warning → warning | auto | Single `variant` prop; the 8 decorative palette colors are dropped (D10). |
 | `size` | size | sm\|md\|lg → unchanged (Tailgrids-only; shadcn has none) | auto | Kept; shadcn Badge has no size. |
 | `prefixIcon / suffixIcon` | leadingIcon / trailingIcon (ReactNode props, renamed) |  | auto | D10 |
 
 ### `breadcrumbs`
 
-Automation: codemod: partial. Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customisable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.
+Automation: codemod: partial. Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customizable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.
 
 | Old part | New part | Note |
 |---|---|---|
@@ -355,7 +355,7 @@ Automation: codemod: partial. Tracer-bullet component (ticket 05). Focus: `ring-
 | `disabled` | isDisabled |  | auto | D03 |
 | `pending` | isPending |  | auto | D03 |
 | `readOnly` | removed |  | **manual** | RAC Button has no read-only; was a no-op. |
-| `onPress / other RAC props` | unchanged |  | auto | Behaviour props kept. |
+| `onPress / other RAC props` | unchanged |  | auto | Behavior props kept. |
 
 Removed props: `iconOnly` (replaced by the `icon*` sizes); `readOnly` (no RAC equivalent).
 
@@ -422,7 +422,7 @@ Automation: codemod: mostly. Same parts and embla; already `data-slot`. Token re
 
 ### `chart`
 
-Automation: codemod: partial. Chart series colours come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.
+Automation: codemod: partial. Chart series colors come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.
 
 | Old part | New part | Note |
 |---|---|---|
@@ -457,7 +457,7 @@ Automation: codemod: mostly. Already RAC and `data-slot`-based; token rewrite on
 
 ### `combobox`
 
-Automation: codemod: partial. Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).
+Automation: codemod: partial. Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customized`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).
 
 | Old part | New part | Note |
 |---|---|---|
@@ -834,7 +834,7 @@ Automation: codemod: partial.
 | `withLabel` | `<ProgressLabel/>` / `<ProgressValue/>` children |  | **manual** |  |
 | `trackColor, barColor` | removed — style via className on ProgressTrack/ProgressIndicator |  | **manual** |  |
 
-Removed props: `trackColor` (arbitrary colour props bypass the token contract); `barColor` (same).
+Removed props: `trackColor` (arbitrary color props bypass the token contract); `barColor` (same).
 
 ### `radio-input`
 
@@ -943,7 +943,7 @@ Removed props: `SheetContent` (folded into Sheet (D17)); `SheetBody` (plain chil
 
 ### `sidebar`
 
-Automation: codemod: partial. Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customised copies are reported.
+Automation: codemod: partial. Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customized copies are reported.
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1192,7 +1192,7 @@ How `migrate` reports it: manual. Components: `sidebar`, `chart`.
 
 How `migrate` reports it: reported; pristine hash list empty. Components: `combobox`.
 
-The v3.1 source lives at `combobox/combobox.tsx`, which `migrate` cannot address, so every copy is reported as customised; upgrade with `npx @tailgrids/cli@latest add combobox --overwrite`, then port edits. Call sites: `ComboboxInputWrapper` merged into `ComboboxInput` (render `ComboboxTrigger` as a child of `ComboboxInput`); `ComboboxHeader` → `ComboboxLabel` (group heading); the v3 field `ComboboxLabel` → `FieldLabel`; `ComboboxDescription` → `FieldDescription`; `ComboboxErrorMessage` → `FieldError` (all from `field`). Multi-select maps to chip parts; `multi-combobox.tsx` is not detected (it keeps its v3 export names).
+The v3.1 source lives at `combobox/combobox.tsx`, which `migrate` cannot address, so every copy is reported as customized; upgrade with `npx @tailgrids/cli@latest add combobox --overwrite`, then port edits. Call sites: `ComboboxInputWrapper` merged into `ComboboxInput` (render `ComboboxTrigger` as a child of `ComboboxInput`); `ComboboxHeader` → `ComboboxLabel` (group heading); the v3 field `ComboboxLabel` → `FieldLabel`; `ComboboxDescription` → `FieldDescription`; `ComboboxErrorMessage` → `FieldError` (all from `field`). Multi-select maps to chip parts; `multi-combobox.tsx` is not detected (it keeps its v3 export names).
 
 ### Button Group children must be Buttons
 
@@ -1204,7 +1204,7 @@ v3.1 styles `[data-slot]` children of `ButtonGroup`, so raw `<button>` children 
 
 How `migrate` reports it: orientation silent; icon/badge reported. Components: `tabs`.
 
-v3 `direction` becomes `orientation`, but `orientation="horizontal"` keeps the v3 `direction="horizontal"` layout (list beside the panel), the opposite of React Aria's meaning for keyboard navigation. Check each Tabs call site's layout and keyboard behaviour. The v3 `icon` / `badge` props on `TabTrigger` move into the trigger's children (manual); `defaultValue` becomes `defaultSelectedKey`, and trigger/panel `value` becomes `id`.
+v3 `direction` becomes `orientation`, but `orientation="horizontal"` keeps the v3 `direction="horizontal"` layout (list beside the panel), the opposite of React Aria's meaning for keyboard navigation. Check each Tabs call site's layout and keyboard behavior. The v3 `icon` / `badge` props on `TabTrigger` move into the trigger's children (manual); `defaultValue` becomes `defaultSelectedKey`, and trigger/panel `value` becomes `id`.
 
 ### Calendar and Range Calendar sub-parts are internal
 
@@ -1224,13 +1224,13 @@ How `migrate` reports it: reported; copies not replaced. Components: `modal`, `o
 
 `Dialog`, `Sheet` and `AlertDialog` compose `DialogTrigger` / `ModalOverlay` themselves, so `Modal`, `OverlayWrapper` and `Backdrop` no longer ship. Replace `Modal` usage with `Dialog` and delete the old copies. Also removed parts: `DialogBody`, `SheetContent`, `SheetBody`, `SheetOverlay`, `DrawerBody`, `PopoverArrow` (the arrow is rendered by `Popover`).
 
-### CSS variable references in customised copies
+### CSS variable references in customized copies
 
 How `migrate` reports it: manual review.
 
-Arbitrary-value classes such as `bg-(--border-color-base-200)` or `var(--color-primary-500)` in customised copies are not rewritten by `migrate`. Replace them using the CSS-variable table above (e.g. `var(--border)`), and replace hard-coded palette classes (`bg-red-500`, `text-slate-950`, `border-neutral-300`) with the semantic tokens listed in the non-colour table.
+Arbitrary-value classes such as `bg-(--border-color-base-200)` or `var(--color-primary-500)` in customized copies are not rewritten by `migrate`. Replace them using the CSS-variable table above (e.g. `var(--border)`), and replace hard-coded palette classes (`bg-red-500`, `text-slate-950`, `border-neutral-300`) with the semantic tokens listed in the non-color table.
 
-### Customised component copies
+### Customized component copies
 
 How `migrate` reports it: unresolved at line 1.
 
@@ -1248,18 +1248,18 @@ Call sites that pass `{...props}`, computed props or dynamic values into a chang
 |---|---|---|
 | D01 | Button variant model: solid vs tinted destructive/success, and the `appearance` prop | `variant` = default \| secondary \| success \| destructive \| ghost \| link. Separate `appearance` = default \| outline; `outline` is a softer (tinted, bordered) version of every variant except ghost and link. No `*-soft` variant names. |
 | D02 | Button sizes and icon-only | A |
-| D03 | DOM-style wrapper props vs React Aria behaviour props | A |
+| D03 | DOM-style wrapper props vs React Aria behavior props | A |
 | D04 | Control validation state: `state` / `variant` default\|error\|success | A, extended: `state="error"` → `isInvalid`; `state="success"` → `state="success"` (kept). Controls composed in a Field also read the state from field context when it is not passed directly. |
 | D05 | Checkbox / Radio / Toggle: native inputs → React Aria; Toggle→Switch naming | A. Also add `variant` = default \| new on Switch; the `new` design follows the TailAdmin v2.5 Figma states (file IUd57YTLf8z5EuvDo2vlea, node 2499-31600). |
 | D06 | Engine changes: Base UI / floating-ui / framer-motion → React Aria; components with no shadcn aria counterpart | Base UI: Avatar, Navigation Menu, Scroll Area. React Aria: Context Menu, Hover Card, Menubar, Tooltip, Drawer (React Aria with framer-motion). Raw: Toast (with Sonner). |
 | D07 | Custom-state components rebuilt on RAC (Tabs, Accordion, Progress, Link) | A |
-| D08 | Alert API and status colours | A extended with B: `status`→`variant` (error→destructive; success/warning/info kept), and `AlertIndicator` / `AlertContent` parts are kept alongside the shadcn structure (icon child, `AlertAction`). |
+| D08 | Alert API and status colors | A extended with B: `status`→`variant` (error→destructive; success/warning/info kept), and `AlertIndicator` / `AlertContent` parts are kept alongside the shadcn structure (icon child, `AlertAction`). |
 | D09 | Interactive-state derivations that have no Figma token (hover on solid fills, focus border, link hover) | A |
-| D10 | Badge API and decorative colours | A, but the 8 decorative palette colours are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`. |
+| D10 | Badge API and decorative colors | A, but the 8 decorative palette colors are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`. |
 | D11 | Tooltip look | A |
 | D12 | Sidebar / chart variables and old tokens used by chart | A |
 | D13 | Tailgrids-only components and features: keep list | A |
-| D14 | Text colour hierarchy: foreground vs muted-foreground vs title | A |
+| D14 | Text color hierarchy: foreground vs muted-foreground vs title | A |
 | D15 | Disabled styling convention | A |
 | D16 | Button Group | A |
 | D17 | Overlay composition (Dialog / Sheet / Alert Dialog / Modal / Overlay / Popover) | A |

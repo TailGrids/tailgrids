@@ -5,7 +5,7 @@
     {
       "file": "src/components/tailgrids/core/skeleton.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of skeleton: could not replace with the v3.1 source; re-add with `tailgrids add skeleton --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of skeleton: could not replace with the v3.1 source; re-add with `tailgrids add skeleton --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

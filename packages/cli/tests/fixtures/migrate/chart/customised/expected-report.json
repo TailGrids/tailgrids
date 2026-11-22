@@ -21,12 +21,12 @@
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of chart"
+      "messageSubstring": "customized copy of chart"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 61,
-      "messageSubstring": "Chart series colours"
+      "messageSubstring": "Chart series colors"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
@@ -36,22 +36,22 @@
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 63,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 64,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 65,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 182,
-      "messageSubstring": "Chart series colours"
+      "messageSubstring": "Chart series colors"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
@@ -61,17 +61,17 @@
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 184,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 185,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     },
     {
       "file": "src/components/tailgrids/core/chart.tsx",
       "line": 186,
-      "messageSubstring": "Chart series colour"
+      "messageSubstring": "Chart series color"
     }
   ]
 }

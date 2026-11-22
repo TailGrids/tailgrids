@@ -11,7 +11,7 @@
     {
       "file": "src/components/tailgrids/core/time-picker.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of time-picker"
+      "messageSubstring": "customized copy of time-picker"
     }
   ]
 }

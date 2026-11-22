@@ -41,7 +41,7 @@
     {
       "file": "src/components/tailgrids/core/scroll-area.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of scroll-area: could not replace with the v3.1 source; re-add with `tailgrids add scroll-area --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of scroll-area: could not replace with the v3.1 source; re-add with `tailgrids add scroll-area --overwrite` and port your changes, or use the agent prompt"
     },
     {
       "file": "src/components/tailgrids/core/scroll-area.tsx",

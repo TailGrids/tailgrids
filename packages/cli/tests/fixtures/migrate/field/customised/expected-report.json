@@ -46,7 +46,7 @@
     {
       "file": "src/components/tailgrids/core/field.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of field: could not replace with the v3.1 source; re-add with `tailgrids add field --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of field: could not replace with the v3.1 source; re-add with `tailgrids add field --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

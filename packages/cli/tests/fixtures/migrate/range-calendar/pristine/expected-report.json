@@ -42,7 +42,7 @@
     {
       "file": "src/app/page.tsx",
       "line": 26,
-      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customise cells. Delete it."
+      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
     },
     {
       "file": "src/app/page.tsx",
@@ -82,7 +82,7 @@
     {
       "file": "src/app/page.tsx",
       "line": 42,
-      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customise cells. Delete it."
+      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
     },
     {
       "file": "src/app/page.tsx",

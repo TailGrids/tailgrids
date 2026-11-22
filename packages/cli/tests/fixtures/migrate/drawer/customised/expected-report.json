@@ -51,7 +51,7 @@
     {
       "file": "src/components/tailgrids/core/drawer.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of drawer: could not replace with the v3.1 source; re-add with `tailgrids add drawer --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of drawer: could not replace with the v3.1 source; re-add with `tailgrids add drawer --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

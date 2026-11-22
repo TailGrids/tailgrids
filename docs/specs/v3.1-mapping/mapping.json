@@ -122,7 +122,7 @@
       "contextOverrides": {},
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Title colour = main colour (tint rule).",
+      "reason": "Title color = main color (tint rule).",
       "decisions": [
         "D08"
       ]
@@ -330,7 +330,7 @@
       "contextOverrides": {},
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Title colour = main colour (tint rule).",
+      "reason": "Title color = main color (tint rule).",
       "decisions": [
         "D08"
       ]
@@ -434,7 +434,7 @@
       "contextOverrides": {},
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Title colour = main colour (tint rule).",
+      "reason": "Title color = main color (tint rule).",
       "decisions": [
         "D08"
       ]
@@ -538,7 +538,7 @@
       "contextOverrides": {},
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Title colour = main colour (tint rule).",
+      "reason": "Title color = main color (tint rule).",
       "decisions": [
         "D08"
       ]
@@ -830,7 +830,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -908,7 +908,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1142,7 +1142,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1220,7 +1220,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1376,7 +1376,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1454,7 +1454,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1532,7 +1532,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -1688,7 +1688,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Decorative colour: Tailwind palette in component (spec).",
+      "reason": "Decorative color: Tailwind palette in component (spec).",
       "decisions": [
         "D10"
       ]
@@ -2238,7 +2238,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Text on tint uses the main colour (glossary).",
+      "reason": "Text on tint uses the main color (glossary).",
       "decisions": []
     },
     {
@@ -3421,7 +3421,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "auto",
-      "reason": "Disabled convention: replace with `opacity-50` on the same state variant (`disabled:`/`data-disabled:`); dedupe when several disabled-* classes collapse. Do NOT carry the colour.",
+      "reason": "Disabled convention: replace with `opacity-50` on the same state variant (`disabled:`/`data-disabled:`); dedupe when several disabled-* classes collapse. Do NOT carry the color.",
       "decisions": [
         "D15"
       ]
@@ -3697,7 +3697,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "manual",
-      "reason": "Chart series colour → `--chart-*` variables (ticket 13).",
+      "reason": "Chart series color → `--chart-*` variables (ticket 13).",
       "decisions": [
         "D12"
       ]
@@ -3850,7 +3850,7 @@
       },
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Brand → `primary` (opacity suffix carries over). Chart series colours → manual.",
+      "reason": "Brand → `primary` (opacity suffix carries over). Chart series colors → manual.",
       "decisions": []
     },
     {
@@ -3900,7 +3900,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "manual",
-      "reason": "Chart series colour (ticket 13).",
+      "reason": "Chart series color (ticket 13).",
       "decisions": [
         "D12"
       ]
@@ -3926,7 +3926,7 @@
       "contextOverrides": {},
       "opacitySuffix": "manual-if-present",
       "automation": "manual",
-      "reason": "Chart series colour (ticket 13).",
+      "reason": "Chart series color (ticket 13).",
       "decisions": [
         "D12"
       ]
@@ -3952,7 +3952,7 @@
       "contextOverrides": {},
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Skeleton fill → `muted` (animation: see non-colour deps).",
+      "reason": "Skeleton fill → `muted` (animation: see non-color deps).",
       "decisions": []
     },
     {
@@ -4469,7 +4469,7 @@
       },
       "opacitySuffix": "carries",
       "automation": "auto",
-      "reason": "Text/bg on a solid coloured fill. Tailwind palette `white`. Where the fill is a semantic colour, prefer its `-foreground` (button, alert indicator).",
+      "reason": "Text/bg on a solid colored fill. Tailwind palette `white`. Where the fill is a semantic color, prefer its `-foreground` (button, alert indicator).",
       "decisions": []
     }
   ],
@@ -4482,7 +4482,7 @@
         "progress",
         "spinner"
       ],
-      "reason": "Brand colour."
+      "reason": "Brand color."
     },
     {
       "ref": "--border-color-base-50",
@@ -4536,7 +4536,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customised copies."
+      "reason": "Chart variables ship with chart docs page (ticket 13). Resolved: the v3.1 chart uses `stroke-border` instead of this ref; it remains here for migrating customized copies."
     },
     {
       "ref": "--color-chart-tick",
@@ -4545,7 +4545,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customised copies."
+      "reason": "Ticket 13. Resolved: the v3.1 chart uses `fill-muted-foreground` instead; kept for migrating customized copies."
     },
     {
       "ref": "--color-chart-legend",
@@ -4554,7 +4554,7 @@
       "usedBy": [
         "chart"
       ],
-      "reason": "Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customised copies."
+      "reason": "Ticket 13. Resolved: legend text uses `text-title`; kept for migrating customized copies."
     },
     {
       "ref": "--sidebar-border",
@@ -5175,7 +5175,7 @@
             "warning": "warning"
           },
           "automation": "auto",
-          "note": "Single `variant` prop; the 8 decorative palette colours are dropped (D10)."
+          "note": "Single `variant` prop; the 8 decorative palette colors are dropped (D10)."
         },
         {
           "old": "size",
@@ -5198,7 +5198,7 @@
       "decisions": [
         "D10"
       ],
-      "notes": "Variants `outline|ghost|link` are added (D10). Decorative colours are reported by the codemod (no automatic replacement).",
+      "notes": "Variants `outline|ghost|link` are added (D10). Decorative colors are reported by the codemod (no automatic replacement).",
       "automation": "partial",
       "ticket": "06",
       "tailgridsOnly": false,
@@ -5253,7 +5253,7 @@
             },
             "do": [
               {
-                "report": "decorative Badge colour was removed (D10); use a semantic variant (`default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`) or a Tailwind palette class."
+                "report": "decorative Badge color was removed (D10); use a semantic variant (`default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`) or a Tailwind palette class."
               }
             ]
           },
@@ -5324,7 +5324,7 @@
       "decisions": [
         "D13"
       ],
-      "notes": "Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customisable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.",
+      "notes": "Composition replaces the data-driven `items` API (D13): `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink` / `BreadcrumbPage`, on RAC `Breadcrumbs`/`Breadcrumb`/`Link`. `BreadcrumbItem` renders a `BreadcrumbSeparator` for every non-current item (customizable via `separatorClassName`), and `BreadcrumbSeparator` can also be passed as a child for Tailgrids-only dividers (slash, dot). `items`, `dividerType` and `activeHref` are reported as manual — the codemod cannot build the tree.",
       "automation": "partial",
       "ticket": "11",
       "tailgridsOnly": false,
@@ -5459,7 +5459,7 @@
           "new": "unchanged",
           "values": {},
           "automation": "auto",
-          "note": "Behaviour props kept."
+          "note": "Behavior props kept."
         }
       ],
       "removedProps": [
@@ -5865,7 +5865,7 @@
           "CalendarGrid": "CalendarGrid was removed: Calendar renders its grid itself. Delete it.",
           "CalendarGridHeader": "CalendarGridHeader was removed: Calendar renders the weekday header itself. Delete it.",
           "CalendarGridBody": "CalendarGridBody was removed: Calendar renders the day cells itself. Delete it.",
-          "CalendarCell": "CalendarCell was removed: pass `renderCell` to Calendar to customise cells. Delete it.",
+          "CalendarCell": "CalendarCell was removed: pass `renderCell` to Calendar to customize cells. Delete it.",
           "CalendarYearPicker": "CalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on Calendar. Delete it."
         },
         "propRules": [
@@ -6055,7 +6055,7 @@
       "decisions": [
         "D12"
       ],
-      "notes": "Chart series colours come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.",
+      "notes": "Chart series colors come from `--chart-1…5` (via `ChartConfig` / `ChartStyle`); grid uses `border`, ticks `muted-foreground`, tooltip surface `muted/50` with `border` and `title` text. `ChartContainer` gained `config` and wraps its own `div` (v3 applied `className` to `ResponsiveContainer`), so its call sites need a manual review. `indicator` square → dot is manual.",
       "automation": "partial",
       "ticket": "13",
       "tailgridsOnly": false,
@@ -6361,7 +6361,7 @@
       "decisions": [
         "D14"
       ],
-      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).",
+      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customized`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).",
       "automation": "partial",
       "ticket": "08",
       "tailgridsOnly": false,
@@ -6533,7 +6533,7 @@
           {
             "do": [
               {
-                "report": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+                "report": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
               }
             ]
           }
@@ -8539,7 +8539,7 @@
       "removedProps": [
         {
           "prop": "trackColor",
-          "reason": "arbitrary colour props bypass the token contract"
+          "reason": "arbitrary color props bypass the token contract"
         },
         {
           "prop": "barColor",
@@ -8808,7 +8808,7 @@
           "RangeCalendarGrid": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it.",
           "RangeCalendarGridHeader": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it.",
           "RangeCalendarGridBody": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it.",
-          "RangeCalendarCell": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customise cells. Delete it.",
+          "RangeCalendarCell": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it.",
           "RangeCalendarYearPicker": "RangeCalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on RangeCalendar. Delete it."
         },
         "propRules": [
@@ -9335,7 +9335,7 @@
       "decisions": [
         "D12"
       ],
-      "notes": "Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customised copies are reported.",
+      "notes": "Uses `--sidebar-*` CSS vars, shipped with the docs page and written by the CLI (ticket 13). The v3 `hsl(var(--sidebar-border))` bug is fixed by using `var(--sidebar-border)` directly. Parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged; `SidebarTrigger` now uses React Aria `onPress` instead of `onClick`. Customized copies are reported.",
       "automation": "partial",
       "ticket": "13",
       "tailgridsOnly": false,
@@ -10843,8 +10843,8 @@
     },
     {
       "id": "D03",
-      "title": "DOM-style wrapper props vs React Aria behaviour props",
-      "context": "v3 wraps several RAC props in DOM-style ones: Button `disabled`/`pending`, TextField/NumberField/DateField/TimeField/DatePicker `invalid|required|disabled|readOnly`, Calendar `disabled|readonly`, FieldGroup `disabled|readOnly`. Spec story 19 and the glossary say RAC behaviour props (`onPress`, `isDisabled`) must keep working; \"wrapping RAC props in DOM-style ones\" is out of scope for new work.",
+      "title": "DOM-style wrapper props vs React Aria behavior props",
+      "context": "v3 wraps several RAC props in DOM-style ones: Button `disabled`/`pending`, TextField/NumberField/DateField/TimeField/DatePicker `invalid|required|disabled|readOnly`, Calendar `disabled|readonly`, FieldGroup `disabled|readOnly`. Spec story 19 and the glossary say RAC behavior props (`onPress`, `isDisabled`) must keep working; \"wrapping RAC props in DOM-style ones\" is out of scope for new work.",
       "options": [
         "A (recommended): revert to RAC names everywhere (`isDisabled`, `isPending`, `isInvalid`, `isRequired`, `isReadOnly`); codemod renames JSX attributes (auto).",
         "B: keep the v3 wrappers and also accept RAC names (larger surface, drift from shadcn)."
@@ -10949,10 +10949,10 @@
     },
     {
       "id": "D08",
-      "title": "Alert API and status colours",
+      "title": "Alert API and status colors",
       "context": "v3 Alert has 5 statuses (default|success|warning|error|info), `AlertIndicator`/`AlertContent` parts, icon-in-badge look. shadcn Alert: `variant default|destructive`, icon as direct child, `AlertAction`.",
       "options": [
-        "A (recommended): `status`→`variant` (`error`→`destructive`), keep success/warning/info as Tailgrids-only variants; drop Indicator/Content parts (icon child, grid layout). Surface = tint of the status colour; border = `/30` tint; title = main colour.",
+        "A (recommended): `status`→`variant` (`error`→`destructive`), keep success/warning/info as Tailgrids-only variants; drop Indicator/Content parts (icon child, grid layout). Surface = tint of the status color; border = `/30` tint; title = main color.",
         "B: keep AlertIndicator/AlertContent (not shadcn-structured)."
       ],
       "recommendation": "A. Border tint opacity (/30) is a guess from old tone-200 borders — verify per mode in Figma.",
@@ -10985,10 +10985,10 @@
     },
     {
       "id": "D10",
-      "title": "Badge API and decorative colours",
-      "context": "v3 `color` prop with 13 values + `prefixIcon`/`suffixIcon` ReactNode props. shadcn Badge `variant default|secondary|destructive|outline|ghost|link`, icons as `data-icon` children. Spec: decorative colours use the Tailwind palette in the component, no tokens.",
+      "title": "Badge API and decorative colors",
+      "context": "v3 `color` prop with 13 values + `prefixIcon`/`suffixIcon` ReactNode props. shadcn Badge `variant default|secondary|destructive|outline|ghost|link`, icons as `data-icon` children. Spec: decorative colors use the Tailwind palette in the component, no tokens.",
       "options": [
-        "A (recommended): single `variant` prop = shadcn names (default, secondary, destructive, outline, ghost, link) + Tailgrids-only `success`, `warning`, and the 8 palette colours; keep `size`.",
+        "A (recommended): single `variant` prop = shadcn names (default, secondary, destructive, outline, ghost, link) + Tailgrids-only `success`, `warning`, and the 8 palette colors; keep `size`.",
         "B: keep `color` as a second prop next to shadcn `variant`."
       ],
       "recommendation": "A.",
@@ -10996,7 +10996,7 @@
       "affects": [
         "badge"
       ],
-      "answer": "A, but the 8 decorative palette colours are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`.",
+      "answer": "A, but the 8 decorative palette colors are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`.",
       "status": "approved"
     },
     {
@@ -11065,8 +11065,8 @@
     },
     {
       "id": "D14",
-      "title": "Text colour hierarchy: foreground vs muted-foreground vs title",
-      "context": "Old text-50 #374151 / text-100 #6b7280 / text-200 #9ca3af vs new foreground (Figma #646973) / muted-foreground (gray-500). Spec note: both kept as distinct tokens by decision. Three old greys map onto two new tokens; text-200 loses a step.",
+      "title": "Text color hierarchy: foreground vs muted-foreground vs title",
+      "context": "Old text-50 #374151 / text-100 #6b7280 / text-200 #9ca3af vs new foreground (Figma #646973) / muted-foreground (gray-500). Spec note: both kept as distinct tokens by decision. Three old grays map onto two new tokens; text-200 loses a step.",
       "options": [
         "A (recommended): text-50→foreground, text-100→muted-foreground, text-200→muted-foreground (placeholders: shadcn convention), title-50→title.",
         "B: text-200 → `text-muted-foreground/70` to retain a third step."
@@ -11204,7 +11204,7 @@
         "combobox"
       ],
       "report": "reported; pristine hash list empty",
-      "text": "The v3.1 source lives at `combobox/combobox.tsx`, which `migrate` cannot address, so every copy is reported as customised; upgrade with `npx @tailgrids/cli@latest add combobox --overwrite`, then port edits. Call sites: `ComboboxInputWrapper` merged into `ComboboxInput` (render `ComboboxTrigger` as a child of `ComboboxInput`); `ComboboxHeader` → `ComboboxLabel` (group heading); the v3 field `ComboboxLabel` → `FieldLabel`; `ComboboxDescription` → `FieldDescription`; `ComboboxErrorMessage` → `FieldError` (all from `field`). Multi-select maps to chip parts; `multi-combobox.tsx` is not detected (it keeps its v3 export names)."
+      "text": "The v3.1 source lives at `combobox/combobox.tsx`, which `migrate` cannot address, so every copy is reported as customized; upgrade with `npx @tailgrids/cli@latest add combobox --overwrite`, then port edits. Call sites: `ComboboxInputWrapper` merged into `ComboboxInput` (render `ComboboxTrigger` as a child of `ComboboxInput`); `ComboboxHeader` → `ComboboxLabel` (group heading); the v3 field `ComboboxLabel` → `FieldLabel`; `ComboboxDescription` → `FieldDescription`; `ComboboxErrorMessage` → `FieldError` (all from `field`). Multi-select maps to chip parts; `multi-combobox.tsx` is not detected (it keeps its v3 export names)."
     },
     {
       "id": "button-group-children",
@@ -11222,7 +11222,7 @@
         "tabs"
       ],
       "report": "orientation silent; icon/badge reported",
-      "text": "v3 `direction` becomes `orientation`, but `orientation=\"horizontal\"` keeps the v3 `direction=\"horizontal\"` layout (list beside the panel), the opposite of React Aria's meaning for keyboard navigation. Check each Tabs call site's layout and keyboard behaviour. The v3 `icon` / `badge` props on `TabTrigger` move into the trigger's children (manual); `defaultValue` becomes `defaultSelectedKey`, and trigger/panel `value` becomes `id`."
+      "text": "v3 `direction` becomes `orientation`, but `orientation=\"horizontal\"` keeps the v3 `direction=\"horizontal\"` layout (list beside the panel), the opposite of React Aria's meaning for keyboard navigation. Check each Tabs call site's layout and keyboard behavior. The v3 `icon` / `badge` props on `TabTrigger` move into the trigger's children (manual); `defaultValue` becomes `defaultSelectedKey`, and trigger/panel `value` becomes `id`."
     },
     {
       "id": "calendar-parts",
@@ -11256,14 +11256,14 @@
     },
     {
       "id": "css-variable-references",
-      "title": "CSS variable references in customised copies",
+      "title": "CSS variable references in customized copies",
       "components": [],
       "report": "manual review",
-      "text": "Arbitrary-value classes such as `bg-(--border-color-base-200)` or `var(--color-primary-500)` in customised copies are not rewritten by `migrate`. Replace them using the CSS-variable table above (e.g. `var(--border)`), and replace hard-coded palette classes (`bg-red-500`, `text-slate-950`, `border-neutral-300`) with the semantic tokens listed in the non-colour table."
+      "text": "Arbitrary-value classes such as `bg-(--border-color-base-200)` or `var(--color-primary-500)` in customized copies are not rewritten by `migrate`. Replace them using the CSS-variable table above (e.g. `var(--border)`), and replace hard-coded palette classes (`bg-red-500`, `text-slate-950`, `border-neutral-300`) with the semantic tokens listed in the non-color table."
     },
     {
-      "id": "customised-copies",
-      "title": "Customised component copies",
+      "id": "customized-copies",
+      "title": "Customized component copies",
       "components": [],
       "report": "unresolved at line 1",
       "text": "A copy that does not match a released v3 file is only token-rewritten and reported at line 1. Re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` into a clean state, then port your changes onto the v3.1 source (compare the old copy through git)."

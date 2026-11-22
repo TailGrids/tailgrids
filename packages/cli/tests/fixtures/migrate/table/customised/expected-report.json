@@ -26,7 +26,7 @@
     {
       "file": "src/components/tailgrids/core/table.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of table: could not replace with the v3.1 source; re-add with `tailgrids add table --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of table: could not replace with the v3.1 source; re-add with `tailgrids add table --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

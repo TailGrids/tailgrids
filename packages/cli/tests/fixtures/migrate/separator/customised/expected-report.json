@@ -5,7 +5,7 @@
     {
       "file": "src/components/tailgrids/core/separator.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of separator: could not replace with the v3.1 source; re-add with `tailgrids add separator --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of separator: could not replace with the v3.1 source; re-add with `tailgrids add separator --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

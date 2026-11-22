@@ -10,7 +10,7 @@
     {
       "file": "src/components/tailgrids/core/date-picker.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of date-picker"
+      "messageSubstring": "customized copy of date-picker"
     }
   ]
 }

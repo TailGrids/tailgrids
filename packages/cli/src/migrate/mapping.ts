@@ -58,17 +58,75 @@ export interface Codemod {
   elements: string[];
   calls: string[];
   propRules: PropRule[];
-  /** Imported names that no longer exist; each is reported once per JSX use. */
+}
+
+export interface PartRow {
+  old: string;
+  new: string;
+  note: string;
+}
+
+export interface PropRow {
+  old: string;
+  new: string;
+  values: Record<string, string>;
+  automation: Automation;
+  note: string;
 }
 
 export interface ComponentRow {
   name: string;
+  automation: string;
+  notes?: string;
+  parts?: PartRow[];
+  props?: PropRow[];
+  removedProps?: Array<{ prop: string; reason: string }>;
   codemod?: Codemod;
 }
 
+export interface CssVariableRef {
+  ref: string;
+  to: string;
+  automation: Automation;
+  reason: string;
+}
+
+export interface ThemeDependency {
+  item: string;
+  to: string;
+  automation: Automation;
+  reason: string;
+}
+
+export interface MigrationCaveat {
+  title: string;
+  components: string[];
+  report: string;
+  text: string;
+}
+
+export interface Decision {
+  id: string;
+  title: string;
+  answer: string;
+}
+
+export interface Conventions {
+  placeholders: Record<string, string>;
+  variantHandling: string;
+  opacity: string;
+  automation: Record<string, string>;
+  contextOverrides: string;
+}
+
 export interface Mapping {
+  conventions: Conventions;
   tokens: TokenRow[];
+  cssVariableRefs: CssVariableRef[];
+  nonColorThemeDeps: ThemeDependency[];
   components: ComponentRow[];
+  decisions: Decision[];
+  migrationCaveats: MigrationCaveat[];
 }
 
 export interface ReadyComponent {

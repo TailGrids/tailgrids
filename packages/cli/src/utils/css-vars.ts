@@ -3,6 +3,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { RegistryCssVars } from "../types/registry.ts";
 
+type BlockKey = "theme" | "light" | "dark";
+
+/** Where each `cssVars` group lives in a stylesheet: its head and how to find it. */
+const BLOCKS: Record<BlockKey, { head: string; pattern: RegExp }> = {
+  theme: { head: "@theme inline", pattern: /@theme\s+inline\s*\{/ },
+  light: { head: ":root", pattern: /(^|[\n;}])\s*:root\s*\{/ },
+  dark: { head: ".dark", pattern: /(^|[\n;}])\s*\.dark\s*\{/ }
+};
+const BLOCK_KEYS = Object.keys(BLOCKS) as BlockKey[];
+
 async function detectCssCandidates(cwd: string): Promise<string[]> {
   const candidates: string[] = [];
   const packageJsonPath = path.resolve(cwd, "package.json");
@@ -60,17 +70,27 @@ export async function findStylesheet(cwd = process.cwd()): Promise<string | null
 export function applyCssVars(css: string, cssVars: RegistryCssVars): string {
   let result = css;
 
-  if (cssVars.theme && Object.keys(cssVars.theme).length) {
-    result = insertIntoBlock(result, "theme", entries(cssVars.theme));
-  }
-  if (cssVars.light && Object.keys(cssVars.light).length) {
-    result = insertIntoBlock(result, "root", entries(cssVars.light));
-  }
-  if (cssVars.dark && Object.keys(cssVars.dark).length) {
-    result = insertIntoBlock(result, "dark", entries(cssVars.dark));
+  for (const key of BLOCK_KEYS) {
+    const vars = cssVars[key];
+    if (vars && Object.keys(vars).length) {
+      result = insertIntoBlock(result, key, entries(vars));
+    }
   }
 
   return result;
+}
+
+/**
+ * Renders a component's `cssVars` as the CSS `add` writes into a consumer
+ * stylesheet. Used by the token contract check to compile them with the theme.
+ */
+export function renderCssVars(cssVars: RegistryCssVars): string {
+  return BLOCK_KEYS.flatMap(key => {
+    const vars = cssVars[key];
+    return vars && Object.keys(vars).length
+      ? [block(key, entries(vars))]
+      : [];
+  }).join("\n");
 }
 
 /**
@@ -93,27 +113,19 @@ function entries(vars: Record<string, string>): string[] {
 }
 
 /**
- * Inserts `lines` into the block matching the selector (`@theme inline` when
- * `variant` is given, otherwise `:root` / `.dark`). A line whose custom
+ * Inserts `lines` into the block for `key` (`@theme inline`, `:root` or `.dark`). A line whose custom
  * property already exists replaces it in place, so re-runs don't duplicate;
  * everything else is appended before the closing brace.
  */
 function insertIntoBlock(
   css: string,
-  selector: "theme" | "root" | "dark",
+  key: BlockKey,
   lines: string[]
 ): string {
-  const selectorPattern =
-    selector === "theme"
-      ? /@theme\s+inline\s*\{/
-      : selector === "dark"
-        ? /(^|[\n;}])\s*\.dark\s*\{/
-        : /(^|[\n;}])\s*:root\s*\{/;
-
-  const match = selectorPattern.exec(css);
+  const match = BLOCKS[key].pattern.exec(css);
 
   if (!match) {
-    return `${css.trimEnd()}\n\n${block(selector, lines)}\n`;
+    return `${css.trimEnd()}\n\n${block(key, lines)}\n`;
   }
 
   const open = match.index + match[0].length - 1;
@@ -144,14 +156,8 @@ function insertIntoBlock(
   return `${css.slice(0, open + 1)}\n${next}${tail}`;
 }
 
-function block(selector: "theme" | "root" | "dark", lines: string[]): string {
-  const head =
-    selector === "theme"
-      ? "@theme inline"
-      : selector === "dark"
-        ? ".dark"
-        : ":root";
-  return `${head} {\n${lines.join("\n")}\n}`;
+function block(key: BlockKey, lines: string[]): string {
+  return `${BLOCKS[key].head} {\n${lines.join("\n")}\n}`;
 }
 
 function findClosingBrace(css: string, openIndex: number): number {

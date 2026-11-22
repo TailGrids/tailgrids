@@ -41,7 +41,7 @@
     {
       "file": "src/components/tailgrids/core/button-group.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of button-group: could not replace with the v3.1 source; re-add with `tailgrids add button-group --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of button-group: could not replace with the v3.1 source; re-add with `tailgrids add button-group --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }
