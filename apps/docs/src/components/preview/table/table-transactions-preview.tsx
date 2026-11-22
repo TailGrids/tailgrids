@@ -5,6 +5,7 @@ import { Input } from "@/registry/core/input";
 
 import {
   DropdownMenu,
+  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
@@ -13,7 +14,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRoot,
+  Table,
   TableRow
 } from "@/registry/core/table";
 import { MenuMeatballs1, Search1 } from "@tailgrids/icons";
@@ -27,7 +28,7 @@ const DATA = [
     category: "Finance",
     status: "Success",
     icon: "P",
-    iconColor: "bg-primary-600"
+    iconColor: "bg-primary"
   },
   {
     id: 2,
@@ -47,7 +48,7 @@ const DATA = [
     category: "Finance",
     status: "Success",
     icon: "K",
-    iconColor: "bg-success-500"
+    iconColor: "bg-success"
   },
   {
     id: 4,
@@ -57,7 +58,7 @@ const DATA = [
     category: "Social media",
     status: "Pending",
     icon: "f",
-    iconColor: "bg-primary-500"
+    iconColor: "bg-primary/10 dark:bg-primary/150"
   },
   {
     id: 5,
@@ -67,7 +68,7 @@ const DATA = [
     category: "E-commerce",
     status: "Success",
     icon: "a",
-    iconColor: "bg-warning-500"
+    iconColor: "bg-warning"
   }
 ];
 
@@ -75,7 +76,7 @@ export default function TableTransactionsPreview() {
   return (
     <div className="w-full">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-title-50">
+        <h3 className="text-lg font-semibold text-title">
           Latest Transactions
         </h3>
         <div className="flex gap-2">
@@ -84,14 +85,14 @@ export default function TableTransactionsPreview() {
               placeholder="Search..."
               className="pl-8 pr-3 py-1.5 text-sm w-48 sm:w-64"
             />
-            <Search1 className="absolute left-2.5 top-2.5 h-4 w-4 text-text-200" />
+            <Search1 className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           </div>
         </div>
       </div>
 
-      <TableRoot className="mb-1">
+      <Table className="mb-1">
         <TableHeader>
-          <TableRow className="bg-background-soft-50 border-none">
+          <TableRow className="bg-muted/50 border-none">
             <TableHead>Name</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Price</TableHead>
@@ -105,7 +106,7 @@ export default function TableTransactionsPreview() {
           {DATA.map(item => (
             <TableRow
               key={item.id}
-              className="text-sm border-b border-(--border-color-base-50) last:border-none"
+              className="text-sm border-b border-border/50 last:border-none"
             >
               <TableCell>
                 <div className="flex items-center gap-3">
@@ -114,21 +115,21 @@ export default function TableTransactionsPreview() {
                   >
                     {item.icon}
                   </div>
-                  <span className="font-medium text-title-50 whitespace-nowrap">
+                  <span className="font-medium text-title whitespace-nowrap">
                     {item.name}
                   </span>
                 </div>
               </TableCell>
 
-              <TableCell className="text-xs -tracking-[0.2px] text-text-100 whitespace-nowrap">
+              <TableCell className="text-xs -tracking-[0.2px] text-muted-foreground whitespace-nowrap">
                 {item.date}
               </TableCell>
 
-              <TableCell className="font-semibold text-text-100 -tracking-[0.2px] whitespace-nowrap">
+              <TableCell className="font-semibold text-muted-foreground -tracking-[0.2px] whitespace-nowrap">
                 {item.price}
               </TableCell>
 
-              <TableCell className="text-text-50 whitespace-nowrap">
+              <TableCell className="text-foreground whitespace-nowrap">
                 {item.category}
               </TableCell>
 
@@ -145,10 +146,10 @@ export default function TableTransactionsPreview() {
                     <span
                       className={`size-1.5 rounded-full ${
                         item.status === "Success"
-                          ? "bg-success-500"
+                          ? "bg-success"
                           : item.status === "Failed"
-                            ? "bg-error-500"
-                            : "bg-warning-500"
+                            ? "bg-destructive"
+                            : "bg-warning"
                       }`}
                     />
                   }
@@ -158,21 +159,21 @@ export default function TableTransactionsPreview() {
               </TableCell>
 
               <TableCell>
-                <DropdownMenuTrigger>
-                  <button className="text-text-200 hover:text-text-100 outline-none cursor-pointer">
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="text-muted-foreground hover:text-muted-foreground outline-none cursor-pointer">
                     <MenuMeatballs1 className="h-5 w-5" />
-                  </button>
-                  <DropdownMenu placement="bottom end" className="p-2">
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent placement="bottom end" className="p-2">
                     <DropdownMenuItem>View Details</DropdownMenuItem>
                     <DropdownMenuItem>Download Receipt</DropdownMenuItem>
                     <DropdownMenuItem>Report Issue</DropdownMenuItem>
-                  </DropdownMenu>
-                </DropdownMenuTrigger>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
-      </TableRoot>
+      </Table>
     </div>
   );
 }

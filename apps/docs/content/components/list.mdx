@@ -216,6 +216,10 @@ Use standard `<li>` elements as children with optional data attributes:
 | `data-active`       | `boolean` | Marks item as active (applies primary styling)                  |
 | `data-type="count"` | -         | Applied to `<span>` for count badges (auto-positioned to right) |
 
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. The List parts and props are unchanged; the codemod replaces an unmodified copied `list.tsx` with this version and rewrites old token classes inside it. Active items now use the `primary` tint (`bg-primary/10 dark:bg-primary/15`, `text-primary`), hover uses `accent`, and dividers use `border-border/50`. Use `--dry-run` to preview the diff.
+
 ## Accessibility
 
 - Uses semantic `<ul>` and `<li>` elements

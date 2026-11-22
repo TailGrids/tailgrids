@@ -3,7 +3,6 @@
 import { buttonVariants } from "@/registry/core/button";
 import {
   Drawer,
-  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
@@ -30,13 +29,11 @@ export default function DrawerSidesPreview() {
                 This drawer is sliding from the {side} edge of the screen.
               </DrawerDescription>
             </DrawerHeader>
-            <DrawerBody>
-              <p>
-                You can configure the side of the drawer by passing the{" "}
-                <code>side</code> prop to <code>DrawerContent</code>. The drag
-                handle and gesture axis automatically adapt.
-              </p>
-            </DrawerBody>
+            <p>
+              You can configure the side of the drawer by passing the{" "}
+              <code>side</code> prop to <code>DrawerContent</code>. The drag
+              handle and gesture axis automatically adapt.
+            </p>
           </DrawerContent>
         </Drawer>
       ))}

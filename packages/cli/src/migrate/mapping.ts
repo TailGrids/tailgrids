@@ -30,15 +30,35 @@ export interface PropRule {
   do?: PropOp[];
 }
 
+export interface RemovedComponent {
+  /** Registry component that replaces it, if any (e.g. `dialog` for `modal`). */
+  replaceWith?: string;
+  /** Report message. Defaults to a generated "removed" message. */
+  message?: string;
+}
+
 export interface Codemod {
   ready: boolean;
-  detect: { exports: string[] };
+  /**
+   * A file is a copy when every `exports` name is exported and every
+   * `absentExports` name is not. `absentExports` lets a component whose v3
+   * export names survive the v3.1 rework (e.g. `AlertDialog`) use a v3.1-only
+   * part as the marker, so a migrated copy is never detected again.
+   */
+  detect: { exports: string[]; absentExports?: string[] };
   registryFile: string;
+  /**
+   * The component no longer ships. Copies are detected and reported instead of
+   * replaced; no registry source is needed.
+   */
+  removed?: RemovedComponent;
   pristineV3: string[];
   renameExports: Record<string, string>;
+  reportExports?: Record<string, string>;
   elements: string[];
   calls: string[];
   propRules: PropRule[];
+  /** Imported names that no longer exist; each is reported once per JSX use. */
 }
 
 export interface ComponentRow {

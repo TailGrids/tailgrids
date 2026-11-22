@@ -1,38 +1,35 @@
 "use client";
 
-import { AlertDialog } from "@/registry/core/alert-dialog";
-import { Button } from "@/registry/core/button";
 import {
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/registry/core/dialog";
-import { OverlayWrapper } from "@/registry/core/overlay";
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from "@/registry/core/alert-dialog";
+import { Button } from "@/registry/core/button";
 
 export default function AlertDialogDestructivePreview() {
   return (
-    <OverlayWrapper>
+    <AlertDialogTrigger>
       <Button variant="destructive">Delete Account</Button>
 
       <AlertDialog>
-        <DialogHeader>
-          <DialogTitle>Delete Account</DialogTitle>
-          <DialogDescription>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Account</AlertDialogTitle>
+          <AlertDialogDescription>
             Are you sure you want to delete your account? This action is
             permanent and all your data will be lost.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose appearance="outline" autoFocus>
-            Cancel
-          </DialogClose>
-          <Button variant="destructive" size="sm">
-            Delete
-          </Button>
-        </DialogFooter>
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel autoFocus>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+        </AlertDialogFooter>
       </AlertDialog>
-    </OverlayWrapper>
+    </AlertDialogTrigger>
   );
 }

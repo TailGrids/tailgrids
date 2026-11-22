@@ -341,7 +341,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [text-field](#c-text-field) | none | — | partial | D03, D14 | 07 |
 | [time-field](#c-time-field) | none | — | partial | D03, D13 | 09 |
 | [time-picker](#c-time-picker) | none | — | partial | D13 | 09 |
-| [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 12 |
+| [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 10 |
 | [toggle](#c-toggle) | `switch` | native input → RAC Switch | partial | D05 | 08 |
 | [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip (D06) | partial | D11, D06 | 10 |
 | [search-field](#c-search-field) | none | RAC SearchField, used as-is | partial | D03, D13 | 07 |
@@ -362,9 +362,11 @@ File: `accordion.tsx` · shadcn aria: `accordion` · Ticket 11 · Automation: pa
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| AccordionRoot variant style_one…style_five | removed — pass className or add Tailgrids-only variants |  | manual | Five visual styles have no shadcn counterpart (D07). |
+| AccordionRoot variant style_one…style_five | Accordion variant (kept, Tailgrids-only) |  | auto | Five visual styles kept as a Tailgrids-only variant on Accordion (ticket 12 / D07). |
 | type/collapsible (if any) | allowsMultipleExpanded / defaultExpandedKeys |  | manual | RAC naming |
 | AccordionItem value | id |  | auto |  |
+
+**Notes.** Rebuilt on RAC DisclosureGroup with shadcn part names. The five Tailgrids styles are kept as a Tailgrids-only `variant` on Accordion (ticket 12), rather than removed.
 
 <a id="c-alert"></a>
 ### alert
@@ -393,11 +395,21 @@ File: `alert-dialog.tsx` · shadcn aria: `alert-dialog` · Ticket 10 · Automati
 
 | Old part | New part | Note |
 |---|---|---|
-| AlertDialog (single wrapper) | AlertDialog family (11 parts) | Needs full re-composition |
+| AlertDialog (single wrapper + Backdrop) | AlertDialogTrigger → AlertDialog → header/description/footer | Full re-composition; gains AlertDialogAction/AlertDialogCancel/AlertDialogMedia/AlertDialogOverlay. |
+| DialogHeader / DialogFooter etc. (from dialog) | AlertDialogHeader / AlertDialogFooter / AlertDialogTitle / AlertDialogDescription | Dedicated parts. |
+| (none) | AlertDialogTrigger | new export: root |
+| (none) | AlertDialogAction | new: Button slot=close |
+| (none) | AlertDialogCancel | new: outline Button slot=close |
+| (none) | AlertDialogMedia | new: optional icon/media slot |
+| (none) | AlertDialogContent | new: alias of AlertDialog |
+| (none) | AlertDialogOverlay | new: the ModalOverlay backdrop |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| isOpen/defaultOpen/onOpenChange/isDismissable/isKeyboardDismissDisabled | unchanged defaults (`isDismissable=false`) |  | auto |  |
+| isOpen/defaultOpen/onOpenChange/isDismissable/isKeyboardDismissDisabled | unchanged defaults (`isDismissable=false`, `isKeyboardDismissDisabled=true`) |  | auto |  |
+| AlertDialog single-wrapper composition | AlertDialogTrigger / AlertDialog family |  | manual | Call sites must be re-composed; the codemod reports them. |
+
+**Notes.** D17: re-composed with the AlertDialog family; unmodified copies are replaced, call sites are reported for re-composition.
 
 <a id="c-aspect-ratio"></a>
 ### aspect-ratio
@@ -723,20 +735,25 @@ File: `dialog.tsx` · shadcn aria: `dialog` · Ticket 10 · Automation: partial 
 
 | Old part | New part | Note |
 |---|---|---|
-| Dialog (self-contained) | Dialog (ModalOverlay+Modal+Dialog) |  |
-| (none) | DialogTrigger | new export |
+| Dialog (self-contained, owns Modal) | Dialog (ModalOverlay + Modal + Dialog inside DialogTrigger) | Uses DialogTrigger/ModalOverlay/Modal primitives. |
+| (none) | DialogTrigger | new export: root that composes trigger + dialog |
 | DialogHeader | DialogHeader |  |
 | DialogTitle | DialogTitle |  |
 | DialogDescription | DialogDescription |  |
 | DialogBody | removed | plain children |
 | DialogFooter | DialogFooter |  |
-| DialogClose | DialogClose |  |
-| (none) | DialogOverlay |  |
+| DialogClose | DialogClose | defaults to appearance outline |
+| (none) | DialogOverlay | new export: the ModalOverlay backdrop |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | isOpen / defaultOpen / onOpenChange | unchanged (RAC) |  | auto |  |
 | showCloseButton | showCloseButton |  | auto | unchanged |
+| DialogBody (part) | removed — plain children |  | manual | D17: the body wrapper is dropped; render its children directly inside Dialog. |
+
+**Removed:** `DialogBody` (D17: overlay composition drops *Body parts (plain children))
+
+**Notes.** D17: Dialog owns ModalOverlay+Modal+Dialog and gains DialogTrigger/DialogOverlay. The overlay/OverlayWrapper helper is no longer needed.
 
 <a id="c-drawer"></a>
 ### drawer
@@ -747,14 +764,21 @@ File: `drawer.tsx` · shadcn aria: `drawer` · Ticket 10 · Automation: partial 
 
 | Old part | New part | Note |
 |---|---|---|
-| Drawer parts | shadcn Drawer parts | DrawerBody removed; add DrawerPortal/DrawerOverlay/DrawerSwipeHandle |
+| Drawer / DrawerTrigger / DrawerContent | unchanged names; DrawerContent gains DrawerPortal/DrawerOverlay internally |  |
+| DrawerBody | removed | plain children; make the scroll area flex-1 overflow-y-auto |
+| (none) | DrawerPortal | new export |
+| (none) | DrawerOverlay | new export |
+| (none) | DrawerSwipeHandle | new export; replaces the internal handle |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| side top\|right\|bottom\|left | side (swipe direction) |  | auto |  |
-| showCloseButton/showHandle | showCloseButton / DrawerSwipeHandle |  | manual |  |
+| side top\|right\|bottom\|left | side (swipe direction) | top → top; right → right; bottom → bottom; left → left | auto |  |
+| showCloseButton / showHandle | showCloseButton (DrawerContent) / showSwipeHandle (Drawer) |  | manual | `showHandle` on DrawerContent became `showSwipeHandle` on Drawer. |
+| DrawerBody (part) | removed — plain children |  | manual | D17. |
 
-**Notes.** shadcn aria drawer is itself Base UI; decide whether to keep framer-motion (D06).
+**Removed:** `DrawerBody` (plain children (D17)); `showHandle` (replaced by Drawer `showSwipeHandle` / DrawerSwipeHandle)
+
+**Notes.** D06/D17: keeps framer-motion for motion; DrawerBody removed, DrawerPortal/DrawerOverlay/DrawerSwipeHandle added.
 
 <a id="c-dropdown"></a>
 ### dropdown
@@ -811,11 +835,17 @@ File: `hover-card.tsx` · shadcn aria: `hover-card` · Ticket 10 · Automation: 
 
 | Old part | New part | Note |
 |---|---|---|
-| HoverCard / HoverCardTrigger / HoverCardContent | HoverCard / HoverCardTrigger | content via RAC Popover/TooltipTrigger composition |
+| HoverCard / HoverCardTrigger / HoverCardContent | HoverCardTrigger (root) + HoverCard (content) | Structure inverts like Tooltip; content is the RAC Tooltip popup. |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| side, align | placement |  | manual |  |
+| side, align | placement |  | manual | `side="top" align="start"` → `placement="top start"`. |
+| sideOffset / alignOffset | offset / crossOffset |  | manual |  |
+| HoverCardContent (part) | HoverCard |  | manual |  |
+
+**Removed:** `HoverCardContent` (renamed to HoverCard (content))
+
+**Notes.** D06: Base UI PreviewCard → React Aria. HoverCardTrigger is the root and HoverCard is the content; call sites are reported.
 
 <a id="c-input"></a>
 ### input
@@ -922,14 +952,16 @@ File: `modal.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Auto
 
 | Old part | New part | Note |
 |---|---|---|
-| Modal (open/onClose) | Dialog (RAC ModalOverlay) | `Modal` is a hand-rolled portal/escape handler. |
+| Modal (open/onClose, hand-rolled portal) | removed — use Dialog | D17: Dialog composes ModalOverlay + Modal + Dialog. No registry source ships for Modal. |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| open | isOpen |  | auto |  |
+| open | isOpen |  | auto | on Dialog |
 | onClose | onOpenChange(false) |  | manual | Signature change |
 
-**Notes.** Candidate for removal (alias of Dialog).
+**Removed:** `Modal` (Replaced by Dialog (D17))
+
+**Notes.** Removed in v3.1 (D17). The codemod detects Modal copies and reports every import/call site; it needs no registry source.
 
 <a id="c-native-select"></a>
 ### native-select
@@ -1002,9 +1034,11 @@ File: `overlay.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Au
 
 | Old part | New part | Note |
 |---|---|---|
-| OverlayWrapper / Backdrop | internal helpers (DialogTrigger / ModalOverlay) | No shadcn counterpart; internal building blocks. |
+| OverlayWrapper / Backdrop | removed — Dialog/Sheet/AlertDialog compose React Aria DialogTrigger/ModalOverlay directly | D17: no replacement component ships. |
 
-**Notes.** Likely removed once dialog/sheet/alert-dialog use RAC directly.
+**Removed:** `OverlayWrapper` (removed (D17) — Dialog/Sheet own the trigger+overlay); `Backdrop` (removed (D17) — Dialog/Sheet own the overlay)
+
+**Notes.** Removed in v3.1 (D17). The codemod detects OverlayWrapper/Backdrop copies and reports every import/call site; no registry source ships.
 
 <a id="c-pagination"></a>
 ### pagination
@@ -1030,13 +1064,19 @@ File: `popover.tsx` · shadcn aria: `popover` · Ticket 10 · Automation: partia
 
 | Old part | New part | Note |
 |---|---|---|
-| Popover | Popover + PopoverTrigger |  |
-| PopoverArrow | removed | arrow internal |
-| (none) | PopoverHeader / PopoverTitle / PopoverDescription | new |
+| Popover | Popover (content) | arrow is internal |
+| PopoverArrow | removed | arrow rendered by Popover |
+| (none) | PopoverTrigger | new export: root (RAC DialogTrigger) |
+| (none) | PopoverHeader / PopoverTitle / PopoverDescription | new parts |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | placement/offset | unchanged (defaults `bottom`, offset 4) |  | auto |  |
+| PopoverArrow (part) | removed — arrow internal |  | manual | Delete `<PopoverArrow />`. |
+
+**Removed:** `PopoverArrow` (arrow is rendered by Popover)
+
+**Notes.** D17: PopoverTrigger (RAC DialogTrigger) is the root; PopoverArrow is internal.
 
 <a id="c-progress"></a>
 ### progress
@@ -1163,20 +1203,21 @@ File: `sheet.tsx` · shadcn aria: `sheet` · Ticket 10 · Automation: partial ·
 
 | Old part | New part | Note |
 |---|---|---|
-| Sheet | Sheet | takes side/showCloseButton |
-| SheetTrigger | SheetTrigger |  |
-| SheetOverlay | (internal) |  |
-| SheetContent | removed | folded into Sheet |
-| SheetHeader | SheetHeader |  |
-| SheetTitle | SheetTitle |  |
-| SheetDescription | SheetDescription |  |
-| SheetBody | removed | plain children |
-| SheetFooter | SheetFooter |  |
-| SheetClose | SheetClose |  |
+| Sheet (DialogTrigger) | SheetTrigger | Root renamed to SheetTrigger (D17). |
+| SheetOverlay | (internal) | The overlay is rendered by Sheet. |
+| SheetContent | removed — folded into Sheet | Sheet takes side/showCloseButton/className. |
+| SheetHeader / SheetTitle / SheetDescription / SheetFooter / SheetClose | unchanged | SheetTitle uses Heading slot=title, SheetDescription uses Text slot=description. |
+| SheetBody | removed | plain children; make the scroll area flex-1 overflow-y-auto |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| side right\|left\|top\|bottom | side | unchanged →  | auto |  |
+| side right\|left\|top\|bottom | side on Sheet | right → right; left → left; top → top; bottom → bottom | auto |  |
+| SheetContent side/showCloseButton | moved to Sheet |  | manual | SheetContent is removed; the props move to Sheet. |
+| SheetBody (part) | removed — plain children |  | manual | D17. |
+
+**Removed:** `SheetContent` (folded into Sheet (D17)); `SheetBody` (plain children (D17)); `SheetOverlay` (internal (D17))
+
+**Notes.** D17: SheetTrigger is the root and Sheet owns the overlay and panel; SheetContent and SheetBody are removed.
 
 <a id="c-sidebar"></a>
 ### sidebar
@@ -1356,19 +1397,22 @@ File: `time-picker.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 09 �
 <a id="c-toast"></a>
 ### toast
 
-File: `toast.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 12 · Automation: partial · Decisions: D13
+File: `toast.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Automation: partial · Decisions: D13
 
 **Engine:** Raw components with Sonner (D06)
 
 | Old part | New part | Note |
 |---|---|---|
-| Toast, AvatarToast | Toast, AvatarToast | keep; optionally add `Toaster` (sonner) |
+| Toast | Toast | unchanged props; data-slot=toast |
+| AvatarToast | AvatarToast | unchanged |
+| (none) | Toaster | new: Sonner wrapper for stacked notifications |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| message info\|success\|… | variant success\|error\|info\|warning\|default |  | manual | Tokens `bg-<status>-500/10` → semantic tints. |
+| variant success\|error\|info\|warning\|default | variant success\|error\|info\|warning\|default (unchanged) | default → default; success → success; error → error; info → info; warning → warning | auto | Values unchanged; status token classes become semantic tints. |
+| Toast / AvatarToast | unchanged |  | auto |  |
 
-**Notes.** shadcn aria registry `toast` has base/radix only; Toaster = sonner.
+**Notes.** D06: raw components built with Sonner; Toast/AvatarToast props unchanged, Toaster added. Ticket file (10-batch-overlays) puts toast in this batch.
 
 <a id="c-toggle"></a>
 ### toggle
@@ -1400,13 +1444,18 @@ File: `tooltip.tsx` · shadcn aria: `tooltip` · Ticket 10 · Automation: partia
 
 | Old part | New part | Note |
 |---|---|---|
-| Tooltip + TooltipTrigger + TooltipContent | TooltipTrigger + Tooltip | Structure inverts: TooltipTrigger is the root; Tooltip is the content |
+| Tooltip (root/state) | TooltipTrigger (root) | Structure inverts: TooltipTrigger is the root. |
+| TooltipTrigger | TooltipTrigger | Wraps the trigger element + content. |
+| TooltipContent | Tooltip | Tooltip is the content now. |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| placement/open/onOpenChange/initialOpen | TooltipTrigger isOpen/onOpenChange/defaultOpen/delay + Tooltip placement |  | manual |  |
+| placement/open/onOpenChange/initialOpen | placement on Tooltip; isOpen/onOpenChange/defaultOpen/delay on TooltipTrigger | open → isOpen; initialOpen → defaultOpen | manual | Props move between parts; the codemod reports each tooltip call site. |
+| asChild | removed |  | auto | TooltipTrigger wraps its first child in Focusable automatically. |
 
-**Notes.** Visual: keep white popover + border (D11).
+**Removed:** `TooltipContent` (renamed to Tooltip (content)); `asChild` (TooltipTrigger renders its first child directly)
+
+**Notes.** D06/D11: floating-ui → React Aria; the Tailgrids popover look is kept. Structure inverts (TooltipTrigger root, Tooltip content); call sites are reported.
 
 <a id="c-search-field"></a>
 ### search-field

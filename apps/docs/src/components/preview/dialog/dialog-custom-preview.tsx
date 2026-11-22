@@ -3,7 +3,6 @@
 import { Button } from "@/registry/core/button";
 import {
   Dialog,
-  DialogBody,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -36,78 +35,77 @@ export default function DialogCustomPreview() {
   return (
     <div className="flex h-100 w-full items-center justify-center p-10 dark:bg-black/20">
       <div className="text-center">
-        <h3 className="mb-4 text-xl font-semibold text-title-50">
+        <h3 className="mb-4 text-xl font-semibold text-title">
           Advanced Statistics
         </h3>
-        <p className="mb-6 text-text-100 max-w-sm">
+        <p className="mb-6 max-w-sm text-muted-foreground">
           To view your performance metrics and growth forecasts, you need to
           unlock Pro access.
         </p>
 
         <Button
-          onClick={() => setIsOpen(true)}
-          className="bg-primary-500 hover:bg-primary-600 shadow-lg shadow-primary-500/25 transition-all hover:scale-105 active:scale-95 text-white inline-flex items-center"
+          onPress={() => setIsOpen(true)}
+          className="inline-flex items-center bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-primary/25 transition-all hover:scale-105 active:scale-95"
         >
           <Sparkle size={16} className="mr-2" />
           Unlock Pro Insights
         </Button>
       </div>
 
-      <Dialog isOpen={isOpen} onOpenChange={setIsOpen}>
-        {/* Header */}
-        <div className="relative h-32 bg-linear-to-br from-indigo-600 via-purple-600 to-pink-500 p-6">
+      <Dialog isOpen={isOpen} onOpenChange={setIsOpen} className="p-0">
+        <div className="relative h-32 border-b border-border bg-linear-to-br from-indigo-600 via-purple-600 to-pink-500 p-6">
           <div className="absolute inset-0 bg-white/5 backdrop-blur-[2px]" />
           <div className="relative z-10 flex h-full items-center justify-between">
             <div className="space-y-1">
-              <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+              <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-md">
                 Premium Feature
               </span>
               <h2 className="text-2xl font-bold text-white">Upgrade to Pro</h2>
             </div>
             <div className="relative flex size-16 items-center justify-center rounded-2xl bg-white/20 shadow-inner backdrop-blur-md">
-              <Sparkle size={32} className="text-white animate-pulse" />
+              <Sparkle size={32} className="animate-pulse text-white" />
             </div>
           </div>
         </div>
 
         <div className="p-6">
           <DialogHeader className="mb-4">
-            <DialogTitle className="text-xl font-bold text-title-50">
+            <DialogTitle className="text-xl font-bold">
               Unlock Everything
             </DialogTitle>
-            <DialogDescription className="text-text-100">
+            <DialogDescription>
               Join 10,000+ businesses using our Pro tools to scale.
             </DialogDescription>
           </DialogHeader>
 
-          <DialogBody className="space-y-5 py-2">
+          <div className="space-y-5 py-2">
             {features.map((feature, index) => (
               <div key={index} className="flex gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 dark:bg-white/5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted">
                   {feature.icon}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-semibold text-title-50 leading-none">
+                  <p className="text-sm leading-none font-semibold text-title">
                     {feature.title}
                   </p>
-                  <p className="text-[13px] text-text-soft-100 leading-relaxed">
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">
                     {feature.description}
                   </p>
                 </div>
               </div>
             ))}
-          </DialogBody>
+          </div>
 
           <DialogFooter className="mt-8 gap-3 sm:flex-row">
             <Button
               appearance="outline"
-              onClick={() => setIsOpen(false)}
+              onPress={() => setIsOpen(false)}
               className="flex-1 px-6 py-2.5 font-medium transition-colors"
             >
               Maybe Later
             </Button>
             <Button
-              onClick={() => setIsOpen(false)}
+              onPress={() => setIsOpen(false)}
               className="flex-1 bg-linear-to-r from-indigo-600 to-purple-600 px-6 py-2.5 font-semibold text-white shadow-md transition-all hover:opacity-90 active:scale-[0.98]"
             >
               Upgrade Now

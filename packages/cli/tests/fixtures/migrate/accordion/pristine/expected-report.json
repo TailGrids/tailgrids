@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/accordion.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 28,
+      "messageSubstring": "spread props: cannot verify `value`/`type`/`collapsible` in spread"
+    }
+  ]
+}

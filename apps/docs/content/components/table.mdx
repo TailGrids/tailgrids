@@ -60,7 +60,7 @@ Import the table parts and compose them to build the layout.
 
 ```tsx
 import {
-  TableRoot,
+  Table,
   TableHeader,
   TableBody,
   TableHead,
@@ -69,7 +69,7 @@ import {
 } from "@/components/tailgrids/core/table";
 
 const TablePreview = () => (
-  <TableRoot>
+  <Table>
     <TableHeader>
       <TableRow>
         <TableHead />
@@ -80,7 +80,7 @@ const TablePreview = () => (
         <TableCell />
       </TableRow>
     </TableBody>
-  </TableRoot>
+  </Table>
 );
 
 export default TablePreview;
@@ -90,7 +90,7 @@ export default TablePreview;
 
 ```tsx
 import {
-  TableRoot,
+  Table,
   TableHeader,
   TableBody,
   TableHead,
@@ -100,7 +100,7 @@ import {
 
 export default function TableExample() {
   return (
-    <TableRoot>
+    <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Header</TableHead>
@@ -111,7 +111,7 @@ export default function TableExample() {
           <TableCell>Cell</TableCell>
         </TableRow>
       </TableBody>
-    </TableRoot>
+    </Table>
   );
 }
 ```
@@ -120,7 +120,7 @@ export default function TableExample() {
 
 ### Full Bleed
 
-The `fullBleed` prop removes rounded corners and side borders, making the table span the full width of its container. This is useful for edge-to-edge layouts.
+Use a `className` to remove the rounded corners and side borders when the table should span the full width of its container. The `fullBleed` prop was removed; the codemod reports call sites that still pass it.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -168,14 +168,13 @@ A financial transactions table including category icons, price formatting, and s
 
 ## API Reference
 
-### TableRoot
+### Table
 
-Wraps the entire table and manages layout and overflow behavior. Extends `native` table element props.
+Wraps the entire table in a `table-container` element that manages horizontal overflow. Extends native table element props.
 
-| Prop        | Type      | Default | Description                                    |
-| ----------- | --------- | ------- | ---------------------------------------------- |
-| `fullBleed` | `boolean` | `false` | Remove rounded corners for edge-to-edge layout |
-| `className` | `string`  | -       | Additional CSS classes                         |
+| Prop        | Type     | Default | Description            |
+| ----------- | -------- | ------- | ---------------------- |
+| `className` | `string` | -       | Additional CSS classes |
 
 ### TableHeader
 
@@ -188,6 +187,22 @@ The table header container. Extends `thead` element props.
 ### TableBody
 
 The table body container. Extends `tbody` element props.
+
+| Prop        | Type     | Description            |
+| ----------- | -------- | ---------------------- |
+| `className` | `string` | Additional CSS classes |
+
+### TableFooter
+
+The table footer container. Extends `tfoot` element props.
+
+| Prop        | Type     | Description            |
+| ----------- | -------- | ---------------------- |
+| `className` | `string` | Additional CSS classes |
+
+### TableCaption
+
+A caption for the table. Extends `caption` element props.
 
 | Prop        | Type     | Description            |
 | ----------- | -------- | ---------------------- |
@@ -216,6 +231,10 @@ A table data cell. Extends `td` element props.
 | Prop        | Type     | Description            |
 | ----------- | -------- | ---------------------- |
 | `className` | `string` | Additional CSS classes |
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. It renames `TableRoot` to `Table`, adds `TableFooter` and `TableCaption`, and removes the `fullBleed` prop (use a container-level `className` instead; the codemod reports it). Unmodified copied `table.tsx` files are replaced with this version, which styles itself with `border`, `text-title` and `text-muted-foreground`. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 
