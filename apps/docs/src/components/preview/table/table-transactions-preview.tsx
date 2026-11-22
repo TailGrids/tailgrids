@@ -5,7 +5,6 @@ import { Input } from "@/registry/core/input";
 
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "@/registry/core/dropdown";
@@ -159,16 +158,16 @@ export default function TableTransactionsPreview() {
               </TableCell>
 
               <TableCell>
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="text-muted-foreground hover:text-muted-foreground outline-none cursor-pointer">
+                <DropdownMenuTrigger>
+                  <button className="text-muted-foreground hover:text-muted-foreground outline-none cursor-pointer">
                     <MenuMeatballs1 className="h-5 w-5" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent placement="bottom end" className="p-2">
+                  </button>
+                  <DropdownMenu placement="bottom end" className="p-2">
                     <DropdownMenuItem>View Details</DropdownMenuItem>
                     <DropdownMenuItem>Download Receipt</DropdownMenuItem>
                     <DropdownMenuItem>Report Issue</DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  </DropdownMenu>
+                </DropdownMenuTrigger>
               </TableCell>
             </TableRow>
           ))}
