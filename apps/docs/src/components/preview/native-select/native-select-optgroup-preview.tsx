@@ -6,8 +6,8 @@ import {
 
 export default function NativeSelectOptGroupPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto">
-      <label className="mb-2.5 block text-sm font-medium text-input-label-text">
+    <div className="mx-auto w-full max-w-sm">
+      <label className="mb-2.5 block text-sm font-medium text-title">
         Grouped Options
       </label>
       <NativeSelect>

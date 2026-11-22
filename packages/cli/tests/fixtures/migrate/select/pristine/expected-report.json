@@ -1,0 +1,48 @@
+{
+  "replaced": [
+    "src/components/tailgrids/core/select.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`label` → `<FieldLabel>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`description` → `<FieldDescription>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`errorMessage` → `<FieldError>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`items` now goes on `<SelectList>`/its children"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`SelectLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `SelectLabel` is the group heading, formerly `SelectHeader`)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "`SelectIndicator` was removed: the trigger renders its own chevron; delete the `SelectIndicator` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`SelectDescription` was removed: use `FieldDescription` from `field`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
+    }
+  ]
+}

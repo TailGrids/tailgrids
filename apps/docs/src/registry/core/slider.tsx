@@ -1,134 +1,89 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { useRef } from "react";
 import {
-  useFocusRing,
-  useNumberFormatter,
-  useSlider,
-  useSliderThumb,
-  VisuallyHidden,
-  type AriaSliderProps
-} from "react-aria";
-import { useSliderState, type SliderState } from "react-stately";
+  Slider as SliderPrimitive,
+  SliderThumb,
+  SliderTrack,
+  type SliderProps as SliderPrimitiveProps
+} from "react-aria-components";
 
-export interface SliderProps extends AriaSliderProps {
-  thumbLabels?: string[];
+export type SliderValue = number | number[];
+
+export type SliderProps<T extends SliderValue = SliderValue> = Omit<
+  SliderPrimitiveProps<T>,
+  "className"
+> & {
   className?: string;
+  /** Accessible label for each thumb, in order. */
+  thumbLabels?: string[];
+  /** Where the current value is displayed: nowhere, below the thumb, or in a tooltip. */
   thumbValueType?: "hidden" | "text" | "tooltip";
-  name?: string;
-}
+};
 
-export function Slider(props: SliderProps) {
-  const { thumbValueType = "hidden" } = props;
-  const trackRef = useRef<HTMLDivElement>(null);
-  const numberFormatter = useNumberFormatter();
-  const state = useSliderState({ ...props, numberFormatter });
-  const { groupProps, trackProps } = useSlider(props, state, trackRef);
-
+export function Slider<T extends SliderValue = SliderValue>({
+  className,
+  thumbLabels,
+  thumbValueType = "hidden",
+  ...props
+}: SliderProps<T>) {
   return (
-    <div
-      {...groupProps}
+    <SliderPrimitive
+      data-slot="slider"
       className={cn(
-        "flex flex-col w-64 max-w-[calc(100%-10px)] gap-6 font-sans mb-8",
-        props.isDisabled && "opacity-50 cursor-not-allowed",
-        props.className
+        "group/slider flex w-64 max-w-[calc(100%-10px)] flex-col gap-6 font-sans data-[disabled]:opacity-50",
+        className
       )}
+      {...props}
     >
-      <div
-        {...trackProps}
-        ref={trackRef}
-        className={cn(
-          "relative h-5 flex items-center group cursor-pointer",
-          props.isDisabled && "cursor-not-allowed"
-        )}
-      >
-        <div className="w-full h-1.5 bg-(--border-color-base-50) rounded-full" />
-        <div
-          className="absolute h-1.5 bg-primary-500 rounded-full"
-          style={{
-            left:
-              state.values.length > 1
-                ? `${state.getThumbPercent(0) * 100 - 1}%`
-                : "0%",
-            width:
-              state.values.length > 1
-                ? `${
-                    (state.getThumbPercent(state.values.length - 1) -
-                      state.getThumbPercent(0)) *
-                    100
-                  }%`
-                : `${state.getThumbPercent(0) * 100}%`
-          }}
-        />
-
-        {state.values.map((_, i) => (
-          <Thumb
-            key={i}
-            index={i}
-            state={state}
-            trackRef={trackRef}
-            thumbValueType={thumbValueType}
-            name={props.name}
+      {({ state }) => (
+        <SliderTrack
+          data-slot="slider-track"
+          className="relative flex h-5 cursor-pointer items-center data-[disabled]:cursor-not-allowed"
+        >
+          <div className="h-1.5 w-full rounded-full bg-muted" />
+          <div
+            data-slot="slider-range"
+            className="absolute h-1.5 rounded-full bg-primary"
+            style={{
+              left:
+                state.values.length > 1
+                  ? `${state.getThumbPercent(0) * 100 - 1}%`
+                  : "0%",
+              width:
+                state.values.length > 1
+                  ? `${
+                      (state.getThumbPercent(state.values.length - 1) -
+                        state.getThumbPercent(0)) *
+                      100
+                    }%`
+                  : `${state.getThumbPercent(0) * 100}%`
+            }}
           />
-        ))}
-      </div>
-    </div>
-  );
-}
 
-interface ThumbProps {
-  state: SliderState;
-  trackRef: React.RefObject<HTMLDivElement | null>;
-  index: number;
-  name?: string;
-  thumbValueType: "hidden" | "text" | "tooltip";
-}
+          {state.values.map((_, index) => (
+            <SliderThumb
+              key={index}
+              index={index}
+              data-slot="slider-thumb"
+              aria-label={thumbLabels?.[index]}
+              className="absolute top-1/2 size-5 rounded-full border-2 border-primary bg-white outline-none hover:ring-4 hover:ring-ring/20 data-[dragging]:bg-primary data-[dragging]:hover:ring-0 data-[focus-visible]:ring-4 data-[focus-visible]:ring-ring/20 data-[disabled]:pointer-events-none data-[disabled]:border-input"
+            >
+              {thumbValueType === "text" && (
+                <span className="absolute top-full left-1/2 mt-2 -translate-x-1/2 text-sm text-foreground">
+                  {state.getThumbValueLabel(index)}
+                </span>
+              )}
 
-function Thumb(props: ThumbProps) {
-  const { state, trackRef, index, name, thumbValueType } = props;
-  const inputRef = useRef<HTMLInputElement>(null);
-  const { thumbProps, inputProps, isDragging } = useSliderThumb(
-    {
-      index,
-      trackRef,
-      inputRef,
-      name
-    },
-    state
-  );
-
-  const { focusProps, isFocusVisible } = useFocusRing();
-
-  return (
-    <div
-      {...thumbProps}
-      style={{
-        ...thumbProps.style,
-        left: `max(10px, ${state.getThumbPercent(index) * 100}%)`
-      }}
-      className={cn(
-        "absolute top-1/2 -translate-x-1/2 size-5 rounded-full bg-white-100 border-2 border-primary-500 hover:ring-4 hover:ring-primary-500/20 hover:cursor-grab active:cursor-grabbing outline-none",
-        isDragging && "bg-primary-500 hover:ring-0",
-        isFocusVisible && "ring-4 ring-primary-500/20",
-        state.isDisabled && "border-neutral-300 pointer-events-none"
+              {thumbValueType === "tooltip" && (
+                <div className="absolute bottom-full left-1/2 mb-3.25 min-w-6 -translate-x-1/2 rounded bg-white px-1.5 py-1 text-center text-xs leading-4 text-foreground shadow-md after:absolute after:top-full after:left-1/2 after:size-1.5 after:-translate-1/2 after:rotate-45 after:bg-white after:shadow-md after:content-[''] after:[clip-path:polygon(100%_0%,200%_200%,0%_100%)]">
+                  {state.getThumbValueLabel(index)}
+                </div>
+              )}
+            </SliderThumb>
+          ))}
+        </SliderTrack>
       )}
-    >
-      <VisuallyHidden>
-        <input ref={inputRef} {...inputProps} {...focusProps} />
-      </VisuallyHidden>
-
-      {thumbValueType === "text" && (
-        <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 text-sm text-tooltip-text">
-          {state.getThumbValueLabel(index)}
-        </span>
-      )}
-
-      {thumbValueType === "tooltip" && (
-        <div className="absolute bottom-full min-w-6 text-center mb-3.25 left-1/2 -translate-x-1/2 bg-white-100 px-1.5 py-1 rounded shadow-md text-xs leading-4 text-text-50 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-1/2 after:size-1.5 after:rotate-45 after:bg-white-100 after:shadow-md after:[clip-path:polygon(100%_0%,200%_200%,0%_100%)]">
-          {state.getThumbValueLabel(index)}
-        </div>
-      )}
-    </div>
+    </SliderPrimitive>
   );
 }

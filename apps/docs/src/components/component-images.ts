@@ -110,6 +110,6 @@ export const componentImages: Record<string, StaticImageData> = {
   "time-field": TimeFieldImage,
   "time-picker": TimePickerImage,
   toast: ToastImage,
-  toggle: SwitchImage,
+  switch: SwitchImage,
   tooltip: TooltipImage
 };

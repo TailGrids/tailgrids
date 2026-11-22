@@ -5,7 +5,6 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger,
@@ -20,13 +19,15 @@ export default function MultiComboboxControlledPreview() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <div className="w-full flex items-center justify-between">
-        <p className="text-sm text-gray-500">Selected: {values.length} items</p>
+      <div className="flex w-full items-center justify-between">
+        <p className="text-sm text-muted-foreground">
+          Selected: {values.length} items
+        </p>
         <Button
           variant="default"
           appearance="outline"
           size="sm"
-          onClick={() => setValues([])}
+          onPress={() => setValues([])}
           isDisabled={values.length === 0}
         >
           Clear Selection
@@ -34,10 +35,9 @@ export default function MultiComboboxControlledPreview() {
       </div>
 
       <MultiCombobox value={values} onChange={setValues}>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select fruits" />
+        <ComboboxInput placeholder="Select fruits">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <MultiComboboxDisplay className="capitalize" />
         <ComboboxContent>
           <ComboboxList>

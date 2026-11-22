@@ -8,7 +8,7 @@ export function Page({ open, onOpenChange }) {
   return (
     <Tooltip placement="top" initialOpen open={open} onOpenChange={onOpenChange}>
       <TooltipTrigger asChild>
-        <button className="bg-background-100 border-border text-tooltip-text">
+        <button className="bg-background-100 border-border text-popover-foreground">
           Hover
         </button>
       </TooltipTrigger>

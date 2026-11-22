@@ -14,7 +14,7 @@ export function Page({ props, busy }) {
         </FieldGroup>
       </FieldSet>
       <FieldSet hasRadioGroup />
-      <FieldGroup readOnly className="text-input-error text-text-50 text-input-disabled-text" />
+      <FieldGroup readOnly className="text-input-error text-text-50 opacity-50" />
       <FieldGroup disabled={busy} />
       <FieldSet {...props} />
       <UIFieldGroup disabled />

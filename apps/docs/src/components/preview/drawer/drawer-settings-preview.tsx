@@ -11,10 +11,8 @@ import {
 } from "@/registry/core/drawer";
 import { Label } from "@/registry/core/label";
 import { Gear1 } from "@tailgrids/icons";
-import { Switch } from "react-aria-components";
+import { Switch } from "@/registry/core/switch";
 
-const switchStyles =
-  "group inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-input transition-colors data-[selected]:bg-primary disabled:cursor-not-allowed disabled:opacity-50";
 
 function SettingsRow({
   label,
@@ -31,9 +29,7 @@ function SettingsRow({
         <Label className="text-base">{label}</Label>
         <span className="text-sm text-muted-foreground">{description}</span>
       </div>
-      <Switch defaultSelected={defaultSelected} className={switchStyles}>
-        <span className="pointer-events-none block size-5 rounded-full bg-background shadow-sm transition-transform data-[selected]:translate-x-5" />
-      </Switch>
+      <Switch aria-label={label} defaultSelected={defaultSelected} />
     </div>
   );
 }

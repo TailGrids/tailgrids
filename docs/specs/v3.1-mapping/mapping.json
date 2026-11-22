@@ -6147,7 +6147,101 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Checkbox"
+          ],
+          "absentExports": [
+            "checkboxVariants"
+          ]
+        },
+        "registryFile": "checkbox.tsx",
+        "pristineV3": [
+          "25f1df8eab2513b6e64b7501bdd7dead87a56204ade707f2fc58ce3f4bbbb744",
+          "1dd95a0bb31bea58f2534d27413622b86dba5dd053f1e0959cc21aa4f4a5b239",
+          "52210a956a4bd70d872a12bff90e41291c64591b9765f813fbd5b6ca93cbec31",
+          "d5e9dcbc8e2944cac7c52c6075c4551ad3b671a713c97c3b1ca750c74988b53f",
+          "a417ce3049db44bdbf41a228618e40633d96cd222d89f7fc7aa269570afa587a",
+          "aa5455b6bb92de2aaabba319c06a3c66d87840e2b3068de20cdeff2bce5f045d",
+          "ecb1e33c0d4e47dba3941555212d49964f7a80929ea2362429be8e8b47272fc8",
+          "219c04bb2143993da61ae49907a6801dcd7c4a6771e65a29c80fe3858c021256",
+          "6145020595ea410dd967815f5386393d04f6c307555ed80beaca7e2e8d7018f6",
+          "d8abb2fba072b40d91b0c45dbc63a8a33c0cf6aa25e5e6555a955938a34fd6c3",
+          "83cf905bba8762de53a9b17822e0de2757d62f3bfefe1dc8e76b8bc5fd120052"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Checkbox"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`checked` → `isSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "defaultChecked": "$present"
+            },
+            "do": [
+              {
+                "report": "`defaultChecked` → `defaultSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "onChange": "$present"
+            },
+            "do": [
+              {
+                "report": "`onChange` now receives a boolean (`isSelected`), not an event"
+              }
+            ]
+          },
+          {
+            "when": {
+              "size": "$present"
+            },
+            "do": [
+              {
+                "report": "`size` is Tailgrids-only and still `sm | md`; verify the value"
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              },
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "collapsible",
@@ -6267,10 +6361,68 @@
       "decisions": [
         "D14"
       ],
-      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13).",
+      "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).",
       "automation": "partial",
-      "ticket": "10",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "ComboboxInputWrapper"
+          ]
+        },
+        "registryFile": "combobox.tsx",
+        "pristineV3": [],
+        "renameExports": {
+          "ComboboxSection": "ComboboxGroup"
+        },
+        "elements": [
+          "Combobox",
+          "MultiCombobox"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` → `<FieldLabel>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "description": "$present"
+            },
+            "do": [
+              {
+                "report": "`description` → `<FieldDescription>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "errorMessage": "$present"
+            },
+            "do": [
+              {
+                "report": "`errorMessage` → `<FieldError>` child"
+              }
+            ]
+          }
+        ],
+        "reportExports": {
+          "ComboboxInputWrapper": "`ComboboxInputWrapper` was merged into `ComboboxInput` (D14): delete the wrapper and render `ComboboxTrigger` as a child of `ComboboxInput`",
+          "ComboboxInput": "`ComboboxInput` now renders the whole input group (the v3 `ComboboxInputWrapper`): render `ComboboxTrigger` as its child instead of nesting it beside the input",
+          "ComboboxHeader": "`ComboboxHeader` was renamed `ComboboxLabel` (the group heading)",
+          "ComboboxLabel": "`ComboboxLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `ComboboxLabel` is the group heading, formerly `ComboboxHeader`)",
+          "ComboboxDescription": "`ComboboxDescription` was removed: use `FieldDescription` from `field`",
+          "ComboboxErrorMessage": "`ComboboxErrorMessage` was removed: use `FieldError` from `field`"
+        }
+      }
     },
     {
       "name": "command",
@@ -7801,11 +7953,9 @@
         {
           "old": "(none)",
           "new": "size",
-          "values": {
-            "sm|default": "new (shadcn)"
-          },
+          "values": {},
           "automation": "auto",
-          "note": ""
+          "note": "New: `size` `sm | default` (shadcn)."
         }
       ],
       "removedProps": [],
@@ -7814,8 +7964,84 @@
       ],
       "notes": "",
       "automation": "partial",
-      "ticket": "07",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "NativeSelect"
+          ]
+        },
+        "registryFile": "native-select.tsx",
+        "pristineV3": [
+          "0332670fa126cfc2c760fc9a49da3ec55977240c245fc35b865defa0f4c94a8b",
+          "a6bcc79824b99e73168881ba7aa00c306b3bab7fc6f95a3b7ee564bb62819597"
+        ],
+        "renameExports": {},
+        "elements": [
+          "NativeSelect"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "variant": "error"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              },
+              {
+                "set": {
+                  "isInvalid": true
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "success"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              },
+              {
+                "set": {
+                  "state": "success"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "default"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "$present"
+            },
+            "do": [
+              {
+                "report": "`variant` → `isInvalid` (error) or `state=\"success\"` (success)"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "navigation-menu",
@@ -8436,7 +8662,96 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "RadioInput"
+          ]
+        },
+        "registryFile": "radio-input.tsx",
+        "pristineV3": [
+          "0cb24d05eb05c6bd19f3f8e65f824e37c1c2631e5124cc90fb805c7e80022a27",
+          "d25b53cc38f745572593280effe072ee82d57fa7563be036bb5954e503d2f457",
+          "b8e8d4d62970d32437178c5cc08f55bab3c62668e6652f3f8d456d885b027632",
+          "07ee41bf75f2932ad98dd4804fc606d99ced1995f08a81982ad75a4cf203e775",
+          "9d08ecaa2a4041822e54c333853c08e71f1fafb848cfa877668fad0056cd8eed",
+          "39759379bee0ec228bede754691534da63a68bb53135898a30e233c896c7573b",
+          "055be328bdffbb7bb420d904a7ad073cca00178aa664f0f3102e5396d02370fb",
+          "922ef93c474a1cf1480f7b058f46041c6397ba3a682b7cb5e59cb46ca94f44ce"
+        ],
+        "renameExports": {
+          "RadioInput": "RadioGroupItem"
+        },
+        "elements": [
+          "RadioInput",
+          "RadioGroupItem"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "name": "$present"
+            },
+            "do": [
+              {
+                "report": "`name` was removed: wrap the radios in `<RadioGroup>`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`checked` → `RadioGroup value` (controlled)"
+              }
+            ]
+          },
+          {
+            "when": {
+              "defaultChecked": "$present"
+            },
+            "do": [
+              {
+                "report": "`defaultChecked` → `RadioGroup defaultValue`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "onChange": "$present"
+            },
+            "do": [
+              {
+                "report": "`onChange` → `RadioGroup onChange(value)`, called with the selected string"
+              }
+            ]
+          },
+          {
+            "when": {
+              "size": "$present"
+            },
+            "do": [
+              {
+                "report": "`size` is still `sm | md` (Tailgrids-only); verify the value"
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "range-calendar",
@@ -8730,8 +9045,90 @@
       ],
       "notes": "",
       "automation": "partial",
-      "ticket": "10",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Select",
+            "SelectIndicator"
+          ]
+        },
+        "registryFile": "select.tsx",
+        "pristineV3": [
+          "c7cfd9a0d31bc96ebd28c741515c4d17e1dc7ec68be2f77addf36d6056034a1b",
+          "4ae276bd1e0a1cd6843b8c9530439ba2fb6840db1951bb7e8d7a43cb8fa0fa00",
+          "f659e1d0b56b1dfbbf6dd20a951d7155fe8f51a19257266fc477e54dc84f404e"
+        ],
+        "renameExports": {
+          "SelectSection": "SelectGroup"
+        },
+        "elements": [
+          "Select",
+          "SelectTrigger",
+          "SelectContent",
+          "SelectItem",
+          "SelectGroup",
+          "SelectLabel",
+          "SelectSeparator",
+          "SelectValue",
+          "SelectList",
+          "SelectPopover",
+          "SelectEmpty",
+          "SelectInput"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` → `<FieldLabel>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "description": "$present"
+            },
+            "do": [
+              {
+                "report": "`description` → `<FieldDescription>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "errorMessage": "$present"
+            },
+            "do": [
+              {
+                "report": "`errorMessage` → `<FieldError>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "items": "$present"
+            },
+            "do": [
+              {
+                "report": "`items` now goes on `<SelectList>`/its children"
+              }
+            ]
+          }
+        ],
+        "reportExports": {
+          "SelectIndicator": "`SelectIndicator` was removed: the trigger renders its own chevron; delete the `SelectIndicator` child",
+          "SelectDescription": "`SelectDescription` was removed: use `FieldDescription` from `field`",
+          "SelectErrorMessage": "`SelectErrorMessage` was removed: use `FieldError` from `field`",
+          "SelectLabel": "`SelectLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `SelectLabel` is the group heading, formerly `SelectHeader`)",
+          "SelectHeader": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
+        }
+      }
     },
     {
       "name": "separator",
@@ -9060,7 +9457,49 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Slider"
+          ]
+        },
+        "registryFile": "slider.tsx",
+        "pristineV3": [
+          "112e81c5ba479b4114e8751f938d2aa0b1bca7ce05cae3774a37c7a9c5a45a81",
+          "da5cb41f7c0cf8fb3ea3913bdc6da883297f8340f93bc451a7edf78a6b12eed7",
+          "0444cdbd5b85a6ee43f87efe90177885cea35b1808979bdfcf76a9481e27ceb4",
+          "4b91f9cee50a71579e154c2b44fb10d8c8858fde44a88234f1b04ef1de09b683"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Slider"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "thumbLabels": "$present"
+            },
+            "do": [
+              {
+                "report": "`thumbLabels` → an `aria-label` on each thumb is now automatic for multi-thumb sliders; `thumbLabels` is still accepted"
+              }
+            ]
+          },
+          {
+            "when": {
+              "thumbValueType": "$present"
+            },
+            "do": [
+              {
+                "report": "`thumbValueType` is Tailgrids-only and still `hidden | text | tooltip`; verify the value"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "social-button",
@@ -10061,15 +10500,15 @@
       }
     },
     {
-      "name": "toggle",
-      "file": "toggle.tsx",
+      "name": "switch",
+      "file": "switch.tsx",
       "shadcn": "switch",
       "shadcnHasReactAria": true,
       "engine": "native input → RAC Switch",
       "parts": [
         {
-          "old": "Toggle (switch)",
-          "new": "Switch (RAC Switch; `switch-thumb`)",
+          "old": "Toggle (native input + custom box)",
+          "new": "Switch (RAC Switch; `switch-track` + `switch-thumb`; children = label)",
           "note": "Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components."
         }
       ],
@@ -10088,14 +10527,14 @@
           "new": "children",
           "values": {},
           "automation": "manual",
-          "note": ""
+          "note": "Pass the label as children; `aria-label` still works for label-less switches."
         },
         {
           "old": "checked/onChange",
           "new": "isSelected/onChange(isSelected)",
           "values": {},
           "automation": "manual",
-          "note": ""
+          "note": "Event signature changes (boolean, not event)."
         },
         {
           "old": "disabled",
@@ -10116,10 +10555,56 @@
       "decisions": [
         "D05"
       ],
-      "notes": "Optionally add shadcn `Toggle`/`ToggleGroup` as new components (D05).",
+      "notes": "Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`);; the codemod reports `Toggle` copies and call sites (see the `toggle` row). `variant=\"new\"` is the Tailgrids-only TailAdmin v2.5 design, checked against Figma node 2499-31600: track 44x20 (sm) / 52x24 (default), radius 12, padding 1.5px / 2px, thumb a white pill 26x17 / 30x20 with the Figma two-layer shadow, off `bg-input` (hover gray-300), on `bg-primary` (hover `/70`). The `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11). Deviation: Figma shows a darker brand-600 for hover-on; the code uses `bg-primary/70` per D09.",
       "automation": "partial",
       "ticket": "08",
       "tailgridsOnly": false
+    },
+    {
+      "name": "toggle",
+      "file": "toggle.tsx",
+      "shadcn": null,
+      "shadcnHasReactAria": false,
+      "engine": "native input + custom box (replaced by Switch)",
+      "parts": [
+        {
+          "old": "Toggle (native input + custom box)",
+          "new": "removed — use Switch",
+          "note": "D05: renamed `Switch`. No registry source ships under the old name."
+        }
+      ],
+      "props": [],
+      "removedProps": [
+        {
+          "prop": "Toggle",
+          "reason": "Renamed Switch (D05)"
+        }
+      ],
+      "decisions": [
+        "D05"
+      ],
+      "notes": "Renamed in v3.1 (D05). The codemod detects `toggle.tsx` copies and reports every import/call site with the prop changes; it needs no registry source. Props are documented on the `switch` row.",
+      "automation": "partial",
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Toggle"
+          ]
+        },
+        "registryFile": "toggle.tsx",
+        "removed": {
+          "replaceWith": "switch",
+          "message": "`Toggle` was renamed `Switch` in v3.1 (D05): re-add it with `tailgrids add switch`; `label` → children, `checked` → `isSelected`, `onChange` receives a boolean, `disabled` → `isDisabled`, `size=\"md\"` → `\"default\"`."
+        },
+        "pristineV3": [],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "tooltip",

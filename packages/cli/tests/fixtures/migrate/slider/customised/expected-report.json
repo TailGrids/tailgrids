@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/slider.tsx",
+      "line": 128,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`thumbLabels` → an `aria-label` on each thumb is now automatic for multi-thumb sliders; `thumbLabels` is still accepted"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`thumbValueType` is Tailgrids-only and still `hidden | text | tooltip`; verify the value"
+    },
+    {
+      "file": "src/components/tailgrids/core/slider.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of slider: could not replace with the v3.1 source; re-add with `tailgrids add slider --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

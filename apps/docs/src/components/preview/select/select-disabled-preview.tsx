@@ -3,22 +3,20 @@
 import {
   Select,
   SelectContent,
-  SelectIndicator,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue
 } from "@/registry/core/select";
+import { FieldLabel } from "@/registry/core/field";
 
 export default function SelectDisabledPreview() {
   return (
-    <div className="flex w-full flex-col gap-4 max-w-50">
+    <div className="flex w-full max-w-50 flex-col gap-4">
       <div className="space-y-2">
         <Select placeholder="Select a plan">
-          <SelectLabel>Disabled Item</SelectLabel>
+          <FieldLabel>Disabled Item</FieldLabel>
           <SelectTrigger>
             <SelectValue />
-            <SelectIndicator />
           </SelectTrigger>
           <SelectContent>
             <SelectItem id="basic">Basic Plan</SelectItem>
@@ -32,10 +30,9 @@ export default function SelectDisabledPreview() {
 
       <div className="space-y-2">
         <Select placeholder="Select an option" isDisabled>
-          <SelectLabel>Disabled Select</SelectLabel>
+          <FieldLabel>Disabled Select</FieldLabel>
           <SelectTrigger>
             <SelectValue />
-            <SelectIndicator />
           </SelectTrigger>
           <SelectContent>
             <SelectItem id="option1">Option 1</SelectItem>

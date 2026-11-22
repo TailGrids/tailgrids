@@ -4,12 +4,11 @@ import {
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
-  ComboboxHeader,
+  ComboboxGroup,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
+  ComboboxLabel,
   ComboboxList,
-  ComboboxSection,
   ComboboxSeparator,
   ComboboxTrigger
 } from "@/registry/core/combobox";
@@ -17,26 +16,25 @@ import {
 export default function ComboboxSectionsPreview() {
   return (
     <div className="w-full max-w-xs">
-      <Combobox>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select a category" />
+      <Combobox aria-label="Animal">
+        <ComboboxInput placeholder="Select an animal">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
-            <ComboboxSection>
-              <ComboboxHeader>Mammals</ComboboxHeader>
+            <ComboboxGroup>
+              <ComboboxLabel>Mammals</ComboboxLabel>
               <ComboboxItem id="dog">Dog</ComboboxItem>
               <ComboboxItem id="cat">Cat</ComboboxItem>
               <ComboboxItem id="elephant">Elephant</ComboboxItem>
-            </ComboboxSection>
+            </ComboboxGroup>
             <ComboboxSeparator />
-            <ComboboxSection>
-              <ComboboxHeader>Birds</ComboboxHeader>
+            <ComboboxGroup>
+              <ComboboxLabel>Birds</ComboboxLabel>
               <ComboboxItem id="eagle">Eagle</ComboboxItem>
               <ComboboxItem id="parrot">Parrot</ComboboxItem>
               <ComboboxItem id="penguin">Penguin</ComboboxItem>
-            </ComboboxSection>
+            </ComboboxGroup>
           </ComboboxList>
           <ComboboxEmpty>No results found</ComboboxEmpty>
         </ComboboxContent>

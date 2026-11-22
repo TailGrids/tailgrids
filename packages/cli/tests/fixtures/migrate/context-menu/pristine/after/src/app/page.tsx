@@ -21,10 +21,10 @@ export function Page() {
       <ContextMenuTrigger className="border border-border-color-base-100 text-text-100">
         Right click
       </ContextMenuTrigger>
-      <ContextMenuContent className="bg-dropdown-background">
+      <ContextMenuContent className="bg-popover">
         <ContextMenuGroup>
           <ContextMenuLabel>Actions</ContextMenuLabel>
-          <ContextMenuItem className="focus:bg-dropdown-hover-background">
+          <ContextMenuItem className="focus:bg-accent">
             Rename
           </ContextMenuItem>
           <ContextMenuItem variant="destructive" className="text-error-500">

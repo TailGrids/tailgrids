@@ -1,7 +1,6 @@
 import { Checkbox } from "@/registry/core/checkbox";
-import { Label } from "@/registry/core/label";
 import { List } from "@/registry/core/list";
-import { RadioInput } from "@/registry/core/radio-input";
+import { RadioGroup, RadioGroupItem } from "@/registry/core/radio-input";
 
 export default function ListWithInputsPreview() {
   const features = [
@@ -18,29 +17,19 @@ export default function ListWithInputsPreview() {
       <List className="max-w-70">
         {features.map((feature, index) => (
           <li key={index} className="flex items-center gap-2">
-            <Checkbox id={`list-${index}`} />
-
-            <Label
-              htmlFor={`list-${index}`}
-              className="cursor-pointer select-none"
-            >
-              {feature}
-            </Label>
+            <Checkbox className="gap-2">{feature}</Checkbox>
           </li>
         ))}
       </List>
 
       {/* Radio List */}
-      <List className="max-w-70">
+      <RadioGroup aria-label="Features" className="max-w-70 gap-0">
         {features.map((feature, index) => (
           <li key={index}>
-            <Label className="group flex w-full cursor-pointer items-center gap-3 select-none">
-              <RadioInput name="example-list" value={`feature-${index}`} />
-              <span>{feature}</span>
-            </Label>
+            <RadioGroupItem value={`feature-${index}`}>{feature}</RadioGroupItem>
           </li>
         ))}
-      </List>
+      </RadioGroup>
     </div>
   );
 }

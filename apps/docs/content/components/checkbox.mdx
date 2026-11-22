@@ -16,7 +16,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Checkbox components are used to let users select one or more options from a list. They are commonly used in forms, settings panels, and preference selections.
 
-This Checkbox component is built with React and styled using Tailwind CSS, providing consistent visuals while keeping native checkbox behavior.
+This Checkbox component is built with React Aria Components' `Checkbox` and styled using Tailwind CSS and the Tailgrids theme tokens. It keeps native checkbox semantics, supports indeterminate and invalid states, and lets the label be the component's children.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -59,22 +59,13 @@ You'll also need the check icon SVG referenced in the component.
 
 ## Usage
 
-Import the component and either provide an accessible name directly or pair it with the standalone `Label` component.
+Import the component and pass the label as `children`. Without a visible label, provide an accessible name with `aria-label`.
 
 ```tsx
 import { Checkbox } from "@/components/tailgrids/core/checkbox";
-import { Label } from "@/components/tailgrids/core/label";
-import { useId } from "react";
 
 export default function CheckboxExample() {
-  const id = useId();
-
-  return (
-    <div className="flex items-center gap-3">
-      <Checkbox id={id} defaultChecked />
-      <Label htmlFor={id}>Accept terms and conditions</Label>
-    </div>
-  );
+  return <Checkbox defaultSelected>Accept terms and conditions</Checkbox>;
 }
 ```
 
@@ -94,7 +85,7 @@ The Checkbox component supports two sizes: `sm` (default) and `md`.
 
 ### With Label
 
-Use the standalone `Label` component when you want visible text next to the checkbox.
+Pass the label as the checkbox's `children`. Use `isIndeterminate` for a partially selected state.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -106,7 +97,7 @@ Use the standalone `Label` component when you want visible text next to the chec
 
 ### Controlled
 
-Control the checked state using React state.
+Control the state with `isSelected` and `onChange`. `onChange` receives the new boolean value.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -120,26 +111,31 @@ Control the checked state using React state.
 
 ### Checkbox
 
-Extends `input` element props.
+Extends React Aria's `Checkbox` props.
 
-| Prop              | Type                       | Default | Description                                         |
-| ----------------- | -------------------------- | ------- | --------------------------------------------------- |
-| `id`              | `string`                   | -       | Input ID used with the standalone `Label` component |
-| `className`       | `string`                   | -       | Additional wrapper classes                          |
-| `size`            | `'sm' \| 'md'`             | `'sm'`  | Checkbox size                                       |
-| `disabled`        | `boolean`                  | `false` | Disable checkbox interaction                        |
-| `checked`         | `boolean`                  | -       | Controlled checked state                            |
-| `defaultChecked`  | `boolean`                  | -       | Uncontrolled default checked state                  |
-| `aria-label`      | `string`                   | -       | Accessible name when no visible label is used       |
-| `aria-labelledby` | `string`                   | -       | Accessible name via an external label element       |
-| `onChange`        | `(e: ChangeEvent) => void` | -       | Change event handler                                |
+| Prop              | Type                            | Default | Description                                         |
+| ----------------- | ------------------------------- | ------- | --------------------------------------------------- |
+| `size`            | `'sm' \| 'md'`                  | `'sm'`  | Checkbox size                                       |
+| `children`        | `ReactNode`                     | -       | The label displayed next to the checkbox            |
+| `isSelected`      | `boolean`                       | -       | Controlled selected state                           |
+| `defaultSelected` | `boolean`                       | -       | Initial selected state when uncontrolled            |
+| `onChange`        | `(isSelected: boolean) => void` | -       | Called with the new state when it changes           |
+| `isIndeterminate` | `boolean`                       | `false` | Shows the mixed state                               |
+| `isDisabled`      | `boolean`                       | `false` | Disables the checkbox                               |
+| `isReadOnly`      | `boolean`                       | `false` | Makes the checkbox read-only                        |
+| `isRequired`      | `boolean`                       | `false` | Marks the checkbox as required                      |
+| `isInvalid`       | `boolean`                       | `false` | Shows the invalid state                             |
+| `aria-label`      | `string`                        | -       | Accessible name when no visible label is used       |
+| `className`       | `string`                        | -       | Additional classes for the root element             |
+
+## Migrating from v3
+
+`checked` is now `isSelected`, `defaultChecked` is `defaultSelected`, `disabled` is `isDisabled`, and `onChange` receives a boolean instead of an event. The label is `children`; the standalone `Label` is no longer needed. `npx @tailgrids/cli migrate` reports these changes.
 
 ## Accessibility
 
-- Uses a native `<input type="checkbox">` with standard keyboard support
-- Pair with the standalone `Label` component for visible text and `htmlFor`/`id` association
-- Requires an accessible name via `aria-label` or `aria-labelledby` when no visible label is used
-- Fully keyboard accessible with standard checkbox behavior
+- Uses a visually hidden native `<input type="checkbox">` with standard keyboard support
+- The label is associated automatically; without a visible label, set `aria-label`
+- Fully keyboard accessible with standard checkbox behavior (**Space** toggles)
 - Visible focus ring provides clear keyboard feedback
-- Disabled state is communicated by the native input `disabled` attribute
-- Hover states are disabled when checkbox is disabled
+- Disabled, invalid and indeterminate states are exposed to assistive technology

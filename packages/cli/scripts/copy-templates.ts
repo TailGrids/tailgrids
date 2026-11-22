@@ -37,7 +37,12 @@ export async function copyTemplates(srcTemplates: string, destDir: string) {
 
 interface MappingFile {
   components: Array<{
-    codemod?: { ready?: boolean; registryFile?: string; removed?: unknown };
+    codemod?: {
+      ready?: boolean;
+      registryFile?: string;
+      removed?: unknown;
+      pristineV3?: string[];
+    };
   }>;
 }
 
@@ -55,7 +60,10 @@ export async function copyRegistries(destDir: string) {
 
   for (const component of mapping.components) {
     const codemod = component.codemod;
+    // Components with no pristine hashes never replace a copy (combobox), so
+    // they need no bundled source.
     if (!codemod?.ready || !codemod.registryFile || codemod.removed) continue;
+    if (!codemod.pristineV3?.length) continue;
     await fs.copyFile(
       path.join(CORE_REGISTRY_DIR, codemod.registryFile),
       path.join(destDir, codemod.registryFile)

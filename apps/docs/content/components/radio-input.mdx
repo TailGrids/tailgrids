@@ -20,7 +20,7 @@ The React Radio button component lets users select one option from a radio group
 
 It works by grouping options so only one can be selected at a time. For example, users can choose between Basic, Pro, or Enterprise plans.
 
-Built with React and styled using Tailwind CSS. It uses native radio inputs for reliable behavior and supports labels, sizes, and form control states.
+Built with React Aria Components' `RadioGroup` and `Radio` and styled with Tailwind CSS and the Tailgrids theme tokens. The group owns the value (`RadioGroup`), each option is a `RadioGroupItem`, and its label is its `children`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -60,28 +60,21 @@ Copy and paste the following component code into your project.
 
 ## Usage
 
-Import the component and the `Label` component, then wrap the `RadioInput` within the `Label` for proper association.
+Wrap the options in a `RadioGroup` and give each `RadioGroupItem` a `value`. The label is the item's `children`.
 
 ```tsx
-import { Label } from "@/components/tailgrids/core/label";
-import { RadioInput } from "@/components/tailgrids/core/radio-input";
+import {
+  RadioGroup,
+  RadioGroupItem
+} from "@/components/tailgrids/core/radio-input";
 
-export default function RadioWithLabelPreview() {
+export default function RadioExample() {
   return (
-    <div className="flex flex-col gap-3">
-      <Label className="group flex cursor-pointer items-center gap-3 select-none">
-        <RadioInput name="plan" value="basic" />
-        <span>Basic Plan</span>
-      </Label>
-      <Label className="group flex cursor-pointer items-center gap-3 select-none">
-        <RadioInput name="plan" value="pro" />
-        <span>Pro Plan</span>
-      </Label>
-      <Label className="group flex cursor-pointer items-center gap-3 select-none">
-        <RadioInput name="plan" value="enterprise" />
-        <span>Enterprise Plan</span>
-      </Label>
-    </div>
+    <RadioGroup defaultValue="basic" aria-label="Plan">
+      <RadioGroupItem value="basic">Basic Plan</RadioGroupItem>
+      <RadioGroupItem value="pro">Pro Plan</RadioGroupItem>
+      <RadioGroupItem value="enterprise">Enterprise Plan</RadioGroupItem>
+    </RadioGroup>
   );
 }
 ```
@@ -114,7 +107,7 @@ The Radio Input component supports two predefined sizes: `sm` and `md`.
 
 ### Controlled
 
-Handle state manually with the `checked` and `onChange` props.
+Control the selection with `value` and `onChange` on the `RadioGroup`. `onChange` receives the selected value.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -126,7 +119,7 @@ Handle state manually with the `checked` and `onChange` props.
 
 ### Disabled
 
-Use the `disabled` prop to prevent interaction.
+Use `isDisabled` on the group or on a single item to prevent interaction.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -138,7 +131,7 @@ Use the `disabled` prop to prevent interaction.
 
 ### Default Checked
 
-Use `defaultChecked` to set the initial state.
+Use `defaultValue` on the `RadioGroup` to set the initial selection.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -150,7 +143,7 @@ Use `defaultChecked` to set the initial state.
 
 ### Radio Group
 
-Use semantic grouping for related options.
+`RadioGroup` renders a `radiogroup` that groups related options.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -162,7 +155,7 @@ Use semantic grouping for related options.
 
 ### Custom Radio
 
-Create custom radio inputs with tailwind css utility classes.
+Pass `className` to an item to customise its appearance with Tailwind utility classes.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -174,25 +167,41 @@ Create custom radio inputs with tailwind css utility classes.
 
 ## API Reference
 
-### RadioInput
+### RadioGroup
 
-| Prop             | Type                       | Default | Description                                  |
-| ---------------- | -------------------------- | ------- | -------------------------------------------- |
-| `size`           | `'sm' \| 'md'`             | `'sm'`  | Radio button size                            |
-| `name`           | `string`                   | -       | Radio group name (required for grouping)     |
-| `value`          | `string`                   | -       | Radio button value                           |
-| `id`             | `string`                   | -       | Custom input ID                              |
-| `disabled`       | `boolean`                  | `false` | Disable radio interaction                    |
-| `checked`        | `boolean`                  | -       | Controlled checked state                     |
-| `defaultChecked` | `boolean`                  | -       | Uncontrolled default checked state           |
-| `onChange`       | `(e: ChangeEvent) => void` | -       | Change event handler                         |
-| `className`      | `string`                   | -       | Additional CSS classes for the input wrapper |
+Extends React Aria's `RadioGroup` props.
+
+| Prop           | Type                      | Default | Description                              |
+| -------------- | ------------------------- | ------- | ---------------------------------------- |
+| `value`        | `string`                  | -       | Controlled selected value                |
+| `defaultValue` | `string`                  | -       | Initial selected value                   |
+| `onChange`     | `(value: string) => void` | -       | Called with the selected value           |
+| `name`         | `string`                  | -       | Name used when the group is in a form    |
+| `isDisabled`   | `boolean`                 | `false` | Disables every option                    |
+| `orientation`  | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction of the group       |
+| `className`    | `string`                  | -       | Additional CSS classes                   |
+
+### RadioGroupItem
+
+Extends React Aria's `Radio` props.
+
+| Prop         | Type           | Default | Description                              |
+| ------------ | -------------- | ------- | ---------------------------------------- |
+| `value`      | `string`       | -       | The value this option represents         |
+| `size`       | `'sm' \| 'md'` | `'sm'`  | Radio size (Tailgrids)                   |
+| `children`   | `ReactNode`    | -       | The option label                         |
+| `isDisabled` | `boolean`      | `false` | Disables this option                     |
+| `className`  | `string`       | -       | Additional CSS classes                   |
+
+## Migrating from v3
+
+`RadioInput` is now `RadioGroupItem`, and the options are wrapped in a `RadioGroup`. `name`, `checked`, `defaultChecked` and `onChange` move to the group as `name`, `value`, `defaultValue` and `onChange(value)`. `disabled` is `isDisabled`. `npx @tailgrids/cli migrate` reports these changes.
 
 ## Accessibility
 
-- **Native behavior:** Uses a native `<input type="radio">`, so it works with screen readers and form semantics by default.
-- **Group selection:** Radio inputs with the same `name` are grouped, allowing users to select only one option at a time.
-- **Label association:** Wrap the input with a Label or use `htmlFor` to connect them. This allows users to click the label to select the option.
-- **Keyboard support:** Users can navigate between options using `Arrow` keys and select an option using the keyboard.
-- **Focus management:** The selected radio can receive focus, and focus styles help users see which option is active.
-- **Disabled state:** Disabled radios cannot be selected and are skipped during interaction.
+- **Group semantics:** `RadioGroup` renders `role="radiogroup"`; give it an accessible name with `aria-label` or a visible label.
+- **Single selection:** only one option can be selected at a time, and the group manages it.
+- **Label association:** each item's children are its label, so clicking the label selects the option.
+- **Keyboard support:** use the `Arrow` keys to move between options and `Tab` to enter and leave the group.
+- **Focus management:** a visible focus ring marks the focused option.
+- **Disabled state:** disabled options cannot be selected and are skipped.

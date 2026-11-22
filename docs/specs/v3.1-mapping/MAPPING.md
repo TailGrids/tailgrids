@@ -9,7 +9,7 @@
 ## Summary
 
 - **156** old tokens used by core components → 128 auto, 25 auto + review, 3 manual; plus 10 CSS-variable references and 6 non-colour theme dependencies.
-- **63** core components → 47 with a shadcn React Aria counterpart, 16 Tailgrids-only (no aria counterpart).
+- **64** core components → 47 with a shadcn React Aria counterpart, 17 Tailgrids-only (no aria counterpart).
 - **18** decisions flagged for the maintainer (section 1).
 
 ### How to read
@@ -297,7 +297,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [chart](#c-chart) | `chart` | — | partial | D12 | 13 |
 | [checkbox](#c-checkbox) | `checkbox` | native <input type=checkbox> → RAC Checkbox | partial | D05 | 08 |
 | [collapsible](#c-collapsible) | `collapsible` | — | mostly | — | 11 |
-| [combobox](#c-combobox) | `combobox` | — | partial | D14 | 10 |
+| [combobox](#c-combobox) | `combobox` | — | partial | D14 | 08 |
 | [command](#c-command) | `command` | — | mostly | — | 11 |
 | [context-menu](#c-context-menu) | `context-menu` | Base UI ContextMenu → RAC (D06) | partial | D06, D18 | 11 |
 | [date-field](#c-date-field) | none | — | partial | D03, D04, D13 | 09 |
@@ -315,7 +315,7 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [list](#c-list) | none | — | partial | D13 | 06 |
 | [menubar](#c-menubar) | none | Base UI Menubar → RAC (D06) | partial | D06, D13 | 11 |
 | [modal](#c-modal) | none | custom React portal → RAC ModalOverlay (replaced by Dialog) | partial | D17 | 10 |
-| [native-select](#c-native-select) | `native-select` | — | partial | D04 | 07 |
+| [native-select](#c-native-select) | `native-select` | — | partial | D04 | 08 |
 | [navigation-menu](#c-navigation-menu) | none | Base UI NavigationMenu (kept, D06) | partial | D06, D13 | 11 |
 | [number-field](#c-number-field) | none | — | partial | D03, D13 | 07 |
 | [otp-input](#c-otp-input) | `input-otp` | native inputs → `input-otp` dependency | partial | D13 | 07 |
@@ -327,14 +327,14 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [range-calendar](#c-range-calendar) | `calendar` | — | partial | D03 | 09 |
 | [resizable](#c-resizable) | `resizable` | — | mostly | — | 12 |
 | [scroll-area](#c-scroll-area) | `scroll-area` | Base UI ScrollArea (kept, D06) | partial | D06 | 12 |
-| [select](#c-select) | `select` | — | partial | D14 | 10 |
+| [select](#c-select) | `select` | — | partial | D14 | 08 |
 | [separator](#c-separator) | `separator` | — | full | — | 06 |
 | [sheet](#c-sheet) | `sheet` | — | partial | D17 | 10 |
 | [sidebar](#c-sidebar) | `sidebar` | — | partial | D12 | 13 |
 | [skeleton](#c-skeleton) | `skeleton` | — | full | — | 06 |
 | [slider](#c-slider) | `slider` | react-aria hooks → RAC Slider components | partial | D13 | 08 |
 | [social-button](#c-social-button) | none | — | partial | D01, D13 | 06 |
-| [spinner](#c-spinner) | `spinner` | — | partial | D13 | 06 |
+| [spinner](#c-spinner) | `spinner` | — | manual | D13 | 06 |
 | [table](#c-table) | `table` | — | partial | — | 12 |
 | [tabs](#c-tabs) | `tabs` | custom context + state → RAC Tabs | partial | D07 | 11 |
 | [text-area](#c-text-area) | `textarea` | — | partial | D04 | 07 |
@@ -342,7 +342,8 @@ Each decision lists options, the original recommendation, and the maintainer's a
 | [time-field](#c-time-field) | none | — | partial | D03, D13 | 09 |
 | [time-picker](#c-time-picker) | none | — | partial | D13 | 09 |
 | [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 10 |
-| [toggle](#c-toggle) | `switch` | native input → RAC Switch | partial | D05 | 08 |
+| [switch](#c-switch) | `switch` | native input → RAC Switch | partial | D05 | 08 |
+| [toggle](#c-toggle) | none | native input + custom box (replaced by Switch) | partial | D05 | 08 |
 | [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip (D06) | partial | D11, D06 | 10 |
 | [search-field](#c-search-field) | none | RAC SearchField, used as-is | partial | D03, D13 | 07 |
 
@@ -422,9 +423,9 @@ File: `aspect-ratio.tsx` · shadcn aria: `aspect-ratio` · Ticket 06 · Automati
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | partial | shadcn: `ratio` number → `--ratio` CSS var. Deviation: the codemod renames `customRatio` → `ratio` but only reports preset names (it cannot emit numeric expressions). |
+| ratio (variant: video\|square\|…) + customRatio | ratio: number | video → 16/9; square → 1; customRatio=n → ratio={n} | partial | shadcn: `ratio` number → `--ratio` CSS var. Preset names map to numbers. |
 
-**Notes.** forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names are reported, `customRatio={n}` is renamed to `ratio={n}`.
+**Notes.** forwardRef + displayName removed (React 19 ref prop). `ratio` defaults to 16/9 (the old `video` default). Preset names cannot be rewritten to numeric expressions by the codemod, so they are reported; `customRatio={n}` is renamed to `ratio={n}`.
 
 <a id="c-avatar"></a>
 ### avatar
@@ -464,7 +465,7 @@ File: `badge.tsx` · shadcn aria: `badge` · Ticket 06 · Automation: partial ·
 | size | size | sm\|md\|lg → unchanged (Tailgrids-only; shadcn has none) | auto | Kept; shadcn Badge has no size. |
 | prefixIcon / suffixIcon | leadingIcon / trailingIcon (ReactNode props, renamed) |  | auto | D10 |
 
-**Notes.** Gains shadcn variants `outline|ghost|link` only if the maintainer wants them (D10).
+**Notes.** Variants `outline|ghost|link` are added (D10). Decorative colours are reported by the codemod (no automatic replacement).
 
 <a id="c-breadcrumbs"></a>
 ### breadcrumbs
@@ -529,6 +530,8 @@ File: `button-group.tsx` · shadcn aria: `button-group` · Ticket 06 · Automati
 | (none) | orientation | horizontal\|vertical → new, default horizontal | auto |  |
 
 **Removed:** `variant` (shadcn ButtonGroup has no variant); `size` (shadcn ButtonGroup has no size)
+
+**Notes.** Raw `<button>` children are no longer styled as segments: v3.1 styles `[data-slot]` children, so children must be `Button`s. The codemod cannot detect this; it reports `variant`/`size` only.
 
 <a id="c-calendar"></a>
 ### calendar
@@ -629,7 +632,7 @@ File: `collapsible.tsx` · shadcn aria: `collapsible` · Ticket 11 · Automation
 <a id="c-combobox"></a>
 ### combobox
 
-File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · Ticket 10 · Automation: partial · Decisions: D14
+File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · Ticket 08 · Automation: partial · Decisions: D14
 
 | Old part | New part | Note |
 |---|---|---|
@@ -647,7 +650,7 @@ File: `combobox/combobox.tsx, multi-combobox.tsx` · shadcn aria: `combobox` · 
 | MultiCombobox + MultiComboboxDisplay | ComboboxChips family |  |
 | (none) | ComboboxValue, ComboboxCollection, useComboboxAnchor |  |
 
-**Notes.** Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13).
+**Notes.** Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13). The codemod matches a copy by file basename, so a copy in a `combobox/` folder is detected through `combobox.tsx`; the v3.1 source lives at `combobox/combobox.tsx`, which `registryFile` cannot address, so `pristineV3` is empty and copies are reported as `customised`, with `tailgrids add combobox --overwrite` as the way to upgrade. `multi-combobox.tsx` is not detected (it keeps its v3 export names).
 
 <a id="c-command"></a>
 ### command
@@ -966,7 +969,7 @@ File: `modal.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Auto
 <a id="c-native-select"></a>
 ### native-select
 
-File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automation: partial · Decisions: D04
+File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 08 · Automation: partial · Decisions: D04
 
 | Old part | New part | Note |
 |---|---|---|
@@ -977,7 +980,7 @@ File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automa
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | variant (default\|error\|success) | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
-| (none) | size | sm\|default → new (shadcn) | auto |  |
+| (none) | size |  | auto | New: `size` `sm \| default` (shadcn). |
 
 <a id="c-navigation-menu"></a>
 ### navigation-menu
@@ -1160,7 +1163,7 @@ File: `scroll-area.tsx` · shadcn aria: `scroll-area` · Ticket 12 · Automation
 <a id="c-select"></a>
 ### select
 
-File: `select.tsx` · shadcn aria: `select` · Ticket 10 · Automation: partial · Decisions: D14
+File: `select.tsx` · shadcn aria: `select` · Ticket 08 · Automation: partial · Decisions: D14
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1275,12 +1278,14 @@ File: `social-button.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 06
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| (inherits Button props) | (inherits Button props) | appearance="outline" → unchanged (kept, D01); variant primary→default, danger→destructive; fill→appearance="default" | auto | Deviation: `appearance` is kept (D01), so SocialButton still composes `<Button appearance="outline">`; call-site rules mirror Button, except `appearance="fill"` becomes `appearance="default"` because SocialButton defaults to outline. |
+| (inherits Button props) | (inherits Button props) | appearance="outline" → unchanged (kept, D01); `variant="primary"`→`default`, `danger`→`destructive`, `iconOnly`/size as Button | auto | Follows Button mapping. |
+
+**Notes.** Deviation: the mapping originally said `appearance="outline"`→`variant="outline"`; D01 keeps `appearance`, so SocialButton still composes `<Button appearance="outline">`. Call-site rules mirror Button. `appearance="fill"` becomes `appearance="default"` (not removed) because SocialButton defaults to `outline`.
 
 <a id="c-spinner"></a>
 ### spinner
 
-File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spinner` · Ticket 06 · Automation: partial · Decisions: D13
+File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spinner` · Ticket 06 · Automation: manual · Decisions: D13
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1291,7 +1296,7 @@ File: `spinner/index.tsx + default|dotted|dotted-round.tsx` · shadcn aria: `spi
 | size (sm\|md\|lg…) | className size utilities (`size-4` default); `size` prop kept as Tailgrids convenience |  | manual | shadcn Spinner takes only className. |
 | variant files default\|dotted\|dotted-round | kept as Tailgrids-only variants |  | manual | Decide whether to keep three styles (D13). |
 
-**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table). Deviation: not codemod-ready. A spinner copy is four files and `migrate` replaces one file by basename, so it cannot detect or replace the set; the call-site API is unchanged (`aria-label` added). Re-add with `tailgrids add spinner --overwrite`.
+**Notes.** Uses `var(--color-primary-500)` and `var(--border-color-base-100)` → `var(--primary)` / `var(--border)` (css-var refs table). Not codemod-ready: a spinner copy is four files (`spinner/index.tsx`, `default`, `dotted`, `dotted-round`) and `migrate` replaces one file by basename, so it cannot detect or replace the set; the `Spinner` call-site API is unchanged (`aria-label` added). Re-add with `tailgrids add spinner --overwrite`.
 
 <a id="c-table"></a>
 ### table
@@ -1417,26 +1422,41 @@ File: `toast.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 10 · Auto
 
 **Notes.** D06: raw components built with Sonner; Toast/AvatarToast props unchanged, Toaster added. Ticket file (10-batch-overlays) puts toast in this batch.
 
-<a id="c-toggle"></a>
-### toggle
+<a id="c-switch"></a>
+### switch
 
-File: `toggle.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial · Decisions: D05
+File: `switch.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial · Decisions: D05
 
 **Engine:** native input → RAC Switch
 
 | Old part | New part | Note |
 |---|---|---|
-| Toggle (switch) | Switch (RAC Switch; `switch-thumb`) | Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components. |
+| Toggle (native input + custom box) | Switch (RAC Switch; `switch-track` + `switch-thumb`; children = label) | Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components. |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | size sm\|md | size sm\|default | md → default | auto |  |
-| label | children |  | manual |  |
-| checked/onChange | isSelected/onChange(isSelected) |  | manual |  |
+| label | children |  | manual | Pass the label as children; `aria-label` still works for label-less switches. |
+| checked/onChange | isSelected/onChange(isSelected) |  | manual | Event signature changes (boolean, not event). |
 | disabled | isDisabled |  | auto |  |
 | (none) | variant default\|new |  | auto | New Tailgrids-only variant; design per TailAdmin v2.5 Figma (D05). |
 
-**Notes.** Optionally add shadcn `Toggle`/`ToggleGroup` as new components (D05).
+**Notes.** Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`);; the codemod reports `Toggle` copies and call sites (see the `toggle` row). `variant="new"` is the Tailgrids-only TailAdmin v2.5 design, checked against Figma node 2499-31600: track 44x20 (sm) / 52x24 (default), radius 12, padding 1.5px / 2px, thumb a white pill 26x17 / 30x20 with the Figma two-layer shadow, off `bg-input` (hover gray-300), on `bg-primary` (hover `/70`). The `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11). Deviation: Figma shows a darker brand-600 for hover-on; the code uses `bg-primary/70` per D09.
+
+<a id="c-toggle"></a>
+### toggle
+
+File: `toggle.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 08 · Automation: partial · Decisions: D05
+
+**Engine:** native input + custom box (replaced by Switch)
+
+| Old part | New part | Note |
+|---|---|---|
+| Toggle (native input + custom box) | removed — use Switch | D05: renamed `Switch`. No registry source ships under the old name. |
+
+**Removed:** `Toggle` (Renamed Switch (D05))
+
+**Notes.** Renamed in v3.1 (D05). The codemod detects `toggle.tsx` copies and reports every import/call site with the prop changes; it needs no registry source. Props are documented on the `switch` row.
 
 <a id="c-tooltip"></a>
 ### tooltip

@@ -8,7 +8,7 @@ import { InputGroup as UIInputGroup } from "@/components/ui/input-group";
 export function Page({ side }) {
   return (
     <div>
-      <InputGroup className="bg-input-background border-input-primary-focus-border">
+      <InputGroup className="bg-background dark:bg-input/30 border-ring/50">
         <InputGroupAddon align="inline-start">@</InputGroupAddon>
         <InputGroupAddon align="inline-end">.com</InputGroupAddon>
         <InputGroupAddon align="block-start">top</InputGroupAddon>

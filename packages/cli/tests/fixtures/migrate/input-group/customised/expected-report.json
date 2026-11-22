@@ -2,6 +2,11 @@
   "replaced": [],
   "review": [
     {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
+    },
+    {
       "file": "src/components/tailgrids/core/input-group.tsx",
       "line": 18,
       "messageSubstring": "focus-within:border-input-primary-focus-border → focus-within:border-ring/50 (derived value: verify visually)"

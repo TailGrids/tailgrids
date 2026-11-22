@@ -10,7 +10,7 @@ export function Page({ props, mode }) {
       <Input state={mode} />
       <Input label="Name" hint="Your full name" />
       <Input {...props} />
-      <Input className="bg-input-background border-input-primary-focus-border" />
+      <Input className="bg-background dark:bg-input/30 border-ring/50" />
       <UIInput state="error" label="untouched" />
     </div>
   );

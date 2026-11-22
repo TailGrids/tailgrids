@@ -3,10 +3,9 @@
 import {
   Select,
   SelectContent,
-  SelectHeader,
-  SelectIndicator,
+  SelectGroup,
   SelectItem,
-  SelectSection,
+  SelectLabel,
   SelectSeparator,
   SelectTrigger,
   SelectValue
@@ -15,25 +14,24 @@ import {
 export default function SelectWithSectionsPreview() {
   return (
     <div className="w-full max-w-50">
-      <Select placeholder="Select a food">
+      <Select placeholder="Select a food" aria-label="Food">
         <SelectTrigger>
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
         <SelectContent>
-          <SelectSection>
-            <SelectHeader>Fruits</SelectHeader>
+          <SelectGroup>
+            <SelectLabel>Fruits</SelectLabel>
             <SelectItem id="apple">Apple</SelectItem>
             <SelectItem id="banana">Banana</SelectItem>
             <SelectItem id="orange">Orange</SelectItem>
-          </SelectSection>
+          </SelectGroup>
           <SelectSeparator />
-          <SelectSection>
-            <SelectHeader>Vegetables</SelectHeader>
+          <SelectGroup>
+            <SelectLabel>Vegetables</SelectLabel>
             <SelectItem id="carrot">Carrot</SelectItem>
             <SelectItem id="broccoli">Broccoli</SelectItem>
             <SelectItem id="spinach">Spinach</SelectItem>
-          </SelectSection>
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>

@@ -6,12 +6,11 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
-  ComboboxLabel,
   ComboboxList,
   ComboboxTrigger
 } from "@/registry/core/combobox";
+import { FieldLabel } from "@/registry/core/field";
 
 const users = [
   {
@@ -44,11 +43,10 @@ export default function ComboboxAvatarPreview() {
   return (
     <div className="w-full max-w-xs">
       <Combobox items={users}>
-        <ComboboxLabel>Select assigning user</ComboboxLabel>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Search users..." />
+        <FieldLabel>Select assigning user</FieldLabel>
+        <ComboboxInput placeholder="Search users...">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
             {users.map(user => (
@@ -58,7 +56,7 @@ export default function ComboboxAvatarPreview() {
                 textValue={user.name}
                 className="pl-3"
               >
-                <figure className="flex justify-start items-center gap-2">
+                <figure className="flex items-center justify-start gap-2">
                   <Avatar size="lg">
                     <AvatarImage
                       src={user.avatar}
@@ -68,7 +66,7 @@ export default function ComboboxAvatarPreview() {
                   </Avatar>
                   <figcaption>
                     <p className="text-sm font-medium">{user.name}</p>
-                    <p className="text-xs text-gray-500">{user.email}</p>
+                    <p className="text-xs text-muted-foreground">{user.email}</p>
                   </figcaption>
                 </figure>
               </ComboboxItem>

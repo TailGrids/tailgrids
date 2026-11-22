@@ -1,0 +1,92 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 109,
+      "messageSubstring": "focus-within:border-input-primary-focus-border → focus-within:border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 133,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 153,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 228,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 294,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 339,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`label` → `<FieldLabel>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`description` → `<FieldDescription>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`errorMessage` → `<FieldError>` child"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`ComboboxLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `ComboboxLabel` is the group heading, formerly `ComboboxHeader`)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`ComboboxInputWrapper` was merged into `ComboboxInput` (D14): delete the wrapper and render `ComboboxTrigger` as a child of `ComboboxInput`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`ComboboxInput` now renders the whole input group (the v3 `ComboboxInputWrapper`): render `ComboboxTrigger` as its child instead of nesting it beside the input"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "`ComboboxDescription` was removed: use `FieldDescription` from `field`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "`ComboboxErrorMessage` was removed: use `FieldError` from `field`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "`ComboboxHeader` was renamed `ComboboxLabel` (the group heading)"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of combobox: could not replace with the v3.1 source; re-add with `tailgrids add combobox --overwrite` and port your changes, or use the agent prompt"
+    },
+    {
+      "file": "src/components/tailgrids/core/combobox/combobox.tsx",
+      "line": 109,
+      "messageSubstring": "`focus-within:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

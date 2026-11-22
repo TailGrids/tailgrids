@@ -1,7 +1,7 @@
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
-import { Toggle } from "@/registry/core/toggle";
+import { Switch } from "@/registry/core/switch";
 import { cn } from "@/utils/cn";
 import {
   BarChartSquare,
@@ -171,7 +171,7 @@ export default function TabsCustomPreview() {
                       </div>
                     </div>
                   </div>
-                  <Toggle defaultChecked />
+                  <Switch aria-label="Notifications" defaultSelected />
                 </div>
 
                 <div className="flex items-center justify-between rounded-xl border border-border/50 bg-muted/50 p-4">
@@ -188,7 +188,7 @@ export default function TabsCustomPreview() {
                       </div>
                     </div>
                   </div>
-                  <Toggle />
+                  <Switch aria-label="Toggle" />
                 </div>
               </div>
             </div>

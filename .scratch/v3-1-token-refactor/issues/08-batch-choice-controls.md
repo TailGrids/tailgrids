@@ -8,10 +8,11 @@ For each component: rework to its shadcn React Aria counterpart's structure and 
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Each component matches its Figma page in light and dark mode
-- [ ] No component in this batch uses old tokens; contract check passes
-- [ ] `migrate` fixture tests cover every mapping row for these components and pass
-- [ ] Docs pages and previews use the new API
-- [ ] Any deviation from the approved mapping is written back into the mapping table
+  - Checked: Switch `variant="new"` against node 2499-31600 (sizes, padding, thumb, states; light variables only, the node has no dark mode). **Not checked:** checkbox, radio, slider, native-select, select, combobox. The Figma file exposes no library components for them and the issue gives no node ids; they need a manual pass.
+- [x] No component in this batch uses old tokens; contract check passes
+- [x] `migrate` fixture tests cover every mapping row for these components and pass
+- [x] Docs pages and previews use the new API
+- [x] Any deviation from the approved mapping is written back into the mapping table

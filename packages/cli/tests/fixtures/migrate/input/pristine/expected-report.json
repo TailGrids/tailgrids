@@ -2,7 +2,13 @@
   "replaced": [
     "src/components/tailgrids/core/input.tsx"
   ],
-  "review": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
+    }
+  ],
   "unresolved": [
     {
       "file": "src/app/page.tsx",

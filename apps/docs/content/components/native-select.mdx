@@ -17,7 +17,7 @@ The Native Select component lets users choose an option from a dropdown list usi
 
 It uses the native HTML select behavior, which works well on mobile devices and supports accessibility by default.
 
-Built with React and styled using Tailwind CSS. It supports different states, such as error and success, along with placeholders and grouped items.
+Built with React and styled using Tailwind CSS and the Tailgrids theme tokens. It supports two sizes, error and success states, placeholders and grouped items.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -78,7 +78,7 @@ export const NativeSelectExample = () => (
 
 ### States
 
-The Native Select component supports `error` and `success` states for validation feedback.
+Mark the select invalid with `isInvalid` (or `aria-invalid`) for the error state, and use `state="success"` for the success state. `isInvalid` is also read from a surrounding `Field`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -128,12 +128,16 @@ Use `NativeSelectOptGroup` to group related options together.
 
 ### NativeSelect
 
-| Prop          | Type                                | Default     | Description                                    |
-| :------------ | :---------------------------------- | :---------- | :--------------------------------------------- |
-| `variant`     | `'default' \| 'success' \| 'error'` | `'default'` | Controls the visual state of the select        |
-| `placeholder` | `string`                            | -           | Sets a placeholder for the select              |
-| `disabled`    | `boolean`                           | -           | Disables the select                            |
-| `className`   | `string`                            | -           | Additional CSS classes to apply to the wrapper |
+Extends the native `select` element props.
+
+| Prop          | Type                     | Default     | Description                                                  |
+| :------------ | :----------------------- | :---------- | :----------------------------------------------------------- |
+| `size`        | `'sm' \| 'default'`      | `'default'` | The size of the select                                       |
+| `isInvalid`   | `boolean`                | `false`     | Shows the error state (same as `aria-invalid`)               |
+| `state`       | `'default' \| 'success'` | `'default'` | Shows the success state                                      |
+| `placeholder` | `string`                 | -           | Sets a placeholder for the select                            |
+| `disabled`    | `boolean`                | -           | Disables the select                                          |
+| `className`   | `string`                 | -           | Additional CSS classes to apply to the select element        |
 
 ### NativeSelectOption
 
@@ -146,6 +150,10 @@ Use `NativeSelectOptGroup` to group related options together.
 | Prop        | Type     | Default | Description            |
 | :---------- | :------- | :------ | :--------------------- |
 | `className` | `string` | -       | Additional CSS classes |
+
+## Migrating from v3
+
+`variant="error"` is now `isInvalid`, `variant="success"` is now `state="success"`, and `variant="default"` is removed. `npx @tailgrids/cli migrate` applies these changes.
 
 ## Accessibility
 

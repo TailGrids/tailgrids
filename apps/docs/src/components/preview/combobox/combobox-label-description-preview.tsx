@@ -3,28 +3,25 @@
 import {
   Combobox,
   ComboboxContent,
-  ComboboxDescription,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
-  ComboboxLabel,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox/combobox";
+} from "@/registry/core/combobox";
+import { FieldDescription, FieldLabel } from "@/registry/core/field";
 
 export default function ComboboxLabelDescriptionPreview() {
   return (
     <div className="w-full max-w-xs">
       <Combobox>
-        <ComboboxLabel>Favorite Language</ComboboxLabel>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select a language" />
+        <FieldLabel>Favorite Language</FieldLabel>
+        <ComboboxInput placeholder="Select a language">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
-        <ComboboxDescription>
+        </ComboboxInput>
+        <FieldDescription>
           Choose the language you use most often.
-        </ComboboxDescription>
+        </FieldDescription>
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem id="js">JavaScript</ComboboxItem>
