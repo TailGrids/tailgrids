@@ -14,7 +14,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 The Tooltip component displays short, contextual information when a user **hovers over** or **focuses on** an element. It is commonly used to explain icons, buttons, or UI elements without taking up permanent space.
 
-This component is built with **React** and powered by **`@floating-ui/react`** for accurate positioning, collision handling, and accessible interactions.
+Built with React Aria Components and styled using Tailwind CSS and the Tailgrids theme tokens. It follows shadcn's React Aria composition: `TooltipTrigger` is the root and `Tooltip` is the content. The Tailgrids popover look (a light surface with a border and an arrow) is kept.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -26,11 +26,10 @@ This component is built with **React** and powered by **`@floating-ui/react`** f
 
 ## Installation
 
-The Tooltip component relies on the `@floating-ui/react` library.
-
 <Accordions defaultValue="CLI">
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
+
 ```npm
 npx @tailgrids/cli add tooltip
 ```
@@ -38,17 +37,17 @@ npx @tailgrids/cli add tooltip
 </Accordion>
 
 <Accordion title="Manual">
-Install the required dependency for positioning and interaction handling:
+Install the required dependency:
 
 ```npm
-npm i @floating-ui/react
+npm i react-aria-components
 ```
 
-Copy and paste the Tooltip component into your project. Note that this component relies on several internal utility functions from the setup, such as `cn` and icon library.
+Copy and paste the Tooltip component into your project.
 
 <CodeBlockCard
-snippet={getFileContent("/src/registry/core/tooltip.tsx")}
-lang="tsx"
+  snippet={getFileContent("/src/registry/core/tooltip.tsx")}
+  lang="tsx"
   fileName="tooltip.tsx"
   showLineNumbers
 />
@@ -57,26 +56,20 @@ lang="tsx"
 
 ## Anatomy
 
-The **Tooltip** component uses a compound component pattern and must contain a **`TooltipTrigger`** and **`TooltipContent`**.
+The **Tooltip** component uses a compound pattern: `TooltipTrigger` wraps the trigger element and the `Tooltip` content.
 
 ```tsx
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent
-} from "@/components/tailgrids/core/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/tailgrids/core/tooltip";
 import { InfoCircle } from "@tailgrids/icons";
 
 export default function TooltipUsageExample() {
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <button className="text-primary-500">
-          <InfoCircle className="size-5" />
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>Helpful context.</TooltipContent>
-    </Tooltip>
+    <TooltipTrigger>
+      <button className="text-primary">
+        <InfoCircle className="size-5" />
+      </button>
+      <Tooltip>Helpful context.</Tooltip>
+    </TooltipTrigger>
   );
 }
 ```
@@ -85,7 +78,7 @@ export default function TooltipUsageExample() {
 
 ### Placements
 
-The tooltip can be positioned in four directions: `top`, `bottom`, `left`, and `right` using the `placement` prop.
+The tooltip can be positioned with the `placement` prop: `top`, `bottom`, `left`, `right` and the start/end variants.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -95,9 +88,9 @@ The tooltip can be positioned in four directions: `top`, `bottom`, `left`, and `
   <TooltipPlacementPreview />
 </ComponentPreview>
 
-### Triggering with any Element (`asChild`)
+### Triggering with any Element
 
-Use the `asChild` prop on **`TooltipTrigger`** to forward all required event handlers and `ref` to its single child element, allowing you to use any element (like an icon button, link, or custom component) as the trigger.
+`TooltipTrigger` wraps its first child in React Aria's `Focusable`, so any focusable element (an icon button, a link, a custom component) can be used as the trigger.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -109,7 +102,7 @@ Use the `asChild` prop on **`TooltipTrigger`** to forward all required event han
 
 ### Controlled Tooltip
 
-You can fully control the open state using `open` and `onOpenChange`.
+Control the open state with `isOpen` and `onOpenChange` on `TooltipTrigger`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -121,33 +114,28 @@ You can fully control the open state using `open` and `onOpenChange`.
 
 ## API Reference
 
-### Tooltip
-
-The root component that manages state and floating logic.
-
-| Prop           | Type                      | Default | Description                                                  |
-| :------------- | :------------------------ | :------ | :----------------------------------------------------------- |
-| `initialOpen`  | `boolean`                 | `false` | The initial open state for uncontrolled usage.               |
-| `placement`    | `Placement`               | `'top'` | The position of the tooltip content relative to the trigger. |
-| `open`         | `boolean`                 | -       | **(Controlled)** The open state. Overrides internal state.   |
-| `onOpenChange` | `(open: boolean) => void` | -       | **(Controlled)** Event handler when the open state changes.  |
-
 ### TooltipTrigger
 
-The element that activates the tooltip.
+The root. Manages the open state and provides `Focusable` + the trigger element.
 
-| Prop       | Type              | Default | Description                                                                                             |
-| :--------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------ |
-| `asChild`  | `boolean`         | `false` | When `true`, props are forwarded to the single child element instead of rendering a default `<button>`. |
-| `children` | `React.ReactNode` | -       | The element that triggers the tooltip. Defaults to a `<button>`.                                        |
+| Prop           | Type                        | Default | Description                                            |
+| :------------- | :-------------------------- | :------ | :----------------------------------------------------- |
+| `children`     | `React.ReactNode`           | -       | The trigger element followed by the `Tooltip` content. |
+| `delay`        | `number`                    | `0`     | How long to wait before opening, in ms.                |
+| `isOpen`       | `boolean`                   | -       | Controlled open state.                                 |
+| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state.                       |
+| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes.                    |
 
-### TooltipContent
+### Tooltip
 
 The popup containing the descriptive content.
 
-| Prop       | Type              | Default | Description                                     |
-| :--------- | :---------------- | :------ | :---------------------------------------------- |
-| `children` | `React.ReactNode` | -       | The content to be displayed inside the tooltip. |
+| Prop        | Type              | Default | Description                                     |
+| :---------- | :---------------- | :------ | :---------------------------------------------- |
+| `children`  | `React.ReactNode` | -       | The content to be displayed inside the tooltip. |
+| `placement` | `Placement`       | `"top"` | The position relative to the trigger.           |
+| `offset`    | `number`          | `8`     | Distance between the trigger and the content.   |
+| `className` | `string`          | -       | Additional CSS classes.                         |
 
 ## Accessibility
 
@@ -155,11 +143,16 @@ The popup containing the descriptive content.
 - Opens on hover and keyboard focus
 - Closes automatically when focus or pointer leaves
 - Fully keyboard accessible using the Tab key
-- Uses `safePolygon` logic to prevent accidental closing when moving the cursor
 - Screen readers announce tooltip content when the trigger is focused
 
-## Notes
+## Upgrading from v3
 
-- The component uses **`FloatingPortal`** to render the content outside the DOM flow of the trigger, preventing clipping issues, while still maintaining correct positioning.
-- The content has an integrated **arrow** which is correctly positioned and styled to point toward the trigger.
-- **`offset`**, **`flip`**, and **`shift`** middleware ensure the tooltip stays in view and avoids being cut off by the viewport edges.
+Run `npx @tailgrids/cli migrate` in your project. Tooltip moved from `@floating-ui/react` to React Aria Components and inverted its structure:
+
+- `Tooltip` is now the **content** and `TooltipTrigger` the **root**. Move the trigger element and the `Tooltip` inside one `TooltipTrigger`.
+- `TooltipContent` was removed in favour of `Tooltip`.
+- `asChild` is no longer needed: `TooltipTrigger` renders its first child directly (wrapped in `Focusable`).
+- `open` → `isOpen`, `initialOpen` → `defaultOpen`, `onOpenChange` unchanged, all moved to `TooltipTrigger`; `placement` moves to `Tooltip`.
+- token classes are rewritten (`bg-background-100` → `bg-popover`, `border-tooltip-border` → `border-border`, `text-tooltip-text` → `text-popover-foreground`).
+
+The restructuring cannot be done automatically, so the codemod reports each tooltip call site for manual migration.

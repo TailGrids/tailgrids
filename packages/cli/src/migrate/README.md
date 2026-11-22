@@ -55,16 +55,32 @@ Only add data and fixtures. Do not add code under `src/migrate`.
 ```jsonc
 {
   "ready": true,                       // only ready components run
-  "detect": { "exports": ["buttonStyles"] }, // all must be exported by the copy
+  "detect": { "exports": ["buttonStyles"], "absentExports": [] }, // all must be exported; none of absentExports may be
   "registryFile": "button.tsx",
   "pristineV3": ["<sha256 of the normalised pristine v3 file>"],
   "renameExports": { "buttonStyles": "buttonVariants" },
-  "reportExports": { "ScrollBar": "`ScrollBar` was removed from ScrollArea" },
+  "reportExports": { "ScrollBar": "`ScrollBar` was removed from ScrollArea" }, // removed parts: name -> report message
+  "removed": null,                     // { "replaceWith": "dialog", "message": "..." } for a deleted component
   "elements": ["Button"],               // imported names that are JSX elements
   "calls": ["buttonStyles"],            // imported names whose first object arg is rewritten
   "propRules": [ /* see below */ ]
 }
 ```
+
+* `detect.absentExports`: names that must **not** be exported for the file to
+  count as a v3 copy. Use it when the v3 export names survive the rework (e.g.
+  `AlertDialog`, `Sheet`, `Toast`), naming a v3.1-only part (`AlertDialogTrigger`,
+  `Toaster`, …) so an already-migrated copy is never detected (and replaced)
+  again.
+* `reportExports`: parts that were removed from a component that still ships
+  (e.g. `DialogBody`, `SheetContent`, `PopoverArrow`). A call site that imports
+  one gets the message reported at each JSX usage (or at the import when the
+  name is never used as an element). Kept separate from `removed` so the
+  component itself is still replaced.
+* `removed`: the component no longer ships (e.g. `modal`, `overlay`). A detected
+  copy is never replaced — no `registryFile` source is needed — and both the
+  copy and every import/call site are reported. Set `ready: true` with an empty
+  `pristineV3` if the copy should only be reported.
 
 * `pristineV3`: one hash per **released** v3 version of the component (every
   version whose call-site API the `propRules` describe), so unmodified copies
@@ -78,13 +94,6 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   ```sh
   npx tsx -e "import fs from 'node:fs'; import {hashNormalised} from './src/migrate/normalise.ts'; console.log(hashNormalised(fs.readFileSync('path/to/pristine.tsx','utf8')))"
   ```
-
-* `reportExports`: a map of imported name → message for parts that were
-  **removed** from the component. Every JSX use of the name is reported as an
-  unresolved item at its line; if the binding is imported but never rendered,
-  the import line is reported instead. The import and JSX are left in place for
-  a manual rewrite. Used by Scroll Area, whose viewport/scrollbar parts became
-  internal.
 
 * `propRules`: evaluated sequentially, each rule seeing the result of the
   previous one. A rule has an optional `when` and a list of `do` ops.

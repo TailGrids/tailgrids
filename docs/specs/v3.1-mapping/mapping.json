@@ -4820,28 +4820,95 @@
       "engine": "RAC (kept); gains composable parts",
       "parts": [
         {
-          "old": "AlertDialog (single wrapper)",
-          "new": "AlertDialog family (11 parts)",
-          "note": "Needs full re-composition"
+          "old": "AlertDialog (single wrapper + Backdrop)",
+          "new": "AlertDialogTrigger → AlertDialog → header/description/footer",
+          "note": "Full re-composition; gains AlertDialogAction/AlertDialogCancel/AlertDialogMedia/AlertDialogOverlay."
+        },
+        {
+          "old": "DialogHeader / DialogFooter etc. (from dialog)",
+          "new": "AlertDialogHeader / AlertDialogFooter / AlertDialogTitle / AlertDialogDescription",
+          "note": "Dedicated parts."
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogTrigger",
+          "note": "new export: root"
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogAction",
+          "note": "new: Button slot=close"
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogCancel",
+          "note": "new: outline Button slot=close"
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogMedia",
+          "note": "new: optional icon/media slot"
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogContent",
+          "note": "new: alias of AlertDialog"
+        },
+        {
+          "old": "(none)",
+          "new": "AlertDialogOverlay",
+          "note": "new: the ModalOverlay backdrop"
         }
       ],
       "props": [
         {
           "old": "isOpen/defaultOpen/onOpenChange/isDismissable/isKeyboardDismissDisabled",
-          "new": "unchanged defaults (`isDismissable=false`)",
+          "new": "unchanged defaults (`isDismissable=false`, `isKeyboardDismissDisabled=true`)",
           "values": {},
           "automation": "auto",
           "note": ""
+        },
+        {
+          "old": "AlertDialog single-wrapper composition",
+          "new": "AlertDialogTrigger / AlertDialog family",
+          "values": {},
+          "automation": "manual",
+          "note": "Call sites must be re-composed; the codemod reports them."
         }
       ],
       "removedProps": [],
       "decisions": [
         "D17"
       ],
-      "notes": "",
+      "notes": "D17: re-composed with the AlertDialog family; unmodified copies are replaced, call sites are reported for re-composition.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "AlertDialog"
+          ],
+          "absentExports": [
+            "AlertDialogTrigger"
+          ]
+        },
+        "registryFile": "alert-dialog.tsx",
+        "reportExports": {
+          "AlertDialog": "`AlertDialog` was re-composed in v3.1 (D17): wrap it in `AlertDialogTrigger`, and use `AlertDialogHeader`/`AlertDialogTitle`/`AlertDialogDescription`/`AlertDialogFooter` with `AlertDialogAction`/`AlertDialogCancel`."
+        },
+        "pristineV3": [
+          "0d75306787be583adf5d2736d43df03ec4db8a8489f0e9dda90827b4d0ab727a",
+          "bb4f61cd42420e2f387a50f4910e70a797b35c8b934808cc20281eb3e33ffa62"
+        ],
+        "renameExports": {},
+        "elements": [
+          "AlertDialog"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "aspect-ratio",
@@ -6011,14 +6078,14 @@
       "engine": null,
       "parts": [
         {
-          "old": "Dialog (self-contained)",
-          "new": "Dialog (ModalOverlay+Modal+Dialog)",
-          "note": ""
+          "old": "Dialog (self-contained, owns Modal)",
+          "new": "Dialog (ModalOverlay + Modal + Dialog inside DialogTrigger)",
+          "note": "Uses DialogTrigger/ModalOverlay/Modal primitives."
         },
         {
           "old": "(none)",
           "new": "DialogTrigger",
-          "note": "new export"
+          "note": "new export: root that composes trigger + dialog"
         },
         {
           "old": "DialogHeader",
@@ -6048,12 +6115,12 @@
         {
           "old": "DialogClose",
           "new": "DialogClose",
-          "note": ""
+          "note": "defaults to appearance outline"
         },
         {
           "old": "(none)",
           "new": "DialogOverlay",
-          "note": ""
+          "note": "new export: the ModalOverlay backdrop"
         }
       ],
       "props": [
@@ -6070,16 +6137,59 @@
           "values": {},
           "automation": "auto",
           "note": "unchanged"
+        },
+        {
+          "old": "DialogBody (part)",
+          "new": "removed — plain children",
+          "values": {},
+          "automation": "manual",
+          "note": "D17: the body wrapper is dropped; render its children directly inside Dialog."
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "DialogBody",
+          "reason": "D17: overlay composition drops *Body parts (plain children)"
+        }
+      ],
       "decisions": [
         "D17"
       ],
-      "notes": "",
+      "notes": "D17: Dialog owns ModalOverlay+Modal+Dialog and gains DialogTrigger/DialogOverlay. The overlay/OverlayWrapper helper is no longer needed.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "DialogBody"
+          ]
+        },
+        "registryFile": "dialog.tsx",
+        "reportExports": {
+          "DialogBody": "`DialogBody` was removed from Dialog in v3.1 (D17): render its children directly inside `Dialog`."
+        },
+        "pristineV3": [
+          "e7053b26a103a067a1ea464bfd0f7d5c4a2ace823f300a9e5e01fbf6ff4b8e01",
+          "40aea58876007b65ca53e095a8147efb8f82d1d85b11a33711f1b119f60b14f7",
+          "bd65eaaf0a3beba07d5fd1b47b7dd4a734452b51d0dc8cc2e2ca760c4a5736f2",
+          "3caf923fdc701085d30581d95b9c70fc66c50e863c8a685f1bc9f43604ac18f3",
+          "6c1fa1fecd4e43d857c6bb6aef33697b631808fe397f81dec050a49532d24bd1",
+          "eceec432bf5caba2b20042c8fb8aec99e5d58e48f61ca1c629721801b3473eb2"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Dialog",
+          "DialogHeader",
+          "DialogTitle",
+          "DialogDescription",
+          "DialogFooter",
+          "DialogClose"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "drawer",
@@ -6089,36 +6199,116 @@
       "engine": "RAC + framer-motion (D06)",
       "parts": [
         {
-          "old": "Drawer parts",
-          "new": "shadcn Drawer parts",
-          "note": "DrawerBody removed; add DrawerPortal/DrawerOverlay/DrawerSwipeHandle"
+          "old": "Drawer / DrawerTrigger / DrawerContent",
+          "new": "unchanged names; DrawerContent gains DrawerPortal/DrawerOverlay internally",
+          "note": ""
+        },
+        {
+          "old": "DrawerBody",
+          "new": "removed",
+          "note": "plain children; make the scroll area flex-1 overflow-y-auto"
+        },
+        {
+          "old": "(none)",
+          "new": "DrawerPortal",
+          "note": "new export"
+        },
+        {
+          "old": "(none)",
+          "new": "DrawerOverlay",
+          "note": "new export"
+        },
+        {
+          "old": "(none)",
+          "new": "DrawerSwipeHandle",
+          "note": "new export; replaces the internal handle"
         }
       ],
       "props": [
         {
           "old": "side top|right|bottom|left",
           "new": "side (swipe direction)",
-          "values": {},
+          "values": {
+            "top": "top",
+            "right": "right",
+            "bottom": "bottom",
+            "left": "left"
+          },
           "automation": "auto",
           "note": ""
         },
         {
-          "old": "showCloseButton/showHandle",
-          "new": "showCloseButton / DrawerSwipeHandle",
+          "old": "showCloseButton / showHandle",
+          "new": "showCloseButton (DrawerContent) / showSwipeHandle (Drawer)",
           "values": {},
           "automation": "manual",
-          "note": ""
+          "note": "`showHandle` on DrawerContent became `showSwipeHandle` on Drawer."
+        },
+        {
+          "old": "DrawerBody (part)",
+          "new": "removed — plain children",
+          "values": {},
+          "automation": "manual",
+          "note": "D17."
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "DrawerBody",
+          "reason": "plain children (D17)"
+        },
+        {
+          "prop": "showHandle",
+          "reason": "replaced by Drawer `showSwipeHandle` / DrawerSwipeHandle"
+        }
+      ],
       "decisions": [
         "D06",
         "D17"
       ],
-      "notes": "shadcn aria drawer is itself Base UI; decide whether to keep framer-motion (D06).",
+      "notes": "D06/D17: keeps framer-motion for motion; DrawerBody removed, DrawerPortal/DrawerOverlay/DrawerSwipeHandle added.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "DrawerBody"
+          ]
+        },
+        "registryFile": "drawer.tsx",
+        "reportExports": {
+          "DrawerBody": "`DrawerBody` was removed from Drawer in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
+        },
+        "pristineV3": [
+          "73459ca557cb5c9af4a14c77b1f28427356838051b458e7c450e6f0d8c2bd292"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Drawer",
+          "DrawerTrigger",
+          "DrawerContent",
+          "DrawerHeader",
+          "DrawerTitle",
+          "DrawerDescription",
+          "DrawerFooter",
+          "DrawerClose"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "showHandle": "$present"
+            },
+            "do": [
+              {
+                "report": "`showHandle` was renamed: pass `showSwipeHandle` to `Drawer` (or render `DrawerSwipeHandle`)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "dropdown",
@@ -6274,8 +6464,8 @@
       "parts": [
         {
           "old": "HoverCard / HoverCardTrigger / HoverCardContent",
-          "new": "HoverCard / HoverCardTrigger",
-          "note": "content via RAC Popover/TooltipTrigger composition"
+          "new": "HoverCardTrigger (root) + HoverCard (content)",
+          "note": "Structure inverts like Tooltip; content is the RAC Tooltip popup."
         }
       ],
       "props": [
@@ -6284,17 +6474,81 @@
           "new": "placement",
           "values": {},
           "automation": "manual",
+          "note": "`side=\"top\" align=\"start\"` → `placement=\"top start\"`."
+        },
+        {
+          "old": "sideOffset / alignOffset",
+          "new": "offset / crossOffset",
+          "values": {},
+          "automation": "manual",
+          "note": ""
+        },
+        {
+          "old": "HoverCardContent (part)",
+          "new": "HoverCard",
+          "values": {},
+          "automation": "manual",
           "note": ""
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "HoverCardContent",
+          "reason": "renamed to HoverCard (content)"
+        }
+      ],
       "decisions": [
         "D06"
       ],
-      "notes": "",
+      "notes": "D06: Base UI PreviewCard → React Aria. HoverCardTrigger is the root and HoverCard is the content; call sites are reported.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "HoverCardContent"
+          ]
+        },
+        "registryFile": "hover-card.tsx",
+        "reportExports": {
+          "HoverCardContent": "`HoverCardContent` was removed in v3.1: `HoverCard` is now the content and `HoverCardTrigger` is the root. Move the trigger element and the hover card inside one `HoverCardTrigger`."
+        },
+        "pristineV3": [
+          "b79d60ec2df274048e479e146b8930bf65208875bc3efcaa60ecf79ee2cb9887",
+          "8805d6b4a39ff00401c419d8cae3675104d9ba549b016838a8b8ca9c3bc8f57b",
+          "8e5aaec6fea7a4be55f2e67ee3caa4c0df1a682cbf5cd29763488878b8d969c7"
+        ],
+        "renameExports": {},
+        "elements": [
+          "HoverCard",
+          "HoverCardTrigger"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "side": "$present"
+            },
+            "do": [
+              {
+                "report": "`side`/`align` were replaced by `placement` on `HoverCard` (e.g. `placement=\"top start\"`)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "align": "$present"
+            },
+            "do": [
+              {
+                "report": "`side`/`align` were replaced by `placement` on `HoverCard` (e.g. `placement=\"top start\"`)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "input",
@@ -6549,9 +6803,9 @@
       "engine": "custom React portal → RAC ModalOverlay (replaced by Dialog)",
       "parts": [
         {
-          "old": "Modal (open/onClose)",
-          "new": "Dialog (RAC ModalOverlay)",
-          "note": "`Modal` is a hand-rolled portal/escape handler."
+          "old": "Modal (open/onClose, hand-rolled portal)",
+          "new": "removed — use Dialog",
+          "note": "D17: Dialog composes ModalOverlay + Modal + Dialog. No registry source ships for Modal."
         }
       ],
       "props": [
@@ -6560,7 +6814,7 @@
           "new": "isOpen",
           "values": {},
           "automation": "auto",
-          "note": ""
+          "note": "on Dialog"
         },
         {
           "old": "onClose",
@@ -6570,14 +6824,39 @@
           "note": "Signature change"
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "Modal",
+          "reason": "Replaced by Dialog (D17)"
+        }
+      ],
       "decisions": [
         "D17"
       ],
-      "notes": "Candidate for removal (alias of Dialog).",
+      "notes": "Removed in v3.1 (D17). The codemod detects Modal copies and reports every import/call site; it needs no registry source.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Modal"
+          ]
+        },
+        "registryFile": "modal.tsx",
+        "removed": {
+          "replaceWith": "dialog",
+          "message": "`Modal` was removed in v3.1 (D17). Use `Dialog` (it composes ModalOverlay + Modal + Dialog); `open` → `isOpen`, `onClose` → `onOpenChange(false)`."
+        },
+        "pristineV3": [
+          "952b8c796b2dad380e619d61764fa639feda34b17544073321bc0c5ec4f2fb18"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "native-select",
@@ -6745,19 +7024,49 @@
       "parts": [
         {
           "old": "OverlayWrapper / Backdrop",
-          "new": "internal helpers (DialogTrigger / ModalOverlay)",
-          "note": "No shadcn counterpart; internal building blocks."
+          "new": "removed — Dialog/Sheet/AlertDialog compose React Aria DialogTrigger/ModalOverlay directly",
+          "note": "D17: no replacement component ships."
         }
       ],
       "props": [],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "OverlayWrapper",
+          "reason": "removed (D17) — Dialog/Sheet own the trigger+overlay"
+        },
+        {
+          "prop": "Backdrop",
+          "reason": "removed (D17) — Dialog/Sheet own the overlay"
+        }
+      ],
       "decisions": [
         "D17"
       ],
-      "notes": "Likely removed once dialog/sheet/alert-dialog use RAC directly.",
+      "notes": "Removed in v3.1 (D17). The codemod detects OverlayWrapper/Backdrop copies and reports every import/call site; no registry source ships.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "OverlayWrapper",
+            "Backdrop"
+          ]
+        },
+        "registryFile": "overlay.tsx",
+        "removed": {
+          "replaceWith": "dialog",
+          "message": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
+        },
+        "pristineV3": [
+          "e0a1ff49495213146ed4a95bcc6dc60313ba64fbc1a953d257785f5211d07f75"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "pagination",
@@ -6813,18 +7122,23 @@
       "parts": [
         {
           "old": "Popover",
-          "new": "Popover + PopoverTrigger",
-          "note": ""
+          "new": "Popover (content)",
+          "note": "arrow is internal"
         },
         {
           "old": "PopoverArrow",
           "new": "removed",
-          "note": "arrow internal"
+          "note": "arrow rendered by Popover"
+        },
+        {
+          "old": "(none)",
+          "new": "PopoverTrigger",
+          "note": "new export: root (RAC DialogTrigger)"
         },
         {
           "old": "(none)",
           "new": "PopoverHeader / PopoverTitle / PopoverDescription",
-          "note": "new"
+          "note": "new parts"
         }
       ],
       "props": [
@@ -6834,16 +7148,53 @@
           "values": {},
           "automation": "auto",
           "note": ""
+        },
+        {
+          "old": "PopoverArrow (part)",
+          "new": "removed — arrow internal",
+          "values": {},
+          "automation": "manual",
+          "note": "Delete `<PopoverArrow />`."
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "PopoverArrow",
+          "reason": "arrow is rendered by Popover"
+        }
+      ],
       "decisions": [
         "D17"
       ],
-      "notes": "",
+      "notes": "D17: PopoverTrigger (RAC DialogTrigger) is the root; PopoverArrow is internal.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "PopoverArrow"
+          ]
+        },
+        "registryFile": "popover.tsx",
+        "reportExports": {
+          "PopoverArrow": "`PopoverArrow` was removed from Popover in v3.1: the arrow is rendered by `Popover` automatically. Delete the `<PopoverArrow />` element."
+        },
+        "pristineV3": [
+          "6745fcf990910b910c26746019cede70a3461892741ef7ead1a857e44eddb65a",
+          "b933186d9211382f3f7971dd58e3371acc8e889389fbdc168682c5082bf03792",
+          "2067b33029ce5d310e2fb456625ed6ffc59419fd4da680dbf1864e0703253f02",
+          "a2a62cc0e75845ab561b90607ef38848e9c801240c7c0dbb6519ba519ac21033",
+          "a8ac314031cf84b5ef829c3e316df21c0d6235d2ff59fce0705835b0d6e26baa"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Popover"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "progress",
@@ -7217,75 +7568,110 @@
       "engine": null,
       "parts": [
         {
-          "old": "Sheet",
-          "new": "Sheet",
-          "note": "takes side/showCloseButton"
-        },
-        {
-          "old": "SheetTrigger",
+          "old": "Sheet (DialogTrigger)",
           "new": "SheetTrigger",
-          "note": ""
+          "note": "Root renamed to SheetTrigger (D17)."
         },
         {
           "old": "SheetOverlay",
           "new": "(internal)",
-          "note": ""
+          "note": "The overlay is rendered by Sheet."
         },
         {
           "old": "SheetContent",
-          "new": "removed",
-          "note": "folded into Sheet"
+          "new": "removed — folded into Sheet",
+          "note": "Sheet takes side/showCloseButton/className."
         },
         {
-          "old": "SheetHeader",
-          "new": "SheetHeader",
-          "note": ""
-        },
-        {
-          "old": "SheetTitle",
-          "new": "SheetTitle",
-          "note": ""
-        },
-        {
-          "old": "SheetDescription",
-          "new": "SheetDescription",
-          "note": ""
+          "old": "SheetHeader / SheetTitle / SheetDescription / SheetFooter / SheetClose",
+          "new": "unchanged",
+          "note": "SheetTitle uses Heading slot=title, SheetDescription uses Text slot=description."
         },
         {
           "old": "SheetBody",
           "new": "removed",
-          "note": "plain children"
-        },
-        {
-          "old": "SheetFooter",
-          "new": "SheetFooter",
-          "note": ""
-        },
-        {
-          "old": "SheetClose",
-          "new": "SheetClose",
-          "note": ""
+          "note": "plain children; make the scroll area flex-1 overflow-y-auto"
         }
       ],
       "props": [
         {
           "old": "side right|left|top|bottom",
-          "new": "side",
+          "new": "side on Sheet",
           "values": {
-            "unchanged": ""
+            "right": "right",
+            "left": "left",
+            "top": "top",
+            "bottom": "bottom"
           },
           "automation": "auto",
           "note": ""
+        },
+        {
+          "old": "SheetContent side/showCloseButton",
+          "new": "moved to Sheet",
+          "values": {},
+          "automation": "manual",
+          "note": "SheetContent is removed; the props move to Sheet."
+        },
+        {
+          "old": "SheetBody (part)",
+          "new": "removed — plain children",
+          "values": {},
+          "automation": "manual",
+          "note": "D17."
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "SheetContent",
+          "reason": "folded into Sheet (D17)"
+        },
+        {
+          "prop": "SheetBody",
+          "reason": "plain children (D17)"
+        },
+        {
+          "prop": "SheetOverlay",
+          "reason": "internal (D17)"
+        }
+      ],
       "decisions": [
         "D17"
       ],
-      "notes": "",
+      "notes": "D17: SheetTrigger is the root and Sheet owns the overlay and panel; SheetContent and SheetBody are removed.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "SheetContent"
+          ]
+        },
+        "registryFile": "sheet.tsx",
+        "reportExports": {
+          "SheetContent": "`SheetContent` was removed from Sheet in v3.1 (D17): use `Sheet` with `side`/`showCloseButton`/`className`.",
+          "SheetBody": "`SheetBody` was removed from Sheet in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`.",
+          "SheetOverlay": "`SheetOverlay` is internal in v3.1: render `Sheet` directly inside `SheetTrigger`."
+        },
+        "pristineV3": [
+          "5afad26af50ba83dbd9b14b022c6062ab33b932da078a4925d3aaabcd2823507",
+          "7f34a4a8dd60d9bf6ee71ddc1ad32ce9822ff6071118a39ec52aec86f3e92c2f"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Sheet",
+          "SheetTrigger",
+          "SheetHeader",
+          "SheetTitle",
+          "SheetDescription",
+          "SheetFooter",
+          "SheetClose"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "sidebar",
@@ -7817,28 +8203,79 @@
       "engine": "Raw components with Sonner (D06)",
       "parts": [
         {
-          "old": "Toast, AvatarToast",
-          "new": "Toast, AvatarToast",
-          "note": "keep; optionally add `Toaster` (sonner)"
+          "old": "Toast",
+          "new": "Toast",
+          "note": "unchanged props; data-slot=toast"
+        },
+        {
+          "old": "AvatarToast",
+          "new": "AvatarToast",
+          "note": "unchanged"
+        },
+        {
+          "old": "(none)",
+          "new": "Toaster",
+          "note": "new: Sonner wrapper for stacked notifications"
         }
       ],
       "props": [
         {
-          "old": "message info|success|…",
-          "new": "variant success|error|info|warning|default",
+          "old": "variant success|error|info|warning|default",
+          "new": "variant success|error|info|warning|default (unchanged)",
+          "values": {
+            "default": "default",
+            "success": "success",
+            "error": "error",
+            "info": "info",
+            "warning": "warning"
+          },
+          "automation": "auto",
+          "note": "Values unchanged; status token classes become semantic tints."
+        },
+        {
+          "old": "Toast / AvatarToast",
+          "new": "unchanged",
           "values": {},
-          "automation": "manual",
-          "note": "Tokens `bg-<status>-500/10` → semantic tints."
+          "automation": "auto",
+          "note": ""
         }
       ],
       "removedProps": [],
       "decisions": [
         "D13"
       ],
-      "notes": "shadcn aria registry `toast` has base/radix only; Toaster = sonner.",
+      "notes": "D06: raw components built with Sonner; Toast/AvatarToast props unchanged, Toaster added. Ticket file (10-batch-overlays) puts toast in this batch.",
       "automation": "partial",
-      "ticket": "12",
-      "tailgridsOnly": true
+      "ticket": "10",
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "AvatarToast"
+          ],
+          "absentExports": [
+            "Toaster"
+          ]
+        },
+        "registryFile": "toast.tsx",
+        "pristineV3": [
+          "9ad59bd89e94fc17ca9c52b4f04fe0c9cae4ebd5f2dbc565a8fbaec627397716",
+          "a107b36fae9cd40b950dea6b60fdfc294b053c968be5880fa565ea200cfaf277",
+          "cd866cec528af165a620ac835fa1e26130871ec78c47a778837561450da2b0d0",
+          "8cb3be66a6bb9553d4a1925dc2f73fe83e1cf1f57997bc59d5b2ec474a2019b8",
+          "e8bd6fe7dbe52af76690ddde7394d79883c9038593857abc2d157c79eaa3830d",
+          "323f579ec708dbd62510a7f3a485f578378274f4194ecebcb07694ec730c0bbf",
+          "377f052fb7de4343b03233c7f348d45c3e329ecffab5a72363f4085cfc86d01f"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Toast",
+          "AvatarToast"
+        ],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "toggle",
@@ -7909,29 +8346,104 @@
       "engine": "floating-ui → RAC Tooltip (D06)",
       "parts": [
         {
-          "old": "Tooltip + TooltipTrigger + TooltipContent",
-          "new": "TooltipTrigger + Tooltip",
-          "note": "Structure inverts: TooltipTrigger is the root; Tooltip is the content"
+          "old": "Tooltip (root/state)",
+          "new": "TooltipTrigger (root)",
+          "note": "Structure inverts: TooltipTrigger is the root."
+        },
+        {
+          "old": "TooltipTrigger",
+          "new": "TooltipTrigger",
+          "note": "Wraps the trigger element + content."
+        },
+        {
+          "old": "TooltipContent",
+          "new": "Tooltip",
+          "note": "Tooltip is the content now."
         }
       ],
       "props": [
         {
           "old": "placement/open/onOpenChange/initialOpen",
-          "new": "TooltipTrigger isOpen/onOpenChange/defaultOpen/delay + Tooltip placement",
-          "values": {},
+          "new": "placement on Tooltip; isOpen/onOpenChange/defaultOpen/delay on TooltipTrigger",
+          "values": {
+            "open": "isOpen",
+            "initialOpen": "defaultOpen"
+          },
           "automation": "manual",
-          "note": ""
+          "note": "Props move between parts; the codemod reports each tooltip call site."
+        },
+        {
+          "old": "asChild",
+          "new": "removed",
+          "note": "TooltipTrigger wraps its first child in Focusable automatically.",
+          "values": {},
+          "automation": "auto"
         }
       ],
-      "removedProps": [],
+      "removedProps": [
+        {
+          "prop": "TooltipContent",
+          "reason": "renamed to Tooltip (content)"
+        },
+        {
+          "prop": "asChild",
+          "reason": "TooltipTrigger renders its first child directly"
+        }
+      ],
       "decisions": [
         "D11",
         "D06"
       ],
-      "notes": "Visual: keep white popover + border (D11).",
+      "notes": "D06/D11: floating-ui → React Aria; the Tailgrids popover look is kept. Structure inverts (TooltipTrigger root, Tooltip content); call sites are reported.",
       "automation": "partial",
       "ticket": "10",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TooltipContent"
+          ]
+        },
+        "registryFile": "tooltip.tsx",
+        "reportExports": {
+          "TooltipContent": "`TooltipContent` was removed in v3.1: `Tooltip` is now the content and `TooltipTrigger` is the root. Move the trigger element and the tooltip inside one `TooltipTrigger`."
+        },
+        "pristineV3": [
+          "c110b345bc883f81fdde6086c090c3536aa5f102569333fad6faee139f8dfa31",
+          "900e2e2397efab1021d66f15a6bbb99369921d24cbe97a4ce07c1893ab6ce4f5",
+          "ee1a17344baf743e614825b7349b3863718c1f32e5f3248829e12817a5d9e671",
+          "283fa3d6ff8354626f044a816bc0b31c4a438c82979c1cafc3ce26444d5554f5"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Tooltip",
+          "TooltipTrigger"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "open": "$present"
+            },
+            "do": [
+              {
+                "report": "`open` was renamed to `isOpen` and moved to `TooltipTrigger`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "initialOpen": "$present"
+            },
+            "do": [
+              {
+                "report": "`initialOpen` was renamed to `defaultOpen` and moved to `TooltipTrigger`."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "search-field",

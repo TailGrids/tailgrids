@@ -41,8 +41,7 @@
       "type": "registry:ui",
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
       "registryDependencies": [
-        "overlay",
-        "dialog"
+        "button"
       ],
       "dependencies": [
         "react-aria-components"
@@ -352,8 +351,7 @@
       "type": "registry:ui",
       "description": "A dialog component that display a modal overlay above the main page content.",
       "registryDependencies": [
-        "button",
-        "overlay"
+        "button"
       ],
       "dependencies": [
         "react-aria-components",
@@ -374,7 +372,8 @@
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons",
-        "class-variance-authority"
+        "class-variance-authority",
+        "framer-motion"
       ],
       "files": [
         {
@@ -420,7 +419,7 @@
       "description": "A hover card component that displays information when the user hovers over an element.",
       "registryDependencies": [],
       "dependencies": [
-        "@base-ui/react"
+        "react-aria-components"
       ],
       "files": [
         {
@@ -587,21 +586,6 @@
       ]
     },
     {
-      "name": "overlay",
-      "type": "registry:ui",
-      "description": "A component for displaying content in a floating container.",
-      "registryDependencies": [],
-      "dependencies": [
-        "react-aria-components"
-      ],
-      "files": [
-        {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/overlay.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "pagination",
       "type": "registry:ui",
       "description": "A component for navigating between pages.",
@@ -624,8 +608,7 @@
       "type": "registry:ui",
       "description": "A popover component that displays content in a floating container.",
       "registryDependencies": [
-        "button",
-        "overlay"
+        "button"
       ],
       "dependencies": [
         "react-aria-components"
@@ -954,12 +937,12 @@
       "description": "A toast component for displaying notifications.",
       "registryDependencies": [
         "avatar",
-        "button",
-        "link"
+        "button"
       ],
       "dependencies": [
         "class-variance-authority",
-        "@tailgrids/icons"
+        "@tailgrids/icons",
+        "sonner"
       ],
       "files": [
         {
@@ -987,7 +970,7 @@
       "description": "A tooltip component.",
       "registryDependencies": [],
       "dependencies": [
-        "@floating-ui/react"
+        "react-aria-components"
       ],
       "files": [
         {
