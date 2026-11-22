@@ -9,15 +9,15 @@ background, foreground, title, card(+fg), popover(+fg), primary(+fg), secondary(
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] One theme stylesheet with `:root` and `.dark` values, a `dark` custom variant on `.dark`, and an inline theme mapping
-- [ ] Every value traced to a Figma variable or effect style (light and dark)
-- [ ] Compatibility stylesheet aliases every old token used by v3 core components onto the new tokens; Pro block tokens excluded
-- [ ] Pro block tokens preserved in an unshipped reference stylesheet, excluded from the CLI build
-- [ ] Docs site imports the canonical stylesheet; its separate light/dark variable set is removed; next-themes uses the class attribute
-- [ ] All docs pages and previews look unchanged in light mode; dark mode toggles at runtime
-- [ ] Contract check (01) runs against the canonical + compatibility stylesheets and additionally asserts compatibility coverage of every old token used by core components
+- [x] One theme stylesheet with `:root` and `.dark` values, a `dark` custom variant on `.dark`, and an inline theme mapping
+- [x] Every value traced to a Figma variable or effect style (light and dark)
+- [x] Compatibility stylesheet aliases every old token used by v3 core components onto the new tokens; Pro block tokens excluded
+- [x] Pro block tokens preserved in an unshipped reference stylesheet, excluded from the CLI build
+- [x] Docs site imports the canonical stylesheet; its separate light/dark variable set is removed; next-themes uses the class attribute
+- [x] All docs pages and previews look unchanged in light mode; dark mode toggles at runtime
+- [x] Contract check (01) runs against the canonical + compatibility stylesheets and additionally asserts compatibility coverage of every old token used by core components
 
 ## Implementation notes
 
