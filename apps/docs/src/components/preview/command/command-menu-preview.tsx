@@ -23,7 +23,7 @@ import {
 
 export function CommandMenuPreview() {
   return (
-    <Command className="max-h-80 rounded-xl border border-border-color-base-100 shadow-lg">
+    <Command className="max-h-80 rounded-xl border border-border shadow-lg">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
@@ -32,7 +32,7 @@ export function CommandMenuPreview() {
             <UserCircle1 className="mr-2 h-4 w-4" />
             <div className="flex flex-col">
               <span className="font-medium">Profile</span>
-              <span className="text-xs text-text-50">
+              <span className="text-xs text-foreground">
                 Manage your account settings
               </span>
             </div>
@@ -77,7 +77,7 @@ export function CommandMenuPreview() {
           </CommandItem>
           <CommandItem
             textValue="Logout"
-            className="data-focused:bg-error-500/5 text-error-500"
+            className="data-focused:bg-destructive/5 text-destructive"
           >
             <Exit className="mr-2 h-4 w-4" />
             <span>Logout</span>

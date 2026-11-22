@@ -13,7 +13,7 @@ import { FileText, Folder1, Search1 } from "@tailgrids/icons";
 
 export function CommandSearchPreview() {
   return (
-    <Command className="rounded-xl border border-border-color-base-100 shadow-lg">
+    <Command className="rounded-xl border border-border shadow-lg">
       <CommandInput placeholder="Search files, folders..." />
       <CommandList>
         <CommandEmpty>No results found for your search.</CommandEmpty>
@@ -22,14 +22,14 @@ export function CommandSearchPreview() {
             <FileText className="mr-2 h-4 w-4" />
             <div className="flex flex-1 items-center justify-between">
               <span>index.tsx</span>
-              <span className="text-[10px] text-text-50">src/components</span>
+              <span className="text-[10px] text-foreground">src/components</span>
             </div>
           </CommandItem>
           <CommandItem textValue="utils.ts">
             <FileText className="mr-2 h-4 w-4" />
             <div className="flex flex-1 items-center justify-between">
               <span>utils.ts</span>
-              <span className="text-[10px] text-text-50">src/lib</span>
+              <span className="text-[10px] text-foreground">src/lib</span>
             </div>
           </CommandItem>
         </CommandGroup>

@@ -6,11 +6,11 @@ export default function FooterBottom() {
       <BorderLine position="top" />
       <BorderLine position="bottom" />
       <div>
-        <p className="font-mono text-sm -tracking-[.2px] text-tg-text-color-secondary dark:text-gray-400">
+        <p className="font-mono text-sm -tracking-[.2px] text-gray-500 dark:text-gray-400">
           © Copyright {new Date().getFullYear()} Tailgrids - All rights
           reserved.
         </p>
-        <p className="mt-2 text-sm -tracking-[0.2px] text-tg-text-color-secondary dark:text-gray-400">
+        <p className="mt-2 text-sm -tracking-[0.2px] text-gray-500 dark:text-gray-400">
           The Tailwind name and logos are trademarks of Tailwind Labs Inc.
           Tailgrids is not affiliated with, associated with, or part of Tailwind
           Labs or the official Tailwind CSS.

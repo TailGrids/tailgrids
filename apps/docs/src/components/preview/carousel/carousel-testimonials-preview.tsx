@@ -30,7 +30,7 @@ const testimonials = [
 export default function CarouselTestimonialsPreview() {
   return (
     <div className="w-full max-w-3xl mx-auto py-12 px-12">
-      <Carousel className="w-full bg-background rounded-3xl p-8 border border-color-base-100 shadow-sm">
+      <Carousel className="w-full bg-background rounded-3xl p-8 border border-border shadow-sm">
         <CarouselContent>
           {testimonials.map((testimonial, index) => (
             <CarouselItem key={index}>

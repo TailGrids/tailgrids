@@ -42,7 +42,7 @@ export default function CardHorizontalPreview() {
       </div>
 
       {/* Separator */}
-      <div className="w-full h-px bg-(--border-color-base-100)" />
+      <div className="w-full h-px bg-(--border-border)" />
 
       {/* Vertical Card Section */}
       <div className="flex flex-col gap-3 w-full max-w-92.5">
