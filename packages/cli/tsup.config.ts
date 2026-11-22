@@ -10,31 +10,13 @@ export default defineConfig({
   outDir: "dist",
   treeshake: true,
   onSuccess: async () => {
-    const fs = await import("fs/promises");
     const path = await import("path");
+    const { copyTemplates } = await import("./scripts/copy-templates.ts");
 
-    // Copy templates directory
-    const srcTemplates = path.resolve("src/templates");
-    const distTemplates = path.resolve("dist/templates");
-
-    // Recursive copy function
-    async function copyDir(src: string, dest: string) {
-      await fs.mkdir(dest, { recursive: true });
-      const entries = await fs.readdir(src, { withFileTypes: true });
-
-      for (const entry of entries) {
-        const srcPath = path.join(src, entry.name);
-        const destPath = path.join(dest, entry.name);
-
-        if (entry.isDirectory()) {
-          await copyDir(srcPath, destPath);
-        } else {
-          await fs.copyFile(srcPath, destPath);
-        }
-      }
-    }
-
-    await copyDir(srcTemplates, distTemplates);
+    await copyTemplates(
+      path.resolve("src/templates"),
+      path.resolve("dist/templates")
+    );
     console.log("✓ Templates copied to dist/");
   }
 });

@@ -6,9 +6,9 @@ Spec: docs/specs/v3.1-token-refactor.md · Vocabulary: GLOSSARY.md
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] No theme prompt during `init`
-- [ ] `init` on a scratch Next.js and Vite project produces one stylesheet with light and `.dark` values
-- [ ] The CLI's template is sourced from the canonical stylesheet at build time
-- [ ] Old light/dark template files removed from the CLI
+- [x] No theme prompt during `init`
+- [x] `init` on a scratch Next.js and Vite project produces one stylesheet with light and `.dark` values
+- [x] The CLI's template is sourced from the canonical stylesheet at build time
+- [x] Old light/dark template files removed from the CLI

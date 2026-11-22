@@ -163,10 +163,7 @@ describe("Pro block reference stylesheet", () => {
   it("is kept at the repo root and not shipped with the CLI", () => {
     const ref = path.join(repoRoot, "pro-blocks.reference.css");
     expect(fs.readFileSync(ref, "utf-8")).toContain("--color-hero-background");
-    const files = fs.readdirSync(
-      path.join(repoRoot, "packages/cli/src/templates/themes")
-    );
-    expect(files).not.toContain("pro-blocks.reference.css");
+    expect(theme).not.toContain("--color-hero-background");
     const registries = fs.readFileSync(
       path.join(repoRoot, "packages/cli/registries.json"),
       "utf-8"
