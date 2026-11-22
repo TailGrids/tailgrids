@@ -1,7 +1,7 @@
 # Mapping table — v3 → v3.1 (ticket 04)
 
 > **Generated from [`mapping.json`](./mapping.json) by [`render.mjs`](./render.mjs). Do not edit by hand.**  
-> Status: **draft-needs-maintainer-review** · Spec: [`v3.1-token-refactor.md`](../v3.1-token-refactor.md) · Vocabulary: [`GLOSSARY.md`](../../../GLOSSARY.md)  
+> Status: **approved-pending-recorded** · Spec: [`v3.1-token-refactor.md`](../v3.1-token-refactor.md) · Vocabulary: [`GLOSSARY.md`](../../../GLOSSARY.md)  
 > Reference: shadcn React Aria base — https://ui.shadcn.com/docs/changelog/2026-07-react-aria (registry: https://ui.shadcn.com/r/styles/aria-nova/<name>.json)
 
 `mapping.json` is the single source for the codemod rules, the agent prompt, the migration guide and the codemod fixtures (tickets 05, 06–13, 14). This file is the human review copy.
@@ -25,7 +25,7 @@
 
 ## 1. Decisions for the maintainer
 
-Each decision lists options; the recommendation is what the table currently encodes. Approve or amend, then update `mapping.json` and re-run `render.mjs`.
+Each decision lists options, the original recommendation, and the maintainer's answer, which the table encodes.
 
 | ID | Decision | Recommendation | Affects |
 |---|---|---|---|
@@ -58,9 +58,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** B (A plus soft variants) — keeps every v3 look reachable, uses shadcn names for everything shadcn has, extra names only for Tailgrids-only looks.
 
-**Encoded as.** primary/fill→default; primary/outline→outline; danger/fill→destructive; danger/outline→destructive-soft; success/fill→success; success/outline→success-soft; ghost→ghost; (secondary: no v3 equivalent, new).
+**Answer (maintainer).** `variant` = default | secondary | success | destructive | ghost | link. Separate `appearance` = default | outline; `outline` is a softer (tinted, bordered) version of every variant except ghost and link. No `*-soft` variant names.
 
-**Answer:** Add these variants, `variant` = default | secondary | success | destructive | ghost | link. Also add `appearance` = default | outline prop, where `appearance='outline'` will be a softer version (like `destructive-soft` and `success-soft`) of all these variants except ghost and link.
+**Encoded as.** primary/fill→default; primary/outline→outline; danger/fill→destructive; danger/outline→destructive-soft; success/fill→success; success/outline→success-soft; ghost→ghost; (secondary: no v3 equivalent, new).
 
 ### D02 — Button sizes and icon-only
 
@@ -71,9 +71,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** size md→default; iconOnly(true)+size X → size icon[-X] (md→icon).
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** size md→default; iconOnly(true)+size X → size icon[-X] (md→icon).
 
 ### D03 — DOM-style wrapper props vs React Aria behaviour props
 
@@ -84,9 +84,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A — matches shadcn aria source verbatim and story 19.
 
-**Encoded as.** disabled→isDisabled; pending→isPending; invalid→isInvalid; required→isRequired; readOnly/readonly→isReadOnly.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** disabled→isDisabled; pending→isPending; invalid→isInvalid; required→isRequired; readOnly/readonly→isReadOnly.
 
 ### D04 — Control validation state: `state` / `variant` default|error|success
 
@@ -98,9 +98,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** state="error"→isInvalid (or aria-invalid on native); state="success"→state="success" (kept).
+**Answer (maintainer).** A, extended: `state="error"` → `isInvalid`; `state="success"` → `state="success"` (kept). Controls composed in a Field also read the state from field context when it is not passed directly.
 
-**Answer:** extend A where `state="error"` → `isInvalid` and  `state="success"` → `state="success"` (kept). Also as these components can be composed within a field, So Check if the state has been passed through field context. 
+**Encoded as.** state="error"→isInvalid (or aria-invalid on native); state="success"→state="success" (kept).
 
 ### D05 — Checkbox / Radio / Toggle: native inputs → React Aria; Toggle→Switch naming
 
@@ -111,9 +111,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A. Event/prop changes (checked→isSelected, onChange signature, RadioGroup wrapper) are manual codemod rows.
 
-**Encoded as.** see component entries.
+**Answer (maintainer).** A. Also add `variant` = default | new on Switch; the `new` design follows the TailAdmin v2.5 Figma states (file IUd57YTLf8z5EuvDo2vlea, node 2499-31600).
 
-**Answer:** Go with A. Also add a `variant` prop as `default` | `new` to switch component, new variant design will be same as these (states) example: https://www.figma.com/design/IUd57YTLf8z5EuvDo2vlea/TailAdmin-v2.5---Main?node-id=2499-31600&m=dev
+**Encoded as.** see component entries.
 
 ### D06 — Engine changes: Base UI / floating-ui / framer-motion → React Aria; components with no shadcn aria counterpart
 
@@ -125,7 +125,7 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A — least risk; flag the base-ui dependency question (aria base still pulls `@base-ui/react` for drawer).
 
-**Answer:** Use React aria for components that have first-class support in React aria components. For other components like avatar use base ui as creating and maintaining them raw requires hard work. For the rest, like toast, use raw components. 
+**Answer (maintainer).** Base UI: Avatar, Navigation Menu, Scroll Area. React Aria: Context Menu, Hover Card, Menubar, Tooltip, Drawer (React Aria with framer-motion). Raw: Toast (with Sonner).
 
 ### D07 — Custom-state components rebuilt on RAC (Tabs, Accordion, Progress, Link)
 
@@ -136,9 +136,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A. Accordion `variant` values need Figma check per style.
 
-**Encoded as.** TabRoot→Tabs, TabList→TabsList, TabTrigger→TabsTrigger, TabContent→TabsContent; AccordionRoot→Accordion.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** TabRoot→Tabs, TabList→TabsList, TabTrigger→TabsTrigger, TabContent→TabsContent; AccordionRoot→Accordion.
 
 ### D08 — Alert API and status colours
 
@@ -149,9 +149,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A. Border tint opacity (/30) is a guess from old tone-200 borders — verify per mode in Figma.
 
-**Encoded as.** see token rows alert-*.
+**Answer (maintainer).** A extended with B: `status`→`variant` (error→destructive; success/warning/info kept), and `AlertIndicator` / `AlertContent` parts are kept alongside the shadcn structure (icon child, `AlertAction`).
 
-**Answer:** Extend A along with B
+**Encoded as.** see token rows alert-*.
 
 ### D09 — Interactive-state derivations that have no Figma token (hover on solid fills, focus border, link hover)
 
@@ -162,9 +162,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A — closest to v3 pixels; confirm against Figma in ticket 05 and write the final values back here.
 
-**Encoded as.** see rows button-*-hover-background, input-primary-focus-border, primary-300/400/600.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see rows button-*-hover-background, input-primary-focus-border, primary-300/400/600.
 
 ### D10 — Badge API and decorative colours
 
@@ -175,9 +175,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** color gray→secondary, primary→default, error→destructive; others keep name (success, warning, cyan…orange) under `variant`.
+**Answer (maintainer).** A, but the 8 decorative palette colours are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`.
 
-**Answer:** A but don't keep 8 palette colors. Also rename `prefixIcon` and `suffixIcon` to `leadingIcon` and `trailingIcon`.
+**Encoded as.** color gray→secondary, primary→default, error→destructive; others keep name (success, warning, cyan…orange) under `variant`.
 
 ### D11 — Tooltip look
 
@@ -188,7 +188,7 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A (spec: visual style stays Tailgrids/Figma) — confirm in Figma.
 
-**Answer:** A
+**Answer (maintainer).** A
 
 ### D12 — Sidebar / chart variables and old tokens used by chart
 
@@ -198,9 +198,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** see css-var refs + token rows marked manual/context.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see css-var refs + token rows marked manual/context.
 
 ### D13 — Tailgrids-only components and features: keep list
 
@@ -211,7 +211,7 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A. Please confirm the list.
 
-**Answer:** A
+**Answer (maintainer).** A
 
 ### D14 — Text colour hierarchy: foreground vs muted-foreground vs title
 
@@ -222,9 +222,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** see token rows text-*.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see token rows text-*.
 
 ### D15 — Disabled styling convention
 
@@ -234,9 +234,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** see rows *-disabled-*.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see rows *-disabled-*.
 
 ### D16 — Button Group
 
@@ -247,9 +247,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A (call sites restructure, manual).
 
-**Encoded as.** see button-group entry; rows button-group-*.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see button-group entry; rows button-group-*.
 
 ### D17 — Overlay composition (Dialog / Sheet / Alert Dialog / Modal / Overlay / Popover)
 
@@ -260,9 +260,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** see overlay entries.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see overlay entries.
 
 ### D18 — Dropdown / context-menu naming inversion
 
@@ -272,9 +272,9 @@ Each decision lists options; the recommendation is what the table currently enco
 
 **Recommendation.** A.
 
-**Encoded as.** see dropdown, context-menu entries.
+**Answer (maintainer).** A
 
-**Answer:** A
+**Encoded as.** see dropdown, context-menu entries.
 
 ## 2. Components
 
@@ -284,7 +284,7 @@ Each decision lists options; the recommendation is what the table currently enco
 | [alert](#c-alert) | `alert` | — | partial | D08 | 06 |
 | [alert-dialog](#c-alert-dialog) | `alert-dialog` | RAC (kept); gains composable parts | partial | D17 | 10 |
 | [aspect-ratio](#c-aspect-ratio) | `aspect-ratio` | — | partial | — | 06 |
-| [avatar](#c-avatar) | `avatar` | Base UI Avatar → plain React + `<img>` load-state (shadcn aria base) | partial | D06 | 06 |
+| [avatar](#c-avatar) | `avatar` | Base UI Avatar (kept, D06) | partial | D06 | 06 |
 | [badge](#c-badge) | `badge` | — | partial | D10 | 06 |
 | [breadcrumbs](#c-breadcrumbs) | `breadcrumb` | plain <ol>/<a> → RAC Breadcrumbs/Link | partial | D13 | 11 |
 | [button](#c-button) | `button` | — | partial | D01, D02, D03, D09 | 05 |
@@ -297,24 +297,24 @@ Each decision lists options; the recommendation is what the table currently enco
 | [collapsible](#c-collapsible) | `collapsible` | — | mostly | — | 11 |
 | [combobox](#c-combobox) | `combobox` | — | partial | D14 | 10 |
 | [command](#c-command) | `command` | — | mostly | — | 11 |
-| [context-menu](#c-context-menu) | `context-menu` | Base UI ContextMenu → RAC | partial | D06, D18 | 11 |
+| [context-menu](#c-context-menu) | `context-menu` | Base UI ContextMenu → RAC (D06) | partial | D06, D18 | 11 |
 | [date-field](#c-date-field) | none | — | partial | D03, D04, D13 | 09 |
 | [date-picker](#c-date-picker) | none | — | partial | D03, D13 | 09 |
 | [description](#c-description) | none | RAC Text slot=description (unchanged) | partial | D14 | 07 |
 | [dialog](#c-dialog) | `dialog` | — | partial | D17 | 10 |
-| [drawer](#c-drawer) | `drawer` | framer-motion + RAC → shadcn aria uses `@base-ui/react` drawer (Base UI) | partial | D06, D17 | 10 |
+| [drawer](#c-drawer) | `drawer` | RAC + framer-motion (D06) | partial | D06, D17 | 10 |
 | [dropdown](#c-dropdown) | `dropdown-menu` | — | partial | D18 | 11 |
 | [field](#c-field) | `field` | — | partial | D03, D14 | 07 |
-| [hover-card](#c-hover-card) | `hover-card` | Base UI PreviewCard → RAC (shadcn aria exports only HoverCard + HoverCardTrigger) | partial | D06 | 10 |
+| [hover-card](#c-hover-card) | `hover-card` | Base UI PreviewCard → RAC (D06) | partial | D06 | 10 |
 | [input](#c-input) | `input` | — | partial | D04 | 07 |
 | [input-group](#c-input-group) | `input-group` | — | mostly | — | 07 |
 | [label](#c-label) | `label` | — | full | — | 07 |
 | [link](#c-link) | none | native <a> → RAC Link (D07) | partial | D13 | 06 |
 | [list](#c-list) | none | — | partial | D13 | 06 |
-| [menubar](#c-menubar) | none | Base UI Menubar → no RAC equivalent (decision) | partial | D06, D13 | 11 |
+| [menubar](#c-menubar) | none | Base UI Menubar → RAC (D06) | partial | D06, D13 | 11 |
 | [modal](#c-modal) | none | custom React portal → RAC ModalOverlay (replaced by Dialog) | partial | D17 | 10 |
 | [native-select](#c-native-select) | `native-select` | — | partial | D04 | 07 |
-| [navigation-menu](#c-navigation-menu) | none | Base UI NavigationMenu → no RAC equivalent (decision) | partial | D06, D13 | 11 |
+| [navigation-menu](#c-navigation-menu) | none | Base UI NavigationMenu (kept, D06) | partial | D06, D13 | 11 |
 | [number-field](#c-number-field) | none | — | partial | D03, D13 | 07 |
 | [otp-input](#c-otp-input) | `input-otp` | native inputs → `input-otp` dependency | partial | D13 | 07 |
 | [overlay](#c-overlay) | none | — | partial | D17 | 10 |
@@ -324,7 +324,7 @@ Each decision lists options; the recommendation is what the table currently enco
 | [radio-input](#c-radio-input) | `radio-group` | native input → RAC Radio | partial | D05 | 08 |
 | [range-calendar](#c-range-calendar) | `calendar` | — | partial | D03 | 09 |
 | [resizable](#c-resizable) | `resizable` | — | mostly | — | 12 |
-| [scroll-area](#c-scroll-area) | `scroll-area` | Base UI ScrollArea → RAC/native overflow (shadcn aria `scroll-area`) | partial | D06 | 12 |
+| [scroll-area](#c-scroll-area) | `scroll-area` | Base UI ScrollArea (kept, D06) | partial | D06 | 12 |
 | [select](#c-select) | `select` | — | partial | D14 | 10 |
 | [separator](#c-separator) | `separator` | — | full | — | 06 |
 | [sheet](#c-sheet) | `sheet` | — | partial | D17 | 10 |
@@ -339,9 +339,9 @@ Each decision lists options; the recommendation is what the table currently enco
 | [text-field](#c-text-field) | none | — | partial | D03, D14 | 07 |
 | [time-field](#c-time-field) | none | — | partial | D03, D13 | 09 |
 | [time-picker](#c-time-picker) | none | — | partial | D13 | 09 |
-| [toast](#c-toast) | none | — | partial | D13 | 12 |
+| [toast](#c-toast) | none | Raw components with Sonner (D06) | partial | D13 | 12 |
 | [toggle](#c-toggle) | `switch` | native input → RAC Switch | partial | D05 | 08 |
-| [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip | partial | D11, D06 | 10 |
+| [tooltip](#c-tooltip) | `tooltip` | floating-ui → RAC Tooltip (D06) | partial | D11, D06 | 10 |
 
 <a id="c-accordion"></a>
 ### accordion
@@ -373,8 +373,8 @@ File: `alert.tsx` · shadcn aria: `alert` · Ticket 06 · Automation: partial ·
 | Alert | Alert |  |
 | AlertTitle | AlertTitle |  |
 | AlertDescription | AlertDescription |  |
-| AlertIndicator | removed | icon becomes a direct child of Alert (styled by `[&>svg]`) |
-| AlertContent | removed | title/description become direct children |
+| AlertIndicator | AlertIndicator | kept (D08) |
+| AlertContent | AlertContent | kept (D08) |
 | (none) | AlertAction | new optional part |
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
@@ -416,7 +416,7 @@ File: `aspect-ratio.tsx` · shadcn aria: `aspect-ratio` · Ticket 06 · Automati
 
 File: `avatar.tsx` · shadcn aria: `avatar` · Ticket 06 · Automation: partial · Decisions: D06
 
-**Engine:** Base UI Avatar → plain React + `<img>` load-state (shadcn aria base)
+**Engine:** Base UI Avatar (kept, D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -445,9 +445,9 @@ File: `badge.tsx` · shadcn aria: `badge` · Ticket 06 · Automation: partial ·
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| color | variant | gray → secondary; primary → default; error → destructive; success → success; warning → warning; cyan\|sky\|blue\|violet\|purple\|pink\|rose\|orange → same name (Tailgrids-only palette variants) | auto | Single `variant` prop; palette names kept as extra variants (D10). |
+| color | variant | gray → secondary; primary → default; error → destructive; success → success; warning → warning | auto | Single `variant` prop; the 8 decorative palette colours are dropped (D10). |
 | size | size | sm\|md\|lg → unchanged (Tailgrids-only; shadcn has none) | auto | Kept; shadcn Badge has no size. |
-| prefixIcon / suffixIcon (ReactNode props) | children with `data-icon="inline-start" \| "inline-end"` |  | manual | Icons become children marked with `data-icon`; JSX call sites must be restructured. |
+| prefixIcon / suffixIcon | leadingIcon / trailingIcon (ReactNode props, renamed) |  | auto | D10 |
 
 **Notes.** Gains shadcn variants `outline|ghost|link` only if the maintainer wants them (D10).
 
@@ -481,7 +481,7 @@ File: `button.tsx` · shadcn aria: `button` · Ticket 05 · Automation: partial 
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| variant | variant | primary+appearance=fill → default; primary+appearance=outline → outline; danger+fill → destructive; danger+outline → destructive-soft (D01-B); success+fill → success; success+outline → success-soft (D01-B); ghost → ghost; (none) → secondary, link (new) | auto | Two v3 props (variant+appearance) collapse into one; codemod resolves the pair statically when both are literals, else manual. |
+| variant | variant + appearance | primary+fill → variant default; primary+outline → variant default + appearance outline; danger+fill → variant destructive; danger+outline → variant destructive + appearance outline; success+fill → variant success; success+outline → variant success + appearance outline; ghost → variant ghost; (none) → secondary, link (new) | auto | v3 `variant`+`appearance` pair maps to new `variant` + `appearance` (default\|outline). `appearance` is kept (D01). |
 | appearance | removed (folded into variant) | fill\|outline → see variant | auto | D01 |
 | size | size | xs → xs; sm → sm; md → default; lg → lg | auto | D02 (pixel sizes stay Tailgrids) |
 | iconOnly | size icon \| icon-xs \| icon-sm \| icon-lg | iconOnly + md → icon; iconOnly + xs → icon-xs; iconOnly + sm → icon-sm; iconOnly + lg → icon-lg | auto | D02 |
@@ -652,7 +652,7 @@ File: `command.tsx` · shadcn aria: `command` · Ticket 11 · Automation: mostly
 
 File: `context-menu.tsx` · shadcn aria: `context-menu` · Ticket 11 · Automation: partial · Decisions: D06, D18
 
-**Engine:** Base UI ContextMenu → RAC
+**Engine:** Base UI ContextMenu → RAC (D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -677,7 +677,7 @@ File: `date-field.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 09 ·
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
 | invalid/required/disabled/readOnly | isInvalid/isRequired/isDisabled/isReadOnly |  | auto | D03 |
-| state default\|error\|success | D04 |  | manual | D04 |
+| state default\|error\|success | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
 | orientation | removed → Field |  | manual |  |
 
 <a id="c-date-picker"></a>
@@ -736,7 +736,7 @@ File: `dialog.tsx` · shadcn aria: `dialog` · Ticket 10 · Automation: partial 
 
 File: `drawer.tsx` · shadcn aria: `drawer` · Ticket 10 · Automation: partial · Decisions: D06, D17
 
-**Engine:** framer-motion + RAC → shadcn aria uses `@base-ui/react` drawer (Base UI)
+**Engine:** RAC + framer-motion (D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -800,7 +800,7 @@ File: `field.tsx` · shadcn aria: `field` · Ticket 07 · Automation: partial ·
 
 File: `hover-card.tsx` · shadcn aria: `hover-card` · Ticket 10 · Automation: partial · Decisions: D06
 
-**Engine:** Base UI PreviewCard → RAC (shadcn aria exports only HoverCard + HoverCardTrigger)
+**Engine:** Base UI PreviewCard → RAC (D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -821,7 +821,7 @@ File: `input.tsx` · shadcn aria: `input` · Ticket 07 · Automation: partial ·
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| state (default\|error\|success) | `isInvalid` on the parent field / `aria-invalid` styling; success kept as Tailgrids-only `data-state="success"`? | error → aria-invalid / data-invalid; success → decision | manual | D04 |
+| state (default\|error\|success) | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
 
 **Notes.** All `border-input-*-focus-border`/`bg-input-background`/`text-input-*` tokens rewritten via token table.
 
@@ -896,13 +896,13 @@ File: `list.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 06 · Autom
 
 File: `menubar.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 11 · Automation: partial · Decisions: D06, D13
 
-**Engine:** Base UI Menubar → no RAC equivalent (decision)
+**Engine:** Base UI Menubar → RAC (D06)
 
 | Old part | New part | Note |
 |---|---|---|
 | Menubar family | keep part names; conventions only | Radix/Base UI-style API retained |
 
-**Notes.** shadcn aria registry has no menubar. Options in D06.
+**Notes.** shadcn aria registry has no menubar. Options in D06. Maintainer: React Aria; no shadcn aria counterpart, so API is Tailgrids-defined.
 
 <a id="c-modal"></a>
 ### modal
@@ -935,7 +935,7 @@ File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automa
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| variant (default\|error\|success) | `aria-invalid` for error; success decision (D04) |  | manual | D04 |
+| variant (default\|error\|success) | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
 | (none) | size | sm\|default → new (shadcn) | auto |  |
 
 <a id="c-navigation-menu"></a>
@@ -943,7 +943,7 @@ File: `native-select.tsx` · shadcn aria: `native-select` · Ticket 07 · Automa
 
 File: `navigation-menu.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 11 · Automation: partial · Decisions: D06, D13
 
-**Engine:** Base UI NavigationMenu → no RAC equivalent (decision)
+**Engine:** Base UI NavigationMenu (kept, D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1096,7 +1096,7 @@ File: `resizable.tsx` · shadcn aria: `resizable` · Ticket 12 · Automation: mo
 
 File: `scroll-area.tsx` · shadcn aria: `scroll-area` · Ticket 12 · Automation: partial · Decisions: D06
 
-**Engine:** Base UI ScrollArea → RAC/native overflow (shadcn aria `scroll-area`)
+**Engine:** Base UI ScrollArea (kept, D06)
 
 | Old part | New part | Note |
 |---|---|---|
@@ -1296,7 +1296,7 @@ File: `text-area.tsx` · shadcn aria: `textarea` · Ticket 07 · Automation: par
 
 | Old prop | New prop | Values (old → new) | Auto | Note |
 |---|---|---|---|---|
-| state | see Input (D04) |  | manual |  |
+| state | error → isInvalid/aria-invalid; success → `state="success"` kept; both also read from Field context | error → isInvalid; success → state="success" (kept) | manual | D04 |
 | rows (default 4) | rows (default 3 in shadcn; keep 4) |  | auto |  |
 
 <a id="c-text-field"></a>
@@ -1347,6 +1347,8 @@ File: `time-picker.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 09 �
 
 File: `toast.tsx` · shadcn aria: **none** (Tailgrids-only) · Ticket 12 · Automation: partial · Decisions: D13
 
+**Engine:** Raw components with Sonner (D06)
+
 | Old part | New part | Note |
 |---|---|---|
 | Toast, AvatarToast | Toast, AvatarToast | keep; optionally add `Toaster` (sonner) |
@@ -1374,6 +1376,7 @@ File: `toggle.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial 
 | label | children |  | manual |  |
 | checked/onChange | isSelected/onChange(isSelected) |  | manual |  |
 | disabled | isDisabled |  | auto |  |
+| (none) | variant default\|new |  | auto | New Tailgrids-only variant; design per TailAdmin v2.5 Figma (D05). |
 
 **Notes.** Optionally add shadcn `Toggle`/`ToggleGroup` as new components (D05).
 
@@ -1382,7 +1385,7 @@ File: `toggle.tsx` · shadcn aria: `switch` · Ticket 08 · Automation: partial 
 
 File: `tooltip.tsx` · shadcn aria: `tooltip` · Ticket 10 · Automation: partial · Decisions: D11, D06
 
-**Engine:** floating-ui → RAC Tooltip
+**Engine:** floating-ui → RAC Tooltip (D06)
 
 | Old part | New part | Note |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
   "schema": "tailgrids-v3.1-mapping/1",
-  "status": "draft-needs-maintainer-review",
+  "status": "approved-pending-recorded",
   "spec": "docs/specs/v3.1-token-refactor.md",
   "reference": "https://ui.shadcn.com/docs/changelog/2026-07-react-aria (registry: https://ui.shadcn.com/r/styles/aria-nova/<name>.json)",
   "conventions": {
@@ -4715,13 +4715,13 @@
         },
         {
           "old": "AlertIndicator",
-          "new": "removed",
-          "note": "icon becomes a direct child of Alert (styled by `[&>svg]`)"
+          "new": "AlertIndicator",
+          "note": "kept (D08)"
         },
         {
           "old": "AlertContent",
-          "new": "removed",
-          "note": "title/description become direct children"
+          "new": "AlertContent",
+          "note": "kept (D08)"
         },
         {
           "old": "(none)",
@@ -4822,7 +4822,7 @@
       "file": "avatar.tsx",
       "shadcn": "avatar",
       "shadcnHasReactAria": true,
-      "engine": "Base UI Avatar → plain React + `<img>` load-state (shadcn aria base)",
+      "engine": "Base UI Avatar (kept, D06)",
       "parts": [
         {
           "old": "Avatar",
@@ -4904,11 +4904,10 @@
             "primary": "default",
             "error": "destructive",
             "success": "success",
-            "warning": "warning",
-            "cyan|sky|blue|violet|purple|pink|rose|orange": "same name (Tailgrids-only palette variants)"
+            "warning": "warning"
           },
           "automation": "auto",
-          "note": "Single `variant` prop; palette names kept as extra variants (D10)."
+          "note": "Single `variant` prop; the 8 decorative palette colours are dropped (D10)."
         },
         {
           "old": "size",
@@ -4920,11 +4919,11 @@
           "note": "Kept; shadcn Badge has no size."
         },
         {
-          "old": "prefixIcon / suffixIcon (ReactNode props)",
-          "new": "children with `data-icon=\"inline-start\" | \"inline-end\"`",
+          "old": "prefixIcon / suffixIcon",
+          "new": "leadingIcon / trailingIcon (ReactNode props, renamed)",
           "values": {},
-          "automation": "manual",
-          "note": "Icons become children marked with `data-icon`; JSX call sites must be restructured."
+          "automation": "auto",
+          "note": "D10"
         }
       ],
       "removedProps": [],
@@ -5007,19 +5006,19 @@
       "props": [
         {
           "old": "variant",
-          "new": "variant",
+          "new": "variant + appearance",
           "values": {
-            "primary+appearance=fill": "default",
-            "primary+appearance=outline": "outline",
-            "danger+fill": "destructive",
-            "danger+outline": "destructive-soft (D01-B)",
-            "success+fill": "success",
-            "success+outline": "success-soft (D01-B)",
-            "ghost": "ghost",
+            "primary+fill": "variant default",
+            "primary+outline": "variant default + appearance outline",
+            "danger+fill": "variant destructive",
+            "danger+outline": "variant destructive + appearance outline",
+            "success+fill": "variant success",
+            "success+outline": "variant success + appearance outline",
+            "ghost": "variant ghost",
             "(none)": "secondary, link (new)"
           },
           "automation": "auto",
-          "note": "Two v3 props (variant+appearance) collapse into one; codemod resolves the pair statically when both are literals, else manual."
+          "note": "v3 `variant`+`appearance` pair maps to new `variant` + `appearance` (default|outline). `appearance` is kept (D01)."
         },
         {
           "old": "appearance",
@@ -5520,7 +5519,7 @@
       "file": "context-menu.tsx",
       "shadcn": "context-menu",
       "shadcnHasReactAria": true,
-      "engine": "Base UI ContextMenu → RAC",
+      "engine": "Base UI ContextMenu → RAC (D06)",
       "parts": [
         {
           "old": "ContextMenuCheckboxItem / ContextMenuRadioItem / ContextMenuRadioGroup",
@@ -5585,8 +5584,11 @@
         },
         {
           "old": "state default|error|success",
-          "new": "D04",
-          "values": {},
+          "new": "error → isInvalid/aria-invalid; success → `state=\"success\"` kept; both also read from Field context",
+          "values": {
+            "error": "isInvalid",
+            "success": "state=\"success\" (kept)"
+          },
           "automation": "manual",
           "note": "D04"
         },
@@ -5762,7 +5764,7 @@
       "file": "drawer.tsx",
       "shadcn": "drawer",
       "shadcnHasReactAria": true,
-      "engine": "framer-motion + RAC → shadcn aria uses `@base-ui/react` drawer (Base UI)",
+      "engine": "RAC + framer-motion (D06)",
       "parts": [
         {
           "old": "Drawer parts",
@@ -5946,7 +5948,7 @@
       "file": "hover-card.tsx",
       "shadcn": "hover-card",
       "shadcnHasReactAria": true,
-      "engine": "Base UI PreviewCard → RAC (shadcn aria exports only HoverCard + HoverCardTrigger)",
+      "engine": "Base UI PreviewCard → RAC (D06)",
       "parts": [
         {
           "old": "HoverCard / HoverCardTrigger / HoverCardContent",
@@ -5988,10 +5990,10 @@
       "props": [
         {
           "old": "state (default|error|success)",
-          "new": "`isInvalid` on the parent field / `aria-invalid` styling; success kept as Tailgrids-only `data-state=\"success\"`?",
+          "new": "error → isInvalid/aria-invalid; success → `state=\"success\"` kept; both also read from Field context",
           "values": {
-            "error": "aria-invalid / data-invalid",
-            "success": "decision"
+            "error": "isInvalid",
+            "success": "state=\"success\" (kept)"
           },
           "automation": "manual",
           "note": "D04"
@@ -6178,7 +6180,7 @@
       "file": "menubar.tsx",
       "shadcn": null,
       "shadcnHasReactAria": false,
-      "engine": "Base UI Menubar → no RAC equivalent (decision)",
+      "engine": "Base UI Menubar → RAC (D06)",
       "parts": [
         {
           "old": "Menubar family",
@@ -6192,7 +6194,7 @@
         "D06",
         "D13"
       ],
-      "notes": "shadcn aria registry has no menubar. Options in D06.",
+      "notes": "shadcn aria registry has no menubar. Options in D06. Maintainer: React Aria; no shadcn aria counterpart, so API is Tailgrids-defined.",
       "automation": "partial",
       "ticket": "11",
       "tailgridsOnly": true
@@ -6261,8 +6263,11 @@
       "props": [
         {
           "old": "variant (default|error|success)",
-          "new": "`aria-invalid` for error; success decision (D04)",
-          "values": {},
+          "new": "error → isInvalid/aria-invalid; success → `state=\"success\"` kept; both also read from Field context",
+          "values": {
+            "error": "isInvalid",
+            "success": "state=\"success\" (kept)"
+          },
           "automation": "manual",
           "note": "D04"
         },
@@ -6290,7 +6295,7 @@
       "file": "navigation-menu.tsx",
       "shadcn": null,
       "shadcnHasReactAria": false,
-      "engine": "Base UI NavigationMenu → no RAC equivalent (decision)",
+      "engine": "Base UI NavigationMenu (kept, D06)",
       "parts": [
         {
           "old": "NavigationMenu family",
@@ -6662,7 +6667,7 @@
       "file": "scroll-area.tsx",
       "shadcn": "scroll-area",
       "shadcnHasReactAria": true,
-      "engine": "Base UI ScrollArea → RAC/native overflow (shadcn aria `scroll-area`)",
+      "engine": "Base UI ScrollArea (kept, D06)",
       "parts": [
         {
           "old": "ScrollArea / ScrollAreaViewport / ScrollBar",
@@ -7222,10 +7227,13 @@
       "props": [
         {
           "old": "state",
-          "new": "see Input (D04)",
-          "values": {},
+          "new": "error → isInvalid/aria-invalid; success → `state=\"success\"` kept; both also read from Field context",
+          "values": {
+            "error": "isInvalid",
+            "success": "state=\"success\" (kept)"
+          },
           "automation": "manual",
-          "note": ""
+          "note": "D04"
         },
         {
           "old": "rows (default 4)",
@@ -7376,7 +7384,7 @@
       "file": "toast.tsx",
       "shadcn": null,
       "shadcnHasReactAria": false,
-      "engine": null,
+      "engine": "Raw components with Sonner (D06)",
       "parts": [
         {
           "old": "Toast, AvatarToast",
@@ -7445,6 +7453,13 @@
           "values": {},
           "automation": "auto",
           "note": ""
+        },
+        {
+          "old": "(none)",
+          "new": "variant default|new",
+          "values": {},
+          "automation": "auto",
+          "note": "New Tailgrids-only variant; design per TailAdmin v2.5 Figma (D05)."
         }
       ],
       "removedProps": [],
@@ -7461,7 +7476,7 @@
       "file": "tooltip.tsx",
       "shadcn": "tooltip",
       "shadcnHasReactAria": true,
-      "engine": "floating-ui → RAC Tooltip",
+      "engine": "floating-ui → RAC Tooltip (D06)",
       "parts": [
         {
           "old": "Tooltip + TooltipTrigger + TooltipContent",
@@ -7505,7 +7520,9 @@
         "button",
         "social-button",
         "button-group"
-      ]
+      ],
+      "answer": "`variant` = default | secondary | success | destructive | ghost | link. Separate `appearance` = default | outline; `outline` is a softer (tinted, bordered) version of every variant except ghost and link. No `*-soft` variant names.",
+      "status": "approved"
     },
     {
       "id": "D02",
@@ -7521,7 +7538,9 @@
         "button",
         "input-group",
         "button-group"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D03",
@@ -7543,7 +7562,9 @@
         "calendar",
         "range-calendar",
         "field"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D04",
@@ -7561,7 +7582,9 @@
         "text-area",
         "native-select",
         "date-field"
-      ]
+      ],
+      "answer": "A, extended: `state=\"error\"` → `isInvalid`; `state=\"success\"` → `state=\"success\"` (kept). Controls composed in a Field also read the state from field context when it is not passed directly.",
+      "status": "approved"
     },
     {
       "id": "D05",
@@ -7577,7 +7600,9 @@
         "checkbox",
         "radio-input",
         "toggle"
-      ]
+      ],
+      "answer": "A. Also add `variant` = default | new on Switch; the `new` design follows the TailAdmin v2.5 Figma states (file IUd57YTLf8z5EuvDo2vlea, node 2499-31600).",
+      "status": "approved"
     },
     {
       "id": "D06",
@@ -7600,7 +7625,9 @@
         "tooltip",
         "drawer",
         "toast"
-      ]
+      ],
+      "answer": "Base UI: Avatar, Navigation Menu, Scroll Area. React Aria: Context Menu, Hover Card, Menubar, Tooltip, Drawer (React Aria with framer-motion). Raw: Toast (with Sonner).",
+      "status": "approved"
     },
     {
       "id": "D07",
@@ -7617,7 +7644,9 @@
         "accordion",
         "progress",
         "link"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D08",
@@ -7631,7 +7660,9 @@
       "mapping": "see token rows alert-*.",
       "affects": [
         "alert"
-      ]
+      ],
+      "answer": "A extended with B: `status`→`variant` (error→destructive; success/warning/info kept), and `AlertIndicator` / `AlertContent` parts are kept alongside the shadcn structure (icon child, `AlertAction`).",
+      "status": "approved"
     },
     {
       "id": "D09",
@@ -7648,7 +7679,9 @@
         "input",
         "checkbox",
         "link"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D10",
@@ -7662,7 +7695,9 @@
       "mapping": "color gray→secondary, primary→default, error→destructive; others keep name (success, warning, cyan…orange) under `variant`.",
       "affects": [
         "badge"
-      ]
+      ],
+      "answer": "A, but the 8 decorative palette colours are dropped. `prefixIcon`/`suffixIcon` renamed `leadingIcon`/`trailingIcon`.",
+      "status": "approved"
     },
     {
       "id": "D11",
@@ -7676,7 +7711,9 @@
       "mapping": "n/a",
       "affects": [
         "tooltip"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D12",
@@ -7690,7 +7727,9 @@
       "affects": [
         "chart",
         "sidebar"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D13",
@@ -7720,7 +7759,9 @@
         "breadcrumbs",
         "otp-input",
         "combobox"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D14",
@@ -7734,7 +7775,9 @@
       "mapping": "see token rows text-*.",
       "affects": [
         "all"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D15",
@@ -7756,7 +7799,9 @@
         "native-select",
         "text-area",
         "otp-input"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D16",
@@ -7770,7 +7815,9 @@
       "mapping": "see button-group entry; rows button-group-*.",
       "affects": [
         "button-group"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D17",
@@ -7790,7 +7837,9 @@
         "overlay",
         "popover",
         "drawer"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     },
     {
       "id": "D18",
@@ -7804,7 +7853,9 @@
       "affects": [
         "dropdown",
         "context-menu"
-      ]
+      ],
+      "answer": "A",
+      "status": "approved"
     }
   ]
 }

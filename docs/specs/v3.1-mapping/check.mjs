@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../../..");
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : d; };
-const legacyCss = arg("--legacy-css", join(root, "packages/cli/src/templates/themes/default.css"));
+const legacyCss = arg("--legacy-css", join(root, "apps/docs/content/get-started/themes/tailgrids-compat.css"));
 const coreDir = arg("--core", join(root, "apps/docs/src/registry/core"));
 const map = JSON.parse(readFileSync(join(here, "mapping.json"), "utf8"));
 const errors = [];
@@ -20,7 +20,7 @@ const errors = [];
 const entries = new Set(map.components.map((c) => c.name));
 for (const f of readdirSync(coreDir)) {
   const name = f.replace(/\.tsx?$/, "");
-  if (name === "index") continue;
+  if (name === "index" || name.startsWith(".")) continue;
   if (!entries.has(name)) errors.push(`component "${name}" has no entry in components[]`);
 }
 

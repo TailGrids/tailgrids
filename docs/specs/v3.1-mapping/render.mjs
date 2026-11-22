@@ -31,14 +31,14 @@ for (const [k, v] of Object.entries(map.conventions.automation)) L.push(`- **${A
 L.push(`- Context overrides: ${map.conventions.contextOverrides}`, "");
 
 L.push("## 1. Decisions for the maintainer", "");
-L.push("Each decision lists options; the recommendation is what the table currently encodes. Approve or amend, then update `mapping.json` and re-run `render.mjs`.", "");
+L.push("Each decision lists options, the original recommendation, and the maintainer's answer, which the table encodes.", "");
 L.push("| ID | Decision | Recommendation | Affects |", "|---|---|---|---|");
 for (const d of map.decisions) L.push(`| ${d.id} | ${esc(d.title)} | ${esc(d.recommendation)} | ${esc(d.affects.join(", "))} |`);
 L.push("");
 for (const d of map.decisions) {
   L.push(`### ${d.id} — ${d.title}`, "", `**Context.** ${d.context}`, "");
   d.options.forEach((o) => L.push(`- ${o}`));
-  L.push("", `**Recommendation.** ${d.recommendation}`, d.mapping && d.mapping !== "n/a" ? `\n**Encoded as.** ${d.mapping}` : "", "");
+  L.push("", `**Recommendation.** ${d.recommendation}`, d.answer ? `\n**Answer (maintainer).** ${d.answer}` : "", d.mapping && d.mapping !== "n/a" ? `\n**Encoded as.** ${d.mapping}` : "", "");
 }
 
 L.push("## 2. Components", "");
