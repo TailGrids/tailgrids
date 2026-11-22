@@ -61,7 +61,7 @@ export function ComponentPreview({
         {activeTab === "preview" && (
           <div
             className={cn(
-              "min-h-100 bg-card-background-50 border flex flex-col items-center justify-center rounded-[20px] not-prose shadow-terminal",
+              "min-h-100 bg-card border flex flex-col items-center justify-center rounded-[20px] not-prose shadow-terminal",
               noPaddingOnPreviewForMobile
                 ? "p-0 sm:px-15 sm:py-10"
                 : "px-15 py-10",

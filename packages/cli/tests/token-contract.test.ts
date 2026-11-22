@@ -124,7 +124,7 @@ describe("compatibility coverage", () => {
     expect(result.report).not.toContain("--color-button-primary-background");
   });
 
-  it("resolves core component classes against theme + compatibility together", async () => {
+  it("fails a core component that uses an old token even when the compatibility stylesheet defines it", async () => {
     const dir = fixture({
       "old.tsx": `export const A = () => <div className="bg-button-primary-background" />;`
     });
@@ -134,6 +134,8 @@ describe("compatibility coverage", () => {
       legacyTokens: [],
       componentsDir: dir
     });
-    expect(result.violations).toEqual([]);
+    expect(result.violations).toEqual([
+      { component: "old.tsx", className: "bg-button-primary-background" }
+    ]);
   });
 });

@@ -68,7 +68,7 @@ export function CodeBlockTabsTrigger({
     <UnstyledTabs.TabsTrigger
       value={value!}
       className={cn(
-        "px-1 py-2.5 -mb-px border-b border-transparent text-sm text-[#374151] font-medium relative inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-300 hover:text-primary-500 data-[state=active]:border-(--fd-primary) data-[state=active]:text-primary-500 disabled:pointer-events-none disabled:opacity-50 dark:text-[#9ca3af] dark:hover:text-primary-400 dark:data-[state=active]:text-primary-400",
+        "px-1 py-2.5 -mb-px border-b border-transparent text-sm text-[#374151] font-medium relative inline-flex items-center gap-1.5 whitespace-nowrap transition-colors duration-300 hover:text-primary data-[state=active]:border-(--fd-primary) data-[state=active]:text-primary disabled:pointer-events-none disabled:opacity-50 dark:text-[#9ca3af] dark:hover:text-primary dark:data-[state=active]:text-primary",
         className
       )}
       {...props}

@@ -101,7 +101,7 @@ export default function TableUserManagementPreview() {
           {DATA.map(item => (
             <TableRow
               key={item.id}
-              className={cn("text-sm", item.checked ? "bg-primary/10 dark:bg-primary/15/50" : "")}
+              className={cn("text-sm", item.checked ? "bg-primary/10 dark:bg-primary/15" : "")}
             >
               <TableCell>
                 <Checkbox isSelected={item.checked} aria-label={`Select ${item.name}`} />
@@ -178,7 +178,7 @@ export default function TableUserManagementPreview() {
                   <button className="p-1 rounded text-muted-foreground hover:text-foreground">
                     {/* <Edit2 className="size-3" /> */}
                   </button>
-                  <button className="p-1 rounded text-muted-foreground hover:text-error-600">
+                  <button className="p-1 rounded text-muted-foreground hover:text-destructive/80">
                     {/* <Trash2 className="size-3" /> */}
                   </button>
                 </div>

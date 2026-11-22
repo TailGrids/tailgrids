@@ -15,7 +15,7 @@ export default function CardWithBadgePreview() {
             width={350}
             height={240}
           />
-          <CardAction className="bg-background rounded-[10px] w-12 h-13.5 flex flex-col items-center justify-center shadow-card-2">
+          <CardAction className="bg-background rounded-[10px] w-12 h-13.5 flex flex-col items-center justify-center">
             <span className="text-lg font-bold text-title leading-none mb-0.5">
               17
             </span>

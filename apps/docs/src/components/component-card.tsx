@@ -39,7 +39,7 @@ export default function ComponentCard({
     <div className="flex gap-4 items-start mb-10 relative after:content-[''] after:absolute after:inset-0 after:ml-3 after:-z-10 after:bg-gray-200 after:top-10 after:w-px">
       {step && (
         <div>
-          <span className="rounded-full border border-gray-200 inline-flex items-center justify-center size-7 text-gry-700 font-semibold text-sm">
+          <span className="rounded-full border border-gray-200 inline-flex items-center justify-center size-7 text-gray-700 font-semibold text-sm">
             {step}
           </span>
         </div>

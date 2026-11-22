@@ -34,7 +34,7 @@ export default function CarouselApiPreview() {
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index}>
-              <div className="flex aspect-video items-center justify-center rounded-2xl border border-color-base-100 bg-background shadow-sm">
+              <div className="flex aspect-video items-center justify-center rounded-2xl border border-border bg-background shadow-sm">
                 <span className="text-4xl font-bold text-primary">
                   {index + 1}
                 </span>

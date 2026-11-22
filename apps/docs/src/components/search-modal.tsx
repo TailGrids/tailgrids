@@ -137,7 +137,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       </span>
 
                       {item.tag && (
-                        <span className="rounded bg-primary-500 px-2 py-0.5 text-[10px] font-medium text-white uppercase">
+                        <span className="rounded bg-primary px-2 py-0.5 text-[10px] font-medium text-white uppercase">
                           {item.tag}
                         </span>
                       )}
