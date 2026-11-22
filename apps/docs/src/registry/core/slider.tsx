@@ -67,7 +67,7 @@ export function Slider<T extends SliderValue = SliderValue>({
               index={index}
               data-slot="slider-thumb"
               aria-label={thumbLabels?.[index]}
-              className="absolute top-1/2 size-5 rounded-full border-2 border-primary bg-white outline-none hover:ring-4 hover:ring-ring/20 data-[dragging]:bg-primary data-[dragging]:hover:ring-0 data-[focus-visible]:ring-4 data-[focus-visible]:ring-ring/20 data-[disabled]:pointer-events-none data-[disabled]:border-input"
+              className="absolute top-1/2 size-5 rounded-full border-2 border-primary bg-background outline-none hover:ring-4 hover:ring-ring/20 data-[dragging]:bg-primary data-[dragging]:hover:ring-0 data-[focus-visible]:ring-4 data-[focus-visible]:ring-ring/20 data-[disabled]:pointer-events-none data-[disabled]:border-input"
             >
               {thumbValueType === "text" && (
                 <span className="absolute top-full left-1/2 mt-2 -translate-x-1/2 text-sm text-foreground">
@@ -76,7 +76,7 @@ export function Slider<T extends SliderValue = SliderValue>({
               )}
 
               {thumbValueType === "tooltip" && (
-                <div className="absolute bottom-full left-1/2 mb-3.25 min-w-6 -translate-x-1/2 rounded bg-white px-1.5 py-1 text-center text-xs leading-4 text-foreground shadow-md after:absolute after:top-full after:left-1/2 after:size-1.5 after:-translate-1/2 after:rotate-45 after:bg-white after:shadow-md after:content-[''] after:[clip-path:polygon(100%_0%,200%_200%,0%_100%)]">
+                <div className="absolute bottom-full left-1/2 mb-3.25 min-w-6 -translate-x-1/2 rounded bg-popover px-1.5 py-1 text-center text-xs leading-4 text-foreground shadow-md after:absolute after:top-full after:left-1/2 after:size-1.5 after:-translate-1/2 after:rotate-45 after:bg-popover after:shadow-md after:content-[''] after:[clip-path:polygon(100%_0%,200%_200%,0%_100%)]">
                   {state.getThumbValueLabel(index)}
                 </div>
               )}

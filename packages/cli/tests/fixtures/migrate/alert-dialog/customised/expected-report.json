@@ -31,7 +31,7 @@
     {
       "file": "src/components/tailgrids/core/alert-dialog.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of alert-dialog: could not replace with the v3.1 source; re-add with `tailgrids add alert-dialog --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of alert-dialog: could not replace with the v3.1 source; re-add with `tailgrids add alert-dialog --overwrite` and port your changes, or use the agent prompt"
     },
     {
       "file": "src/components/tailgrids/core/overlay.tsx",

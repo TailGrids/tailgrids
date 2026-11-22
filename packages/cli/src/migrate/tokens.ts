@@ -1,4 +1,5 @@
 import type { TokenRow } from "./mapping.ts";
+import { splitVariants } from "../utils/class-names.ts";
 
 export interface TokenContext {
   rows: TokenRow[];
@@ -51,28 +52,6 @@ const PREFIXES = [
   "to"
 ].sort((a, b) => b.length - a.length);
 
-function splitVariants(className: string): { chain: string; base: string } {
-  const parts: string[] = [];
-  let current = "";
-  let depth = 0;
-
-  for (const char of className) {
-    if (char === "[") depth += 1;
-    else if (char === "]") depth = Math.max(0, depth - 1);
-
-    if (char === ":" && depth === 0) {
-      parts.push(current);
-      current = "";
-      continue;
-    }
-    current += char;
-  }
-  parts.push(current);
-
-  const base = parts.pop() ?? "";
-  return { chain: parts.join(":"), base };
-}
-
 function splitOpacity(base: string): { name: string; suffix: string } {
   const slash = base.lastIndexOf("/");
   if (slash === -1) return { name: base, suffix: "" };
@@ -91,7 +70,7 @@ function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
   // Outside a component copy (call sites, app code) only component-namespaced
   // tokens are rewritten (`button-primary-background`), and only when every
   // component that used them is ready. Palette-named tokens (`primary-400`,
-  // `white-100`) are also plain colours in consumer code, so their row `to` is
+  // `white-100`) are also plain colors in consumer code, so their row `to` is
   // only valid inside the component it was written for.
   const namespaced = row.usedBy.some((component) =>
     row.old.startsWith(`${component}-`)

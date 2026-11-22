@@ -26,7 +26,7 @@
     {
       "file": "src/components/tailgrids/core/hover-card.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of hover-card: could not replace with the v3.1 source; re-add with `tailgrids add hover-card --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of hover-card: could not replace with the v3.1 source; re-add with `tailgrids add hover-card --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

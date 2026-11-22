@@ -35,6 +35,6 @@
     { "file": "src/app/page.tsx", "line": 47, "messageSubstring": "`visibleDuration` is now `numberOfMonths`" },
     { "file": "src/app/page.tsx", "line": 50, "messageSubstring": "CalendarHeader was removed" },
     { "file": "src/app/page.tsx", "line": 53, "messageSubstring": "spread props: cannot verify" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 1, "messageSubstring": "customised copy of calendar" }
+    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 1, "messageSubstring": "customized copy of calendar" }
   ]
 }

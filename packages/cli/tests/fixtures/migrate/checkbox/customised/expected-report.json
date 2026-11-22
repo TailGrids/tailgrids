@@ -36,7 +36,7 @@
     {
       "file": "src/components/tailgrids/core/checkbox.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of checkbox: could not replace with the v3.1 source; re-add with `tailgrids add checkbox --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of checkbox: could not replace with the v3.1 source; re-add with `tailgrids add checkbox --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

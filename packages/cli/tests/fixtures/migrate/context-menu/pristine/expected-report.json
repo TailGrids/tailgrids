@@ -7,27 +7,27 @@
     {
       "file": "src/app/page.tsx",
       "line": 21,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
     },
     {
       "file": "src/app/page.tsx",
       "line": 24,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
     },
     {
       "file": "src/app/page.tsx",
       "line": 41,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
     },
     {
       "file": "src/app/page.tsx",
       "line": 42,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
     },
     {
       "file": "src/app/page.tsx",
       "line": 43,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favour of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
     }
   ]
 }

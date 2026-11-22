@@ -26,7 +26,7 @@
     {
       "file": "src/components/tailgrids/core/dropdown.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of dropdown: could not replace with the v3.1 source; re-add with `tailgrids add dropdown --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of dropdown: could not replace with the v3.1 source; re-add with `tailgrids add dropdown --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

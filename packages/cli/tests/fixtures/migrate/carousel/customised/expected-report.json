@@ -5,7 +5,7 @@
     {
       "file": "src/components/tailgrids/core/carousel.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of carousel: could not replace with the v3.1 source; re-add with `tailgrids add carousel --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of carousel: could not replace with the v3.1 source; re-add with `tailgrids add carousel --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

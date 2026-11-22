@@ -16,7 +16,7 @@
     {
       "file": "src/components/tailgrids/core/navigation-menu.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of navigation-menu: could not replace with the v3.1 source; re-add with `tailgrids add navigation-menu --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of navigation-menu: could not replace with the v3.1 source; re-add with `tailgrids add navigation-menu --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

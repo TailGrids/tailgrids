@@ -26,7 +26,7 @@
   ],
   "unresolved": [
     { "file": "src/app/page.tsx", "line": 19, "messageSubstring": "`onClick` was removed from SidebarTrigger" },
-    { "file": "src/components/tailgrids/core/sidebar.tsx", "line": 1, "messageSubstring": "customised copy of sidebar" },
+    { "file": "src/components/tailgrids/core/sidebar.tsx", "line": 1, "messageSubstring": "customized copy of sidebar" },
     { "file": "src/components/tailgrids/core/sidebar.tsx", "line": 483, "messageSubstring": "has an opacity suffix" }
   ]
 }

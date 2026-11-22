@@ -31,7 +31,7 @@
     {
       "file": "src/components/tailgrids/core/avatar.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of avatar: could not replace with the v3.1 source; re-add with `tailgrids add avatar --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of avatar: could not replace with the v3.1 source; re-add with `tailgrids add avatar --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { REGISTRIES } from "../src/registries.ts";
 import type { RegistryCssVars } from "../src/types/registry.ts";
+import { splitVariants } from "../src/utils/class-names.ts";
+import { renderCssVars } from "../src/utils/css-vars.ts";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -114,25 +116,23 @@ const TOKEN_ROOTS = [
 ];
 const TOKEN_CLASS = new RegExp(`^!?-?(${TOKEN_ROOTS.join("|")})-[a-z]`);
 
-function stripVariants(candidate: string): string {
-  // Split on ":" that are not inside [...] arbitrary variants.
-  let depth = 0;
-  let last = 0;
-  for (let i = 0; i < candidate.length; i++) {
-    const c = candidate[i];
-    if (c === "[") depth++;
-    else if (c === "]") depth--;
-    else if (c === ":" && depth === 0) last = i + 1;
-  }
-  return candidate.slice(last);
-}
-
 function escapeSelector(value: string): string {
   return value.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`);
 }
 
+/** A fragment cut out of a class by the tokenizer (e.g. `true]:text-a`) is not a class. */
+function hasUnmatchedBracket(candidate: string): boolean {
+  let depth = 0;
+  for (const char of candidate) {
+    if (char === "[") depth += 1;
+    else if (char === "]" && --depth < 0) return true;
+  }
+  return false;
+}
+
 function isTokenClass(candidate: string): boolean {
-  const utility = stripVariants(candidate);
+  if (hasUnmatchedBracket(candidate)) return false;
+  const utility = splitVariants(candidate).base;
   return !utility.includes("[") && TOKEN_CLASS.test(utility);
 }
 
@@ -146,29 +146,6 @@ async function listSourceFiles(dir: string): Promise<string[]> {
     })
   );
   return files.flat().sort();
-}
-
-/**
- * Renders a component's `cssVars` as the CSS `add` writes into a consumer
- * stylesheet: `@theme inline` for `theme`, `:root` for `light`, `.dark` for
- * `dark`. The contract check compiles these with the theme so sidebar/chart
- * utilities resolve.
- */
-export function renderCssVars(cssVars: RegistryCssVars): string {
-  const block = (selector: string, vars?: Record<string, string>) =>
-    vars && Object.keys(vars).length
-      ? `${selector} {\n${Object.entries(vars)
-          .map(([key, value]) => `  --${key}: ${value};`)
-          .join("\n")}\n}`
-      : "";
-
-  return [
-    block("@theme inline", cssVars.theme),
-    block(":root", cssVars.light),
-    block(".dark", cssVars.dark)
-  ]
-    .filter(Boolean)
-    .join("\n");
 }
 
 /** Every registry item's CSS variables, in registry order. */

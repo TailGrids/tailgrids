@@ -340,7 +340,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       unresolved.push({
         file: relative,
         line: 1,
-        message: `customised copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
+        message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
       });
     }
 

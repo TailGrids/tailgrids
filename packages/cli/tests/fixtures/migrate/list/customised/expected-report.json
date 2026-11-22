@@ -16,7 +16,7 @@
     {
       "file": "src/components/tailgrids/core/list.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of list: could not replace with the v3.1 source; re-add with `tailgrids add list --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of list: could not replace with the v3.1 source; re-add with `tailgrids add list --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

@@ -41,7 +41,7 @@
     {
       "file": "src/components/tailgrids/core/input.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of input: could not replace with the v3.1 source; re-add with `tailgrids add input --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of input: could not replace with the v3.1 source; re-add with `tailgrids add input --overwrite` and port your changes, or use the agent prompt"
     },
     {
       "file": "src/components/tailgrids/core/input.tsx",

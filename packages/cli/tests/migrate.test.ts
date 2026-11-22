@@ -162,7 +162,7 @@ describe("tailgrids migrate", () => {
     expect(result.report.replaced).toEqual([]);
     expect(
       result.report.unresolved.some((item) =>
-        item.message.includes("customised copy of button")
+        item.message.includes("customized copy of button")
       )
     ).toBe(true);
   });

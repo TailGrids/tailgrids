@@ -20,7 +20,7 @@
     {
       "file": "src/components/tailgrids/core/search-field.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of search-field: could not replace with the v3.1 source; re-add with `tailgrids add search-field --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of search-field: could not replace with the v3.1 source; re-add with `tailgrids add search-field --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }

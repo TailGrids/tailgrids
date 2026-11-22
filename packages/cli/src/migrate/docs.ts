@@ -1,4 +1,5 @@
 import { getMapping } from "./mapping.ts";
+import type { ComponentRow } from "./mapping.ts";
 
 /**
  * Generators for the agent prompt and the migration guide. Both are pure
@@ -10,9 +11,6 @@ import { getMapping } from "./mapping.ts";
 export const AGENT_PROMPT_URL =
   "https://tailgrids.com/docs/migrate/agent-prompt.md";
 export const GUIDE_URL = "https://tailgrids.com/docs/get-started/migration-guide";
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-const mapping = () => getMapping() as any;
 
 const cell = (value: unknown): string =>
   String(value ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -33,10 +31,10 @@ function tokenTable(esc: Esc): string[] {
     "| Old token | Replacement | Context overrides | Automation | Notes |",
     "|---|---|---|---|---|"
   ];
-  for (const t of mapping().tokens) {
+  for (const t of getMapping().tokens) {
     const overrides = Object.entries(t.contextOverrides ?? {})
       .map(
-        ([component, byPrefix]: [string, any]) =>
+        ([component, byPrefix]) =>
           `${component}: ${Object.values(byPrefix).map((v) => `\`${v}\``).join(", ")}`
       )
       .join("; ");
@@ -53,7 +51,7 @@ function tokenTable(esc: Esc): string[] {
 }
 
 function variableTable(esc: Esc): string[] {
-  const m = mapping();
+  const m = getMapping();
   const lines = [
     "| CSS variable reference | Replacement | Automation | Notes |",
     "|---|---|---|---|"
@@ -72,7 +70,7 @@ function variableTable(esc: Esc): string[] {
   return lines;
 }
 
-function componentSection(c: any, esc: Esc, heading: string): string[] {
+function componentSection(c: ComponentRow, esc: Esc, heading: string): string[] {
   const lines = [`${heading} \`${c.name}\``, ""];
   const status = c.codemod?.removed
     ? "removed in v3.1"
@@ -101,7 +99,7 @@ function componentSection(c: any, esc: Esc, heading: string): string[] {
   }
   if (c.removedProps?.length) {
     lines.push(
-      `Removed props: ${c.removedProps.map((r: any) => `\`${r.prop}\` (${esc(r.reason)})`).join("; ")}.`,
+      `Removed props: ${c.removedProps.map((r) => `\`${r.prop}\` (${esc(r.reason)})`).join("; ")}.`,
       ""
     );
   }
@@ -110,12 +108,12 @@ function componentSection(c: any, esc: Esc, heading: string): string[] {
 
 function caveats(esc: Esc, heading: string): string[] {
   const lines: string[] = [];
-  for (const c of mapping().migrationCaveats) {
+  for (const c of getMapping().migrationCaveats) {
     lines.push(`${heading} ${c.title}`, "");
     lines.push(
       `How \`migrate\` reports it: ${esc(c.report)}.${
         c.components.length
-          ? ` Components: ${c.components.map((n: string) => `\`${n}\``).join(", ")}.`
+          ? ` Components: ${c.components.map((n) => `\`${n}\``).join(", ")}.`
           : ""
       }`,
       ""
@@ -127,14 +125,14 @@ function caveats(esc: Esc, heading: string): string[] {
 
 function decisions(esc: Esc): string[] {
   const lines = ["| ID | Decision | Answer |", "|---|---|---|"];
-  for (const d of mapping().decisions) {
+  for (const d of getMapping().decisions) {
     lines.push(`| ${d.id} | ${esc(d.title)} | ${esc(d.answer)} |`);
   }
   return lines;
 }
 
 export function renderAgentPrompt(): string {
-  const m = mapping();
+  const m = getMapping();
   const c = m.conventions;
   const L: string[] = [];
   const e = cell;
@@ -144,7 +142,7 @@ export function renderAgentPrompt(): string {
     "",
     "# Tailgrids v3 → v3.1 migration: agent prompt",
     "",
-    "You are migrating a project that uses Tailgrids core components (copied into the project's source) from v3 to v3.1. v3.1 replaces the ~320 component-specific colour tokens with ~31 shadcn-style semantic tokens (light values under `:root`, dark values under `.dark`) and reworks every component to the shadcn React Aria structure and API. This prompt is self-contained: the full mapping is below.",
+    "You are migrating a project that uses Tailgrids core components (copied into the project's source) from v3 to v3.1. v3.1 replaces the ~320 component-specific color tokens with ~31 shadcn-style semantic tokens (light values under `:root`, dark values under `.dark`) and reworks every component to the shadcn React Aria structure and API. This prompt is self-contained: the full mapping is below.",
     "",
     "## Workflow",
     "",
@@ -158,11 +156,11 @@ export function renderAgentPrompt(): string {
     "## Rules",
     "",
     "- Never invent tokens. Only the semantic tokens in the mapping exist: `background`, `foreground` (body text), `title` (headings and other strong text), `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info` (each with a `-foreground` pair), `border`, `input`, `ring`. Everything else comes from the Tailwind default palette.",
-    "- `-foreground` always means text/icon on a **solid fill** of that colour. Text on a tinted surface uses the main colour (`text-destructive` on `bg-destructive/10`).",
+    "- `-foreground` always means text/icon on a **solid fill** of that color. Text on a tinted surface uses the main color (`text-destructive` on `bg-destructive/10`).",
     "- Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.",
     "- Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.",
-    "- Keep React Aria behaviour props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.",
-    "- Customised component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customisation onto the new source instead of patching the old structure.",
+    "- Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.",
+    "- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure.",
     "",
     "## How the token mapping works",
     ""
@@ -197,7 +195,7 @@ export function renderAgentPrompt(): string {
 }
 
 export function renderMigrationGuide(): string {
-  const m = mapping();
+  const m = getMapping();
   const L: string[] = [];
   const e = mdx;
 
@@ -211,7 +209,7 @@ export function renderMigrationGuide(): string {
     "",
     "# Migrating to v3.1",
     "",
-    "v3.1 replaces the component-specific colour tokens with a short shadcn-style semantic token set and reworks every core component to the shadcn React Aria structure. This page lists every token and component change. Pick one of the upgrade paths, or stay on v3.",
+    "v3.1 replaces the component-specific color tokens with a short shadcn-style set of semantic tokens (the token contract) and reworks every core component to the shadcn React Aria structure. This page lists every token and component change. Pick one of the upgrade paths, or stay on v3.",
     "",
     "## 1. Run `migrate`",
     "",
@@ -256,7 +254,7 @@ export function renderMigrationGuide(): string {
     "",
     "## 5. Foreground and title",
     "",
-    "Tailgrids has two text tokens: `foreground` for body text and `title` for headings and other strong text. shadcn has only `foreground`, so components copied from the shadcn ecosystem render headings in `text-foreground`. Switch them to `text-title` where they are titles to match Tailgrids. `-foreground` tokens (`primary-foreground`, …) are always text on a solid fill of that colour.",
+    "Tailgrids has two text tokens: `foreground` for body text and `title` for headings and other strong text. shadcn has only `foreground`, so components copied from the shadcn ecosystem render headings in `text-foreground`. Switch them to `text-title` where they are titles to match Tailgrids. `-foreground` tokens (`primary-foreground`, …) are always text on a solid fill of that color.",
     "",
     "## 6. What `migrate` reports but does not rewrite",
     "",

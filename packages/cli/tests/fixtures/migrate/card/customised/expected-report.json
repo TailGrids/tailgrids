@@ -21,7 +21,7 @@
     {
       "file": "src/components/tailgrids/core/card.tsx",
       "line": 1,
-      "messageSubstring": "customised copy of card: could not replace with the v3.1 source; re-add with `tailgrids add card --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of card: could not replace with the v3.1 source; re-add with `tailgrids add card --overwrite` and port your changes, or use the agent prompt"
     }
   ]
 }
