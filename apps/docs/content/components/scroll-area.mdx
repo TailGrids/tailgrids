@@ -55,20 +55,14 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-Import the component parts and combine them to create a scrollable area.
+Import `ScrollArea` and put your scrollable content inside it. The viewport and scrollbars are rendered internally.
 
 ```tsx
-import {
-  ScrollArea,
-  ScrollAreaViewport,
-  ScrollBar
-} from "@/components/scroll-area";
+import { ScrollArea } from "@/components/scroll-area";
 
 export const ScrollAreaExample = () => (
-  <ScrollArea>
-    <ScrollAreaViewport>{/* Scrollable Content */}</ScrollAreaViewport>
-    <ScrollBar orientation="vertical" />
-    <ScrollBar orientation="horizontal" />
+  <ScrollArea className="h-72 w-48">
+    {/* Scrollable content */}
   </ScrollArea>
 );
 ```
@@ -89,7 +83,7 @@ The most common use case for a scroll area, providing a custom vertical scrollba
 
 ### Horizontal Scroll
 
-Use the `orientation="horizontal"` prop on the `ScrollBar` component to enable horizontal scrolling for wide content like carousels or data tables.
+Use the `orientation="horizontal"` prop on `ScrollArea` to enable horizontal scrolling for wide content like carousels or data tables.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -101,7 +95,7 @@ Use the `orientation="horizontal"` prop on the `ScrollBar` component to enable h
 
 ### Both Axes
 
-Enable both vertical and horizontal scrollbars for large content areas that exceed the container in both dimensions.
+Enable both vertical and horizontal scrollbars with `orientation="both"` for large content areas that exceed the container in both dimensions.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -115,35 +109,22 @@ Enable both vertical and horizontal scrollbars for large content areas that exce
 
 ### ScrollArea
 
-The root component that groups all parts and manages the scroll state.
+The root component. It renders the Base UI viewport and scrollbars internally and accepts all Base UI `ScrollArea.Root` props.
 
-| Prop                    | Type                                                                                        | Default | Description                                                      |
-| :---------------------- | :------------------------------------------------------------------------------------------ | :------ | :--------------------------------------------------------------- |
-| `overflowEdgeThreshold` | `number \| { xStart?: number; xEnd?: number; yStart?: number; yEnd?: number } \| undefined` | `0`     | Threshold in pixels before overflow edge attributes are applied. |
-| `className`             | `string`                                                                                    | -       | Additional CSS classes for the root element.                     |
+| Prop                    | Type                                                                                        | Default      | Description                                                      |
+| :---------------------- | :------------------------------------------------------------------------------------------ | :----------- | :--------------------------------------------------------------- |
+| `orientation`           | `'vertical' \| 'horizontal' \| 'both'`                                                      | `'vertical'` | Which scrollbars to render.                                      |
+| `overflowEdgeThreshold` | `number \| { xStart?: number; xEnd?: number; yStart?: number; yEnd?: number } \| undefined` | `0`          | Threshold in pixels before overflow edge attributes are applied. |
+| `className`             | `string`                                                                                    | -            | Additional CSS classes for the root element.                     |
 
-### ScrollAreaViewport
+### Upgrading from v3
 
-The actual scrollable container.
-
-| Prop        | Type     | Default | Description                              |
-| :---------- | :------- | :------ | :--------------------------------------- |
-| `className` | `string` | -       | Additional CSS classes for the viewport. |
-
-### ScrollBar
-
-The scrollbar track and thumb component.
-
-| Prop          | Type                         | Default      | Description                                                 |
-| :------------ | :--------------------------- | :----------- | :---------------------------------------------------------- |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | The direction of movement for the scrollbar.                |
-| `keepMounted` | `boolean`                    | `false`      | Whether to keep the element in the DOM when not scrollable. |
-| `className`   | `string`                     | -            | Additional CSS classes for the scrollbar track.             |
+Run `npx @tailgrids/cli migrate` in your project. `ScrollAreaViewport` and `ScrollBar` are now internal: render content directly inside `ScrollArea` and choose axes with the `orientation` prop (`"vertical" | "horizontal" | "both"`). The codemod reports call sites that still import or render the removed parts, and replaces an unmodified copied `scroll-area.tsx` with this version. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 
 - **Keyboard support:** Users can scroll the content using keyboard keys when the scroll area is focused.
-- **Scrollable container:** The `ScrollAreaViewport` acts as the main scrollable region and should contain all scrollable content.
+- **Scrollable container:** `ScrollArea` renders the Base UI viewport and should contain all scrollable content.
 - **Custom scrollbars:** Scrollbars are interactive and support mouse and touch drag.
-- **Orientation support:** Supports vertical and horizontal scrolling based on content size and scrollbar configuration.
+- **Orientation support:** Supports vertical, horizontal and both-axis scrolling through the `orientation` prop.
 - **Screen reader support:** Use a clear structure and meaningful content within the scroll area so screen readers can interpret it correctly.

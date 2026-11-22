@@ -36,6 +36,7 @@ export interface Codemod {
   registryFile: string;
   pristineV3: string[];
   renameExports: Record<string, string>;
+  reportExports?: Record<string, string>;
   elements: string[];
   calls: string[];
   propRules: PropRule[];

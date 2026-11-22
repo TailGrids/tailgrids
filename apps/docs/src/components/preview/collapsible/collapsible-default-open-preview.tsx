@@ -9,12 +9,12 @@ export default function CollapsibleDefaultOpenPreview() {
     <Collapsible defaultExpanded>
       <CollapsibleTrigger>
         Custom Domain
-        <span className="rounded-full bg-alert-success-background px-2.5 py-0.5 text-xs font-medium text-alert-success-title">
+        <span className="rounded-full bg-success/10 dark:bg-success/15 px-2.5 py-0.5 text-xs font-medium text-success">
           Active
         </span>
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="group-data-expanded:border-t border-base-100 group-data-expanded:pt-4">
+      <CollapsibleContent className="group-data-expanded:border-t border-border group-data-expanded:pt-4">
         <div className="space-y-2 text-sm">
           {[
             { label: "Type", value: "CNAME" },
@@ -23,10 +23,10 @@ export default function CollapsibleDefaultOpenPreview() {
           ].map(row => (
             <div
               key={row.label}
-              className="flex items-center justify-between rounded-lg bg-background-soft-50 px-3 py-2"
+              className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2"
             >
-              <span className="text-text-100">{row.label}</span>
-              <code className="block font-mono text-xs text-title-50">
+              <span className="text-muted-foreground">{row.label}</span>
+              <code className="block font-mono text-xs text-title">
                 {row.value}
               </code>
             </div>

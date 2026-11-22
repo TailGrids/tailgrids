@@ -1,0 +1,32 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/core/table.tsx",
+      "line": 62,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`fullBleed` was removed from Table; remove it and use a container-level `className` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 33,
+      "messageSubstring": "`fullBleed` was removed from Table; remove it and use a container-level `className` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 40,
+      "messageSubstring": "spread props: cannot verify `fullBleed` in spread"
+    },
+    {
+      "file": "src/components/tailgrids/core/table.tsx",
+      "line": 1,
+      "messageSubstring": "customised copy of table: could not replace with the v3.1 source; re-add with `tailgrids add table --overwrite` and port your changes, or use the agent prompt"
+    }
+  ]
+}

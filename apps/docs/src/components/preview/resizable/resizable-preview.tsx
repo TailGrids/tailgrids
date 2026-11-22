@@ -8,11 +8,11 @@ export default function ResizablePreview() {
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      className="min-h-50 w-full rounded-lg border border-(--border-color-base-200)"
+      className="min-h-50 w-full rounded-lg border border-border"
     >
       <ResizablePanel defaultSize={25} minSize={20}>
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-medium text-sm text-title-50">Sidebar</span>
+          <span className="font-medium text-sm text-title">Sidebar</span>
         </div>
       </ResizablePanel>
 
@@ -20,7 +20,7 @@ export default function ResizablePreview() {
 
       <ResizablePanel defaultSize={75}>
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-medium text-sm text-title-50">
+          <span className="font-medium text-sm text-title">
             Main Content
           </span>
         </div>

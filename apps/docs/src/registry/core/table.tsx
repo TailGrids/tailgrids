@@ -1,66 +1,88 @@
 import { cn } from "@/utils/cn";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
-const tableRootStyles = cva(
-  "min-w-full border-base-200 border-separate border-spacing-0 overflow-clip text-left",
-  {
-    variants: {
-      fullBleed: {
-        true: "border-y",
-        false: "rounded-lg border"
-      }
-    },
-    defaultVariants: {
-      fullBleed: false
-    }
-  }
+const tableStyles = cva(
+  "min-w-full border-separate border-spacing-0 overflow-clip rounded-lg border border-border text-left"
 );
 
-type TableRootProps = ComponentProps<"table"> &
-  VariantProps<typeof tableRootStyles>;
+type TableProps = ComponentProps<"table">;
 
-export function TableRoot({ className, fullBleed, ...props }: TableRootProps) {
+export function Table({ className, ...props }: TableProps) {
   return (
-    <div className="overflow-x-auto">
-      <table
-        className={cn(tableRootStyles({ fullBleed }), className)}
-        {...props}
-      />
+    <div data-slot="table-container" className="overflow-x-auto">
+      <table data-slot="table" className={cn(tableStyles(), className)} {...props} />
     </div>
   );
 }
 
 const tableHeaderStyles = cva(
-  "[&_th]:border-base-200 text-title-50 [&_th]:border-b [&_th]:text-xs"
+  "[&_th]:border-border text-title [&_th]:border-b [&_th]:text-xs"
 );
 
 export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
-  return <thead className={cn(tableHeaderStyles(), className)} {...props} />;
+  return (
+    <thead
+      data-slot="table-header"
+      className={cn(tableHeaderStyles(), className)}
+      {...props}
+    />
+  );
 }
 
-const tableBodyStyle = cva();
-
 export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
-  return <tbody className={cn(tableBodyStyle(), className)} {...props} />;
+  return <tbody data-slot="table-body" className={className} {...props} />;
+}
+
+const tableFooterStyles = cva("border-t border-border font-medium");
+
+export function TableFooter({ className, ...props }: ComponentProps<"tfoot">) {
+  return (
+    <tfoot
+      data-slot="table-footer"
+      className={cn(tableFooterStyles(), className)}
+      {...props}
+    />
+  );
 }
 
 const tableHeadStyles = cva("px-5 py-3.5 font-medium");
 
 export function TableHead({ className, ...props }: ComponentProps<"th">) {
-  return <th className={cn(tableHeadStyles(), className)} {...props} />;
+  return (
+    <th data-slot="table-head" className={cn(tableHeadStyles(), className)} {...props} />
+  );
 }
 
 const tableRowStyles = cva(
-  "not-last:[&>*]:border-base-200 not-last:[&>td]:border-b not-last:[&>th]:border-b"
+  "not-last:[&>*]:border-border not-last:[&>td]:border-b not-last:[&>th]:border-b"
 );
 
 export function TableRow({ className, ...props }: ComponentProps<"tr">) {
-  return <tr className={cn(tableRowStyles(), className)} {...props} />;
+  return (
+    <tr data-slot="table-row" className={cn(tableRowStyles(), className)} {...props} />
+  );
 }
 
-const tableCellStyles = cva("text-text-100 px-5 py-3.5 font-medium");
+const tableCellStyles = cva("px-5 py-3.5 font-medium text-muted-foreground");
 
 export function TableCell({ className, ...props }: ComponentProps<"td">) {
-  return <td className={cn(tableCellStyles(), className)} {...props} />;
+  return (
+    <td data-slot="table-cell" className={cn(tableCellStyles(), className)} {...props} />
+  );
+}
+
+const tableCaptionStyles = cva("mt-4 text-center text-sm text-muted-foreground");
+
+export function TableCaption({
+  className,
+  ...props
+}: ComponentProps<"caption">) {
+  return (
+    <caption
+      data-slot="table-caption"
+      className={cn(tableCaptionStyles(), className)}
+      {...props}
+    />
+  );
 }

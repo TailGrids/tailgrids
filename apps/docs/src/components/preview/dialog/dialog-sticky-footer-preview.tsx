@@ -11,11 +11,7 @@ import {
   DialogTitle
 } from "@/registry/core/dialog";
 import { Backdrop, OverlayWrapper } from "@/registry/core/overlay";
-import {
-  ScrollArea,
-  ScrollAreaViewport,
-  ScrollBar
-} from "@/registry/core/scroll-area";
+import { ScrollArea } from "@/registry/core/scroll-area";
 
 export default function DialogStickyFooterPreview() {
   return (
@@ -34,8 +30,7 @@ export default function DialogStickyFooterPreview() {
 
           <DialogBody>
             <ScrollArea className="max-h-[50vh] pr-3 h-100 text-sm leading-relaxed text-text-100">
-              <ScrollAreaViewport>
-                <ul>
+              <ul>
                   <li>
                     <h4 className="mb-3 text-base font-medium text-title-50">
                       1. Introduction
@@ -109,8 +104,6 @@ export default function DialogStickyFooterPreview() {
                     </p>
                   </li>
                 </ul>
-              </ScrollAreaViewport>
-              <ScrollBar />
             </ScrollArea>
           </DialogBody>
 

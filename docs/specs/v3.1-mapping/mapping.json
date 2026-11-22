@@ -4662,10 +4662,10 @@
       "props": [
         {
           "old": "AccordionRoot variant style_one…style_five",
-          "new": "removed — pass className or add Tailgrids-only variants",
+          "new": "Accordion variant (kept, Tailgrids-only)",
           "values": {},
-          "automation": "manual",
-          "note": "Five visual styles have no shadcn counterpart (D07)."
+          "automation": "auto",
+          "note": "Five visual styles kept as a Tailgrids-only variant on Accordion (ticket 12 / D07)."
         },
         {
           "old": "type/collapsible (if any)",
@@ -4686,10 +4686,69 @@
       "decisions": [
         "D07"
       ],
-      "notes": "",
+      "notes": "Rebuilt on RAC DisclosureGroup with shadcn part names. The five Tailgrids styles are kept as a Tailgrids-only `variant` on Accordion (ticket 12), rather than removed.",
       "automation": "partial",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "AccordionRoot",
+            "AccordionItem",
+            "AccordionTrigger"
+          ]
+        },
+        "registryFile": "accordion.tsx",
+        "pristineV3": [
+          "0824e510e784da600851a83138f5603513040f37e1bc12a5029154e2589ea443",
+          "89610c0a7f61ad88f2c992aed240a20c8da2cab438d9151bb61e16762eb6a1a8",
+          "61a4268db3991ccd5d70071bd6a5da87dfb7fb4f79a90a25515c75902ceadee4",
+          "357b4c369ddac5e94a53134d8b3fe71e47ca48bd5000bf1001e4bad0e642043a"
+        ],
+        "renameExports": {
+          "AccordionRoot": "Accordion"
+        },
+        "elements": [
+          "AccordionRoot",
+          "AccordionItem",
+          "AccordionTrigger",
+          "AccordionContent"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "value",
+                  "to": "id"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "type": "$present"
+            },
+            "do": [
+              {
+                "report": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "collapsible": "$present"
+            },
+            "do": [
+              {
+                "report": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "alert",
@@ -5105,14 +5164,14 @@
       "ticket": "05",
       "tailgridsOnly": false,
       "codemod": {
-      "ready": true,
-      "detect": {
-        "exports": [
-          "buttonStyles"
-        ]
-      },
-      "registryFile": "button.tsx",
-      "pristineV3": [
+        "ready": true,
+        "detect": {
+          "exports": [
+            "buttonStyles"
+          ]
+        },
+        "registryFile": "button.tsx",
+        "pristineV3": [
           "1e8f88433cec6d94cc95896d46e64eeaa4822a7a8c4c2dd136054f80bcb01906",
           "2f76e8c2b52f6833fef2df0cf4350f98fdb1c88bdc1ebd24ba1c909d47bb2eb7",
           "29e6f14b88c10630c139cd7d5b9c4c307e96c01b552e35491acd1ea54fa55da2",
@@ -5120,195 +5179,195 @@
           "f37000157d5474021e32dac500e868428440e250989dafde27f3063482c12a9e",
           "b6ad0c64753a9e9a6c51c1bafd83e583285b952db6c66b06ef65424a0420ae5e"
         ],
-      "renameExports": {
-        "buttonStyles": "buttonVariants"
-      },
-      "elements": [
-        "Button"
-      ],
-      "calls": [
-        "buttonStyles"
-      ],
-      "propRules": [
-        {
-          "when": {
-            "variant": "ghost"
-          },
-          "do": [
-            {
-              "remove": [
-                "appearance"
-              ]
-            }
-          ]
+        "renameExports": {
+          "buttonStyles": "buttonVariants"
         },
-        {
-          "when": {
-            "appearance": "fill"
+        "elements": [
+          "Button"
+        ],
+        "calls": [
+          "buttonStyles"
+        ],
+        "propRules": [
+          {
+            "when": {
+              "variant": "ghost"
+            },
+            "do": [
+              {
+                "remove": [
+                  "appearance"
+                ]
+              }
+            ]
           },
-          "do": [
-            {
-              "remove": [
-                "appearance"
-              ]
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "map": {
-                "prop": "variant",
-                "values": {
-                  "primary": "default",
-                  "danger": "destructive"
+          {
+            "when": {
+              "appearance": "fill"
+            },
+            "do": [
+              {
+                "remove": [
+                  "appearance"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "primary": "default",
+                    "danger": "destructive"
+                  }
                 }
               }
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "$absent"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon"
-              }
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "$absent"
             },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "xs"
-          },
-          "do": [
-            {
-              "set": {
-                "size": "icon-xs"
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "sm"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon-sm"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "xs"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-xs"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "md"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "sm"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-sm"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "lg"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon-lg"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "md"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": false
+            ]
           },
-          "do": [
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "map": {
-                "prop": "size",
-                "values": {
-                  "md": "default"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "lg"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-lg"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": false
+            },
+            "do": [
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "size",
+                  "values": {
+                    "md": "default"
+                  }
                 }
               }
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "rename": {
-                "from": "disabled",
-                "to": "isDisabled"
-              }
-            },
-            {
-              "rename": {
-                "from": "pending",
-                "to": "isPending"
-              }
-            }
-          ]
-        },
-        {
-          "when": {
-            "readOnly": "$present"
+            ]
           },
-          "do": [
-            {
-              "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
-            }
-          ]
-        }
-      ]
-    }
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "pending",
+                  "to": "isPending"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "readOnly": "$present"
+            },
+            "do": [
+              {
+                "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "button-group",
@@ -5472,7 +5531,26 @@
       "notes": "Parts already match; adds `data-slot` and `size`. Tailgrids Card takes `children`/`className` only, passes no rest props — fix to spread props.",
       "automation": "mostly",
       "ticket": "12",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Card",
+            "CardHeader",
+            "CardContent"
+          ]
+        },
+        "registryFile": "card.tsx",
+        "pristineV3": [
+          "2df788d91b493fe1c52dbcea194e143dd3fe31d01e69990c1fbf4ef36c930eab",
+          "f2ad1241326ac850267a9dfdc3c033929d1eb1b4af00d65b429c800f0acee76a"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "carousel",
@@ -5501,7 +5579,25 @@
       "notes": "Same parts and embla; already `data-slot`. Token rewrite only.",
       "automation": "mostly",
       "ticket": "12",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Carousel",
+            "CarouselContent",
+            "CarouselItem"
+          ]
+        },
+        "registryFile": "carousel.tsx",
+        "pristineV3": [
+          "a1e64c668ec747cb82a4778b3252ce1175a121f22ede169c8b83dd288bc3471a"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "chart",
@@ -5607,7 +5703,26 @@
       "notes": "Already RAC and `data-slot`-based; token rewrite only.",
       "automation": "mostly",
       "ticket": "11",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Collapsible",
+            "CollapsibleTrigger",
+            "CollapsibleContent"
+          ]
+        },
+        "registryFile": "collapsible.tsx",
+        "pristineV3": [
+          "a5a029ad6ff01abdcc42c233300c2b25c40013fb8afc6fd1fabde8a4e957acbb",
+          "b108e0b41c686d3ac64f2366cea06df8e101aa715e1f4450342c75d79b7cde93"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "combobox",
@@ -6380,7 +6495,27 @@
       "notes": "Closest shadcn concept: Item/ItemGroup/ItemSeparator (D13).",
       "automation": "partial",
       "ticket": "06",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "List"
+          ]
+        },
+        "registryFile": "list.tsx",
+        "pristineV3": [
+          "74cd04a346e01237e447756e35425595878ba349dc64574a28723914c89bb323",
+          "fdb87a3086b539abfd4072429e7e7ebbb3a299d1439d9134bad3b82aafa4eb88",
+          "eb04de9d3dd7c4857bf76fad745341afb985f233c26a50452ab044eb49cba6fc",
+          "30138e62d78112023f883e33d31bfadce9e3b5201186af2f31cf9a61b55e5c3a",
+          "4cc6a1e105f25d30e36d8b9e078c6ae524314c54425d9497455159ee608e6127"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "menubar",
@@ -6867,7 +7002,25 @@
       "notes": "Same library (react-resizable-panels); token rewrite only.",
       "automation": "mostly",
       "ticket": "12",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "ResizablePanelGroup",
+            "ResizablePanel",
+            "ResizableHandle"
+          ]
+        },
+        "registryFile": "resizable.tsx",
+        "pristineV3": [
+          "683aad0d8e7c47d9e50bd04a2f9eef22a2dc7298a4fe533a0b4626fac2a0ab05"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "scroll-area",
@@ -6898,7 +7051,42 @@
       "notes": "",
       "automation": "partial",
       "ticket": "12",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "ScrollArea",
+            "ScrollAreaViewport",
+            "ScrollBar"
+          ]
+        },
+        "registryFile": "scroll-area.tsx",
+        "pristineV3": [
+          "80d76f1f53b5b3fa08503b2b709de6731c81414fd2ecd944f0d73a1aff97dd50"
+        ],
+        "renameExports": {},
+        "reportExports": {
+          "ScrollAreaViewport": "`ScrollAreaViewport` was removed from ScrollArea; render your content directly inside ScrollArea.",
+          "ScrollBar": "`ScrollBar` was removed from ScrollArea; use ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+        },
+        "elements": [
+          "ScrollBar"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "orientation": "$present"
+            },
+            "do": [
+              {
+                "report": "`ScrollBar orientation` moved to ScrollArea's `orientation` prop (`vertical` | `horizontal` | `both`)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "select",
@@ -7337,7 +7525,42 @@
       "notes": "",
       "automation": "partial",
       "ticket": "12",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TableRoot",
+            "TableHeader",
+            "TableBody"
+          ]
+        },
+        "registryFile": "table.tsx",
+        "pristineV3": [
+          "7de58e8c601b5aa296702084e778e45dc64ebe352f9df2c02f81e24c7395c6bd",
+          "7873a5c6106b5e55767927ebdaa7ea00043cee1af3ef533732ab2ce234932d93",
+          "2b10a6c0ddc19d5bcbcf8bb9caf8d3d304a587038613de11e2c6e8ae221159a1"
+        ],
+        "renameExports": {
+          "TableRoot": "Table"
+        },
+        "elements": [
+          "TableRoot"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "fullBleed": "$present"
+            },
+            "do": [
+              {
+                "report": "`fullBleed` was removed from Table; remove it and use a container-level `className` instead."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "tabs",
