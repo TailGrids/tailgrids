@@ -33,7 +33,7 @@ export default function NumberFieldWithFormValidation() {
           name="tickets"
           minValue={1}
           maxValue={10}
-          required
+          isRequired
           validationBehavior="native"
           validate={v => {
             if (v == null) {
@@ -65,7 +65,7 @@ export default function NumberFieldWithFormValidation() {
           </FieldError>
         </NumberField>
 
-        <Button variant="primary" type="submit" className="mt-2">
+        <Button type="submit" className="mt-2">
           Submit
         </Button>
       </Form>

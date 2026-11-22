@@ -5886,7 +5886,23 @@
       "notes": "",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Description"
+          ]
+        },
+        "registryFile": "description.tsx",
+        "pristineV3": [
+          "1e1476ce2231f8499e7bdd1d2717f688247bb5e414a533dee94db203099d81ba"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "dialog",
@@ -6148,7 +6164,67 @@
       "notes": "Only `Field` root is new. Tokens: `text-input-label-text`, `text-input-error`, `border-base-200`.",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "FieldSet"
+          ]
+        },
+        "registryFile": "field.tsx",
+        "pristineV3": [
+          "811eadfa3ee33d5df0d027302cb41a799a0a0be2bac332fe72a91ae9fbaa9561"
+        ],
+        "renameExports": {},
+        "elements": [
+          "FieldSet",
+          "FieldGroup"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "hasCheckboxGroup": "$present"
+            },
+            "do": [
+              {
+                "report": "`hasCheckboxGroup` was removed from FieldSet; the gap comes from `has-[>[data-slot=checkbox-group]]` automatically. Delete it."
+              }
+            ]
+          },
+          {
+            "when": {
+              "hasRadioGroup": "$present"
+            },
+            "do": [
+              {
+                "report": "`hasRadioGroup` was removed from FieldSet; the gap comes from `has-[>[data-slot=radio-group]]` automatically. Delete it."
+              }
+            ]
+          },
+          {
+            "when": {
+              "disabled": "$present"
+            },
+            "do": [
+              {
+                "report": "`disabled` was removed from FieldGroup (now a plain div); compose with `Field orientation` (D03)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "readOnly": "$present"
+            },
+            "do": [
+              {
+                "report": "`readOnly` was removed from FieldGroup (now a plain div); compose with `Field orientation` (D03)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "hover-card",
@@ -6213,7 +6289,59 @@
       "notes": "All `border-input-*-focus-border`/`bg-input-background`/`text-input-*` tokens rewritten via token table.",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Input"
+          ]
+        },
+        "registryFile": "input.tsx",
+        "pristineV3": [
+          "e257ecb1da653f67685b402787229ec042612f7c769671d3864b53064b619e33",
+          "a392780fca7639dd92e39742152b45552bb766f3e49b0953b12e7feb99ef5c18",
+          "331c16d483d9c58c353a69fb3cf210822d32b87ab68a9cfd5b394bbb92a55ef9",
+          "fe04fccc1b57c8f968870bb64cc2e01c7920caa1ffe34f1446d6e7e77742eed0"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Input"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "state": "error"
+            },
+            "do": [
+              {
+                "report": "`state=\"error\"` on Input becomes `isInvalid` (D04); success is read from the Field."
+              }
+            ]
+          },
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` was removed from Input; compose `FieldLabel` inside `TextField`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "hint": "$present"
+            },
+            "do": [
+              {
+                "report": "`hint` was removed from Input; compose `FieldDescription` inside `TextField`."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "input-group",
@@ -6278,7 +6406,25 @@
       "notes": "Already structurally aligned; mainly token rewrite + add `InputGroupText`.",
       "automation": "mostly",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "InputGroup"
+          ]
+        },
+        "registryFile": "input-group.tsx",
+        "pristineV3": [
+          "ebf5a72267f214d302ee6c307e7ac8b41e17c16ae4eacf556b6dbc906015fb0b",
+          "2d81239f807860356db1cead1e6fe670bcf43bc3c53e4369713032d35f4ae7f3",
+          "b84c53777dba0eb9c7ab5cdb034f1f44326e7165cea80af1b07c91f2be87817d"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "label",
@@ -6299,7 +6445,23 @@
       "notes": "Token: `text-text-50` → `text-foreground`.",
       "automation": "full",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Label"
+          ]
+        },
+        "registryFile": "label.tsx",
+        "pristineV3": [
+          "11172e633ab0750e9353ae7e688587e116a00a134c3fd014707d2e560ee88e28"
+        ],
+        "renameExports": {},
+        "elements": [],
+        "calls": [],
+        "propRules": []
+      }
     },
     {
       "name": "link",
@@ -6561,7 +6723,54 @@
       "notes": "No shadcn aria counterpart (shadcn composes InputGroup + RAC NumberField in docs only).",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "NumberField"
+          ]
+        },
+        "registryFile": "number-field.tsx",
+        "pristineV3": [
+          "be9ea5d49f44a670fd96f3711e87fa601b60abb4c9284d5562e45383c892f41e"
+        ],
+        "renameExports": {},
+        "elements": [
+          "NumberField"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              },
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              },
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "otp-input",
@@ -6599,7 +6808,58 @@
       "notes": "Adopting shadcn structure adds a dependency (D13).",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "OtpInput"
+          ]
+        },
+        "registryFile": "otp-input.tsx",
+        "pristineV3": [
+          "31d25cbc505334dbade4ff8873f4e21785ae75b5b4eb43ca2d7ea74f0a20290c",
+          "2b8b36985719c0fee5c496363d8c6f3b65aeb6629981babd088af42db27c644c"
+        ],
+        "defaultExport": "OtpInput",
+        "renameExports": {},
+        "elements": [
+          "OtpInput"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "digitLength": "$present"
+            },
+            "do": [
+              {
+                "report": "OtpInput is now composed from `InputOTP`/`InputOTPGroup`/`InputOTPSlot`; replace `digitLength` with `maxLength` and one `InputOTPSlot` per digit."
+              }
+            ]
+          },
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` moved to `FieldLabel` (compose inside a `Field`/`TextField`)."
+              }
+            ]
+          },
+          {
+            "when": {
+              "hint": "$present"
+            },
+            "do": [
+              {
+                "report": "`hint` moved to `FieldDescription` (compose inside a `Field`/`TextField`)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "overlay",
@@ -7457,7 +7717,61 @@
       "notes": "",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TextArea"
+          ]
+        },
+        "registryFile": "text-area.tsx",
+        "pristineV3": [
+          "2e6bdbefd03ca70e78b8cb7401080293479c07dc602fa32ecc07390991ddc0e0",
+          "12dcba214c2782c4721599ebf884710826acd93285e414fc411a6814c05edab6",
+          "750cdfea88a60ac335c962c1cd80d47021b347b0df1115b2a0749196d0eb74e6",
+          "0c80f1bdc6c44d17af6505f1a386328d7f9027e89d0a12e9f4d45e5303ce1768"
+        ],
+        "renameExports": {
+          "TextArea": "Textarea"
+        },
+        "elements": [
+          "TextArea"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "state": "error"
+            },
+            "do": [
+              {
+                "report": "`state=\"error\"` on TextArea becomes `isInvalid` (D04); success is read from the Field."
+              }
+            ]
+          },
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` was removed from TextArea; compose `FieldLabel` inside `TextField`."
+              }
+            ]
+          },
+          {
+            "when": {
+              "hint": "$present"
+            },
+            "do": [
+              {
+                "report": "`hint` was removed from TextArea; compose `FieldDescription` inside `TextField`."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "text-field",
@@ -7517,7 +7831,64 @@
       "notes": "",
       "automation": "partial",
       "ticket": "07",
-      "tailgridsOnly": true
+      "tailgridsOnly": true,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "TextField"
+          ]
+        },
+        "registryFile": "text-field.tsx",
+        "pristineV3": [
+          "6140ac952b2338d48f5189da9545fa2aae0b8a5880ae05625d5a4f32a077b717"
+        ],
+        "renameExports": {},
+        "elements": [
+          "TextField"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              },
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              },
+              {
+                "rename": {
+                  "from": "invalid",
+                  "to": "isInvalid"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "orientation": "$present"
+            },
+            "do": [
+              {
+                "report": "`orientation` was removed from TextField; wrap the field in `Field orientation` (D03)."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "time-field",

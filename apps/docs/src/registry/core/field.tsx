@@ -5,51 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import {
   FieldError as AriaFieldError,
-  Group as AriaGroup,
   Label as AriaLabel,
   Separator as AriaSeparator,
   Text as AriaText,
   type FieldErrorProps as AriaFieldErrorProps,
-  type GroupProps,
   type LabelProps,
   type TextProps
 } from "react-aria-components";
 
 // FieldSet
 
-const fieldSetStyles = cva("flex flex-col gap-4", {
-  variants: {
-    hasCheckboxGroup: {
-      true: "has-[>[data-slot=checkbox-group]]:gap-3",
-      false: ""
-    },
-    hasRadioGroup: {
-      true: "has-[>[data-slot=radio-group]]:gap-3",
-      false: ""
-    }
-  },
-  defaultVariants: {
-    hasCheckboxGroup: false,
-    hasRadioGroup: false
-  }
-});
+export interface FieldSetProps extends React.ComponentProps<"fieldset"> {}
 
-export interface FieldSetProps
-  extends
-    React.ComponentProps<"fieldset">,
-    VariantProps<typeof fieldSetStyles> {}
-
-export function FieldSet({
-  className,
-  hasCheckboxGroup,
-  hasRadioGroup,
-  ...props
-}: FieldSetProps) {
+export function FieldSet({ className, ...props }: FieldSetProps) {
   return (
     <fieldset
       data-slot="field-set"
       className={cn(
-        fieldSetStyles({ hasCheckboxGroup, hasRadioGroup }),
+        "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
         className
       )}
       {...props}
@@ -59,7 +32,7 @@ export function FieldSet({
 
 // FieldLegend
 
-const fieldLegendStyles = cva("mb-1.5 font-medium", {
+export const fieldLegendVariants = cva("mb-1.5 font-medium", {
   variants: {
     variant: {
       label: "text-sm",
@@ -74,7 +47,7 @@ const fieldLegendStyles = cva("mb-1.5 font-medium", {
 export interface FieldLegendProps
   extends
     React.ComponentProps<"legend">,
-    VariantProps<typeof fieldLegendStyles> {}
+    VariantProps<typeof fieldLegendVariants> {}
 
 export function FieldLegend({
   className,
@@ -85,7 +58,7 @@ export function FieldLegend({
     <legend
       data-slot="field-legend"
       data-variant={variant}
-      className={cn(fieldLegendStyles({ variant }), className)}
+      className={cn(fieldLegendVariants({ variant }), className)}
       {...props}
     />
   );
@@ -93,27 +66,57 @@ export function FieldLegend({
 
 // FieldGroup
 
-const fieldGroupStyles = cva("@container/field-group flex flex-col gap-6");
+export const fieldGroupVariants = cva(
+  "group/field-group @container/field-group flex w-full flex-col gap-6"
+);
 
 export interface FieldGroupProps
   extends
-    Omit<GroupProps, "isDisabled" | "isReadOnly">,
-    VariantProps<typeof fieldGroupStyles> {
-  disabled?: boolean;
-  readOnly?: boolean;
+    React.ComponentProps<"div">,
+    VariantProps<typeof fieldGroupVariants> {}
+
+export function FieldGroup({ className, ...props }: FieldGroupProps) {
+  return (
+    <div
+      data-slot="field-group"
+      className={cn(fieldGroupVariants(), className)}
+      {...props}
+    />
+  );
 }
 
-export function FieldGroup({
-  className,
-  disabled,
-  readOnly,
-  ...props
-}: FieldGroupProps) {
+// Field
+
+export const fieldVariants = cva(
+  "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
+  {
+    variants: {
+      orientation: {
+        vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
+        horizontal:
+          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto",
+        responsive:
+          "flex-col *:w-full @sm/field-group:flex-row @sm/field-group:items-center @sm/field-group:*:w-auto @sm/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto"
+      }
+    },
+    defaultVariants: {
+      orientation: "vertical"
+    }
+  }
+);
+
+export interface FieldProps
+  extends
+    React.ComponentProps<"div">,
+    VariantProps<typeof fieldVariants> {}
+
+export function Field({ className, orientation, ...props }: FieldProps) {
   return (
-    <AriaGroup
-      className={cn(fieldGroupStyles(), className)}
-      isDisabled={disabled}
-      isReadOnly={readOnly}
+    <div
+      role="group"
+      data-slot="field"
+      data-orientation={orientation ?? "vertical"}
+      className={cn(fieldVariants({ orientation }), className)}
       {...props}
     />
   );
@@ -121,20 +124,20 @@ export function FieldGroup({
 
 // FieldContent
 
-const fieldContentStyles = cva(
+export const fieldContentVariants = cva(
   "group/field-content flex flex-1 flex-col gap-0.5 leading-snug"
 );
 
 export interface FieldContentProps
   extends
     React.ComponentPropsWithoutRef<"div">,
-    VariantProps<typeof fieldContentStyles> {}
+    VariantProps<typeof fieldContentVariants> {}
 
 export function FieldContent({ className, ...props }: FieldContentProps) {
   return (
     <div
       data-slot="field-content"
-      className={cn(fieldContentStyles(), className)}
+      className={cn(fieldContentVariants(), className)}
       {...props}
     />
   );
@@ -142,40 +145,50 @@ export function FieldContent({ className, ...props }: FieldContentProps) {
 
 // FieldLabel
 
-const fieldLabelStyles = cva(
-  "text-sm font-medium text-input-label-text select-none cursor-pointer data-disabled:cursor-not-allowed data-disabled:text-input-disabled-text"
+export const fieldLabelVariants = cva(
+  "group/field-label flex w-fit select-none items-center gap-2 text-sm font-medium text-foreground group-data-[disabled=true]/field:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50"
 );
 
 export interface FieldLabelProps
-  extends LabelProps, VariantProps<typeof fieldLabelStyles> {}
+  extends LabelProps, VariantProps<typeof fieldLabelVariants> {}
 
 export function FieldLabel({ className, ...props }: FieldLabelProps) {
-  return <AriaLabel className={cn(fieldLabelStyles(), className)} {...props} />;
+  return (
+    <AriaLabel
+      data-slot="field-label"
+      className={cn(fieldLabelVariants(), className)}
+      {...props}
+    />
+  );
 }
 
 // FieldTitle
 
-const fieldTitleStyles = cva(
-  "text-sm font-medium text-input-label-text select-none"
+export const fieldTitleVariants = cva(
+  "flex w-fit select-none items-center gap-2 text-sm font-medium text-foreground group-data-[disabled=true]/field:opacity-50"
 );
 
 export interface FieldTitleProps
-  extends TextProps, VariantProps<typeof fieldTitleStyles> {}
+  extends TextProps, VariantProps<typeof fieldTitleVariants> {}
 
 export function FieldTitle({ className, ...props }: FieldTitleProps) {
-  return <AriaText className={cn(fieldTitleStyles(), className)} {...props} />;
+  return (
+    <AriaText
+      data-slot="field-title"
+      className={cn(fieldTitleVariants(), className)}
+      {...props}
+    />
+  );
 }
 
 // FieldDescription
 
-const fieldDescriptionStyles = cva(
-  "text-sm font-normal text-text-50 data-horizontal:text-balance"
+export const fieldDescriptionVariants = cva(
+  "text-left text-sm font-normal leading-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary"
 );
 
 export interface FieldDescriptionProps
-  extends
-    React.ComponentPropsWithoutRef<"div">,
-    VariantProps<typeof fieldDescriptionStyles> {}
+  extends TextProps, VariantProps<typeof fieldDescriptionVariants> {}
 
 export function FieldDescription({
   className,
@@ -184,7 +197,8 @@ export function FieldDescription({
   return (
     <AriaText
       slot="description"
-      className={cn(fieldDescriptionStyles(), className)}
+      data-slot="field-description"
+      className={cn(fieldDescriptionVariants(), className)}
       {...props}
     />
   );
@@ -192,28 +206,32 @@ export function FieldDescription({
 
 // FieldError
 
-const fieldErrorStyles = cva(
-  "text-sm font-normal text-input-error data-horizontal:text-balance"
+export const fieldErrorVariants = cva(
+  "text-sm font-normal text-destructive group-has-data-horizontal/field:text-balance"
 );
 
 export interface FieldErrorProps
-  extends AriaFieldErrorProps, VariantProps<typeof fieldErrorStyles> {}
+  extends AriaFieldErrorProps, VariantProps<typeof fieldErrorVariants> {}
 
 export function FieldError({ className, ...props }: FieldErrorProps) {
   return (
-    <AriaFieldError className={cn(fieldErrorStyles(), className)} {...props} />
+    <AriaFieldError
+      data-slot="field-error"
+      className={cn(fieldErrorVariants(), className)}
+      {...props}
+    />
   );
 }
 
 // FieldSeparator
 
-const fieldSeparatorStyles = cva(
-  "relative flex items-center gap-4 text-sm text-text-100",
+export const fieldSeparatorVariants = cva(
+  "relative flex items-center gap-4 text-sm text-muted-foreground",
   {
     variants: {
       hasContent: {
-        true: "before:h-px before:flex-1 before:bg-(--border-color-base-200) after:h-px after:flex-1 after:bg-(--border-color-base-200)",
-        false: "h-px bg-(--border-color-base-200)"
+        true: "before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border",
+        false: "h-px bg-border"
       }
     }
   }
@@ -222,7 +240,7 @@ const fieldSeparatorStyles = cva(
 export interface FieldSeparatorProps
   extends
     React.ComponentPropsWithoutRef<"div">,
-    VariantProps<typeof fieldSeparatorStyles> {}
+    VariantProps<typeof fieldSeparatorVariants> {}
 
 export function FieldSeparator({
   className,
@@ -234,14 +252,17 @@ export function FieldSeparator({
   if (!children) {
     return (
       <AriaSeparator
-        className={cn(fieldSeparatorStyles({ hasContent }), className)}
+        data-slot="field-separator"
+        className={cn(fieldSeparatorVariants({ hasContent }), className)}
       />
     );
   }
 
   return (
     <div
-      className={cn(fieldSeparatorStyles({ hasContent }), className)}
+      data-slot="field-separator"
+      data-content={hasContent}
+      className={cn(fieldSeparatorVariants({ hasContent }), className)}
       role="separator"
       {...props}
     >

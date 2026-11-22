@@ -32,7 +32,7 @@ export default function NumberFieldChevronRight() {
               slot="increment"
               aria-label="Increase"
               className={cn(
-                "h-1/2 w-full p-0 border-0! relative inset-auto! flex items-center justify-center translate-y-0 rounded-none! rounded-tr-lg after:absolute after:-bottom-px after:h-px after:w-[calc(100%+2px)] after:bg-button-outline-border after:content-['']"
+                "h-1/2 w-full p-0 border-0! relative inset-auto! flex items-center justify-center translate-y-0 rounded-none! rounded-tr-lg after:absolute after:-bottom-px after:h-px after:w-[calc(100%+2px)] after:bg-input after:content-['']"
               )}
             >
               <ChevronUp className="size-4" />

@@ -6,9 +6,10 @@ import { Label } from "@/registry/core/label";
 
 export default function DescriptionWithoutFieldPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto grid gap-2">
-      <Label>Email</Label>
+    <div className="mx-auto grid w-full max-w-sm gap-2">
+      <Label htmlFor="email">Email</Label>
       <Input
+        id="email"
         placeholder="Enter your email"
         aria-describedby="email-description"
       />

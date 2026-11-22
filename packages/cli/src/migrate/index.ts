@@ -12,6 +12,7 @@ import {
 import {
   getReadyComponents,
   getTokenRows,
+  getVarRefRows,
   type PropRule,
   type ReadyComponent
 } from "./mapping.ts";
@@ -60,7 +61,12 @@ interface Binding {
   local: string;
   imported: string;
   component: ReadyComponent;
-  specifier: ImportSpecifier;
+  specifier?: ImportSpecifier;
+  /**
+   * A default import (`import OtpInput from "…"`). No specifier exists to
+   * rename, so `renameExports` renames the local binding's identifiers.
+   */
+  isDefault?: boolean;
 }
 
 const JSX_TAG_KINDS = [
@@ -79,6 +85,22 @@ function exportedNames(sourceFile: SourceFile): Set<string> {
       continue;
     }
 
+    // `export default function OtpInput() {}` / `export default Button`
+    if (Node.isExportAssignment(statement) && !statement.isExportEquals()) {
+      const expression = statement.getExpression();
+      if (Node.isIdentifier(expression)) names.add(expression.getText());
+      continue;
+    }
+
+    if (
+      Node.isFunctionDeclaration(statement) &&
+      (statement.isExported() || statement.isDefaultExport()) &&
+      statement.getName()
+    ) {
+      names.add(statement.getName()!);
+      continue;
+    }
+
     if (Node.isVariableStatement(statement) && statement.isExported()) {
       for (const declaration of statement.getDeclarations()) {
         names.add(declaration.getName());
@@ -87,8 +109,8 @@ function exportedNames(sourceFile: SourceFile): Set<string> {
     }
 
     if (
-      (Node.isFunctionDeclaration(statement) || Node.isClassDeclaration(statement)) &&
-      statement.isExported() &&
+      Node.isClassDeclaration(statement) &&
+      (statement.isExported() || statement.isDefaultExport()) &&
       statement.getName()
     ) {
       names.add(statement.getName()!);
@@ -149,6 +171,19 @@ function collectBindings(
         local: alias ? alias.getText() : imported,
         component,
         specifier: named
+      });
+    }
+
+    // `import OtpInput from "…"` — resolves to the component's documented
+    // default export when its codemod declares one.
+    const defaultImport = declaration.getDefaultImport();
+    const defaultExport = component.codemod.defaultExport;
+    if (defaultImport && defaultExport) {
+      bindings.push({
+        imported: defaultExport,
+        local: defaultImport.getText(),
+        component,
+        isDefault: true
       });
     }
   }
@@ -249,6 +284,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
 
   const readyComponents = getReadyComponents();
   const tokenRows = getTokenRows();
+  const varRefRows = getVarRefRows();
   const readyNames = new Set(readyComponents.map((component) => component.name));
 
   const files = discoverFiles(cwd);
@@ -329,6 +365,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const sourceFile = project.getSourceFileOrThrow(file);
     const rewriter = new TokenRewriter(tokenRows, {
       rows: tokenRows,
+      varRefs: varRefRows,
       readyComponents: readyNames,
       copyOf: copy ? new Set([copy.name]) : new Set(),
       basename: withoutExtension(path.basename(file))
@@ -458,6 +495,7 @@ function applyImportRewrites(
   for (const binding of bindings) {
     const next = binding.component.codemod.renameExports[binding.imported];
     if (next === undefined) continue;
+    if (!binding.specifier) continue;
 
     const alias = binding.specifier.getAliasNode();
     if (alias) {
