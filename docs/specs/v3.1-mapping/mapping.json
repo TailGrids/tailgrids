@@ -1,6 +1,6 @@
 {
   "schema": "tailgrids-v3.1-mapping/1",
-  "status": "approved-pending-recorded",
+  "status": "approved",
   "spec": "docs/specs/v3.1-token-refactor.md",
   "reference": "https://ui.shadcn.com/docs/changelog/2026-07-react-aria (registry: https://ui.shadcn.com/r/styles/aria-nova/<name>.json)",
   "conventions": {

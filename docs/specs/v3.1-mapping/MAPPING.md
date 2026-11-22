@@ -1,7 +1,7 @@
 # Mapping table — v3 → v3.1 (ticket 04)
 
 > **Generated from [`mapping.json`](./mapping.json) by [`render.mjs`](./render.mjs). Do not edit by hand.**  
-> Status: **approved-pending-recorded** · Spec: [`v3.1-token-refactor.md`](../v3.1-token-refactor.md) · Vocabulary: [`GLOSSARY.md`](../../../GLOSSARY.md)  
+> Status: **approved** · Spec: [`v3.1-token-refactor.md`](../v3.1-token-refactor.md) · Vocabulary: [`GLOSSARY.md`](../../../GLOSSARY.md)  
 > Reference: shadcn React Aria base — https://ui.shadcn.com/docs/changelog/2026-07-react-aria (registry: https://ui.shadcn.com/r/styles/aria-nova/<name>.json)
 
 `mapping.json` is the single source for the codemod rules, the agent prompt, the migration guide and the codemod fixtures (tickets 05, 06–13, 14). This file is the human review copy.
