@@ -16,7 +16,7 @@ export default function DialogControlledWithBackdropPreview() {
   const [showModal, setShowModal] = useState<boolean>(false);
   return (
     <div>
-      <Button variant="danger" onClick={() => setShowModal(true)}>
+      <Button variant="destructive" onClick={() => setShowModal(true)}>
         Delete Account
       </Button>
 
@@ -33,7 +33,7 @@ export default function DialogControlledWithBackdropPreview() {
             <DialogClose autoFocus appearance="outline" size="sm">
               Cancel
             </DialogClose>
-            <Button variant="danger" size="sm">
+            <Button variant="destructive" size="sm">
               Yes, Delete Account
             </Button>
           </DialogFooter>

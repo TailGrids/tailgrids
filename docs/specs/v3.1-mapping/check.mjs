@@ -46,7 +46,10 @@ const rows = new Map(map.tokens.map((t) => [t.old, t]));
 for (const [tok, comps] of used) if (!rows.has(tok)) errors.push(`old token "${tok}" is used by ${[...comps].join(", ")} but has no row in tokens[]`);
 const refs = new Set(map.cssVariableRefs.map((r) => r.ref));
 for (const [ref, comps] of usedRefs) if (!refs.has(ref) && !rows.has(ref.replace(/^--(color|border-color)-/, ""))) errors.push(`css variable "${ref}" used by ${[...comps].join(", ")} has no entry in cssVariableRefs[]`);
-for (const t of map.tokens) if (!used.has(t.old)) errors.push(`token row "${t.old}" is not used by any core component (stale row)`);
+// A row whose every user is already migrated (codemod.ready) is intentionally no longer used by core:
+// it stays in the table because the codemod still rewrites old tokens in consumer projects.
+const ready = new Set(map.components.filter((c) => c.codemod?.ready).map((c) => c.name));
+for (const t of map.tokens) if (!used.has(t.old) && !t.usedBy.every((u) => ready.has(u))) errors.push(`token row "${t.old}" is not used by any core component (stale row)`);
 
 // 3. shape
 const AUTO = new Set(Object.keys(map.conventions.automation));

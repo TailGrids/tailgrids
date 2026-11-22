@@ -13,7 +13,7 @@ export default function TooltipAsChildPreview() {
         <TooltipTrigger asChild>
           <a
             href="#"
-            className="font-semibold text-button-primary-background hover:underline"
+            className="font-semibold text-primary hover:underline"
           >
             View Details
           </a>

@@ -104,8 +104,7 @@ export function Toast({
 
         <Button
           variant="ghost"
-          size="xs"
-          iconOnly
+          size="icon-xs"
           className={cn({
             "ml-auto": !undoAction,
             "absolute top-1 right-1": typeof message === "object"
@@ -151,8 +150,7 @@ export function AvatarToast({
 
       <Button
         variant="ghost"
-        size="xs"
-        iconOnly
+        size="icon-xs"
         className="absolute top-1 right-1"
       >
         <span className="sr-only">Dismiss Toast</span>

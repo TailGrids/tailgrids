@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   ChartContainer,
   ChartTooltip,
@@ -119,8 +119,7 @@ export default function ChartZoomableAreaPreview() {
     <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background-50 rounded select-none relative">
       <button
         onClick={zoomOut}
-        className={buttonStyles({
-          appearance: "fill",
+        className={buttonVariants({
           variant: "ghost",
           size: "xs",
           className: "border absolute -top-2 right-10 z-10"

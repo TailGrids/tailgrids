@@ -7,7 +7,7 @@ import { Popover } from "@/registry/core/popover";
 export default function PopoverSimplePreview() {
   return (
     <OverlayWrapper>
-      <Button variant="ghost" appearance="outline">
+      <Button variant="ghost">
         Show Info
       </Button>
       <Popover className="min-w-64">

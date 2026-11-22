@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Sheet,
   SheetBody,
@@ -19,7 +19,7 @@ export default function SheetScrollablePreview() {
   return (
     <Sheet>
       <SheetTrigger
-        className={buttonStyles({ size: "sm", appearance: "outline" })}
+        className={buttonVariants({ size: "sm", appearance: "outline" })}
       >
         Open Terms of Service
       </SheetTrigger>

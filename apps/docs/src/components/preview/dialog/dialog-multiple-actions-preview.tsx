@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonStyles } from "@/registry/core/button";
+import { Button, buttonVariants } from "@/registry/core/button";
 import {
   Dialog,
   DialogBody,
@@ -20,7 +20,7 @@ import {
 export default function DialogMultipleActionsPreview() {
   return (
     <OverlayWrapper>
-      <Button className={buttonStyles({ size: "sm" })}>Share Document</Button>
+      <Button className={buttonVariants({ size: "sm" })}>Share Document</Button>
       <Backdrop>
         <Dialog className="w-md">
           <DialogHeader>
@@ -83,7 +83,7 @@ export default function DialogMultipleActionsPreview() {
           </DialogBody>
           <DialogFooter>
             <DialogClose
-              className={buttonStyles({ appearance: "outline", size: "sm" })}
+              className={buttonVariants({ appearance: "outline", size: "sm" })}
             >
               Cancel
             </DialogClose>

@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Sheet,
   SheetBody,
@@ -16,7 +16,7 @@ import {
 export default function SheetPreview() {
   return (
     <Sheet>
-      <SheetTrigger className={buttonStyles()}>Open Sheet</SheetTrigger>
+      <SheetTrigger className={buttonVariants()}>Open Sheet</SheetTrigger>
       <SheetOverlay>
         <SheetContent side="right">
           <SheetHeader>

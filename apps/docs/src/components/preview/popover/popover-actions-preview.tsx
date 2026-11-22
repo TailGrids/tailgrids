@@ -8,7 +8,7 @@ import { Trash1 } from "@tailgrids/icons";
 export default function PopoverActionsPreview() {
   return (
     <OverlayWrapper>
-      <Button variant="primary">Item Actions</Button>
+      <Button variant="default">Item Actions</Button>
       <Popover className="min-w-64">
         <PopoverArrow />
         <h3 className="text-sm font-semibold text-title-50">
@@ -22,7 +22,7 @@ export default function PopoverActionsPreview() {
           <Button size="sm" appearance="outline" className="text-text-100">
             Cancel
           </Button>
-          <Button size="sm" variant="danger">
+          <Button size="sm" variant="destructive">
             <Trash1 size={16} />
             Delete
           </Button>

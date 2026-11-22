@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import { cva } from "class-variance-authority";
@@ -98,10 +98,9 @@ export function RangeNavButton({
       slot={slot}
       type="button"
       className={cn(
-        buttonStyles({
+        buttonVariants({
           variant: "ghost",
-          iconOnly: true,
-          size: "sm"
+          size: "icon-sm"
         }),
         "size-8 shrink-0 rounded-full text-text-50 sm:size-9",
         className
@@ -378,9 +377,8 @@ export function RangeCalendarYearPicker({ className }: YearPickerProps) {
           setIsOpen(open => !open);
         }}
         className={cn(
-          buttonStyles({
+          buttonVariants({
             variant: "ghost",
-            iconOnly: false,
             size: "sm"
           }),
           "h-10 min-w-20 justify-between rounded-full border border-base-100 bg-background-100 px-3 text-sm font-medium text-title-50 hover:bg-background-soft-200 hover:text-title-50 focus:ring-button-primary-focus-ring sm:min-w-24 sm:h-11",

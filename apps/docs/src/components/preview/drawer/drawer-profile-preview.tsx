@@ -6,7 +6,7 @@ import {
   AvatarFallback,
   AvatarImage
 } from "@/registry/core/avatar";
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Drawer,
   DrawerBody,
@@ -24,7 +24,7 @@ import { Envelope1, MapMarker5, Phone } from "@tailgrids/icons";
 export default function DrawerProfilePreview() {
   return (
     <Drawer>
-      <DrawerTrigger className={buttonStyles({ appearance: "outline" })}>
+      <DrawerTrigger className={buttonVariants({ appearance: "outline" })}>
         View Profile
       </DrawerTrigger>
       <DrawerContent side="bottom" className="sm:max-w-md sm:mx-auto">
@@ -61,7 +61,7 @@ export default function DrawerProfilePreview() {
           </div>
         </DrawerBody>
         <DrawerFooter>
-          <DrawerClose className={buttonStyles({ className: "w-full" })}>
+          <DrawerClose className={buttonVariants({ className: "w-full" })}>
             Send Message
           </DrawerClose>
         </DrawerFooter>

@@ -38,7 +38,7 @@ L.push("");
 for (const d of map.decisions) {
   L.push(`### ${d.id} — ${d.title}`, "", `**Context.** ${d.context}`, "");
   d.options.forEach((o) => L.push(`- ${o}`));
-  L.push("", `**Recommendation.** ${d.recommendation}`, d.answer ? `\n**Answer (maintainer).** ${d.answer}` : "", d.mapping && d.mapping !== "n/a" ? `\n**Encoded as.** ${d.mapping}` : "", "");
+  L.push("", `**Recommendation.** ${d.recommendation}`, d.answer ? `\n**Answer (maintainer).** ${d.answer}` : "", d.confirmed ? `\n**Confirmed against Figma.** ${d.confirmed}` : "", d.mapping && d.mapping !== "n/a" ? `\n**Encoded as.** ${d.mapping}` : "", "");
 }
 
 L.push("## 2. Components", "");

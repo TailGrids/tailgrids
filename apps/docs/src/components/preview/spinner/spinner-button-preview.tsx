@@ -3,7 +3,7 @@ import { Spinner } from "@/registry/core/spinner";
 
 export default function SpinnerButtonPreview() {
   return (
-    <Button disabled>
+    <Button isDisabled>
       <Spinner size="sm" />
       Loading...
     </Button>

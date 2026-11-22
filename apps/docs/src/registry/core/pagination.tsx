@@ -59,7 +59,7 @@ export function Pagination({
           <Button
             appearance="outline"
             size="sm"
-            disabled={currentPage === 1}
+            isDisabled={currentPage === 1}
             aria-label="Previous page"
             onClick={() => onPageChange?.(currentPage - 1)}
             className={cn(sideButtonStyles({ sideLayout, variant }), {
@@ -145,7 +145,7 @@ export function Pagination({
           <Button
             size="sm"
             appearance="outline"
-            disabled={currentPage === totalPages}
+            isDisabled={currentPage === totalPages}
             aria-label="Next page"
             onClick={() => onPageChange?.(currentPage + 1)}
             className={cn(sideButtonStyles({ sideLayout, variant }), {

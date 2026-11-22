@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Sheet,
   SheetBody,
@@ -20,7 +20,7 @@ export default function SheetSidesPreview() {
       {SIDES.map(side => (
         <Sheet key={side}>
           <SheetTrigger
-            className={buttonStyles({ appearance: "outline", size: "sm" })}
+            className={buttonVariants({ appearance: "outline", size: "sm" })}
           >
             {side.charAt(0).toUpperCase() + side.slice(1)}
           </SheetTrigger>

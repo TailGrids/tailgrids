@@ -17,7 +17,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Button components are used to trigger actions such as submitting forms, opening dialogs, or starting processes. They are a core part of user interaction across interfaces.
 
-This Button component is built with React and styled using Tailwind CSS, giving developers control over appearance, size, and interaction states.
+This Button component is built on React Aria's `Button` and styled with Tailwind CSS and the Tailgrids theme tokens (`primary`, `destructive`, `success`, …), giving developers control over variant, appearance, size, and interaction states. It follows the shadcn React Aria API (`data-slot="button"`, `buttonVariants`, `LinkButton`).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -64,7 +64,7 @@ Import the component and pass the required props.
 ```tsx
 import { Button } from "@/components/tailgrids/core/button";
 
-export const ButtonExample = () => <Button variant="primary">Click me</Button>;
+export const ButtonExample = () => <Button variant="default">Click me</Button>;
 ```
 
 ## Examples
@@ -77,22 +77,22 @@ Use variants to indicate the purpose of an action.
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-variants-preview.tsx"
   )}
-  highlightWords={["primary", "danger", "success", "ghost"]}
+  highlightWords={["default", "secondary", "success", "destructive", "ghost", "link"]}
 >
   <ButtonVariantsPreview />
 </ComponentPreview>
 
-Note: Ghost variant automatically adjusts focus ring size to `ring-2` for subtler appearance.
+Note: The ghost variant uses a thinner `ring-2` focus ring for a subtler appearance.
 
 ### Appearances
 
-Use appearances to control the visual style.
+Use `appearance="outline"` for a softer, bordered version of any variant except `ghost` and `link`. The `default` variant becomes a neutral outline; `success` and `destructive` become tinted outlines.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-appearances-preview.tsx"
   )}
-  highlightLines={[9, 12, 15, 18, 27, 30, 33, 36]}
+  highlightWords={["outline"]}
 >
   <ButtonAppearancesPreview />
 </ComponentPreview>
@@ -105,39 +105,38 @@ Choose a size that fits the surrounding UI.
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-sizes-preview.tsx"
   )}
-  highlightWords={["xs", "sm", "md", "lg"]}
+  highlightWords={["xs", "sm", "default", "lg"]}
 >
   <ButtonSizesPreview />
 </ComponentPreview>
 
 ### With Icons
 
-Icons are automatically adjusted based on the `size` and `variant` props. Use `iconOnly` for buttons with just an icon.
+Icons are automatically adjusted based on the `size` and `variant` props. Use the `icon`, `icon-xs`, `icon-sm` and `icon-lg` sizes for buttons with just an icon, and give them an `aria-label`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-with-icon-preview.tsx"
   )}
-  highlightLines={[8]}
-  highlightWords={["iconOnly"]}
+  highlightWords={["icon"]}
 >
   <ButtonWithIconPreview />
 </ComponentPreview>
 
 ### Disabled
 
-Pass the `disabled` prop to the field container to disable a button.
+Pass the React Aria `isDisabled` prop to disable a button, and `isPending` to mark it as pending.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-disabled-preview.tsx"
   )}
-  highlightWords={["disabled"]}
+  highlightWords={["isDisabled", "isPending"]}
 >
   <ButtonDisabledPreview />
 </ComponentPreview>
 
-Note: Disabled buttons have `pointer-events-none` to prevent interaction.
+Note: Disabled buttons use `opacity-50` and `pointer-events-none`.
 
 ### Custom
 
@@ -153,22 +152,40 @@ You can use `className` to add custom styles or create custom states like loadin
   <ButtonCustomPreview />
 </ComponentPreview>
 
+### As a link
+
+`LinkButton` renders a React Aria `Link` with the same variants, appearances and sizes, for navigation that should look like a button.
+
+```tsx
+import { LinkButton } from "@/components/tailgrids/core/button";
+
+export const LinkButtonExample = () => (
+  <LinkButton href="/pricing" variant="secondary">
+    Pricing
+  </LinkButton>
+);
+```
+
 ## API Reference
 
-| Prop         | Type                                            | Default     | Description                                                         |
-| :----------- | :---------------------------------------------- | :---------- | :------------------------------------------------------------------ |
-| `variant`    | `'primary' \| 'danger' \| 'success' \| 'ghost'` | `'primary'` | Visual style variant                                                |
-| `appearance` | `'fill' \| 'outline'`                           | `'fill'`    | Filled or outlined style                                            |
-| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'`                  | `'md'`      | Button size                                                         |
-| `iconOnly`   | `boolean`                                       | `false`     | Icon-only button (square aspect)                                    |
-| `disabled`   | `boolean`                                       | `false`     | Disable button interaction (maps to React Aria's `isDisabled` prop) |
-| `pending`    | `boolean`                                       | `false`     | Whether the button is in a pending state                            |
-| `onPress`    | `(e: PressEvent) => void`                       | -           | Handler that is called when the press is released over the target   |
-| `readOnly`   | `boolean`                                       | `false`     | Prevent interaction while keeping focusable                         |
+| Prop         | Type                                                                          | Default     | Description                                                                         |
+| :----------- | :---------------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
+| `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`   | `'default'` | Visual style variant                                                                |
+| `appearance` | `'default' \| 'outline'`                                                      | `'default'` | Solid, or a softer bordered version (ignored by `ghost` and `link`)                 |
+| `size`       | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Button size; `icon*` sizes are square, for icon-only buttons                        |
+| `isDisabled` | `boolean`                                                                     | `false`     | Disable button interaction                                                          |
+| `isPending`  | `boolean`                                                                     | `false`     | Whether the button is in a pending state                                            |
+| `onPress`    | `(e: PressEvent) => void`                                                     | -           | Handler that is called when the press is released over the target                   |
+
+`Button` also accepts every other React Aria `Button` prop. It exports `buttonVariants` (the `cva` definition) so other components can reuse the styles.
+
+### Upgrading from v3
+
+Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `button.tsx` with this version and rewrites call sites (`variant="primary"` → `default`, `danger` → `destructive`, `appearance="fill"` removed, `size="md"` → `default`, `iconOnly` → `icon*` sizes, `disabled` / `pending` → `isDisabled` / `isPending`, `buttonStyles` → `buttonVariants`). `readOnly` was removed. Use `--dry-run` to preview the diff.
 
 ## Accessibility
 
 - Built using React Aria `Button` which provides robust accessibility features across devices and input modalities
 - Full keyboard navigation and screen reader support out of the box
 - Handles press events normalized across mouse, keyboard, and touch interactions
-- Supports `pending` state which is announced to assistive technologies while keeping the element focusable
+- Supports `isPending` state which is announced to assistive technologies while keeping the element focusable

@@ -2,7 +2,7 @@
 
 import tailgridsIcon from "@/assets/logo/tailgrids-icon.svg";
 import { Breadcrumbs } from "@/registry/core/breadcrumbs";
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { Collapsible, CollapsibleContent } from "@/registry/core/collapsible";
 import {
   DropdownMenu,
@@ -267,7 +267,7 @@ function SidebarHeaderSection({
 
           <DropdownMenuItem className="p-0 hover:bg-transparent focus:bg-transparent overflow-hidden">
             <button
-              className={buttonStyles({
+              className={buttonVariants({
                 appearance: "outline",
                 className: "w-full py-1.5!"
               })}

@@ -21,7 +21,7 @@ export default function CardHorizontalPreview() {
             </p>
             <div>
               <Button
-                variant="primary"
+                variant="default"
                 size="sm"
                 className="rounded-lg px-6 py-2.5"
               >
@@ -64,7 +64,7 @@ export default function CardHorizontalPreview() {
               at Uttoxeter, Kempton, and Thurles.
             </p>
             <Button
-              variant="primary"
+              variant="default"
               className="w-full rounded-lg py-2.5 justify-center"
             >
               Learn More

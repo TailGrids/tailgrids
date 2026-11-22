@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import {
   Drawer,
   DrawerBody,
@@ -16,7 +16,7 @@ import {
 export default function DrawerScrollablePreview() {
   return (
     <Drawer>
-      <DrawerTrigger className={buttonStyles({ appearance: "outline" })}>
+      <DrawerTrigger className={buttonVariants({ appearance: "outline" })}>
         Terms of Service
       </DrawerTrigger>
       <DrawerContent side="bottom" className="h-[80vh] sm:max-w-lg sm:mx-auto">
@@ -83,7 +83,7 @@ export default function DrawerScrollablePreview() {
           </div>
         </DrawerBody>
         <DrawerFooter showCloseButton>
-          <DrawerClose className={buttonStyles()}>I Agree</DrawerClose>
+          <DrawerClose className={buttonVariants()}>I Agree</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

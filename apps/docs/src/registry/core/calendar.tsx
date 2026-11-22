@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import { cva } from "class-variance-authority";
@@ -90,10 +90,9 @@ export function NavButton({ slot, className, ...props }: NavButtonProps) {
       slot={slot}
       type="button"
       className={cn(
-        buttonStyles({
+        buttonVariants({
           variant: "ghost",
-          iconOnly: true,
-          size: "sm"
+          size: "icon-sm"
         }),
         "size-9 shrink-0 rounded-full text-text-50",
         className
@@ -196,9 +195,8 @@ export function CalendarYearPicker({ className }: YearPickerProps) {
           setIsOpen(open => !open);
         }}
         className={cn(
-          buttonStyles({
+          buttonVariants({
             variant: "ghost",
-            iconOnly: false,
             size: "sm"
           }),
           "h-10 min-w-24 justify-between rounded-full border border-base-100 bg-background-100 px-3 text-sm font-medium text-title-50 hover:bg-background-100 hover:text-title-50 focus:ring-button-primary-focus-ring sm:h-11",

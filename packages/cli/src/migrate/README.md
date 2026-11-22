@@ -1,0 +1,181 @@
+# `tailgrids migrate`
+
+Codemod that upgrades a project from the v3 token contract and component APIs
+to v3.1. Everything it does is driven by
+[`docs/specs/v3.1-mapping/mapping.json`](../../../../docs/specs/v3.1-mapping/mapping.json);
+there is no component-specific code in this directory.
+
+## Public seam
+
+```ts
+import { migrate } from "./src/migrate/index.ts";
+
+const result = await migrate({ cwd, dryRun });
+```
+
+`MigrateResult`:
+
+| field | meaning |
+| --- | --- |
+| `changedFiles` | relative, sorted paths of every file the run changed (including replaced copies) |
+| `diff` | unified diff (`a/` + `b/` paths) of all changes, always computed |
+| `report.replaced` | relative paths of pristine component copies replaced wholesale |
+| `report.review` | `{ file, line, message }[]` needing a visual check |
+| `report.unresolved` | `{ file, line, message }[]` the codemod could not resolve |
+| `output` | human-readable report (`Changed files`, `Replaced with v3.1 source`, `Needs visual review`, `Unresolved cases (N)`, agent-prompt line) |
+
+`dryRun: true` computes everything but writes nothing. The commander command is
+`tailgrids migrate [dir] --dry-run`.
+
+## How a run works
+
+1. Recursively discovers `.ts/.tsx/.js/.jsx` files under `cwd`, skipping
+   `node_modules`, `dist`, `.next` and `.git`.
+2. Parses each file with ts-morph and detects copies of **ready** components:
+   basename equals `codemod.registryFile` and every `codemod.detect.exports`
+   name is exported.
+3. A detected copy that matches a `codemod.pristineV3` hash is replaced with the
+   registry source (read from `dist/registry/<registryFile>`, falling back to
+   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A
+   customised copy is left structurally intact, token-rewritten, and reported
+   as unresolved at line 1.
+4. Imports that resolve to a detected copy get their call sites rewritten
+   (`renameExports`, `elements`, `calls` + `propRules`). An alias import
+   (`Button as B`) is handled by matching the local binding. Imports that do
+   not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
+5. String literals, no-substitution templates and template text in every scanned
+   file are token-rewritten.
+
+## Adding a component (tickets 06–13)
+
+Only add data and fixtures. Do not add code under `src/migrate`.
+
+### 1. `components[].codemod` in `mapping.json`
+
+```jsonc
+{
+  "ready": true,                       // only ready components run
+  "detect": { "exports": ["buttonStyles"] }, // all must be exported by the copy
+  "registryFile": "button.tsx",
+  "pristineV3": ["<sha256 of the normalised pristine v3 file>"],
+  "renameExports": { "buttonStyles": "buttonVariants" },
+  "elements": ["Button"],               // imported names that are JSX elements
+  "calls": ["buttonStyles"],            // imported names whose first object arg is rewritten
+  "propRules": [ /* see below */ ]
+}
+```
+
+* `pristineV3`: one hash per **released** v3 version of the component (every
+  version whose call-site API the `propRules` describe), so unmodified copies
+  from older CLI installs are replaced too. The hash is taken over the file's
+  token stream, so formatter/linter-only differences don't count as a
+  customisation: whitespace, comments, quote style, semicolons, trailing commas
+  and inline `type` modifiers in import braces are ignored. List the released
+  versions with `git log --all -- apps/docs/src/registry/core/<file>` and hash
+  each (`git show <sha>:<path> > /tmp/x.tsx`). Compute a hash with:
+
+  ```sh
+  npx tsx -e "import fs from 'node:fs'; import {hashNormalised} from './src/migrate/normalise.ts'; console.log(hashNormalised(fs.readFileSync('path/to/pristine.tsx','utf8')))"
+  ```
+
+* `propRules`: evaluated sequentially, each rule seeing the result of the
+  previous one. A rule has an optional `when` and a list of `do` ops.
+  * `when` is a map of prop → condition; **all** must hold.
+    * a literal (`"primary"`, `true`, `false`) or an array of literals (any-of)
+    * `"$absent"` / `"$present"`
+    * If a condition references a prop whose value is dynamic, the rule is
+      skipped and one unresolved item per element/prop is emitted.
+  * `do` ops:
+    * `{ "rename": { "from": "disabled", "to": "isDisabled" } }` — keeps the
+      value expression, applies to dynamic values too.
+    * `{ "set": { "size": "icon" } }` — `set` is a **map of prop → value**
+      (string → string literal / attribute, `true` → bare attribute / `true`).
+    * `{ "remove": ["appearance"] }`
+    * `{ "map": { "prop": "variant", "values": { "primary": "default" } } }` —
+      static string values only; a dynamic value produces the dynamic
+      unresolved item.
+    * `{ "report": "message" }` — unresolved item at the referenced prop's
+      line, attribute/property left in place.
+  * A JSX spread attribute adds an unresolved item listing the props the rules
+  reference; explicit attributes are still rewritten.
+  * Object-literal call arguments treat shorthand properties as dynamic.
+
+### 2. Token rows (`tokens[]`)
+
+For each row a class is split into variant chain (ignoring `:` inside `[...]`)
+and base (leading `!`/`-` stripped), then matched against the utility prefixes
+(`bg`, `text`, `border`, `border-t`…, `ring`, `ring-offset`, `fill`, `stroke`,
+`from`, `via`, `to`, `divide`, `shadow`, `accent`, `caret`, `decoration`,
+`placeholder`, `inset-ring`, longest first) + `-` + `old`, with an optional
+`/N` or `/[…]` opacity suffix.
+
+A row applies in file F when:
+
+* F is a detected copy of a ready component `C` and `row.usedBy` includes `C`, or
+* the token is component-namespaced (`row.old` starts with `<component>-` for a component in `usedBy`, e.g. `button-primary-background`) **and every** component in `row.usedBy` is ready. Palette-named rows (`primary-400`, `white-100`) never apply outside a component copy: in app code they are ordinary colours, and the row's `to` only describes their role inside that component.
+
+Expansion:
+
+* Template = `contextOverrides[file basename][prefix]` (or `["*"]`) →
+  `byPrefix[prefix]` → `to`.
+* `{p}` = prefix, `{v}` = variant chain without trailing `:`.
+* A piece that already starts with the variant chain (or contains `{v}:`) is not
+  re-prefixed; every other piece is prefixed, so
+  `{p}-destructive/10 dark:{p}-destructive/15` under `hover:` becomes
+  `hover:bg-destructive/10 hover:dark:bg-destructive/15`.
+* `opacitySuffix: "carries"` moves a trailing `/N` onto the first emitted
+  class. `"manual-if-present"` leaves the class untouched and reports it.
+* `automation: "manual"` (or a `MANUAL` template) reports `row.reason` and does
+  not rewrite; `"auto-review"` rewrites and adds a review item.
+* Emitted classes are de-duplicated against the classes already in the same
+  string, so several `disabled:*` rows collapse to one `disabled:opacity-50`.
+
+### 3. Fixtures
+
+Under `packages/cli/tests/fixtures/migrate/`:
+
+```
+<case>/before/                 # project tree handed to migrate
+<case>/after/                  # expected resulting tree
+<case>/expected-report.json    # { replaced, review[], unresolved[] }
+```
+
+`expected-report.json` entries are
+`{ "file", "line", "messageSubstring" }` (sorted by file, line). Two cases
+exist:
+
+* `pristine/` — an untouched v3 copy (replaced wholesale) plus call sites,
+  including a shadcn import that must stay untouched and unresolved cases
+  (`readOnly`, dynamic `variant`, dynamic `iconOnly`, `{...props}`).
+* `customised/` — the v3 copy with a small local edit; it must be token-rewritten
+  in place and flagged as a customised copy.
+
+`tests/migrate.test.ts` copies `before` to a temp dir, runs `migrate`, and
+compares every file in `after` and the report. It also runs `--dry-run`
+(byte-identical files + diff), idempotency, the real CLI, and the coverage test
+below.
+
+### 4. Coverage test
+
+`fixtures cover every Button mapping row` reads `mapping.json` and asserts:
+
+* every `tokens[]` row whose `usedBy` includes `button` appears as a class in
+  `customised/before`, and
+* every value key of the button component's `props[].values` is exercised by
+  the fixture text.
+
+Keep fixtures derived from the mapping table; when a row changes, update the
+fixture and `after` snapshot in the same commit.
+
+## Interpretations worth knowing
+
+* `set` is a `{ prop: value }` record (the mapping schema), not
+  `{ prop, value }`; multiple entries are applied in order.
+* Token unresolved/review line numbers are the line of the containing string
+  literal (not the individual class position).
+* Context overrides are selected by the file's basename even when the file was
+  not detected as a copy; rows still have to apply.
+* The spread message lists props referenced by the component's rules, in
+  first-reference order, joined with `/`.
+* A replaced file is always listed in `changedFiles`; the diff is empty only if
+  the registry source happens to be byte-identical.

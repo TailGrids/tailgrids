@@ -93,10 +93,10 @@ export default function InputGroupButtonPreview() {
             )}
 
             <InputGroupButton
-              iconOnly
+              size="icon-xs"
               className="h-auto w-auto px-0 text-primary opacity-75 disabled:cursor-not-allowed hover:bg-transparent data-hovered:opacity-100"
               aria-label="Send"
-              disabled={!message.trim()}
+              isDisabled={!message.trim()}
               onPress={() => {
                 if (message) {
                   alert(`Message sent: ${message}`);

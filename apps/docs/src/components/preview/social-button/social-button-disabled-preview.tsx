@@ -2,7 +2,7 @@ import { SocialButton } from "@/registry/core/social-button";
 
 const SocialButtonDisabledPreview = () => {
   return (
-    <SocialButton disabled>
+    <SocialButton isDisabled>
       <GithubIcon />
       Continue with GitHub
     </SocialButton>

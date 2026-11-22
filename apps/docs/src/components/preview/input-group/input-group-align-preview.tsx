@@ -69,7 +69,7 @@ export default function InputGroupAlignPreview() {
             <InputGroupButton
               size="xs"
               className="bg-primary text-primary-foreground hover:bg-primary/90 px-0"
-              disabled={!commentValue.trim()}
+              isDisabled={!commentValue.trim()}
               onClick={() => {
                 if (commentValue.trim()) {
                   setCommentValue("");

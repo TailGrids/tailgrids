@@ -39,7 +39,7 @@ export default function SidebarCollapsiblePreview() {
             <Button
               key={t}
               onClick={() => setCollapsibleType(t)}
-              appearance={collapsibleType === t ? "fill" : "outline"}
+              appearance={collapsibleType === t ? "default" : "outline"}
               className="py-1 capitalize"
             >
               {t}

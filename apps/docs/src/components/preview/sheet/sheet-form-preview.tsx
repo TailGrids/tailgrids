@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { Input } from "@/registry/core/input";
 import { Label } from "@/registry/core/label";
 import {
@@ -25,7 +25,7 @@ export default function SheetFormPreview() {
 
   return (
     <Sheet>
-      <SheetTrigger className={buttonStyles()}>Edit Profile</SheetTrigger>
+      <SheetTrigger className={buttonVariants()}>Edit Profile</SheetTrigger>
       <SheetOverlay>
         <SheetContent side="right" className="sm:max-w-md">
           <SheetHeader>
@@ -66,11 +66,11 @@ export default function SheetFormPreview() {
           </SheetBody>
 
           <SheetFooter>
-            <SheetClose className={buttonStyles({ appearance: "outline" })}>
+            <SheetClose className={buttonVariants({ appearance: "outline" })}>
               Cancel
             </SheetClose>
             <SheetClose
-              className={buttonStyles()}
+              className={buttonVariants()}
               onPress={() => console.log("Saved", formData)}
             >
               Save changes

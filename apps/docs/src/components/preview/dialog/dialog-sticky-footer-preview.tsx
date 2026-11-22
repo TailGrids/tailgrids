@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonStyles } from "@/registry/core/button";
+import { Button, buttonVariants } from "@/registry/core/button";
 import {
   Dialog,
   DialogBody,
@@ -20,7 +20,7 @@ import {
 export default function DialogStickyFooterPreview() {
   return (
     <OverlayWrapper>
-      <Button className={buttonStyles({ variant: "primary" })}>
+      <Button className={buttonVariants({ variant: "default" })}>
         Sticky Footer
       </Button>
       <Backdrop>
@@ -116,11 +116,11 @@ export default function DialogStickyFooterPreview() {
 
           <DialogFooter className="border-t pt-4">
             <DialogClose
-              className={buttonStyles({ appearance: "outline", size: "sm" })}
+              className={buttonVariants({ appearance: "outline", size: "sm" })}
             >
               Decline
             </DialogClose>
-            <DialogClose className={buttonStyles({ size: "sm" })}>
+            <DialogClose className={buttonVariants({ size: "sm" })}>
               Accept
             </DialogClose>
           </DialogFooter>

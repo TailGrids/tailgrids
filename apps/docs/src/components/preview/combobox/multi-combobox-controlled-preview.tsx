@@ -23,11 +23,11 @@ export default function MultiComboboxControlledPreview() {
       <div className="w-full flex items-center justify-between">
         <p className="text-sm text-gray-500">Selected: {values.length} items</p>
         <Button
-          variant="primary"
+          variant="default"
           appearance="outline"
           size="sm"
           onClick={() => setValues([])}
-          disabled={values.length === 0}
+          isDisabled={values.length === 0}
         >
           Clear Selection
         </Button>

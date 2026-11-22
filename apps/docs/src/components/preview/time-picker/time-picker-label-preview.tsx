@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/core/button";
 import { TimePicker, TimePickerTrigger } from "@/registry/core/time-picker";
 import { useState } from "react";
 import { Label } from "react-aria-components";
@@ -16,7 +16,7 @@ export default function TimePickerLabelPreview() {
 
       <TimePicker onSelect={setSelectedTime}>
         <TimePickerTrigger
-          className={buttonStyles({
+          className={buttonVariants({
             appearance: "outline",
             className: "min-w-37.5 justify-start"
           })}

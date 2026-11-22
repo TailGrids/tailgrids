@@ -115,7 +115,7 @@ export default function DatePickerDeliveryEstimatePreview() {
                   className={cn(
                     "flex items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-all",
                     delivery?.label === option.label
-                      ? "border-button-primary-focus-ring bg-button-primary-background/10 text-title-50"
+                      ? "border-button-primary-focus-ring bg-primary/10 text-title-50"
                       : "border-base-300 bg-background-50 text-text-50 hover:border-base-500"
                   )}
                 >

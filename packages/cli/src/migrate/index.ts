@@ -1,0 +1,477 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createTwoFilesPatch } from "diff";
+import {
+  Node,
+  Project,
+  type ImportSpecifier,
+  type SourceFile,
+  SyntaxKind,
+  ts
+} from "ts-morph";
+import {
+  getReadyComponents,
+  getTokenRows,
+  type PropRule,
+  type ReadyComponent
+} from "./mapping.ts";
+import { hashNormalised } from "./normalise.ts";
+import { readRegistrySource } from "./registry.ts";
+import {
+  discoverFiles,
+  relativeFile,
+  toPosix,
+  withoutExtension
+} from "./discover.ts";
+import {
+  TokenRewriter,
+  type TokenIssue
+} from "./tokens.ts";
+import {
+  applyPropRulesToElement,
+  applyPropRulesToObject
+} from "./props.ts";
+
+export interface MigrateOptions {
+  cwd: string;
+  dryRun?: boolean;
+}
+
+export interface Item {
+  file: string;
+  line: number;
+  message: string;
+}
+
+export interface MigrateReport {
+  review: Item[];
+  unresolved: Item[];
+  replaced: string[];
+}
+
+export interface MigrateResult {
+  changedFiles: string[];
+  diff: string;
+  report: MigrateReport;
+  output: string;
+}
+
+interface Binding {
+  local: string;
+  imported: string;
+  component: ReadyComponent;
+  specifier: ImportSpecifier;
+}
+
+const JSX_TAG_KINDS = [
+  SyntaxKind.JsxOpeningElement,
+  SyntaxKind.JsxSelfClosingElement
+] as const;
+
+function exportedNames(sourceFile: SourceFile): Set<string> {
+  const names = new Set<string>();
+
+  for (const statement of sourceFile.getStatements()) {
+    if (Node.isExportDeclaration(statement)) {
+      for (const named of statement.getNamedExports()) {
+        names.add(named.getName());
+      }
+      continue;
+    }
+
+    if (Node.isVariableStatement(statement) && statement.isExported()) {
+      for (const declaration of statement.getDeclarations()) {
+        names.add(declaration.getName());
+      }
+      continue;
+    }
+
+    if (
+      (Node.isFunctionDeclaration(statement) || Node.isClassDeclaration(statement)) &&
+      statement.isExported() &&
+      statement.getName()
+    ) {
+      names.add(statement.getName()!);
+    }
+  }
+
+  return names;
+}
+
+function resolveImport(
+  importer: string,
+  specifier: string,
+  copies: Map<string, ReadyComponent>
+): ReadyComponent | undefined {
+  if (specifier.startsWith(".")) {
+    const resolved = toPosix(
+      withoutExtension(path.resolve(path.dirname(importer), specifier))
+    );
+    return copies.get(resolved);
+  }
+
+  for (const prefix of ["@/", "~/"]) {
+    if (!specifier.startsWith(prefix)) continue;
+    const remainder = withoutExtension(specifier.slice(prefix.length));
+    for (const [key, component] of copies) {
+      if (key === remainder || key.endsWith(`/${remainder}`)) {
+        return component;
+      }
+    }
+  }
+
+  return undefined;
+}
+
+function collectBindings(
+  sourceFile: SourceFile,
+  importer: string,
+  copies: Map<string, ReadyComponent>
+): Binding[] {
+  const bindings: Binding[] = [];
+
+  for (const declaration of sourceFile.getImportDeclarations()) {
+    if (declaration.isTypeOnly()) continue;
+
+    const component = resolveImport(
+      importer,
+      declaration.getModuleSpecifierValue(),
+      copies
+    );
+    if (!component) continue;
+
+    for (const named of declaration.getNamedImports()) {
+      if (named.isTypeOnly()) continue;
+      const imported = named.getName();
+      const alias = named.getAliasNode();
+      bindings.push({
+        imported,
+        local: alias ? alias.getText() : imported,
+        component,
+        specifier: named
+      });
+    }
+  }
+
+  return bindings;
+}
+
+function literalParts(
+  node: Node
+): { prefix: string; text: string; suffix: string } | undefined {
+  const raw = node.getText();
+
+  if (
+    Node.isStringLiteral(node) ||
+    Node.isNoSubstitutionTemplateLiteral(node)
+  ) {
+    if (raw.length < 2) return undefined;
+    return {
+      prefix: raw.slice(0, 1),
+      text: raw.slice(1, -1),
+      suffix: raw.slice(-1)
+    };
+  }
+
+  if (Node.isTemplateHead(node)) {
+    return { prefix: "`", text: raw.slice(1, -2), suffix: "${" };
+  }
+
+  if (Node.isTemplateMiddle(node)) {
+    return { prefix: "}", text: raw.slice(1, -2), suffix: "${" };
+  }
+
+  if (Node.isTemplateTail(node)) {
+    return { prefix: "}", text: raw.slice(1, -1), suffix: "`" };
+  }
+
+  return undefined;
+}
+
+function tokenLiteralNodes(sourceFile: SourceFile): Node[] {
+  const nodes: Node[] = [];
+  const kinds = [
+    SyntaxKind.StringLiteral,
+    SyntaxKind.NoSubstitutionTemplateLiteral,
+    SyntaxKind.TemplateHead,
+    SyntaxKind.TemplateMiddle,
+    SyntaxKind.TemplateTail
+  ];
+
+  for (const kind of kinds) {
+    nodes.push(...sourceFile.getDescendantsOfKind(kind));
+  }
+
+  return nodes.sort((a, b) => b.getStart() - a.getStart());
+}
+
+function sortItems(items: Item[]): Item[] {
+  return items.sort(
+    (a, b) => a.file.localeCompare(b.file) || a.line - b.line
+  );
+}
+
+function buildOutput(
+  changedFiles: string[],
+  replaced: string[],
+  review: Item[],
+  unresolved: Item[]
+): string {
+  const lines: string[] = [];
+
+  lines.push("Changed files");
+  for (const file of changedFiles) lines.push(`  ${file}`);
+
+  lines.push("", "Replaced with v3.1 source");
+  for (const file of replaced) lines.push(`  ${file}`);
+
+  lines.push("", "Needs visual review");
+  for (const item of review) {
+    lines.push(`  ${item.file}:${item.line}  ${item.message}`);
+  }
+
+  lines.push("", `Unresolved cases (${unresolved.length})`);
+  for (const item of unresolved) {
+    lines.push(`  ${item.file}:${item.line}  ${item.message}`);
+  }
+
+  lines.push(
+    "",
+    "Agent prompt: generated from the mapping table; it will be linked from the migration guide."
+  );
+
+  return lines.join("\n");
+}
+
+export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
+  const cwd = path.resolve(options.cwd);
+  const dryRun = options.dryRun === true;
+
+  const readyComponents = getReadyComponents();
+  const tokenRows = getTokenRows();
+  const readyNames = new Set(readyComponents.map((component) => component.name));
+
+  const files = discoverFiles(cwd);
+  const contents = new Map<string, string>();
+  const project = new Project({
+    useInMemoryFileSystem: true,
+    compilerOptions: {
+      allowJs: true,
+      jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler
+    }
+  });
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, "utf8");
+    contents.set(file, content);
+    project.createSourceFile(file, content, { overwrite: true });
+  }
+
+  const copies = new Map<string, ReadyComponent>();
+  const fileCopies = new Map<string, ReadyComponent>();
+
+  for (const file of files) {
+    const sourceFile = project.getSourceFileOrThrow(file);
+    const basename = path.basename(file);
+
+    for (const component of readyComponents) {
+      if (basename !== component.codemod.registryFile) continue;
+
+      const exports = exportedNames(sourceFile);
+      const detected = component.codemod.detect.exports.every((name) =>
+        exports.has(name)
+      );
+      if (!detected) continue;
+
+      copies.set(toPosix(withoutExtension(file)), component);
+      fileCopies.set(file, component);
+      break;
+    }
+  }
+
+  const unresolved: Item[] = [];
+  const review: Item[] = [];
+  const replaced: string[] = [];
+  const output = new Map<string, string>();
+  const registryCache = new Map<string, string>();
+
+  for (const file of files) {
+    const relative = relativeFile(cwd, file);
+    const original = contents.get(file) ?? "";
+    const copy = fileCopies.get(file);
+
+    if (copy) {
+      const pristine = copy.codemod.pristineV3.includes(
+        hashNormalised(original)
+      );
+
+      if (pristine) {
+        let registry = registryCache.get(copy.codemod.registryFile);
+        if (registry === undefined) {
+          registry = readRegistrySource(copy.codemod.registryFile);
+          registryCache.set(copy.codemod.registryFile, registry);
+        }
+        output.set(file, registry);
+        replaced.push(relative);
+        continue;
+      }
+
+      unresolved.push({
+        file: relative,
+        line: 1,
+        message: `customised copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
+      });
+    }
+
+    const sourceFile = project.getSourceFileOrThrow(file);
+    const rewriter = new TokenRewriter(tokenRows, {
+      rows: tokenRows,
+      readyComponents: readyNames,
+      copyOf: copy ? new Set([copy.name]) : new Set(),
+      basename: withoutExtension(path.basename(file))
+    });
+
+    for (const node of tokenLiteralNodes(sourceFile)) {
+      if (!Node.isStringLiteral(node) &&
+          !Node.isNoSubstitutionTemplateLiteral(node) &&
+          !Node.isTemplateHead(node) &&
+          !Node.isTemplateMiddle(node) &&
+          !Node.isTemplateTail(node)) {
+        continue;
+      }
+
+      const parts = literalParts(node);
+      if (!parts) continue;
+
+      const result = rewriter.rewrite(parts.text, node.getStartLineNumber());
+      for (const issue of result.issues) {
+        unresolved.push({ file: relative, ...toItem(issue) });
+      }
+      for (const item of result.reviews) {
+        review.push({ file: relative, ...toItem(item) });
+      }
+
+      if (result.text !== parts.text) {
+        node.replaceWithText(`${parts.prefix}${result.text}${parts.suffix}`);
+      }
+    }
+
+    if (!copy) {
+      applyImportRewrites(sourceFile, file, copies, unresolved, relative);
+    }
+
+    const updated = sourceFile.getFullText();
+    if (updated !== original) output.set(file, updated);
+  }
+
+  const changedFiles = [...output.keys()]
+    .map((file) => relativeFile(cwd, file))
+    .sort();
+
+  let diff = "";
+  for (const [file, updated] of [...output.entries()].sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    const relative = relativeFile(cwd, file);
+    diff += createTwoFilesPatch(
+      `a/${relative}`,
+      `b/${relative}`,
+      contents.get(file) ?? "",
+      updated
+    );
+    if (!diff.endsWith("\n")) diff += "\n";
+  }
+
+  const sortedReview = sortItems(review);
+  const sortedUnresolved = sortItems(unresolved);
+  const sortedReplaced = [...replaced].sort();
+
+  if (!dryRun) {
+    for (const [file, updated] of output) {
+      fs.writeFileSync(file, updated);
+    }
+  }
+
+  return {
+    changedFiles,
+    diff,
+    report: {
+      review: sortedReview,
+      unresolved: sortedUnresolved,
+      replaced: sortedReplaced
+    },
+    output: buildOutput(
+      changedFiles,
+      sortedReplaced,
+      sortedReview,
+      sortedUnresolved
+    )
+  };
+}
+
+function toItem(issue: TokenIssue | Item): Pick<Item, "line" | "message"> {
+  return { line: issue.line, message: issue.message };
+}
+
+function applyImportRewrites(
+  sourceFile: SourceFile,
+  importer: string,
+  copies: Map<string, ReadyComponent>,
+  unresolved: Item[],
+  relative: string
+): void {
+  const bindings = collectBindings(sourceFile, importer, copies);
+
+  for (const binding of bindings) {
+    const { codemod } = binding.component;
+
+    if (codemod.elements.includes(binding.imported)) {
+      const rules: PropRule[] = codemod.propRules;
+      for (const kind of JSX_TAG_KINDS) {
+        for (const element of sourceFile.getDescendantsOfKind(kind)) {
+          if (element.getTagNameNode().getText() !== binding.local) continue;
+          applyPropRulesToElement(element, rules, (message, line) => {
+            unresolved.push({ file: relative, line, message });
+          });
+        }
+      }
+    }
+
+    if (codemod.calls.includes(binding.imported)) {
+      const rules: PropRule[] = codemod.propRules;
+      for (const call of sourceFile.getDescendantsOfKind(
+        SyntaxKind.CallExpression
+      )) {
+        if (call.getExpression().getText() !== binding.local) continue;
+        const [first] = call.getArguments();
+        if (!first || !Node.isObjectLiteralExpression(first)) continue;
+        applyPropRulesToObject(first, rules, (message, line) => {
+          unresolved.push({ file: relative, line, message });
+        });
+      }
+    }
+  }
+
+  for (const binding of bindings) {
+    const next = binding.component.codemod.renameExports[binding.imported];
+    if (next === undefined) continue;
+
+    const alias = binding.specifier.getAliasNode();
+    if (alias) {
+      binding.specifier.setName(next);
+      continue;
+    }
+
+    binding.specifier.setName(next);
+    for (const identifier of sourceFile.getDescendantsOfKind(
+      SyntaxKind.Identifier
+    )) {
+      if (identifier.getText() === binding.local) {
+        identifier.replaceWithText(next);
+      }
+    }
+  }
+}

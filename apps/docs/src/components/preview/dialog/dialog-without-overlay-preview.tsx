@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonStyles } from "@/registry/core/button";
+import { Button, buttonVariants } from "@/registry/core/button";
 import {
   Dialog,
   DialogBody,
@@ -16,7 +16,7 @@ import { CheckCircle1 } from "@tailgrids/icons";
 export default function DialogWithoutOverlayPreview() {
   return (
     <OverlayWrapper>
-      <Button className={buttonStyles()}>Complete Order</Button>
+      <Button className={buttonVariants()}>Complete Order</Button>
 
       <Dialog showCloseButton={false} className="max-w-sm">
         <DialogHeader>
@@ -49,11 +49,11 @@ export default function DialogWithoutOverlayPreview() {
 
         <DialogFooter className="pt-0 w-fit mx-auto">
           <DialogClose
-            className={buttonStyles({ appearance: "outline", size: "sm" })}
+            className={buttonVariants({ appearance: "outline", size: "sm" })}
           >
             View Order
           </DialogClose>
-          <DialogClose className={buttonStyles({ size: "sm" })}>
+          <DialogClose className={buttonVariants({ size: "sm" })}>
             Continue Shopping
           </DialogClose>
         </DialogFooter>
