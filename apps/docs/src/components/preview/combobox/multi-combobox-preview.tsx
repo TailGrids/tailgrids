@@ -4,7 +4,6 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger,
@@ -20,10 +19,9 @@ export default function MultiComboboxPreview() {
   return (
     <div className="w-full max-w-xs">
       <MultiCombobox value={values} onChange={setValues}>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select fruits" />
+        <ComboboxInput placeholder="Select fruits">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <MultiComboboxDisplay className="capitalize" />
         <ComboboxContent>
           <ComboboxList>

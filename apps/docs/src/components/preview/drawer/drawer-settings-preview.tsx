@@ -11,7 +11,7 @@ import {
   DrawerTrigger
 } from "@/registry/core/drawer";
 import { Label } from "@/registry/core/label";
-import { Toggle } from "@/registry/core/toggle";
+import { Switch } from "@/registry/core/switch";
 import { Gear1 } from "@tailgrids/icons";
 
 export default function DrawerSettingsPreview() {
@@ -33,29 +33,29 @@ export default function DrawerSettingsPreview() {
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-1">
                 <Label className="text-base">Push Notifications</Label>
-                <span className="text-sm text-text-100">
+                <span className="text-sm text-muted-foreground">
                   Receive alerts on your device.
                 </span>
               </div>
-              <Toggle defaultChecked />
+              <Switch aria-label="Push Notifications" defaultSelected />
             </div>
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-1">
                 <Label className="text-base">Email Digests</Label>
-                <span className="text-sm text-text-100">
+                <span className="text-sm text-muted-foreground">
                   Weekly summary of activity.
                 </span>
               </div>
-              <Toggle />
+              <Switch aria-label="Toggle" />
             </div>
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-1">
                 <Label className="text-base">Marketing Emails</Label>
-                <span className="text-sm text-text-100">
+                <span className="text-sm text-muted-foreground">
                   Promotions and offers.
                 </span>
               </div>
-              <Toggle />
+              <Switch aria-label="Toggle" />
             </div>
           </div>
         </DrawerBody>

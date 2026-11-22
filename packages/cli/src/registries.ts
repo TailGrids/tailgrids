@@ -208,14 +208,18 @@ export const REGISTRIES: Registry[] = [
     name: "Checkbox",
     description: "A checkbox component with label and multiple states.",
     type: "component",
-    exampleCount: 3,
+    exampleCount: 4,
     files: [
       {
         type: "core",
         path: "/core/checkbox.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"]
+    dependencies: [
+      "react-aria-components",
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ]
   },
   {
     id: "collapsible",
@@ -269,8 +273,7 @@ export const REGISTRIES: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
-    exampleCount: 10,
-    requires: ["badge"]
+    exampleCount: 10
   },
   {
     id: "command",
@@ -502,16 +505,16 @@ export const REGISTRIES: Registry[] = [
   {
     id: "native-select",
     name: "Native Select",
-    description: "A native select component with multiple variants.",
+    description: "A native select component with success and error states.",
     type: "component",
-    exampleCount: 4,
+    exampleCount: 5,
     files: [
       {
         type: "core",
         path: "/core/native-select.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"]
+    dependencies: ["@tailgrids/icons"]
   },
   {
     id: "navigation-menu",
@@ -617,16 +620,16 @@ export const REGISTRIES: Registry[] = [
   {
     id: "radio-input",
     name: "Radio Input",
-    description: "A radio button component with label and multiple states.",
+    description: "A radio group component with labels and multiple states.",
     type: "component",
-    exampleCount: 7,
+    exampleCount: 8,
     files: [
       {
         type: "core",
         path: "/core/radio-input.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"]
+    dependencies: ["react-aria-components", "class-variance-authority"]
   },
   {
     id: "range-calendar",
@@ -689,7 +692,7 @@ export const REGISTRIES: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
-    exampleCount: 9,
+    exampleCount: 10,
     requires: ["button"]
   },
   {
@@ -764,8 +767,8 @@ export const REGISTRIES: Registry[] = [
         path: "/core/slider.tsx"
       }
     ],
-    dependencies: ["react-aria-components", "react-stately"],
-    exampleCount: 5
+    dependencies: ["react-aria-components"],
+    exampleCount: 6
   },
   {
     id: "social-button",
@@ -911,17 +914,18 @@ export const REGISTRIES: Registry[] = [
     requires: ["avatar", "button", "link"]
   },
   {
-    id: "toggle",
-    name: "Toggle",
-    description: "A toggle switch component.",
+    id: "switch",
+    name: "Switch",
+    description: "A switch component for toggling a setting on or off.",
     type: "component",
     files: [
       {
         type: "core",
-        path: "/core/toggle.tsx"
+        path: "/core/switch.tsx"
       }
     ],
-    exampleCount: 3
+    dependencies: ["react-aria-components", "class-variance-authority"],
+    exampleCount: 5
   },
   {
     id: "tooltip",

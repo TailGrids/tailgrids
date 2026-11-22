@@ -10,8 +10,10 @@ import {
   ts
 } from "ts-morph";
 import {
+  componentFiles,
   getReadyComponents,
   getTokenRows,
+  type ComponentFile,
   type PropRule,
   type ReadyComponent
 } from "./mapping.ts";
@@ -97,10 +99,10 @@ function exportedNames(sourceFile: SourceFile): Set<string> {
 
   return names;
 }
-
 function resolveImport(
   importer: string,
   specifier: string,
+
   copies: Map<string, ReadyComponent>
 ): ReadyComponent | undefined {
   if (specifier.startsWith(".")) {
@@ -271,23 +273,24 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   }
 
   const copies = new Map<string, ReadyComponent>();
-  const fileCopies = new Map<string, ReadyComponent>();
+  const fileCopies = new Map<string, { component: ReadyComponent; file: ComponentFile }>();
 
   for (const file of files) {
     const sourceFile = project.getSourceFileOrThrow(file);
     const basename = path.basename(file);
 
     for (const component of readyComponents) {
-      if (basename !== component.codemod.registryFile) continue;
+      const match = componentFiles(component.codemod).find(
+        (entry) => basename === (entry.detect.file ?? entry.registryFile)
+      );
+      if (!match) continue;
 
       const exports = exportedNames(sourceFile);
-      const detected = component.codemod.detect.exports.every((name) =>
-        exports.has(name)
-      );
+      const detected = match.detect.exports.every((name) => exports.has(name));
       if (!detected) continue;
 
       copies.set(toPosix(withoutExtension(file)), component);
-      fileCopies.set(file, component);
+      fileCopies.set(file, { component, file: match });
       break;
     }
   }
@@ -301,18 +304,20 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   for (const file of files) {
     const relative = relativeFile(cwd, file);
     const original = contents.get(file) ?? "";
-    const copy = fileCopies.get(file);
+    const copyEntry = fileCopies.get(file);
+    const copy = copyEntry?.component;
 
-    if (copy) {
-      const pristine = copy.codemod.pristineV3.includes(
+    if (copyEntry) {
+      const pristine = copyEntry.file.pristineV3.includes(
         hashNormalised(original)
       );
 
       if (pristine) {
-        let registry = registryCache.get(copy.codemod.registryFile);
+        const registryFile = copyEntry.file.registryFile;
+        let registry = registryCache.get(registryFile);
         if (registry === undefined) {
-          registry = readRegistrySource(copy.codemod.registryFile);
-          registryCache.set(copy.codemod.registryFile, registry);
+          registry = readRegistrySource(registryFile);
+          registryCache.set(registryFile, registry);
         }
         output.set(file, registry);
         replaced.push(relative);
@@ -322,7 +327,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       unresolved.push({
         file: relative,
         line: 1,
-        message: `customised copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
+        message: `customised copy of ${copyEntry.component.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copyEntry.component.name} --overwrite\` and port your changes, or use the agent prompt`
       });
     }
 
@@ -427,6 +432,14 @@ function applyImportRewrites(
 
   for (const binding of bindings) {
     const { codemod } = binding.component;
+    const removed = codemod.removedExports?.[binding.imported];
+    if (removed) {
+      unresolved.push({
+        file: relative,
+        line: binding.specifier.getStartLineNumber(),
+        message: `\`${binding.imported}\` was removed: ${removed}`
+      });
+    }
 
     if (codemod.elements.includes(binding.imported)) {
       const rules: PropRule[] = codemod.propRules;

@@ -93,8 +93,9 @@ function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
   // component that used them is ready. Palette-named tokens (`primary-400`,
   // `white-100`) are also plain colours in consumer code, so their row `to` is
   // only valid inside the component it was written for.
-  const namespaced = row.usedBy.some((component) =>
-    row.old.startsWith(`${component}-`)
+  const prefixes = [...row.usedBy, ...(row.namespacedPrefixes ?? [])];
+  const namespaced = prefixes.some((prefix) =>
+    row.old.startsWith(`${prefix}-`)
   );
   return (
     namespaced &&

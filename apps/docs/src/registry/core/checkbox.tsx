@@ -1,16 +1,21 @@
 "use client";
 
 import { cn } from "@/utils/cn";
+import { Check, Minus } from "@tailgrids/icons";
 import { cva, type VariantProps } from "class-variance-authority";
-import { type ComponentProps, type SVGProps, useRef } from "react";
+import {
+  Checkbox as CheckboxPrimitive,
+  composeRenderProps,
+  type CheckboxProps as CheckboxPrimitiveProps
+} from "react-aria-components";
 
-const checkboxStyles = cva(
-  "bg-checkbox-background peer-focus:border-primary-300 group-hover:border-checkbox-checked-border peer-checked:bg-checkbox-checked-background peer-checked:border-checkbox-checked-border! peer-focus:ring-checkbox-checked-border/20 grid place-items-center border border-base-200 transition peer-focus:ring-4 peer-disabled:border-base-50 [&>svg]:hidden [&>svg]:text-checkbox-checked-icon-color peer-checked:[&>svg]:block peer-disabled:[&>svg]:text-(--border-color-base-50)",
+export const checkboxVariants = cva(
+  "grid shrink-0 place-content-center rounded border border-input bg-background text-primary-foreground transition group-data-[hovered]/checkbox:border-primary group-data-[focus-visible]/checkbox:border-ring/50 group-data-[focus-visible]/checkbox:ring-4 group-data-[focus-visible]/checkbox:ring-ring/20 group-data-[invalid]/checkbox:border-destructive group-data-[invalid]/checkbox:ring-4 group-data-[invalid]/checkbox:ring-destructive/20 group-data-[selected]/checkbox:border-primary group-data-[selected]/checkbox:bg-primary group-data-[indeterminate]/checkbox:border-primary group-data-[indeterminate]/checkbox:bg-primary dark:bg-input/30",
   {
     variants: {
       size: {
-        sm: "size-4 rounded [&>svg]:size-3",
-        md: "size-5 rounded-md [&>svg]:size-3.5"
+        sm: "size-4 rounded [&_svg]:size-3",
+        md: "size-5 rounded-md [&_svg]:size-3.5"
       }
     },
     defaultVariants: {
@@ -19,61 +24,41 @@ const checkboxStyles = cva(
   }
 );
 
-type PropsType = Omit<ComponentProps<"input">, "size"> &
-  VariantProps<typeof checkboxStyles> & {};
-
-export function Checkbox({
-  size,
-  disabled,
-  className,
-  ...inputProps
-}: PropsType) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleClick = () => {
-    if (inputRef.current && !disabled) {
-      inputRef.current.click();
-    }
+export type CheckboxProps = Omit<CheckboxPrimitiveProps, "className"> &
+  VariantProps<typeof checkboxVariants> & {
+    className?: string;
   };
 
+export function Checkbox({
+  className,
+  size = "sm",
+  children,
+  ...props
+}: CheckboxProps) {
   return (
-    <div className={cn("group inline-flex select-none", className)}>
-      <input
-        ref={inputRef}
-        type="checkbox"
-        className="peer sr-only"
-        disabled={disabled}
-        {...inputProps}
-      />
-
-      <div
-        className={cn(checkboxStyles({ size }), !disabled && "cursor-pointer")}
-        onClick={handleClick}
-      >
-        <CheckIcon />
-      </div>
-    </div>
-  );
-}
-
-function CheckIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={14}
-      height={14}
-      viewBox="0 0 14 14"
-      fill="none"
-      className="stroke-checkbox-checked-icon-color"
+    <CheckboxPrimitive
+      data-slot="checkbox"
+      data-size={size}
+      className={cn(
+        "group/checkbox inline-flex w-fit cursor-pointer items-center gap-3 outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:pointer-events-none",
+        className
+      )}
       {...props}
     >
-      <path
-        d="M11.667 3.5L5.25 9.917 2.333 7"
-        stroke="currentColor"
-        strokeWidth={1.94437}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      {composeRenderProps(
+        children,
+        (children, { isSelected, isIndeterminate }) => (
+          <>
+            <span
+              data-slot="checkbox-indicator"
+              className={checkboxVariants({ size })}
+            >
+              {isIndeterminate ? <Minus /> : isSelected ? <Check /> : null}
+            </span>
+            {children}
+          </>
+        )
+      )}
+    </CheckboxPrimitive>
   );
 }

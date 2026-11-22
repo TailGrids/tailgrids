@@ -78,7 +78,7 @@ export default function TableUserManagementPreview() {
         <TableHeader>
           <TableRow className="bg-background-soft-50">
             <TableHead className="w-12">
-              <Checkbox />
+              <Checkbox aria-label="Select all" />
             </TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Email</TableHead>
@@ -101,10 +101,10 @@ export default function TableUserManagementPreview() {
           {DATA.map(item => (
             <TableRow
               key={item.id}
-              className={cn("text-sm", item.checked ? "bg-primary-50/50" : "")}
+              className={cn("text-sm", item.checked ? "bg-primary/5" : "")}
             >
               <TableCell>
-                <Checkbox checked={item.checked} />
+                <Checkbox isSelected={item.checked} aria-label={`Select ${item.name}`} />
               </TableCell>
 
               <TableCell>

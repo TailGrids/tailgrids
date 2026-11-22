@@ -4096,7 +4096,7 @@
         "menubar",
         "range-calendar",
         "sidebar",
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "bg",
@@ -4152,7 +4152,7 @@
         "range-calendar",
         "select",
         "slider",
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "text"
@@ -4241,7 +4241,7 @@
         "dark": "#3758f9"
       },
       "usedBy": [
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "bg",
@@ -4269,7 +4269,7 @@
         "dark": "#4b5563"
       },
       "usedBy": [
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "bg"
@@ -4293,7 +4293,7 @@
         "dark": "#1f2937"
       },
       "usedBy": [
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "bg"
@@ -4319,7 +4319,7 @@
         "dark": "#ffffff66"
       },
       "usedBy": [
-        "toggle"
+        "switch"
       ],
       "utilitiesObserved": [
         "bg"
@@ -5105,14 +5105,14 @@
       "ticket": "05",
       "tailgridsOnly": false,
       "codemod": {
-      "ready": true,
-      "detect": {
-        "exports": [
-          "buttonStyles"
-        ]
-      },
-      "registryFile": "button.tsx",
-      "pristineV3": [
+        "ready": true,
+        "detect": {
+          "exports": [
+            "buttonStyles"
+          ]
+        },
+        "registryFile": "button.tsx",
+        "pristineV3": [
           "1e8f88433cec6d94cc95896d46e64eeaa4822a7a8c4c2dd136054f80bcb01906",
           "2f76e8c2b52f6833fef2df0cf4350f98fdb1c88bdc1ebd24ba1c909d47bb2eb7",
           "29e6f14b88c10630c139cd7d5b9c4c307e96c01b552e35491acd1ea54fa55da2",
@@ -5120,195 +5120,195 @@
           "f37000157d5474021e32dac500e868428440e250989dafde27f3063482c12a9e",
           "b6ad0c64753a9e9a6c51c1bafd83e583285b952db6c66b06ef65424a0420ae5e"
         ],
-      "renameExports": {
-        "buttonStyles": "buttonVariants"
-      },
-      "elements": [
-        "Button"
-      ],
-      "calls": [
-        "buttonStyles"
-      ],
-      "propRules": [
-        {
-          "when": {
-            "variant": "ghost"
-          },
-          "do": [
-            {
-              "remove": [
-                "appearance"
-              ]
-            }
-          ]
+        "renameExports": {
+          "buttonStyles": "buttonVariants"
         },
-        {
-          "when": {
-            "appearance": "fill"
+        "elements": [
+          "Button"
+        ],
+        "calls": [
+          "buttonStyles"
+        ],
+        "propRules": [
+          {
+            "when": {
+              "variant": "ghost"
+            },
+            "do": [
+              {
+                "remove": [
+                  "appearance"
+                ]
+              }
+            ]
           },
-          "do": [
-            {
-              "remove": [
-                "appearance"
-              ]
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "map": {
-                "prop": "variant",
-                "values": {
-                  "primary": "default",
-                  "danger": "destructive"
+          {
+            "when": {
+              "appearance": "fill"
+            },
+            "do": [
+              {
+                "remove": [
+                  "appearance"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "variant",
+                  "values": {
+                    "primary": "default",
+                    "danger": "destructive"
+                  }
                 }
               }
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "$absent"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon"
-              }
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "$absent"
             },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "xs"
-          },
-          "do": [
-            {
-              "set": {
-                "size": "icon-xs"
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "sm"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon-sm"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "xs"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-xs"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "md"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "sm"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-sm"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": true,
-            "size": "lg"
+            ]
           },
-          "do": [
-            {
-              "set": {
-                "size": "icon-lg"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "md"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
               }
-            },
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {
-            "iconOnly": false
+            ]
           },
-          "do": [
-            {
-              "remove": [
-                "iconOnly"
-              ]
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "map": {
-                "prop": "size",
-                "values": {
-                  "md": "default"
+          {
+            "when": {
+              "iconOnly": true,
+              "size": "lg"
+            },
+            "do": [
+              {
+                "set": {
+                  "size": "icon-lg"
+                }
+              },
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "iconOnly": false
+            },
+            "do": [
+              {
+                "remove": [
+                  "iconOnly"
+                ]
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "map": {
+                  "prop": "size",
+                  "values": {
+                    "md": "default"
+                  }
                 }
               }
-            }
-          ]
-        },
-        {
-          "do": [
-            {
-              "rename": {
-                "from": "disabled",
-                "to": "isDisabled"
-              }
-            },
-            {
-              "rename": {
-                "from": "pending",
-                "to": "isPending"
-              }
-            }
-          ]
-        },
-        {
-          "when": {
-            "readOnly": "$present"
+            ]
           },
-          "do": [
-            {
-              "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
-            }
-          ]
-        }
-      ]
-    }
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "pending",
+                  "to": "isPending"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "readOnly": "$present"
+            },
+            "do": [
+              {
+                "report": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "button-group",
@@ -5586,7 +5586,88 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Checkbox"
+          ]
+        },
+        "registryFile": "checkbox.tsx",
+        "pristineV3": [
+          "25f1df8eab2513b6e64b7501bdd7dead87a56204ade707f2fc58ce3f4bbbb744"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Checkbox"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`checked` → `isSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "defaultChecked": "$present"
+            },
+            "do": [
+              {
+                "report": "`defaultChecked` → `defaultSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "onChange": "$present"
+            },
+            "do": [
+              {
+                "report": "`onChange` now receives a boolean (`isSelected`), not an event"
+              }
+            ]
+          },
+          {
+            "when": {
+              "size": "$present"
+            },
+            "do": [
+              {
+                "report": "`size` is Tailgrids-only and still `sm | md`; verify the value"
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              },
+              {
+                "rename": {
+                  "from": "required",
+                  "to": "isRequired"
+                }
+              },
+              {
+                "rename": {
+                  "from": "readOnly",
+                  "to": "isReadOnly"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "collapsible",
@@ -5689,8 +5770,99 @@
       ],
       "notes": "Multi-select maps to chip parts; MultiCombobox may remain a Tailgrids-only convenience wrapper (D13).",
       "automation": "partial",
-      "ticket": "10",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Combobox"
+          ]
+        },
+        "registryFile": "combobox/combobox.tsx",
+        "files": [
+          {
+            "detect": {
+              "exports": [
+                "MultiCombobox"
+              ]
+            },
+            "registryFile": "combobox/multi-combobox.tsx",
+            "pristineV3": [
+              "02b46074ae6840d7f4b3f73b93da975805352a34b1edd2dd68ef3fc2d9179146",
+              "41c897e9c6ffcd240c22d2160f78cebc6fc640c1c912af67099d4e6bebc67a9b"
+            ]
+          }
+        ],
+        "pristineV3": [
+          "6c5be0d38af387b82bdbf5e8ea18e86c98bd0b8d1f8b3d63a330d673c8f1e780",
+          "0b1847d43fbf979eb5d2f7223145a74944999daf64679b48a31f55d301853e2d",
+          "e03262b6c88a64c6c0803dcb16b8eab32e886e192892046be0556cea63ace7ff",
+          "5ce1e9c0ffa921b56b7e04eb53d7a9ddb15dc0984d39ef76b923f85e510189bf"
+        ],
+        "renameExports": {
+          "ComboboxInputWrapper": "ComboboxInput",
+          "ComboboxSection": "ComboboxGroup",
+          "ComboboxHeader": "ComboboxLabel",
+          "ComboboxDescription": "FieldDescription",
+          "ComboboxErrorMessage": "FieldError",
+          "ComboboxLabel": "FieldLabel",
+          "MultiComboboxDisplay": "MultiComboboxDisplay"
+        },
+        "elements": [
+          "Combobox",
+          "ComboboxInput",
+          "ComboboxTrigger",
+          "ComboboxContent",
+          "ComboboxList",
+          "ComboboxItem",
+          "ComboboxGroup",
+          "ComboboxLabel",
+          "ComboboxEmpty",
+          "ComboboxSeparator",
+          "ComboboxValue",
+          "ComboboxChips",
+          "ComboboxChip",
+          "ComboboxChipList",
+          "ComboboxChipsInput",
+          "MultiCombobox",
+          "MultiComboboxDisplay"
+        ],
+        "calls": [],
+        "removedExports": {},
+        "propRules": [
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` → `<FieldLabel>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "description": "$present"
+            },
+            "do": [
+              {
+                "report": "`description` → `<FieldDescription>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "errorMessage": "$present"
+            },
+            "do": [
+              {
+                "report": "`errorMessage` → `<FieldError>` child"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "command",
@@ -6494,8 +6666,84 @@
       ],
       "notes": "",
       "automation": "partial",
-      "ticket": "07",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "NativeSelect"
+          ]
+        },
+        "registryFile": "native-select.tsx",
+        "pristineV3": [
+          "0332670fa126cfc2c760fc9a49da3ec55977240c245fc35b865defa0f4c94a8b",
+          "a6bcc79824b99e73168881ba7aa00c306b3bab7fc6f95a3b7ee564bb62819597"
+        ],
+        "renameExports": {},
+        "elements": [
+          "NativeSelect"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "variant": "error"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              },
+              {
+                "set": {
+                  "isInvalid": true
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "success"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              },
+              {
+                "set": {
+                  "state": "success"
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "default"
+            },
+            "do": [
+              {
+                "remove": [
+                  "variant"
+                ]
+              }
+            ]
+          },
+          {
+            "when": {
+              "variant": "$present"
+            },
+            "do": [
+              {
+                "report": "`variant` → `isInvalid` (error) or `state=\"success\"` (success)"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "navigation-menu",
@@ -6807,7 +7055,90 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "RadioInput"
+          ]
+        },
+        "registryFile": "radio-input.tsx",
+        "pristineV3": [
+          "0cb24d05eb05c6bd19f3f8e65f824e37c1c2631e5124cc90fb805c7e80022a27",
+          "d25b53cc38f745572593280effe072ee82d57fa7563be036bb5954e503d2f457"
+        ],
+        "renameExports": {
+          "RadioInput": "RadioGroupItem"
+        },
+        "elements": [
+          "RadioInput",
+          "RadioGroupItem"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "name": "$present"
+            },
+            "do": [
+              {
+                "report": "`name` was removed: wrap the radios in `<RadioGroup>`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`checked` → `RadioGroup value` (controlled)"
+              }
+            ]
+          },
+          {
+            "when": {
+              "defaultChecked": "$present"
+            },
+            "do": [
+              {
+                "report": "`defaultChecked` → `RadioGroup defaultValue`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "onChange": "$present"
+            },
+            "do": [
+              {
+                "report": "`onChange` → `RadioGroup onChange(value)`, called with the selected string"
+              }
+            ]
+          },
+          {
+            "when": {
+              "size": "$present"
+            },
+            "do": [
+              {
+                "report": "`size` is still `sm | md` (Tailgrids-only); verify the value"
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "range-calendar",
@@ -6987,8 +7318,93 @@
       ],
       "notes": "",
       "automation": "partial",
-      "ticket": "10",
-      "tailgridsOnly": false
+      "ticket": "08",
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Select"
+          ]
+        },
+        "registryFile": "select.tsx",
+        "pristineV3": [
+          "c7cfd9a0d31bc96ebd28c741515c4d17e1dc7ec68be2f77addf36d6056034a1b",
+          "4ae276bd1e0a1cd6843b8c9530439ba2fb6840db1951bb7e8d7a43cb8fa0fa00",
+          "f659e1d0b56b1dfbbf6dd20a951d7155fe8f51a19257266fc477e54dc84f404e"
+        ],
+        "renameExports": {
+          "SelectSection": "SelectGroup",
+          "SelectHeader": "SelectLabel",
+          "SelectDisplayValue": "SelectValue"
+        },
+        "elements": [
+          "Select",
+          "SelectTrigger",
+          "SelectContent",
+          "SelectItem",
+          "SelectGroup",
+          "SelectLabel",
+          "SelectSeparator",
+          "SelectValue",
+          "SelectList",
+          "SelectPopover",
+          "SelectEmpty",
+          "SelectInput",
+          "SelectTrigger"
+        ],
+        "calls": [],
+        "removedExports": {
+          "SelectIndicator": "the trigger renders its own chevron; delete the `SelectIndicator` child",
+          "SelectDescription": "use `FieldDescription` from `field`",
+          "SelectErrorMessage": "use `FieldError` from `field`",
+          "SelectLabel": "use `FieldLabel` from `field`",
+          "SelectHeader": "renamed `SelectLabel`",
+          "SelectSection": "renamed `SelectGroup`"
+        },
+        "propRules": [
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` → `<FieldLabel>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "description": "$present"
+            },
+            "do": [
+              {
+                "report": "`description` → `<FieldDescription>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "errorMessage": "$present"
+            },
+            "do": [
+              {
+                "report": "`errorMessage` → `<FieldError>` child"
+              }
+            ]
+          },
+          {
+            "when": {
+              "items": "$present"
+            },
+            "do": [
+              {
+                "report": "`items` now goes on `<SelectList>`/its children"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "separator",
@@ -7201,7 +7617,49 @@
       "notes": "",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Slider"
+          ]
+        },
+        "registryFile": "slider.tsx",
+        "pristineV3": [
+          "112e81c5ba479b4114e8751f938d2aa0b1bca7ce05cae3774a37c7a9c5a45a81",
+          "da5cb41f7c0cf8fb3ea3913bdc6da883297f8340f93bc451a7edf78a6b12eed7",
+          "0444cdbd5b85a6ee43f87efe90177885cea35b1808979bdfcf76a9481e27ceb4",
+          "4b91f9cee50a71579e154c2b44fb10d8c8858fde44a88234f1b04ef1de09b683"
+        ],
+        "renameExports": {},
+        "elements": [
+          "Slider"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "thumbLabels": "$present"
+            },
+            "do": [
+              {
+                "report": "`thumbLabels` → an `aria-label` on each thumb is now automatic for multi-thumb sliders; `thumbLabels` is still accepted"
+              }
+            ]
+          },
+          {
+            "when": {
+              "thumbValueType": "$present"
+            },
+            "do": [
+              {
+                "report": "`thumbValueType` is Tailgrids-only and still `hidden | text | tooltip`; verify the value"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "social-button",
@@ -7618,15 +8076,15 @@
       "tailgridsOnly": true
     },
     {
-      "name": "toggle",
-      "file": "toggle.tsx",
+      "name": "switch",
+      "file": "switch.tsx",
       "shadcn": "switch",
       "shadcnHasReactAria": true,
       "engine": "native input → RAC Switch",
       "parts": [
         {
-          "old": "Toggle (switch)",
-          "new": "Switch (RAC Switch; `switch-thumb`)",
+          "old": "Toggle (native input + custom box)",
+          "new": "Switch (RAC Switch; `switch-track` + `switch-thumb`; children = label)",
           "note": "Rename: Tailgrids `Toggle` is shadcn `Switch`. shadcn `Toggle`/`ToggleGroup` (pressable buttons) are different components."
         }
       ],
@@ -7645,14 +8103,14 @@
           "new": "children",
           "values": {},
           "automation": "manual",
-          "note": ""
+          "note": "Pass the label as children; `aria-label` still works for label-less switches."
         },
         {
           "old": "checked/onChange",
           "new": "isSelected/onChange(isSelected)",
           "values": {},
           "automation": "manual",
-          "note": ""
+          "note": "Event signature changes (boolean, not event)."
         },
         {
           "old": "disabled",
@@ -7673,10 +8131,99 @@
       "decisions": [
         "D05"
       ],
-      "notes": "Optionally add shadcn `Toggle`/`ToggleGroup` as new components (D05).",
+      "notes": "Rename: `Toggle` → `Switch` (file `toggle.tsx` → `switch.tsx`); the codemod detects the old file with `codemod.detect.file`. `variant=\"new\"` is a Tailgrids-only design: a pill track with the thumb inset (`bg-input/70` off, `bg-primary` on, thumb inset by 3px and translated by `calc(100% + 2px)`); the `default` variant keeps the v3 geometry (h-5/w-9, h-6/w-11) with `bg-input` off and `bg-primary` on. Exact new-variant paddings/thumb size need a Figma check (D05, node 2499-31600).",
       "automation": "partial",
       "ticket": "08",
-      "tailgridsOnly": false
+      "tailgridsOnly": false,
+      "codemod": {
+        "ready": true,
+        "detect": {
+          "exports": [
+            "Toggle"
+          ],
+          "file": "toggle.tsx"
+        },
+        "registryFile": "switch.tsx",
+        "pristineV3": [
+          "873bb82df048d918eb13f295e80d154d1fcd17299a6e478b0cc2b4e4da6bda1d",
+          "0821f765ba00b7cde5b19b26ac33bfcc0b2df5dff3efdc12884ce9d718d46d0e"
+        ],
+        "renameExports": {
+          "Toggle": "Switch"
+        },
+        "elements": [
+          "Toggle",
+          "Switch"
+        ],
+        "calls": [],
+        "propRules": [
+          {
+            "when": {
+              "size": "md"
+            },
+            "do": [
+              {
+                "map": {
+                  "prop": "size",
+                  "values": {
+                    "md": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "when": {
+              "label": "$present"
+            },
+            "do": [
+              {
+                "report": "`label` → children (`<Switch>Label</Switch>`)"
+              }
+            ]
+          },
+          {
+            "when": {
+              "checked": "$present"
+            },
+            "do": [
+              {
+                "report": "`checked` → `isSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "defaultChecked": "$present"
+            },
+            "do": [
+              {
+                "report": "`defaultChecked` → `defaultSelected`"
+              }
+            ]
+          },
+          {
+            "when": {
+              "onChange": "$present"
+            },
+            "do": [
+              {
+                "report": "`onChange` now receives a boolean (`isSelected`), not an event"
+              }
+            ]
+          },
+          {
+            "do": [
+              {
+                "rename": {
+                  "from": "disabled",
+                  "to": "isDisabled"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "tooltip",

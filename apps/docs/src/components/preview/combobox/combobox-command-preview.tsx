@@ -4,7 +4,6 @@ import {
   Combobox,
   ComboboxContent,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList
 } from "@/registry/core/combobox/combobox";
@@ -26,18 +25,14 @@ const commands = [
 export default function ComboboxCommandPreview() {
   return (
     <div className="w-full max-w-md">
-      <div className="bg-dropdown-background overflow-hidden rounded-xl border border-base-200 shadow-2xl">
-        <Combobox items={commands}>
-          <ComboboxInputWrapper className="border-none bg-transparent">
-            <Search1 className="ml-4 size-5 text-text-100" />
-            <ComboboxInput
-              placeholder="Type a command or search..."
-              className="py-4 pl-10 text-base"
-            />
-            <div className="flex items-center gap-1 absolute right-2 rounded-md border border-base-200 bg-base-100 px-1.5 py-0.5 text-[10px] font-medium text-text-100 uppercase">
-              <span>esc</span>
-            </div>
-          </ComboboxInputWrapper>
+      <div className="overflow-hidden rounded-xl border border-border bg-popover shadow-2xl">
+        <Combobox items={commands} aria-label="Command">
+          <ComboboxInput
+            placeholder="Type a command or search..."
+            className="pl-10 text-base"
+          >
+            <Search1 className="pointer-events-none absolute left-4 size-5 text-muted-foreground" />
+          </ComboboxInput>
           <ComboboxContent>
             <ComboboxList className="p-2">
               {commands.map(command => (
@@ -49,12 +44,12 @@ export default function ComboboxCommandPreview() {
                 >
                   <div className="flex w-full items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <command.icon className="size-4 text-text-100" />
+                      <command.icon className="size-4 text-muted-foreground" />
                       <span className="text-sm font-medium">
                         {command.name}
                       </span>
                     </div>
-                    <span className="text-[10px] font-medium text-text-100">
+                    <span className="text-[10px] font-medium text-muted-foreground">
                       {command.shortcut}
                     </span>
                   </div>

@@ -3,7 +3,6 @@
 import {
   Select,
   SelectContent,
-  SelectIndicator,
   SelectItem,
   SelectTrigger,
   SelectValue
@@ -12,10 +11,9 @@ import {
 export default function SelectPreview() {
   return (
     <div className="w-full max-w-50">
-      <Select placeholder="Select a fruit">
+      <Select placeholder="Select a fruit" aria-label="Fruit">
         <SelectTrigger>
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
         <SelectContent>
           <SelectItem id="apple">Apple</SelectItem>

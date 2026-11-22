@@ -5,12 +5,11 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
-  ComboboxLabel,
   ComboboxList,
   ComboboxTrigger
 } from "@/registry/core/combobox";
+import { FieldLabel } from "@/registry/core/field";
 import {
   Briefcase4,
   Buildings11,
@@ -31,11 +30,10 @@ export default function ComboboxIconPreview() {
   return (
     <div className="w-full max-w-xs">
       <Combobox items={categories}>
-        <ComboboxLabel>Category</ComboboxLabel>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select category..." />
+        <FieldLabel>Category</FieldLabel>
+        <ComboboxInput placeholder="Select category...">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
             {categories.map(category => (

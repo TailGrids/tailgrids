@@ -1,53 +1,48 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
 import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
-  ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
   MultiCombobox,
   MultiComboboxContext,
   MultiComboboxDisplay
 } from "@/registry/core/combobox";
+import { FieldLabel } from "@/registry/core/field";
 import { XmarkCircle2x } from "@tailgrids/icons";
 import React from "react";
+import type { Key } from "react-aria-components";
 
 const frameworks = [
-  { id: "nextjs", name: "Next.js", color: "dark" },
-  { id: "react", name: "React", color: "primary" },
-  { id: "tailwind", name: "Tailwind CSS", color: "secondary" },
-  { id: "typescript", name: "TypeScript", color: "primary" },
-  { id: "astro", name: "Astro", color: "error" }
+  { id: "nextjs", name: "Next.js" },
+  { id: "react", name: "React" },
+  { id: "tailwind", name: "Tailwind CSS" },
+  { id: "typescript", name: "TypeScript" },
+  { id: "astro", name: "Astro" }
 ];
 
 export default function MultiComboboxCustomDisplayPreview() {
   return (
     <div className="w-full max-w-sm">
       <MultiCombobox items={frameworks}>
-        <ComboboxLabel>Frameworks</ComboboxLabel>
+        <FieldLabel>Frameworks</FieldLabel>
 
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select frameworks..." />
+        <ComboboxInput placeholder="Select frameworks...">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
 
         <MultiComboboxDisplay
           renderTag={key => {
             const framework = frameworks.find(f => f.id === key);
 
             return (
-              <Badge
-                color={(framework?.color as any) || "primary"}
-                className="px-3 py-1 text-text-50 gap-0 rounded-full"
-                suffixIcon={<MultiComboboxContextConsumer id={key} />}
-              >
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary dark:bg-primary/15">
                 {framework?.name || key}
-              </Badge>
+                <MultiComboboxContextConsumer id={key} />
+              </span>
             );
           }}
         />
@@ -71,12 +66,13 @@ export default function MultiComboboxCustomDisplayPreview() {
   );
 }
 
-function MultiComboboxContextConsumer({ id }: { id: any }) {
+function MultiComboboxContextConsumer({ id }: { id: Key }) {
   const context = React.useContext(MultiComboboxContext);
   return (
     <button
+      type="button"
       onClick={() => context?.removeKey(id)}
-      className="hover:text-title-50 outline-none ml-1"
+      className="ml-1 outline-none hover:text-primary/70"
     >
       <XmarkCircle2x className="size-3" />
     </button>

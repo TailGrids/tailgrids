@@ -2,14 +2,11 @@ import { Slider } from "@/registry/core/slider";
 
 export default function SliderValuePreview() {
   return (
-    <div className="flex flex-col gap-12 p-8 max-w-md mx-auto">
-      {/* Text Value Type Example */}
+    <div className="mx-auto flex max-w-md flex-col gap-12 p-8">
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <h4 className="text-sm font-semibold text-title-50">
-            Text Value Display
-          </h4>
-          <p className="text-xs text-text-100">
+          <h4 className="text-sm font-semibold text-title">Text Value Display</h4>
+          <p className="text-xs text-muted-foreground">
             The current value is displayed directly below the thumb. Ideal for
             visible ranges.
           </p>
@@ -20,27 +17,28 @@ export default function SliderValuePreview() {
             maxValue={100}
             minValue={0}
             thumbValueType="text"
+            thumbLabels={["Start", "End"]}
             className="w-full"
           />
         </div>
       </div>
 
-      <div className="h-px bg-fd-border" />
+      <div className="h-px bg-border" />
 
-      {/* Tooltip Value Type Example */}
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <h4 className="text-sm font-semibold text-title-50">
+          <h4 className="text-sm font-semibold text-title">
             Tooltip Value Display
           </h4>
-          <p className="text-xs text-text-100">
+          <p className="text-xs text-muted-foreground">
             The value appears in a tooltip when interacting. Clean and focused
             UI.
           </p>
         </div>
         <div className="pt-8">
           <Slider
-            defaultValue={[60]}
+            aria-label="Volume"
+            defaultValue={60}
             maxValue={100}
             minValue={0}
             thumbValueType="tooltip"
