@@ -33,7 +33,7 @@ export const DEFAULT_LEGACY_TOKENS_PATH = path.resolve(
 /** Core registry components, the files whose classes must resolve. */
 export const DEFAULT_COMPONENTS_DIR = path.join(
   repoRoot,
-  "apps/docs/src/registry/core"
+  "apps/docs/src/registry/ui"
 );
 
 export interface Violation {

@@ -1,4 +1,4 @@
-import { List } from "@/components/tailgrids/core/list";
+import { List } from "@/components/tailgrids/list";
 
 export function Page() {
   return (

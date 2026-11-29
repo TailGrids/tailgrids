@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/scroll-area.tsx"
+    "src/components/tailgrids/scroll-area.tsx"
   ],
   "review": [],
   "unresolved": [

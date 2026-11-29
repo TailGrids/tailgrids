@@ -2,14 +2,14 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/collapsible.tsx",
+      "file": "src/components/tailgrids/collapsible.tsx",
       "line": 72,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     }
   ],
   "unresolved": [
     {
-      "file": "src/components/tailgrids/core/collapsible.tsx",
+      "file": "src/components/tailgrids/collapsible.tsx",
       "line": 1,
       "messageSubstring": "customized copy of collapsible: could not replace with the v3.1 source; re-add with `tailgrids add collapsible --overwrite` and port your changes, or use the agent prompt"
     }

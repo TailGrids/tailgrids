@@ -1,4 +1,4 @@
-import { Toggle } from "@/components/tailgrids/core/toggle";
+import { Toggle } from "@/components/tailgrids/toggle";
 
 export function Page({ on, setOn }) {
   return (

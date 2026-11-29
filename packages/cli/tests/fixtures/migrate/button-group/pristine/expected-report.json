@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/button-group.tsx"
+    "src/components/tailgrids/button-group.tsx"
   ],
   "review": [],
   "unresolved": [

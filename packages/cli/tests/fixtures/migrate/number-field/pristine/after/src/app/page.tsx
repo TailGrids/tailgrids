@@ -2,7 +2,7 @@ import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/components/tailgrids/core/number-field";
+} from "@/components/tailgrids/number-field";
 import { NumberField as AriaNumberField } from "react-aria-components";
 
 export function Page({ props, busy }) {

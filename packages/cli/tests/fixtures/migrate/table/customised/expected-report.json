@@ -2,7 +2,7 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/table.tsx",
+      "file": "src/components/tailgrids/table.tsx",
       "line": 62,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     }
@@ -24,7 +24,7 @@
       "messageSubstring": "spread props: cannot verify `fullBleed` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/table.tsx",
+      "file": "src/components/tailgrids/table.tsx",
       "line": 1,
       "messageSubstring": "customized copy of table: could not replace with the v3.1 source; re-add with `tailgrids add table --overwrite` and port your changes, or use the agent prompt"
     }

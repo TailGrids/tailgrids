@@ -2,14 +2,14 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/description.tsx",
+      "file": "src/components/tailgrids/description.tsx",
       "line": 13,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
   ],
   "unresolved": [
     {
-      "file": "src/components/tailgrids/core/description.tsx",
+      "file": "src/components/tailgrids/description.tsx",
       "line": 1,
       "messageSubstring": "customized copy of description: could not replace with the v3.1 source; re-add with `tailgrids add description --overwrite` and port your changes, or use the agent prompt"
     }

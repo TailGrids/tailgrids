@@ -1,4 +1,4 @@
-import { TimePicker, TimePickerTrigger } from "@/components/tailgrids/core/time-picker";
+import { TimePicker, TimePickerTrigger } from "@/components/tailgrids/time-picker";
 import { TimePicker as OtherTimePicker } from "@/components/ui/time-picker";
 
 export function Page({ selected, onPicked }) {

@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/social-button.tsx"
+    "src/components/tailgrids/social-button.tsx"
   ],
   "review": [],
   "unresolved": [

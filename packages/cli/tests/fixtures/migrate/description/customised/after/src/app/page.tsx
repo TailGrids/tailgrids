@@ -1,4 +1,4 @@
-import { Description } from "@/components/tailgrids/core/description";
+import { Description } from "@/components/tailgrids/description";
 
 export function Page() {
   return (

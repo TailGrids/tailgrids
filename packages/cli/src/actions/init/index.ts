@@ -2,6 +2,7 @@ import { confirm, input } from "@inquirer/prompts";
 import chalk from "chalk";
 import ora from "ora";
 import { installDependencies } from "../../utils/installing-dependencies.ts";
+import type { RegistryVersion } from "../../utils/project-config.ts";
 import { logger } from "../../utils/logger.ts";
 import {
   createCNUtility,
@@ -15,6 +16,7 @@ export type Config = {
   alias: string;
   framework: "Next.js" | "Vite" | "Unknown";
   mainCssFile: string | null;
+  registryVersion: RegistryVersion;
 };
 
 export async function handleInitCommand() {
@@ -61,7 +63,8 @@ export async function handleInitCommand() {
     const config: Config = {
       alias: alias.trim(),
       framework,
-      mainCssFile: cssPath
+      mainCssFile: cssPath,
+      registryVersion: "3.1"
     };
 
     await createConfigFile(config, spinner);

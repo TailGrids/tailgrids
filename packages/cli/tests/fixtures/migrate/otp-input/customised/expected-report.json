@@ -2,49 +2,49 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 120,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 126,
       "messageSubstring": "focus-within:text-text-50 → focus-within:text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 142,
       "messageSubstring": "focus:border-input-primary-focus-border → focus:border-ring/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 142,
       "messageSubstring": "disabled:bg-background-soft-50 → disabled:bg-muted/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 143,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 156,
       "messageSubstring": "bg-background-soft-500 → bg-border (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 160,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
   ],
   "unresolved": [
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 1,
       "messageSubstring": "customized copy of otp-input: could not replace with the v3.1 source; re-add with `tailgrids add otp-input --overwrite` and port your changes, or use the agent prompt"
     },
     {
-      "file": "src/components/tailgrids/core/otp-input.tsx",
+      "file": "src/components/tailgrids/otp-input.tsx",
       "line": 142,
       "messageSubstring": "`focus:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
     }

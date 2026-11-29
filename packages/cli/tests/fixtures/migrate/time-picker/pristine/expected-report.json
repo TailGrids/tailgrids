@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/time-picker.tsx"],
+  "replaced": ["src/components/tailgrids/time-picker.tsx"],
   "review": [],
   "unresolved": []
 }

@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/tailgrids/core/skeleton";
+import { Skeleton } from "@/components/tailgrids/skeleton";
 import { Skeleton as UISkeleton } from "@/components/ui/skeleton";
 
 export function Page() {

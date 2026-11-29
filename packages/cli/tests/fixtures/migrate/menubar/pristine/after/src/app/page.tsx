@@ -16,7 +16,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger
-} from "@/components/tailgrids/core/menubar";
+} from "@/components/tailgrids/menubar";
 
 export function Page() {
   return (

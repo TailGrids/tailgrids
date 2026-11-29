@@ -9,7 +9,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useIsMobile
-} from "@/components/tailgrids/core/sidebar";
+} from "@/components/tailgrids/sidebar";
 import {
   SidebarProvider as UISidebarProvider,
   SidebarTrigger as UISidebarTrigger

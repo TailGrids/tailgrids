@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/radio-input.tsx"
+    "src/components/tailgrids/radio-input.tsx"
   ],
   "review": [],
   "unresolved": [

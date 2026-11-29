@@ -2,7 +2,7 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/date-field.tsx",
+      "file": "src/components/tailgrids/date-field.tsx",
       "line": 69,
       "messageSubstring": "data-focus-within:border-input-primary-focus-border \u2192 data-focus-within:border-ring/50"
     }
@@ -24,17 +24,17 @@
       "messageSubstring": "spread props: cannot verify `invalid`/`required`/`disabled`/`readOnly`/`state`/`orientation` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/date-field.tsx",
+      "file": "src/components/tailgrids/date-field.tsx",
       "line": 1,
       "messageSubstring": "customized copy of date-field"
     },
     {
-      "file": "src/components/tailgrids/core/date-field.tsx",
+      "file": "src/components/tailgrids/date-field.tsx",
       "line": 69,
       "messageSubstring": "`data-focus-within:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` \u2192 `border-ring/50`; `ring-X/20` \u2192 `ring-ring/20`; `bg-X/20` \u2192 `bg-ring/20`."
     },
     {
-      "file": "src/components/tailgrids/core/date-field.tsx",
+      "file": "src/components/tailgrids/date-field.tsx",
       "line": 111,
       "messageSubstring": "`bg-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` \u2192 `border-ring/50`; `ring-X/20` \u2192 `ring-ring/20`; `bg-X/20` \u2192 `bg-ring/20`."
     }

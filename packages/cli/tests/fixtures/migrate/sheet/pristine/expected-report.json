@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/sheet.tsx"
+    "src/components/tailgrids/sheet.tsx"
   ],
   "review": [],
   "unresolved": [

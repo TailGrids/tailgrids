@@ -13,7 +13,7 @@
       "messageSubstring": "`<Modal>` is from `modal`, which was removed in v3.1. Recompose with `dialog`."
     },
     {
-      "file": "src/components/tailgrids/core/modal.tsx",
+      "file": "src/components/tailgrids/modal.tsx",
       "line": 1,
       "messageSubstring": "`Modal` was removed in v3.1 (D17). Use `Dialog` (it composes ModalOverlay + Modal + Dialog); `open` → `isOpen`, `onClose` → `onOpenChange(false)`."
     }

@@ -3,7 +3,7 @@ import {
   SidebarMenuButton,
   SidebarProvider,
   SidebarTrigger
-} from "@/components/tailgrids/core/sidebar";
+} from "@/components/tailgrids/sidebar";
 
 export function App() {
   return (

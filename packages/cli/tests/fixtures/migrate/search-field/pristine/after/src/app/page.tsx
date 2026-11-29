@@ -1,4 +1,4 @@
-import { SearchField } from "@/components/tailgrids/core/search-field";
+import { SearchField } from "@/components/tailgrids/search-field";
 import { SearchField as AriaSearchField } from "react-aria-components";
 
 export function Page({ props, busy }) {

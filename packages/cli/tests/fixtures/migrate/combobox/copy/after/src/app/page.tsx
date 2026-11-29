@@ -7,7 +7,7 @@ import {
   ComboboxInputWrapper,
   ComboboxLabel,
   ComboboxGroup
-} from "@/components/tailgrids/core/combobox/combobox";
+} from "@/components/tailgrids/combobox/combobox";
 
 export function Page({ items }) {
   return (

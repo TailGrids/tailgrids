@@ -4,7 +4,7 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/components/tailgrids/core/alert";
+} from "@/components/tailgrids/alert";
 import { Alert as UIAlert } from "@/components/ui/alert";
 
 export function Page({ props, tone }) {

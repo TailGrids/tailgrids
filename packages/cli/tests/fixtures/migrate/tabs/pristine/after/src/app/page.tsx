@@ -1,6 +1,6 @@
 "use client";
 
-import { TabsContent, TabsList, Tabs, TabsTrigger } from "@/components/tailgrids/core/tabs";
+import { TabsContent, TabsList, Tabs, TabsTrigger } from "@/components/tailgrids/tabs";
 
 export function Page() {
   return (

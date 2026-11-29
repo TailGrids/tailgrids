@@ -72,6 +72,7 @@ describe("tailgrids init", () => {
 
       const config = JSON.parse(fs.readFileSync("tailgrids.config.json", "utf-8"));
       expect(config).not.toHaveProperty("theme");
+      expect(config.registryVersion).toBe("3.1");
     }
   );
 

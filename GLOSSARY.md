@@ -27,8 +27,8 @@ A translucent version of a semantic color (e.g. a soft primary surface or focus 
 _Avoid_: primary-background, accent (as a color variant), neutral variant
 
 **Compatibility stylesheet**
-A temporary stylesheet that maps the previous release's token names onto the current semantic tokens, so not-yet-migrated components keep rendering during an upgrade.
-_Avoid_: legacy theme
+A temporary stylesheet (`tailgrids-v3.0-compat.css`) that maps the previous release's token names onto the current semantic tokens, so not-yet-migrated components keep rendering during an upgrade.
+_Avoid_: legacy theme, backup stylesheet
 
 **Token contract**
 The set of semantic token names that core components depend on. Renaming or removing one is a breaking change for consumers, regardless of package version.
@@ -42,3 +42,19 @@ _Avoid_: UI primitive (collides with Figma's "Primitives" palette collection)
 **Pro block**
 A composed section (pricing, hero, footer, AI sidebar, …) from the paid Tailgrids Pro product. Not part of the core registry and not covered by the token contract.
 _Avoid_: block tokens in the theme stylesheet
+
+**Registry version**
+The release of the **Core components** a project uses (v3.0 or v3.1). It is independent of the CLI's own version, and a project has exactly one.
+_Avoid_: component version, CLI version (when meaning the components)
+
+**Legacy CLI**
+Any Tailgrids CLI below 1.5. It cannot tell **Registry versions** apart and always installs v3.0 **Core components**.
+_Avoid_: old CLI, v1 CLI
+
+**Renamed component**
+A v3.0 **Core component** that continues in v3.1 under a different name (Toggle → Switch). Migrating it switches the project to the new name.
+_Avoid_: removed component (when the component lives on under a new name)
+
+**Removed component**
+A v3.0 **Core component** with no v3.1 successor of the same shape (Modal, Overlay); its uses must be rebuilt with another component (Dialog).
+_Avoid_: deprecated component

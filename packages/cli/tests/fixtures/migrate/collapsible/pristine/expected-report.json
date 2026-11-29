@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/collapsible.tsx"
+    "src/components/tailgrids/collapsible.tsx"
   ],
   "review": [],
   "unresolved": []

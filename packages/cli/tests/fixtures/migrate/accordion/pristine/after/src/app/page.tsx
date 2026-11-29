@@ -3,7 +3,7 @@ import {
   AccordionItem,
   Accordion,
   AccordionTrigger
-} from "@/components/tailgrids/core/accordion";
+} from "@/components/tailgrids/accordion";
 import { Accordion as OtherAccordionRoot } from "@/components/ui/accordion";
 
 export function Page({ dynamic }: { dynamic: string }) {

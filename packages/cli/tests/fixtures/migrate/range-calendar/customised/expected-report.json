@@ -2,62 +2,62 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 37,
       "messageSubstring": "bg-background-50 \u2192 bg-popover"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 106,
       "messageSubstring": "text-text-50 \u2192 text-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 165,
       "messageSubstring": "bg-background-50 \u2192 bg-popover"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 165,
       "messageSubstring": "text-text-100 \u2192 text-muted-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
       "messageSubstring": "data-[outside-month=true]:text-text-200 \u2192 data-[outside-month=true]:text-muted-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
       "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100 \u2192 group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-muted-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
       "messageSubstring": "group-data-[unavailable=true]:text-text-100 \u2192 group-data-[unavailable=true]:text-muted-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
       "messageSubstring": "data-[focus-visible=true]:ring-offset-background-50 \u2192 data-[focus-visible=true]:ring-offset-background"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 243,
       "messageSubstring": "bg-background-50 \u2192 bg-popover"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 386,
       "messageSubstring": "bg-background-100 \u2192 bg-popover"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 393,
       "messageSubstring": "text-text-100 \u2192 text-muted-foreground"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 433,
       "messageSubstring": "text-text-50 \u2192 text-foreground"
     }
@@ -159,7 +159,7 @@
       "messageSubstring": "spread props: cannot verify `disabled`/`readonly`/`visibleDuration` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/range-calendar.tsx",
+      "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 1,
       "messageSubstring": "customized copy of range-calendar"
     }

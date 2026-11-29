@@ -8,7 +8,7 @@ import {
   RangeCalendarHeading,
   RangeCalendarYearPicker,
   RangeNavButton
-} from "@/components/tailgrids/core/range-calendar";
+} from "@/components/tailgrids/range-calendar";
 import { RangeCalendar as OtherRangeCalendar } from "@/components/ui/range-calendar";
 
 export function Page({ props, isBlocked }) {

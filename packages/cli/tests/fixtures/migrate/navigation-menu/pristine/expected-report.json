@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/navigation-menu.tsx"
+    "src/components/tailgrids/navigation-menu.tsx"
   ],
   "review": [],
   "unresolved": []

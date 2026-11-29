@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "accordion",
+    "name": "Accordion",
+    "description": "Fully accessible accordion component with multiple style variants",
+    "type": "component",
+    "exampleCount": 6,
+    "dependencies": [
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/accordion.tsx"
+      }
+    ]
+  },
+  {
+    "id": "alert",
+    "name": "Alert",
+    "description": "A component to display important messages to the user, with support for different variants.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
+    "exampleCount": 5,
+    "files": [
+      {
+        "type": "core",
+        "path": "/alert.tsx"
+      }
+    ]
+  },
+  {
+    "id": "alert-dialog",
+    "name": "Alert Dialog",
+    "description": "A modal dialog that interrupts the user with important content and expects a response.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "exampleCount": 3,
+    "requires": [
+      "overlay",
+      "dialog"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/alert-dialog.tsx"
+      }
+    ]
+  },
+  {
+    "id": "aspect-ratio",
+    "name": "Aspect Ratio",
+    "description": "Aspect ratio component to maintain the aspect ratio of an element.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/aspect-ratio.tsx"
+      }
+    ]
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "description": "An image element with a fallback for representing a user.",
+    "type": "component",
+    "exampleCount": 6,
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/avatar.tsx"
+      }
+    ]
+  },
+  {
+    "id": "badge",
+    "name": "Badge",
+    "description": "Badge component with multiple colors, sizes, and support for prefix/suffix icons.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/badge.tsx"
+      }
+    ]
+  },
+  {
+    "id": "breadcrumbs",
+    "name": "Breadcrumbs",
+    "description": "Breadcrumbs component with multiple variants and support for icons.",
+    "type": "component",
+    "dependencies": [
+      "@tailgrids/icons"
+    ],
+    "exampleCount": 2,
+    "files": [
+      {
+        "type": "core",
+        "path": "/breadcrumbs.tsx"
+      }
+    ]
+  },
+  {
+    "id": "button",
+    "name": "Button",
+    "description": "Button component with multiple variants, sizes, and support for icons.",
+    "type": "component",
+    "exampleCount": 6,
+    "dependencies": [
+      "react-aria-components",
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/button.tsx"
+      }
+    ]
+  },
+  {
+    "id": "button-group",
+    "name": "Button Group",
+    "description": "A component with multiple buttons grouped together.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/button-group.tsx"
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "description": "A calendar component with internationalization support.",
+    "type": "component",
+    "exampleCount": 8,
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons",
+      "class-variance-authority",
+      "@internationalized/date"
+    ],
+    "requires": [
+      "button"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/calendar.tsx"
+      }
+    ]
+  },
+  {
+    "id": "card",
+    "name": "Card",
+    "description": "A card component with ultimate flexibility and customization.",
+    "type": "component",
+    "exampleCount": 7,
+    "files": [
+      {
+        "type": "core",
+        "path": "/card.tsx"
+      }
+    ]
+  },
+  {
+    "id": "carousel",
+    "name": "Carousel",
+    "description": "A powerful, flexible carousel component built with Embla Carousel.",
+    "type": "component",
+    "dependencies": [
+      "embla-carousel-react",
+      "@tailgrids/icons"
+    ],
+    "requires": [
+      "button"
+    ],
+    "exampleCount": 5,
+    "files": [
+      {
+        "type": "core",
+        "path": "/carousel.tsx"
+      }
+    ]
+  },
+  {
+    "id": "chart",
+    "name": "Chart",
+    "description": "A chart component with multiple variants.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority",
+      "recharts"
+    ],
+    "exampleCount": 5,
+    "files": [
+      {
+        "type": "core",
+        "path": "/chart.tsx"
+      }
+    ]
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "description": "A checkbox component with label and multiple states.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/checkbox.tsx"
+      }
+    ]
+  },
+  {
+    "id": "collapsible",
+    "name": "Collapsible",
+    "description": "A high-performance context menu component that appears when triggered by a right-click or long-press.",
+    "type": "component",
+    "exampleCount": 6,
+    "dependencies": [
+      "@base-ui/react",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/collapsible.tsx"
+      }
+    ]
+  },
+  {
+    "id": "context-menu",
+    "name": "Context Menu",
+    "description": "A context menu component with multiple variants.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/context-menu.tsx"
+      }
+    ]
+  },
+  {
+    "id": "combobox",
+    "name": "Combobox",
+    "description": "A combobox component with multiple variants.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
+    "exampleCount": 10,
+    "requires": [
+      "badge"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/combobox/combobox.tsx",
+        "targetPath": "/core/combobox/combobox.tsx"
+      },
+      {
+        "type": "core",
+        "path": "/combobox/multi-combobox.tsx",
+        "targetPath": "/core/combobox/multi-combobox.tsx"
+      },
+      {
+        "type": "core",
+        "path": "/combobox/index.ts",
+        "targetPath": "/core/combobox/index.ts"
+      }
+    ]
+  },
+  {
+    "id": "command",
+    "name": "Command",
+    "description": "A command menu component with multiple variants.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/command.tsx"
+      }
+    ]
+  },
+  {
+    "id": "date-field",
+    "name": "Date Field",
+    "description": "A React date field component that lets users input a date.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "exampleCount": 9,
+    "files": [
+      {
+        "type": "core",
+        "path": "/date-field.tsx",
+        "targetPath": "/core/date-field.tsx"
+      }
+    ]
+  },
+  {
+    "id": "date-picker",
+    "name": "Date Picker",
+    "description": "A component to select a date.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "exampleCount": 11,
+    "files": [
+      {
+        "type": "core",
+        "path": "/date-picker.tsx",
+        "targetPath": "/core/date-picker.tsx"
+      }
+    ]
+  },
+  {
+    "id": "description",
+    "name": "Description",
+    "description": "A description component that provides additional context or instructions for form fields.",
+    "type": "component",
+    "exampleCount": 2,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/description.tsx"
+      }
+    ]
+  },
+  {
+    "id": "dialog",
+    "name": "Dialog",
+    "description": "A dialog component that display a modal overlay above the main page content.",
+    "type": "component",
+    "exampleCount": 9,
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
+    "requires": [
+      "button",
+      "overlay"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/dialog.tsx"
+      }
+    ]
+  },
+  {
+    "id": "drawer",
+    "name": "Drawer",
+    "description": "A drawer component that slides in from the edge of the screen, typically used for navigation or displaying additional content.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons",
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/drawer.tsx"
+      }
+    ]
+  },
+  {
+    "id": "dropdown",
+    "name": "Dropdown",
+    "description": "A dropdown component with multiple variants and support for icons.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/dropdown.tsx"
+      }
+    ]
+  },
+  {
+    "id": "field",
+    "name": "Field",
+    "description": "A collection of components for building accessible and flexible form fields.",
+    "type": "component",
+    "exampleCount": 5,
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/field.tsx"
+      }
+    ]
+  },
+  {
+    "id": "hover-card",
+    "name": "Hover Card",
+    "description": "A hover card component that displays information when the user hovers over an element.",
+    "type": "component",
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "exampleCount": 4,
+    "files": [
+      {
+        "type": "core",
+        "path": "/hover-card.tsx"
+      }
+    ]
+  },
+  {
+    "id": "input",
+    "name": "Input",
+    "description": "An input component with multiple variants and support for icons.",
+    "type": "component",
+    "exampleCount": 6,
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/input.tsx"
+      }
+    ]
+  },
+  {
+    "id": "input-group",
+    "name": "Input Group",
+    "description": "A flexible and accessible input group component that allows you to combine multiple input elements, such as text inputs, buttons, and icons, into a single cohesive unit.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "exampleCount": 4,
+    "requires": [
+      "input",
+      "text-area",
+      "button"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/input-group.tsx"
+      }
+    ]
+  },
+  {
+    "id": "label",
+    "name": "Label",
+    "description": "A label component for form fields.",
+    "type": "component",
+    "exampleCount": 2,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/label.tsx"
+      }
+    ]
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "description": "A link component with multiple variants.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/link.tsx"
+      }
+    ]
+  },
+  {
+    "id": "list",
+    "name": "List",
+    "description": "A list component with multiple variants.",
+    "type": "component",
+    "exampleCount": 9,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/list.tsx"
+      }
+    ]
+  },
+  {
+    "id": "menubar",
+    "name": "Menubar",
+    "description": "A responsive menu bar component that provides a horizontal row of menu triggers, each opening a dropdown menu.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "@base-ui/react",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/menubar.tsx"
+      }
+    ]
+  },
+  {
+    "id": "native-select",
+    "name": "Native Select",
+    "description": "A native select component with multiple variants.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/native-select.tsx"
+      }
+    ]
+  },
+  {
+    "id": "navigation-menu",
+    "name": "Navigation Menu",
+    "description": "A navigation menu component that provides a clear visual structure for the primary links of a website or application.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "@base-ui/react",
+      "@tailgrids/icons"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/navigation-menu.tsx"
+      }
+    ]
+  },
+  {
+    "id": "number-field",
+    "name": "Number Field",
+    "description": "A component for entering numeric values with increment and decrement buttons.",
+    "type": "component",
+    "exampleCount": 9,
+    "dependencies": [
+      "react-aria-components",
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/number-field.tsx"
+      }
+    ]
+  },
+  {
+    "id": "otp-input",
+    "name": "OTP Input",
+    "description": "A component for entering one-time passwords.",
+    "type": "component",
+    "exampleCount": 5,
+    "files": [
+      {
+        "type": "core",
+        "path": "/otp-input.tsx"
+      }
+    ]
+  },
+  {
+    "id": "overlay",
+    "name": "Overlay",
+    "description": "A component for displaying content in a floating container.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "exampleCount": 3,
+    "files": [
+      {
+        "type": "core",
+        "path": "/overlay.tsx"
+      }
+    ]
+  },
+  {
+    "id": "pagination",
+    "name": "Pagination",
+    "description": "A component for navigating between pages.",
+    "type": "component",
+    "exampleCount": 5,
+    "dependencies": [
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ],
+    "requires": [
+      "button"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/pagination.tsx"
+      }
+    ]
+  },
+  {
+    "id": "popover",
+    "name": "Popover",
+    "description": "A popover component that displays content in a floating container.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "requires": [
+      "button",
+      "overlay"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/popover.tsx"
+      }
+    ]
+  },
+  {
+    "id": "progress",
+    "name": "Progress",
+    "description": "A progress bar component with multiple variants.",
+    "type": "component",
+    "exampleCount": 3,
+    "files": [
+      {
+        "type": "core",
+        "path": "/progress.tsx"
+      }
+    ]
+  },
+  {
+    "id": "radio-input",
+    "name": "Radio Input",
+    "description": "A radio button component with label and multiple states.",
+    "type": "component",
+    "exampleCount": 7,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/radio-input.tsx"
+      }
+    ]
+  },
+  {
+    "id": "range-calendar",
+    "name": "Range Calendar",
+    "description": "A calendar component for selecting a range of dates.",
+    "type": "component",
+    "dependencies": [
+      "@tailgrids/icons",
+      "class-variance-authority",
+      "react-aria-components",
+      "@internationalized/date"
+    ],
+    "requires": [
+      "button"
+    ],
+    "exampleCount": 9,
+    "files": [
+      {
+        "type": "core",
+        "path": "/range-calendar.tsx"
+      }
+    ]
+  },
+  {
+    "id": "resizable",
+    "name": "Resizable",
+    "description": "Accessible resizable panel groups and layouts with keyboard support.",
+    "type": "component",
+    "dependencies": [
+      "react-resizable-panels"
+    ],
+    "exampleCount": 3,
+    "files": [
+      {
+        "type": "core",
+        "path": "/resizable.tsx"
+      }
+    ]
+  },
+  {
+    "id": "scroll-area",
+    "name": "Scroll Area",
+    "description": "A scroll area component to add scrollbars to an element.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority",
+      "@base-ui/react"
+    ],
+    "exampleCount": 3,
+    "files": [
+      {
+        "type": "core",
+        "path": "/scroll-area.tsx"
+      }
+    ]
+  },
+  {
+    "id": "select",
+    "name": "Select",
+    "description": "A select component with multiple variants.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
+    "exampleCount": 9,
+    "requires": [
+      "button"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/select.tsx"
+      }
+    ]
+  },
+  {
+    "id": "separator",
+    "name": "Separator",
+    "description": "A separator component to separate content.",
+    "type": "component",
+    "exampleCount": 1,
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/separator.tsx"
+      }
+    ]
+  },
+  {
+    "id": "sheet",
+    "name": "Sheet",
+    "description": "A sheet component that slides in from the edge of the screen, typically used for navigation or displaying additional content.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "react-aria-components",
+      "@tailgrids/icons",
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/sheet.tsx"
+      }
+    ]
+  },
+  {
+    "id": "sidebar",
+    "name": "Sidebar",
+    "description": "A reusable, responsive, and accessible sidebar component.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "requires": [
+      "sheet",
+      "tooltip"
+    ],
+    "exampleCount": 4,
+    "files": [
+      {
+        "type": "core",
+        "path": "/sidebar.tsx"
+      }
+    ]
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "description": "A component to indicate a loading state.",
+    "type": "component",
+    "exampleCount": 9,
+    "files": [
+      {
+        "type": "core",
+        "path": "/skeleton.tsx"
+      }
+    ]
+  },
+  {
+    "id": "slider",
+    "name": "Slider",
+    "description": "A slider component to select a value from a range.",
+    "type": "component",
+    "dependencies": [
+      "react-aria-components",
+      "react-stately"
+    ],
+    "exampleCount": 5,
+    "files": [
+      {
+        "type": "core",
+        "path": "/slider.tsx"
+      }
+    ]
+  },
+  {
+    "id": "social-button",
+    "name": "Social Button",
+    "description": "A button component for social media actions.",
+    "type": "component",
+    "exampleCount": 3,
+    "requires": [
+      "button"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/social-button.tsx"
+      }
+    ]
+  },
+  {
+    "id": "spinner",
+    "name": "Spinner",
+    "description": "A spinner component to indicate a loading state.",
+    "type": "component",
+    "exampleCount": 4,
+    "files": [
+      {
+        "type": "core",
+        "path": "/spinner/index.tsx",
+        "targetPath": "/core/spinner/index.tsx"
+      },
+      {
+        "type": "core",
+        "path": "/spinner/default.tsx",
+        "targetPath": "/core/spinner/default.tsx"
+      },
+      {
+        "type": "core",
+        "path": "/spinner/dotted.tsx",
+        "targetPath": "/core/spinner/dotted.tsx"
+      },
+      {
+        "type": "core",
+        "path": "/spinner/dotted-round.tsx",
+        "targetPath": "/core/spinner/dotted-round.tsx"
+      }
+    ]
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "description": "A table component with multiple variants.",
+    "type": "component",
+    "exampleCount": 4,
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/table.tsx"
+      }
+    ]
+  },
+  {
+    "id": "tabs",
+    "name": "Tabs",
+    "description": "A tabs component with multiple variants.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "exampleCount": 5,
+    "requires": [
+      "badge"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/tabs.tsx"
+      }
+    ]
+  },
+  {
+    "id": "text-area",
+    "name": "Text Area",
+    "description": "A multiline text input component.",
+    "type": "component",
+    "exampleCount": 7,
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/text-area.tsx"
+      }
+    ]
+  },
+  {
+    "id": "text-field",
+    "name": "Text Field",
+    "description": "A wrapper for text inputs.",
+    "type": "component",
+    "exampleCount": 5,
+    "dependencies": [
+      "class-variance-authority",
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/text-field.tsx"
+      }
+    ]
+  },
+  {
+    "id": "time-field",
+    "name": "Time Field",
+    "description": "A segment-based time input component.",
+    "type": "component",
+    "exampleCount": 7,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/time-field.tsx"
+      }
+    ]
+  },
+  {
+    "id": "time-picker",
+    "name": "Time Picker",
+    "description": "A component to select a time.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "react-aria-components"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/time-picker.tsx"
+      }
+    ]
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "description": "A toast component for displaying notifications.",
+    "type": "component",
+    "dependencies": [
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ],
+    "exampleCount": 5,
+    "requires": [
+      "avatar",
+      "button",
+      "link"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/toast.tsx"
+      }
+    ]
+  },
+  {
+    "id": "toggle",
+    "name": "Toggle",
+    "description": "A toggle switch component.",
+    "type": "component",
+    "exampleCount": 3,
+    "files": [
+      {
+        "type": "core",
+        "path": "/toggle.tsx"
+      }
+    ]
+  },
+  {
+    "id": "tooltip",
+    "name": "Tooltip",
+    "description": "A tooltip component.",
+    "type": "component",
+    "exampleCount": 3,
+    "dependencies": [
+      "@floating-ui/react"
+    ],
+    "files": [
+      {
+        "type": "core",
+        "path": "/tooltip.tsx"
+      }
+    ]
+  }
+]

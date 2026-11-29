@@ -18,7 +18,7 @@
       "messageSubstring": "`orientation` was removed from TextField; wrap the field in `Field orientation` (D03)."
     },
     {
-      "file": "src/components/tailgrids/core/text-field.tsx",
+      "file": "src/components/tailgrids/text-field.tsx",
       "line": 1,
       "messageSubstring": "customized copy of text-field: could not replace with the v3.1 source; re-add with `tailgrids add text-field --overwrite` and port your changes, or use the agent prompt"
     }

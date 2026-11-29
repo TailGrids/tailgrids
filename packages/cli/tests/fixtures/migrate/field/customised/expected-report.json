@@ -2,12 +2,12 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/field.tsx",
+      "file": "src/components/tailgrids/field.tsx",
       "line": 172,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/field.tsx",
+      "file": "src/components/tailgrids/field.tsx",
       "line": 211,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     }
@@ -44,7 +44,7 @@
       "messageSubstring": "spread props: cannot verify `hasCheckboxGroup`/`hasRadioGroup`/`disabled`/`readOnly` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/field.tsx",
+      "file": "src/components/tailgrids/field.tsx",
       "line": 1,
       "messageSubstring": "customized copy of field: could not replace with the v3.1 source; re-add with `tailgrids add field --overwrite` and port your changes, or use the agent prompt"
     }

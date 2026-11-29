@@ -2,7 +2,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton
-} from "@/components/tailgrids/core/input-group";
+} from "@/components/tailgrids/input-group";
 import { InputGroup as UIInputGroup } from "@/components/ui/input-group";
 
 export function Page({ side }) {

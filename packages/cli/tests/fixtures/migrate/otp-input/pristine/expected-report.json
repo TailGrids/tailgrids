@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/otp-input.tsx"
+    "src/components/tailgrids/otp-input.tsx"
   ],
   "review": [],
   "unresolved": []

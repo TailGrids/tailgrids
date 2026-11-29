@@ -2,22 +2,22 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/menubar.tsx",
+      "file": "src/components/tailgrids/menubar.tsx",
       "line": 16,
       "messageSubstring": "bg-background-50 → bg-popover (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/menubar.tsx",
+      "file": "src/components/tailgrids/menubar.tsx",
       "line": 67,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/menubar.tsx",
+      "file": "src/components/tailgrids/menubar.tsx",
       "line": 168,
       "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/menubar.tsx",
+      "file": "src/components/tailgrids/menubar.tsx",
       "line": 222,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
@@ -39,7 +39,7 @@
       "messageSubstring": "`MenubarCheckboxItem` was folded into `MenubarItem`: put `selectionMode=\"multiple\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
     },
     {
-      "file": "src/components/tailgrids/core/menubar.tsx",
+      "file": "src/components/tailgrids/menubar.tsx",
       "line": 1,
       "messageSubstring": "customized copy of menubar: could not replace with the v3.1 source; re-add with `tailgrids add menubar --overwrite` and port your changes, or use the agent prompt"
     }

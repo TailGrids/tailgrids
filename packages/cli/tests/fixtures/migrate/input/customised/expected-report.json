@@ -7,7 +7,7 @@
       "messageSubstring": "border-input-primary-focus-border → border-ring/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/input.tsx",
+      "file": "src/components/tailgrids/input.tsx",
       "line": 16,
       "messageSubstring": "focus:border-input-primary-focus-border → focus:border-ring/50 (derived value: verify visually)"
     }
@@ -39,12 +39,12 @@
       "messageSubstring": "spread props: cannot verify `state`/`label`/`hint` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/input.tsx",
+      "file": "src/components/tailgrids/input.tsx",
       "line": 1,
       "messageSubstring": "customized copy of input: could not replace with the v3.1 source; re-add with `tailgrids add input --overwrite` and port your changes, or use the agent prompt"
     },
     {
-      "file": "src/components/tailgrids/core/input.tsx",
+      "file": "src/components/tailgrids/input.tsx",
       "line": 16,
       "messageSubstring": "`focus:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
     }

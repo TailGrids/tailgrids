@@ -2,7 +2,7 @@ import {
   ScrollArea,
   ScrollAreaViewport,
   ScrollBar
-} from "@/components/tailgrids/core/scroll-area";
+} from "@/components/tailgrids/scroll-area";
 
 export function Page({ orientation }: { orientation: "vertical" | "horizontal" }) {
   return (

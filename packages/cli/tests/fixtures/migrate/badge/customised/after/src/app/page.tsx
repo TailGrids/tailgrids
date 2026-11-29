@@ -1,4 +1,4 @@
-import { Badge } from "@/components/tailgrids/core/badge";
+import { Badge } from "@/components/tailgrids/badge";
 import { Badge as UIBadge } from "@/components/ui/badge";
 
 export function Page({ props, tone }) {

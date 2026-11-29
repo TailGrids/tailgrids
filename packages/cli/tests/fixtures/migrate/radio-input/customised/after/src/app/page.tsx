@@ -1,4 +1,4 @@
-import { RadioGroupItem } from "@/components/tailgrids/core/radio-input";
+import { RadioGroupItem } from "@/components/tailgrids/radio-input";
 
 export function Page({ plan, setPlan }) {
   return (

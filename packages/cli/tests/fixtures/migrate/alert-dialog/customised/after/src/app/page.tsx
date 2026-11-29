@@ -1,13 +1,13 @@
-import { AlertDialog } from "@/components/tailgrids/core/alert-dialog";
-import { Button } from "@/components/tailgrids/core/button";
+import { AlertDialog } from "@/components/tailgrids/alert-dialog";
+import { Button } from "@/components/tailgrids/button";
 import {
   DialogClose,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/components/tailgrids/core/dialog";
-import { OverlayWrapper } from "@/components/tailgrids/core/overlay";
+} from "@/components/tailgrids/dialog";
+import { OverlayWrapper } from "@/components/tailgrids/overlay";
 
 export function Page({ isOpen, onOpenChange, isDismissable }) {
   return (

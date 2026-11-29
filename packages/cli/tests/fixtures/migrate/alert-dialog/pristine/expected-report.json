@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/alert-dialog.tsx"
+    "src/components/tailgrids/alert-dialog.tsx"
   ],
   "review": [],
   "unresolved": [
@@ -25,7 +25,7 @@
       "messageSubstring": "`AlertDialog` was re-composed in v3.1 (D17): wrap it in `AlertDialogTrigger`, and use `AlertDialogHeader`/`AlertDialogTitle`/`AlertDialogDescription`/`AlertDialogFooter` with `AlertDialogAction`/`AlertDialogCancel`."
     },
     {
-      "file": "src/components/tailgrids/core/overlay.tsx",
+      "file": "src/components/tailgrids/overlay.tsx",
       "line": 1,
       "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
     }

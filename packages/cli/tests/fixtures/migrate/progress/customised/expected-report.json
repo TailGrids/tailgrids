@@ -2,7 +2,7 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/progress.tsx",
+      "file": "src/components/tailgrids/progress.tsx",
       "line": 48,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
@@ -44,7 +44,7 @@
       "messageSubstring": "spread props: cannot verify `progress`/`withLabel`/`trackColor`/`barColor` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/progress.tsx",
+      "file": "src/components/tailgrids/progress.tsx",
       "line": 1,
       "messageSubstring": "customized copy of progress: could not replace with the v3.1 source; re-add with `tailgrids add progress --overwrite` and port your changes, or use the agent prompt"
     }

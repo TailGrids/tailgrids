@@ -1,4 +1,4 @@
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Sheet,
   SheetBody,
@@ -10,7 +10,7 @@ import {
   SheetOverlay,
   SheetTitle,
   SheetTrigger
-} from "@/components/tailgrids/core/sheet";
+} from "@/components/tailgrids/sheet";
 
 export function Page({ side }) {
   return (

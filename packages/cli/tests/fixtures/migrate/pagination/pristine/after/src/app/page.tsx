@@ -1,6 +1,6 @@
 "use client";
 
-import { Pagination } from "@/components/tailgrids/core/pagination";
+import { Pagination } from "@/components/tailgrids/pagination";
 import { useState } from "react";
 
 export function Page() {

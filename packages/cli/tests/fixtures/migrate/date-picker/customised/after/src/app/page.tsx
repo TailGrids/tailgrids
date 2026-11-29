@@ -1,10 +1,10 @@
-import { DateInput, DateSegment } from "@/components/tailgrids/core/date-field";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/components/tailgrids/core/date-picker";
+} from "@/components/tailgrids/date-picker";
 import { DatePicker as OtherDatePicker } from "@/components/ui/date-picker";
 
 export function Page({ props }) {

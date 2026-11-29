@@ -2,12 +2,12 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/checkbox.tsx",
+      "file": "src/components/tailgrids/checkbox.tsx",
       "line": 8,
       "messageSubstring": "peer-focus:border-primary-300 → peer-focus:border-ring/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/checkbox.tsx",
+      "file": "src/components/tailgrids/checkbox.tsx",
       "line": 8,
       "messageSubstring": "peer-disabled:border-base-50 → peer-disabled:border-input (derived value: verify visually)"
     }
@@ -34,7 +34,7 @@
       "messageSubstring": "`size` is Tailgrids-only and still `sm | md`; verify the value"
     },
     {
-      "file": "src/components/tailgrids/core/checkbox.tsx",
+      "file": "src/components/tailgrids/checkbox.tsx",
       "line": 1,
       "messageSubstring": "customized copy of checkbox: could not replace with the v3.1 source; re-add with `tailgrids add checkbox --overwrite` and port your changes, or use the agent prompt"
     }

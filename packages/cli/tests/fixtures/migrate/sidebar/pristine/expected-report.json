@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/sidebar.tsx"],
+  "replaced": ["src/components/tailgrids/sidebar.tsx"],
   "review": [],
   "unresolved": [
     {

@@ -2,7 +2,7 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/pagination.tsx",
+      "file": "src/components/tailgrids/pagination.tsx",
       "line": 55,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
@@ -39,7 +39,7 @@
       "messageSubstring": "`sideLayout` (`full` | `label` | `icon`) is kept as a Tailgrids-only prop on `Pagination`."
     },
     {
-      "file": "src/components/tailgrids/core/pagination.tsx",
+      "file": "src/components/tailgrids/pagination.tsx",
       "line": 1,
       "messageSubstring": "customized copy of pagination: could not replace with the v3.1 source; re-add with `tailgrids add pagination --overwrite` and port your changes, or use the agent prompt"
     }

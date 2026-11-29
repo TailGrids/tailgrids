@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup
-} from "@/components/tailgrids/core/resizable";
+} from "@/components/tailgrids/resizable";
 
 export function Page() {
   return (

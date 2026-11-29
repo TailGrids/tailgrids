@@ -8,7 +8,7 @@
       "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/date-picker.tsx",
+      "file": "src/components/tailgrids/date-picker.tsx",
       "line": 1,
       "messageSubstring": "customized copy of date-picker"
     }

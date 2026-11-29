@@ -10,7 +10,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut
-} from "@/components/tailgrids/core/command";
+} from "@/components/tailgrids/command";
 import { useState } from "react";
 
 export function Page() {

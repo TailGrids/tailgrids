@@ -4,7 +4,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/components/tailgrids/core/carousel";
+} from "@/components/tailgrids/carousel";
 
 export function Page() {
   return (

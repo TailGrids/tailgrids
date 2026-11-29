@@ -9,7 +9,7 @@ import {
   SelectGroup,
   SelectTrigger,
   SelectValue
-} from "@/components/tailgrids/core/select";
+} from "@/components/tailgrids/select";
 
 export function Page({ fruits }) {
   return (

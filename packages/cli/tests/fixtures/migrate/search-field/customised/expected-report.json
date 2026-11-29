@@ -18,7 +18,7 @@
       "messageSubstring": "`orientation` was removed from SearchField; wrap the field in `Field orientation` (D03)."
     },
     {
-      "file": "src/components/tailgrids/core/search-field.tsx",
+      "file": "src/components/tailgrids/search-field.tsx",
       "line": 1,
       "messageSubstring": "customized copy of search-field: could not replace with the v3.1 source; re-add with `tailgrids add search-field --overwrite` and port your changes, or use the agent prompt"
     }

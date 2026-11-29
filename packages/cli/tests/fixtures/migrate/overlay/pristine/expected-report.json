@@ -28,7 +28,7 @@
       "messageSubstring": "`<Backdrop>` is from `overlay`, which was removed in v3.1. Recompose with `dialog`."
     },
     {
-      "file": "src/components/tailgrids/core/overlay.tsx",
+      "file": "src/components/tailgrids/overlay.tsx",
       "line": 1,
       "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
     }

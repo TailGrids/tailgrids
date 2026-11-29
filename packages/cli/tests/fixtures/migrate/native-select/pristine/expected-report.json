@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/native-select.tsx"
+    "src/components/tailgrids/native-select.tsx"
   ],
   "review": [],
   "unresolved": []

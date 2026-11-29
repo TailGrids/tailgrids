@@ -1,4 +1,4 @@
-import { Button, buttonVariants } from "@/components/tailgrids/core/button";
+import { Button, buttonVariants } from "@/components/tailgrids/button";
 import { Button as UIButton } from "@/components/ui/button";
 
 export function Page({ props, isDanger, flag }) {

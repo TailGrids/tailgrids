@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/button.tsx"],
+  "replaced": ["src/components/tailgrids/button.tsx"],
   "review": [
     {
       "file": "src/app/page.tsx",

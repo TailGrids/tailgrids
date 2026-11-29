@@ -23,7 +23,7 @@
       "messageSubstring": "spread props: cannot verify `color`/`variant`/`prefixIcon`/`suffixIcon` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/badge.tsx",
+      "file": "src/components/tailgrids/badge.tsx",
       "line": 1,
       "messageSubstring": "customized copy of badge: could not replace with the v3.1 source; re-add with `tailgrids add badge --overwrite` and port your changes, or use the agent prompt"
     }

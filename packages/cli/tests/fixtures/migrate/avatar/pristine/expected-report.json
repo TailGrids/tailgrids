@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/avatar.tsx"
+    "src/components/tailgrids/avatar.tsx"
   ],
   "review": [],
   "unresolved": [

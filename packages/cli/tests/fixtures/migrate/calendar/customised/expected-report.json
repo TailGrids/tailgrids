@@ -1,19 +1,19 @@
 {
   "replaced": [],
   "review": [
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 38, "messageSubstring": "bg-background-50 → bg-popover" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 98, "messageSubstring": "text-text-50 → text-foreground" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 204, "messageSubstring": "bg-background-100 → bg-popover" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 204, "messageSubstring": "hover:bg-background-100 → hover:bg-popover" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 211, "messageSubstring": "text-text-100 → text-muted-foreground" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 251, "messageSubstring": "text-text-50 → text-foreground" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 300, "messageSubstring": "bg-background-50 → bg-popover" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 300, "messageSubstring": "text-text-100 → text-muted-foreground" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 320, "messageSubstring": "group-data-[outside-month=true]:text-text-200 → group-data-[outside-month=true]:text-muted-foreground" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 320, "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 320, "messageSubstring": "group-[[data-unavailable=true]:not([data-today=true])]:text-text-100" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 320, "messageSubstring": "group-data-[focus-visible=true]:ring-offset-background-50" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 351, "messageSubstring": "bg-background-50 → bg-popover" }
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 38, "messageSubstring": "bg-background-50 → bg-popover" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 98, "messageSubstring": "text-text-50 → text-foreground" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 204, "messageSubstring": "bg-background-100 → bg-popover" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 204, "messageSubstring": "hover:bg-background-100 → hover:bg-popover" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 211, "messageSubstring": "text-text-100 → text-muted-foreground" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 251, "messageSubstring": "text-text-50 → text-foreground" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 300, "messageSubstring": "bg-background-50 → bg-popover" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 300, "messageSubstring": "text-text-100 → text-muted-foreground" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 320, "messageSubstring": "group-data-[outside-month=true]:text-text-200 → group-data-[outside-month=true]:text-muted-foreground" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 320, "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 320, "messageSubstring": "group-[[data-unavailable=true]:not([data-today=true])]:text-text-100" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 320, "messageSubstring": "group-data-[focus-visible=true]:ring-offset-background-50" },
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 351, "messageSubstring": "bg-background-50 → bg-popover" }
   ],
   "unresolved": [
     { "file": "src/app/page.tsx", "line": 18, "messageSubstring": "CalendarHeader was removed" },
@@ -35,6 +35,6 @@
     { "file": "src/app/page.tsx", "line": 47, "messageSubstring": "`visibleDuration` is now `numberOfMonths`" },
     { "file": "src/app/page.tsx", "line": 50, "messageSubstring": "CalendarHeader was removed" },
     { "file": "src/app/page.tsx", "line": 53, "messageSubstring": "spread props: cannot verify" },
-    { "file": "src/components/tailgrids/core/calendar.tsx", "line": 1, "messageSubstring": "customized copy of calendar" }
+    { "file": "src/components/tailgrids/calendar.tsx", "line": 1, "messageSubstring": "customized copy of calendar" }
   ]
 }

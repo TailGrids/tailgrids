@@ -11,7 +11,7 @@ export default defineConfig({
   treeshake: true,
   onSuccess: async () => {
     const path = await import("path");
-    const { copyTemplates, copyRegistries } = await import(
+    const { copyTemplates } = await import(
       "./scripts/copy-templates.ts"
     );
 
@@ -19,7 +19,6 @@ export default defineConfig({
       path.resolve("src/templates"),
       path.resolve("dist/templates")
     );
-    await copyRegistries(path.resolve("dist/registry"));
-    console.log("✓ Templates and ready-component registries copied to dist/");
+    console.log("✓ Templates copied to dist/");
   }
 });

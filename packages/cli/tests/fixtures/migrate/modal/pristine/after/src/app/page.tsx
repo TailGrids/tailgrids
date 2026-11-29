@@ -1,4 +1,4 @@
-import { Modal } from "@/components/tailgrids/core/modal";
+import { Modal } from "@/components/tailgrids/modal";
 
 export function Page({ open, close }) {
   return (

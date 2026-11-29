@@ -2,12 +2,12 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/tabs.tsx",
+      "file": "src/components/tailgrids/tabs.tsx",
       "line": 157,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/tabs.tsx",
+      "file": "src/components/tailgrids/tabs.tsx",
       "line": 238,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     }
@@ -24,7 +24,7 @@
       "messageSubstring": "`badge` moved from a prop to children on `TabTrigger`; render a `<Badge>` inside the element (D07)."
     },
     {
-      "file": "src/components/tailgrids/core/tabs.tsx",
+      "file": "src/components/tailgrids/tabs.tsx",
       "line": 1,
       "messageSubstring": "customized copy of tabs: could not replace with the v3.1 source; re-add with `tailgrids add tabs --overwrite` and port your changes, or use the agent prompt"
     }

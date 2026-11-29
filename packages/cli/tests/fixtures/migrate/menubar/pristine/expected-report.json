@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/menubar.tsx"
+    "src/components/tailgrids/menubar.tsx"
   ],
   "review": [],
   "unresolved": [

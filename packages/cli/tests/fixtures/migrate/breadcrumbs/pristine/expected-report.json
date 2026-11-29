@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/breadcrumbs.tsx"
+    "src/components/tailgrids/breadcrumbs.tsx"
   ],
   "review": [],
   "unresolved": [

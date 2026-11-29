@@ -1,4 +1,4 @@
-import OtpInput from "@/components/tailgrids/core/otp-input";
+import OtpInput from "@/components/tailgrids/otp-input";
 import UIOtp from "@/components/ui/otp-input";
 
 export function Page({ count }) {

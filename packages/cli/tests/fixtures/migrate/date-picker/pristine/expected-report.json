@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/date-picker.tsx"],
+  "replaced": ["src/components/tailgrids/date-picker.tsx"],
   "review": [],
   "unresolved": [
     {

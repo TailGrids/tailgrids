@@ -1,4 +1,4 @@
-import { TextField } from "@/components/tailgrids/core/text-field";
+import { TextField } from "@/components/tailgrids/text-field";
 import { TextField as AriaTextField } from "react-aria-components";
 
 export function Page({ props, busy }) {

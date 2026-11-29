@@ -45,3 +45,17 @@ export function relativeFile(cwd: string, absolute: string): string {
 export function withoutExtension(file: string): string {
   return file.replace(/\.(?:tsx?|jsx?)$/, "");
 }
+
+/** Lists every file (any extension) under `root`, recursively. */
+export function listAllFiles(root: string): string[] {
+  const files: string[] = [];
+  const walk = (directory: string) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile()) files.push(full);
+    }
+  };
+  walk(root);
+  return files.sort();
+}

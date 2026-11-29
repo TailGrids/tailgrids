@@ -2,7 +2,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/components/tailgrids/core/collapsible";
+} from "@/components/tailgrids/collapsible";
 
 export function Page() {
   return (

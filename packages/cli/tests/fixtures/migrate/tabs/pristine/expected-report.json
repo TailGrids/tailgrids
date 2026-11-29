@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/tabs.tsx"
+    "src/components/tailgrids/tabs.tsx"
   ],
   "review": [],
   "unresolved": [

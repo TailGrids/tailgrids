@@ -7,37 +7,37 @@
       "messageSubstring": "hover:bg-button-primary-hover-background → hover:bg-primary/70"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 53,
       "messageSubstring": "hover:bg-button-primary-hover-background → hover:bg-primary/70"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 59,
       "messageSubstring": "text-button-outline-text → text-title"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 59,
       "messageSubstring": "focus:ring-button-outline-focus-ring → focus:ring-border"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 65,
       "messageSubstring": "hover:bg-button-error-hover-background → hover:bg-destructive/70"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 71,
       "messageSubstring": "hover:bg-button-error-outline-hover-background → hover:bg-destructive/30"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 77,
       "messageSubstring": "hover:bg-button-success-hover-background → hover:bg-success/70"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 83,
       "messageSubstring": "hover:bg-button-success-outline-hover-background → hover:bg-success/30"
     }
@@ -64,7 +64,7 @@
       "messageSubstring": "spread props: cannot verify"
     },
     {
-      "file": "src/components/tailgrids/core/button.tsx",
+      "file": "src/components/tailgrids/button.tsx",
       "line": 1,
       "messageSubstring": "customized copy of button"
     }

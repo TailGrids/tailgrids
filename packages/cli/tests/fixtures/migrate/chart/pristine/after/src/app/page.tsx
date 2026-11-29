@@ -5,7 +5,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   useChart
-} from "@/components/tailgrids/core/chart";
+} from "@/components/tailgrids/chart";
 import {
   ChartContainer as UIChartContainer,
   ChartTooltipContent as UIChartTooltipContent

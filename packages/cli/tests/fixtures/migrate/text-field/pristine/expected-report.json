@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/text-field.tsx"
+    "src/components/tailgrids/text-field.tsx"
   ],
   "review": [],
   "unresolved": [

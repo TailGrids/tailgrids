@@ -1,4 +1,4 @@
-import { Separator } from "@/components/tailgrids/core/separator";
+import { Separator } from "@/components/tailgrids/separator";
 import { Separator as UISeparator } from "@/components/ui/separator";
 
 export function Page({ props }) {

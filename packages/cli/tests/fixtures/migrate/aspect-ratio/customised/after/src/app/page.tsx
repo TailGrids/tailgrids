@@ -1,4 +1,4 @@
-import { AspectRatio } from "@/components/tailgrids/core/aspect-ratio";
+import { AspectRatio } from "@/components/tailgrids/aspect-ratio";
 import { AspectRatio as UIAspectRatio } from "@/components/ui/aspect-ratio";
 
 export function Page({ props, ratio }) {

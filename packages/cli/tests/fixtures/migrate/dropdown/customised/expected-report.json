@@ -2,12 +2,12 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/dropdown.tsx",
+      "file": "src/components/tailgrids/dropdown.tsx",
       "line": 58,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/dropdown.tsx",
+      "file": "src/components/tailgrids/dropdown.tsx",
       "line": 79,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     }
@@ -24,7 +24,7 @@
       "messageSubstring": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
     },
     {
-      "file": "src/components/tailgrids/core/dropdown.tsx",
+      "file": "src/components/tailgrids/dropdown.tsx",
       "line": 1,
       "messageSubstring": "customized copy of dropdown: could not replace with the v3.1 source; re-add with `tailgrids add dropdown --overwrite` and port your changes, or use the agent prompt"
     }

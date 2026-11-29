@@ -1,4 +1,4 @@
-import { Checkbox } from "@/components/tailgrids/core/checkbox";
+import { Checkbox } from "@/components/tailgrids/checkbox";
 
 export function Page({ on, setOn }) {
   return (

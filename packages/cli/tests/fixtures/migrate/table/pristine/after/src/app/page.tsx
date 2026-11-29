@@ -5,7 +5,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/components/tailgrids/core/table";
+} from "@/components/tailgrids/table";
 import { Table as OtherTableRoot } from "@/components/ui/table";
 
 export function Page({ props }: { props: object }) {

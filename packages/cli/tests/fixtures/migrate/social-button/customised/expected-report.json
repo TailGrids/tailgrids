@@ -18,7 +18,7 @@
       "messageSubstring": "spread props: cannot verify `variant`/`appearance`/`iconOnly`/`size`/`disabled`/`pending`/`readOnly` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/social-button.tsx",
+      "file": "src/components/tailgrids/social-button.tsx",
       "line": 1,
       "messageSubstring": "customized copy of social-button: could not replace with the v3.1 source; re-add with `tailgrids add social-button --overwrite` and port your changes, or use the agent prompt"
     }

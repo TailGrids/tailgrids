@@ -6,7 +6,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/components/tailgrids/core/dropdown";
+} from "@/components/tailgrids/dropdown";
 import { DropdownMenu as OtherMenu } from "@/components/ui/dropdown";
 
 export function Page({ items }) {

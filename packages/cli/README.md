@@ -62,3 +62,5 @@ component dependencies with npm, pnpm, Yarn, or Bun as appropriate.
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md) file for details.
+
+<!-- Maintainers: set TAILGRIDS_REGISTRY_V3_1 to an http(s) URL or an absolute folder to make the CLI read v3.1 components from there instead of GitHub (testing only; not in --help; v3.0 ignores it). -->

@@ -17,9 +17,12 @@ import {
 } from "./mapping.ts";
 import { AGENT_PROMPT_URL, GUIDE_URL } from "./docs.ts";
 import { hashNormalised } from "./normalise.ts";
-import { readRegistrySource } from "./registry.ts";
+import { readRegistryFile } from "../registry-source/index.ts";
+import { setRegistryVersion } from "../utils/project-config.ts";
+import { applyMoves, planMoves, rewriteImports } from "./move.ts";
 import {
   discoverFiles,
+  listAllFiles,
   relativeFile,
   toPosix,
   withoutExtension
@@ -213,12 +216,20 @@ function sortItems(items: Item[]): Item[] {
 }
 
 function buildOutput(
+  moved: string[],
+  dryRun: boolean,
   changedFiles: string[],
   replaced: string[],
   review: Item[],
   unresolved: Item[]
 ): string {
   const lines: string[] = [];
+
+  if (moved.length > 0) {
+    lines.push(dryRun ? "Moved files (dry run)" : "Moved files");
+    for (const entry of moved) lines.push(`  ${entry}`);
+    lines.push("");
+  }
 
   lines.push("Changed files");
   for (const file of changedFiles) lines.push(`  ${file}`);
@@ -234,6 +245,10 @@ function buildOutput(
   lines.push("", `Unresolved cases (${unresolved.length})`);
   for (const item of unresolved) {
     lines.push(`  ${item.file}:${item.line}  ${item.message}`);
+  }
+
+  if (!dryRun) {
+    lines.push("", "Set registryVersion to 3.1 in tailgrids.config.json");
   }
 
   lines.push(
@@ -254,6 +269,8 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   const readyNames = new Set(readyComponents.map((component) => component.name));
 
   const files = discoverFiles(cwd);
+  const plan = planMoves(files, listAllFiles);
+  const finalPath = (file: string) => plan.moves.get(file) ?? file;
   const contents = new Map<string, string>();
   const project = new Project({
     useInMemoryFileSystem: true,
@@ -297,13 +314,20 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   }
 
   const unresolved: Item[] = [];
+  for (const { file, target } of plan.collisions) {
+    unresolved.push({
+      file: relativeFile(cwd, file),
+      line: 1,
+      message: `not moved: \`${relativeFile(cwd, target)}\` already exists. Merge the two files by hand, then delete the one in core/.`
+    });
+  }
   const review: Item[] = [];
   const replaced: string[] = [];
   const output = new Map<string, string>();
   const registryCache = new Map<string, string>();
 
   for (const file of files) {
-    const relative = relativeFile(cwd, file);
+    const relative = relativeFile(cwd, finalPath(file));
     const original = contents.get(file) ?? "";
     const copy = fileCopies.get(file);
 
@@ -329,7 +353,18 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       if (pristine) {
         let registry = registryCache.get(copy.codemod.registryFile);
         if (registry === undefined) {
-          registry = readRegistrySource(copy.codemod.registryFile);
+          try {
+            registry = await readRegistryFile(
+              "3.1",
+              `/${copy.codemod.registryFile}`
+            );
+          } catch (error) {
+            throw new Error(
+              `Could not download the v3.1 source for ${copy.codemod.registryFile}: ${
+                error instanceof Error ? error.message : String(error)
+              }. Nothing was changed.`
+            );
+          }
           registryCache.set(copy.codemod.registryFile, registry);
         }
         output.set(file, registry);
@@ -385,18 +420,37 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     if (updated !== original) output.set(file, updated);
   }
 
-  const changedFiles = [...output.keys()]
-    .map((file) => relativeFile(cwd, file))
+  if (plan.moves.size > 0) {
+    const rewriteProject = new Project({
+      useInMemoryFileSystem: true,
+      compilerOptions: {
+        allowJs: true,
+        jsx: ts.JsxEmit.ReactJSX,
+        target: ts.ScriptTarget.ESNext,
+        module: ts.ModuleKind.ESNext,
+        moduleResolution: ts.ModuleResolutionKind.Bundler
+      }
+    });
+    for (const file of files) {
+      const current = output.get(file) ?? contents.get(file) ?? "";
+      const next = rewriteImports(rewriteProject, file, current, plan);
+      if (next !== current) output.set(file, next);
+    }
+  }
+
+  const changedSet = new Set(output.keys());
+  for (const file of plan.moves.keys()) changedSet.add(file);
+  const changedFiles = [...changedSet]
+    .map((file) => relativeFile(cwd, finalPath(file)))
     .sort();
 
   let diff = "";
   for (const [file, updated] of [...output.entries()].sort(([a], [b]) =>
     a.localeCompare(b)
   )) {
-    const relative = relativeFile(cwd, file);
     diff += createTwoFilesPatch(
-      `a/${relative}`,
-      `b/${relative}`,
+      `a/${relativeFile(cwd, file)}`,
+      `b/${relativeFile(cwd, finalPath(file))}`,
       contents.get(file) ?? "",
       updated
     );
@@ -407,10 +461,16 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   const sortedUnresolved = sortItems(unresolved);
   const sortedReplaced = [...replaced].sort();
 
+  const moved = [...plan.moves].map(
+    ([from, to]) => `${relativeFile(cwd, from)} -> ${relativeFile(cwd, to)}`
+  );
+
   if (!dryRun) {
     for (const [file, updated] of output) {
-      fs.writeFileSync(file, updated);
+      if (!plan.moves.has(file)) fs.writeFileSync(file, updated);
     }
+    applyMoves(plan, output);
+    await setRegistryVersion(cwd, "3.1");
   }
 
   return {
@@ -422,6 +482,8 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       replaced: sortedReplaced
     },
     output: buildOutput(
+      moved,
+      dryRun,
       changedFiles,
       sortedReplaced,
       sortedReview,

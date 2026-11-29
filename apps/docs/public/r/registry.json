@@ -14,7 +14,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/accordion.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/accordion.tsx",
           "type": "registry:ui"
         }
       ]
@@ -31,7 +31,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/alert.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -48,7 +48,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/alert-dialog.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -61,7 +61,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/aspect-ratio.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/aspect-ratio.tsx",
           "type": "registry:ui"
         }
       ]
@@ -76,7 +76,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/avatar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -91,7 +91,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/badge.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -106,7 +106,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/breadcrumbs.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/breadcrumbs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -122,7 +122,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/button.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -139,7 +139,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/button-group.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/button-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -159,7 +159,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/calendar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -172,7 +172,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/card.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -190,7 +190,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/carousel.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -229,7 +229,7 @@
       },
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/chart.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -246,7 +246,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/checkbox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/checkbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -262,7 +262,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/collapsible.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -277,7 +277,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/context-menu.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/context-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -293,15 +293,15 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/combobox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/combobox.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/multi-combobox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/multi-combobox.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/index.ts",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/index.ts",
           "type": "registry:ui"
         }
       ]
@@ -317,7 +317,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/command.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/command.tsx",
           "type": "registry:ui"
         }
       ]
@@ -333,7 +333,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/date-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/date-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -349,7 +349,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/date-picker.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -364,7 +364,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/description.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/description.tsx",
           "type": "registry:ui"
         }
       ]
@@ -382,7 +382,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/dialog.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -400,7 +400,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/drawer.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/drawer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -415,7 +415,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/dropdown.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/dropdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -431,7 +431,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -446,7 +446,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/hover-card.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -462,7 +462,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/input.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -481,7 +481,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/input-group.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -496,7 +496,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/label.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -512,7 +512,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/link.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/link.tsx",
           "type": "registry:ui"
         }
       ]
@@ -527,7 +527,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/list.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -543,7 +543,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/menubar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/menubar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -558,7 +558,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/native-select.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -574,7 +574,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/navigation-menu.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -590,7 +590,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/number-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -606,7 +606,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/otp-input.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/otp-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -624,7 +624,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/pagination.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -641,7 +641,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/popover.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/popover.tsx",
           "type": "registry:ui"
         }
       ]
@@ -656,7 +656,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/progress.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/progress.tsx",
           "type": "registry:ui"
         }
       ]
@@ -672,7 +672,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/radio-input.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/radio-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -692,7 +692,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/range-calendar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/range-calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -707,7 +707,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/resizable.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/resizable.tsx",
           "type": "registry:ui"
         }
       ]
@@ -723,7 +723,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/scroll-area.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -741,7 +741,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/select.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -757,7 +757,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/separator.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -774,7 +774,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/sheet.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/sheet.tsx",
           "type": "registry:ui"
         }
       ]
@@ -826,7 +826,7 @@
       },
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/sidebar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/sidebar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -839,7 +839,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/skeleton.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/skeleton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -854,7 +854,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/slider.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/slider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -869,7 +869,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/social-button.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/social-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -882,19 +882,19 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/index.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/index.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/default.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/default.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/dotted.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/dotted.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/dotted-round.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/dotted-round.tsx",
           "type": "registry:ui"
         }
       ]
@@ -909,7 +909,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/table.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -926,7 +926,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/tabs.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -942,7 +942,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/text-area.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/text-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -957,7 +957,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/text-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/text-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -972,7 +972,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/time-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -987,7 +987,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/time-picker.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/time-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1007,7 +1007,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/toast.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1023,7 +1023,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/switch.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1038,7 +1038,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/tooltip.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]

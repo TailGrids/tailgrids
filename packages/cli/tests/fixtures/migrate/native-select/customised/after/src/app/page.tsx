@@ -1,4 +1,4 @@
-import { NativeSelect } from "@/components/tailgrids/core/native-select";
+import { NativeSelect } from "@/components/tailgrids/native-select";
 
 export function Page() {
   return (

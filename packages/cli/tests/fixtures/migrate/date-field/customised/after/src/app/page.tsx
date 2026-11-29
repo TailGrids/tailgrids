@@ -1,5 +1,5 @@
-import { DateField, DateInput, DateSegment } from "@/components/tailgrids/core/date-field";
-import { Label } from "@/components/tailgrids/core/label";
+import { DateField, DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { Label } from "@/components/tailgrids/label";
 import { DateField as OtherDateField } from "@/components/ui/date-field";
 
 export function Page({ props }) {

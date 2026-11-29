@@ -1,4 +1,4 @@
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogBody,
@@ -7,7 +7,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/components/tailgrids/core/dialog";
+} from "@/components/tailgrids/dialog";
 import {
   Dialog as UiDialog,
   DialogTitle as UiDialogTitle

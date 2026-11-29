@@ -6,7 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger
-} from "@/components/tailgrids/core/navigation-menu";
+} from "@/components/tailgrids/navigation-menu";
 
 export function Page() {
   return (

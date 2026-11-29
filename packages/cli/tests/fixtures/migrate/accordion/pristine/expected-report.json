@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/accordion.tsx"
+    "src/components/tailgrids/accordion.tsx"
   ],
   "review": [],
   "unresolved": [

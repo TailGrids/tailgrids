@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/progress.tsx"
+    "src/components/tailgrids/progress.tsx"
   ],
   "review": [],
   "unresolved": [

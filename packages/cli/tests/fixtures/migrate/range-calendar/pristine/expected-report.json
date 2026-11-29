@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/range-calendar.tsx"
+    "src/components/tailgrids/range-calendar.tsx"
   ],
   "review": [],
   "unresolved": [

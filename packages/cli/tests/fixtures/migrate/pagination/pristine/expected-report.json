@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/pagination.tsx"
+    "src/components/tailgrids/pagination.tsx"
   ],
   "review": [],
   "unresolved": [

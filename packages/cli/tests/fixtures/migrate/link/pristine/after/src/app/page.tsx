@@ -1,4 +1,4 @@
-import { Link, linkVariants } from "@/components/tailgrids/core/link";
+import { Link, linkVariants } from "@/components/tailgrids/link";
 import { Link as UILink } from "@/components/ui/link";
 
 export function Page({ props, tone }) {

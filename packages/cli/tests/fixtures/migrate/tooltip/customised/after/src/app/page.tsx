@@ -2,7 +2,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger
-} from "@/components/tailgrids/core/tooltip";
+} from "@/components/tailgrids/tooltip";
 
 export function Page({ open, onOpenChange }) {
   return (

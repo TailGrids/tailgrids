@@ -1,4 +1,4 @@
-import { Popover, PopoverArrow } from "@/components/tailgrids/core/popover";
+import { Popover, PopoverArrow } from "@/components/tailgrids/popover";
 
 export function Page({ placement }) {
   return (

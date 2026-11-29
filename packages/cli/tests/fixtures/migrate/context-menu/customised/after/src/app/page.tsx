@@ -13,7 +13,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger
-} from "@/components/tailgrids/core/context-menu";
+} from "@/components/tailgrids/context-menu";
 
 export function Page() {
   return (

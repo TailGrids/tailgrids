@@ -2,37 +2,37 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 99,
       "messageSubstring": "bg-background-100 → bg-background (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 100,
       "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 101,
       "messageSubstring": "bg-background-100 → bg-background (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 102,
       "messageSubstring": "bg-background-soft-50 → bg-muted/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 103,
       "messageSubstring": "bg-background-soft-50 → bg-muted/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 194,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 199,
       "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
     }
@@ -54,7 +54,7 @@
       "messageSubstring": "spread props: cannot verify `value`/`type`/`collapsible` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/accordion.tsx",
+      "file": "src/components/tailgrids/accordion.tsx",
       "line": 1,
       "messageSubstring": "customized copy of accordion: could not replace with the v3.1 source; re-add with `tailgrids add accordion --overwrite` and port your changes, or use the agent prompt"
     }

@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/input-group.tsx"
+    "src/components/tailgrids/input-group.tsx"
   ],
   "review": [
     {

@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/popover.tsx"
+    "src/components/tailgrids/popover.tsx"
   ],
   "review": [],
   "unresolved": [

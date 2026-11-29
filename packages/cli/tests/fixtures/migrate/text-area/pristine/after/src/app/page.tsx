@@ -1,4 +1,4 @@
-import { Textarea } from "@/components/tailgrids/core/text-area";
+import { Textarea } from "@/components/tailgrids/text-area";
 import { Textarea as UITextArea } from "@/components/ui/textarea";
 
 export function Page({ props, mode }) {

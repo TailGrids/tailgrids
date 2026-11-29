@@ -1,4 +1,4 @@
-import { AvatarToast, Toast } from "@/components/tailgrids/core/toast";
+import { AvatarToast, Toast } from "@/components/tailgrids/toast";
 
 export function Page({ statusValue }) {
   return (

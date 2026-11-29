@@ -1,4 +1,4 @@
-import { ChartContainer, ChartTooltipContent } from "@/components/tailgrids/core/chart";
+import { ChartContainer, ChartTooltipContent } from "@/components/tailgrids/chart";
 
 export function Page({ indicatorArg }) {
   return (

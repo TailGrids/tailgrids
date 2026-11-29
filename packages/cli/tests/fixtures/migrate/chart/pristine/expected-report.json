@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/chart.tsx"],
+  "replaced": ["src/components/tailgrids/chart.tsx"],
   "review": [],
   "unresolved": [
     {

@@ -5,7 +5,7 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage
-} from "@/components/tailgrids/core/avatar";
+} from "@/components/tailgrids/avatar";
 import { Avatar as UIAvatar } from "@/components/ui/avatar";
 
 export function Page({ props, size }) {

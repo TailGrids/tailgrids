@@ -1,4 +1,4 @@
-import { SocialButton } from "@/components/tailgrids/core/social-button";
+import { SocialButton } from "@/components/tailgrids/social-button";
 import { SocialButton as UISocialButton } from "@/components/ui/social-button";
 
 export function Page({ props, tone }) {

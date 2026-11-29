@@ -2,17 +2,17 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/hover-card.tsx",
+      "file": "src/components/tailgrids/hover-card.tsx",
       "line": 38,
       "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/hover-card.tsx",
+      "file": "src/components/tailgrids/hover-card.tsx",
       "line": 38,
       "messageSubstring": "bg-background-50 → bg-popover (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/hover-card.tsx",
+      "file": "src/components/tailgrids/hover-card.tsx",
       "line": 38,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
@@ -24,7 +24,7 @@
       "messageSubstring": "`HoverCardContent` was removed in v3.1: `HoverCard` is now the content and `HoverCardTrigger` is the root. Move the trigger element and the hover card inside one `HoverCardTrigger`."
     },
     {
-      "file": "src/components/tailgrids/core/hover-card.tsx",
+      "file": "src/components/tailgrids/hover-card.tsx",
       "line": 1,
       "messageSubstring": "customized copy of hover-card: could not replace with the v3.1 source; re-add with `tailgrids add hover-card --overwrite` and port your changes, or use the agent prompt"
     }

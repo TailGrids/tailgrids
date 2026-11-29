@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/dropdown.tsx"
+    "src/components/tailgrids/dropdown.tsx"
   ],
   "review": [],
   "unresolved": [

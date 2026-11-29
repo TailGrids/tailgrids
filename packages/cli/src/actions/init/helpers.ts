@@ -170,7 +170,7 @@ export async function createConfigFile(config: Config, spinner: Ora) {
     spinner.text = "Creating configuration file...";
     await fs.writeFile(
       configFileName,
-      JSON.stringify(config, null, 2),
+      JSON.stringify({ ...config, registryVersion: "3.1" }, null, 2),
       "utf-8"
     );
     spinner.succeed(`Created ${chalk.cyan(configFileName)}`);

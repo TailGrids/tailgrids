@@ -2,22 +2,22 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/select.tsx",
+      "file": "src/components/tailgrids/select.tsx",
       "line": 206,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/select.tsx",
+      "file": "src/components/tailgrids/select.tsx",
       "line": 279,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/select.tsx",
+      "file": "src/components/tailgrids/select.tsx",
       "line": 315,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/select.tsx",
+      "file": "src/components/tailgrids/select.tsx",
       "line": 357,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
     }
@@ -64,7 +64,7 @@
       "messageSubstring": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
     },
     {
-      "file": "src/components/tailgrids/core/select.tsx",
+      "file": "src/components/tailgrids/select.tsx",
       "line": 1,
       "messageSubstring": "customized copy of select: could not replace with the v3.1 source; re-add with `tailgrids add select --overwrite` and port your changes, or use the agent prompt"
     }

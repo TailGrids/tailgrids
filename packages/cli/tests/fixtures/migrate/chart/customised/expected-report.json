@@ -2,7 +2,7 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 131,
       "messageSubstring": "bg-background-soft-50 → bg-muted/50"
     }
@@ -19,57 +19,57 @@
       "messageSubstring": "dynamic value for `indicator`"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 1,
       "messageSubstring": "customized copy of chart"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 61,
       "messageSubstring": "Chart series colors"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 62,
       "messageSubstring": "Chart uses"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 63,
       "messageSubstring": "Chart series color"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 64,
       "messageSubstring": "Chart series color"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 65,
       "messageSubstring": "Chart series color"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 182,
       "messageSubstring": "Chart series colors"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 183,
       "messageSubstring": "Chart uses"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 184,
       "messageSubstring": "Chart series color"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 185,
       "messageSubstring": "Chart series color"
     },
     {
-      "file": "src/components/tailgrids/core/chart.tsx",
+      "file": "src/components/tailgrids/chart.tsx",
       "line": 186,
       "messageSubstring": "Chart series color"
     }

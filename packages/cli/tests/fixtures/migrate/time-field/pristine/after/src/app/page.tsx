@@ -1,6 +1,6 @@
-import { DateInput, DateSegment } from "@/components/tailgrids/core/date-field";
-import { TimeField } from "@/components/tailgrids/core/time-field";
-import { Label } from "@/components/tailgrids/core/label";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { TimeField } from "@/components/tailgrids/time-field";
+import { Label } from "@/components/tailgrids/label";
 import { TimeField as OtherTimeField } from "@/components/ui/time-field";
 
 export function Page({ props }) {

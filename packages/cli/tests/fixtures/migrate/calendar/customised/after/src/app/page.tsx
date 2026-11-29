@@ -8,7 +8,7 @@ import {
   CalendarHeading,
   CalendarYearPicker,
   NavButton
-} from "@/components/tailgrids/core/calendar";
+} from "@/components/tailgrids/calendar";
 import { Calendar as OtherCalendar } from "@/components/ui/calendar";
 
 export function Page({ props, isBlocked }) {

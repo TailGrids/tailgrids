@@ -18,7 +18,7 @@
       "messageSubstring": "`<Toggle>` is from `toggle`, which was removed in v3.1. Recompose with `switch`."
     },
     {
-      "file": "src/components/tailgrids/core/toggle.tsx",
+      "file": "src/components/tailgrids/toggle.tsx",
       "line": 1,
       "messageSubstring": "`Toggle` was renamed `Switch` in v3.1 (D05): re-add it with `tailgrids add switch`; `label` → children, `checked` → `isSelected`, `onChange` receives a boolean, `disabled` → `isDisabled`, `size=\"md\"` → `\"default\"`."
     }

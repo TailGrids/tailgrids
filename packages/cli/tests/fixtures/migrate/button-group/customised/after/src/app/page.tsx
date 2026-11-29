@@ -1,4 +1,4 @@
-import { ButtonGroup } from "@/components/tailgrids/core/button-group";
+import { ButtonGroup } from "@/components/tailgrids/button-group";
 import { ButtonGroup as UIButtonGroup } from "@/components/ui/button-group";
 
 export function Page({ props, tone }) {

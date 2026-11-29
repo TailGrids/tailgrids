@@ -2,7 +2,7 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger
-} from "@/components/tailgrids/core/hover-card";
+} from "@/components/tailgrids/hover-card";
 
 export function Page() {
   return (

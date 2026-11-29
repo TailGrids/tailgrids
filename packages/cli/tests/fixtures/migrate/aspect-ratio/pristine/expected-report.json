@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/aspect-ratio.tsx"
+    "src/components/tailgrids/aspect-ratio.tsx"
   ],
   "review": [],
   "unresolved": [

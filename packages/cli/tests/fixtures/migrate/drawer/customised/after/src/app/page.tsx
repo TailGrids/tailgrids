@@ -8,7 +8,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/components/tailgrids/core/drawer";
+} from "@/components/tailgrids/drawer";
 
 export function Page({ isOpen, onOpenChange, side }) {
   return (

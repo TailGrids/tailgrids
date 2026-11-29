@@ -80,7 +80,7 @@ export function Modal({ open, onClose, children, className }: ModalProps) {
       <div
         ref={contentRef}
         className={cn(
-          "animate-zoom-in fixed left-[50%] top-[50%] z-50 h-full max-h-[78vh] w-full max-w-150 -translate-x-1/2 -translate-y-1/2 max-sm:max-w-[90vw]",
+          "animate-zoom-in fixed left-[50%] top-[50%] z-50 h-full max-h-[78vh] w-full max-w-[600px] -translate-x-1/2 -translate-y-1/2 max-sm:max-w-[90vw]",
           className
         )}
         role="dialog"

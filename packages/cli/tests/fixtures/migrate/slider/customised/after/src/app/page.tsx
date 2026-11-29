@@ -1,4 +1,4 @@
-import { Slider } from "@/components/tailgrids/core/slider";
+import { Slider } from "@/components/tailgrids/slider";
 
 export function Page({ labels }) {
   return (

@@ -1,5 +1,5 @@
-import { Backdrop, OverlayWrapper } from "@/components/tailgrids/core/overlay";
-import { Button } from "@/components/tailgrids/core/button";
+import { Backdrop, OverlayWrapper } from "@/components/tailgrids/overlay";
+import { Button } from "@/components/tailgrids/button";
 
 export function Page({ isOpen, onOpenChange }) {
   return (

@@ -13,7 +13,7 @@
       "messageSubstring": "spread props: cannot verify `invalid`/`required`/`disabled`/`readOnly`/`orientation` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/time-field.tsx",
+      "file": "src/components/tailgrids/time-field.tsx",
       "line": 1,
       "messageSubstring": "customized copy of time-field"
     }

@@ -2,37 +2,37 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 193,
       "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 321,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 340,
       "messageSubstring": "bg-foreground-soft-50 → bg-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 413,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 427,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 455,
       "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 455,
       "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50 (derived value: verify visually)"
     }
@@ -49,7 +49,7 @@
       "messageSubstring": "`DrawerBody` was removed from Drawer in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
     },
     {
-      "file": "src/components/tailgrids/core/drawer.tsx",
+      "file": "src/components/tailgrids/drawer.tsx",
       "line": 1,
       "messageSubstring": "customized copy of drawer: could not replace with the v3.1 source; re-add with `tailgrids add drawer --overwrite` and port your changes, or use the agent prompt"
     }

@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle
-} from "@/components/tailgrids/core/card";
+} from "@/components/tailgrids/card";
 import { Card as UICard } from "@/components/ui/card";
 
 export function Page() {

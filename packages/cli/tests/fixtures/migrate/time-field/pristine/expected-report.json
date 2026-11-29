@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/time-field.tsx"],
+  "replaced": ["src/components/tailgrids/time-field.tsx"],
   "review": [],
   "unresolved": [
     {

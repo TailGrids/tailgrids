@@ -1,4 +1,4 @@
-import { Input } from "@/components/tailgrids/core/input";
+import { Input } from "@/components/tailgrids/input";
 import { Input as UIInput } from "@/components/ui/input";
 
 export function Page({ props, mode }) {

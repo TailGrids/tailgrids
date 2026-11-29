@@ -2,19 +2,19 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/list.tsx",
+      "file": "src/components/tailgrids/list.tsx",
       "line": 6,
       "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/list.tsx",
+      "file": "src/components/tailgrids/list.tsx",
       "line": 6,
       "messageSubstring": "[&>li]:hover:text-text-50 → [&>li]:hover:text-foreground (derived value: verify visually)"
     }
   ],
   "unresolved": [
     {
-      "file": "src/components/tailgrids/core/list.tsx",
+      "file": "src/components/tailgrids/list.tsx",
       "line": 1,
       "messageSubstring": "customized copy of list: could not replace with the v3.1 source; re-add with `tailgrids add list --overwrite` and port your changes, or use the agent prompt"
     }

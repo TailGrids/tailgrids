@@ -2,7 +2,7 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSet
-} from "@/components/tailgrids/core/field";
+} from "@/components/tailgrids/field";
 import { FieldGroup as UIFieldGroup } from "@/components/ui/field";
 
 export function Page({ props, busy }) {

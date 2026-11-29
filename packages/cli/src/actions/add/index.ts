@@ -1,8 +1,12 @@
 import { checkbox, confirm } from "@inquirer/prompts";
 import path from "node:path";
-import { REGISTRIES } from "../../registries.ts";
+import { getRegistries } from "../../registries/index.ts";
 import type { Registry } from "../../types/registry.ts";
 import { findStylesheet, writeCssVars } from "../../utils/css-vars.ts";
+import {
+  readProjectConfig,
+  type RegistryVersion
+} from "../../utils/project-config.ts";
 import { installDependencies } from "../../utils/installing-dependencies.ts";
 import { logger } from "../../utils/logger.ts";
 import { addFiles, getFileTargets } from "./helpers.ts";
@@ -13,7 +17,8 @@ type HandleAddCommandParams = {
 
 export async function handleAddCommand({ components }: HandleAddCommandParams) {
   try {
-    const registries = REGISTRIES;
+    const { registryVersion: version } = await readProjectConfig(process.cwd());
+    const registries = getRegistries(version);
 
     let selectedComponentsId = components;
 
@@ -43,6 +48,7 @@ export async function handleAddCommand({ components }: HandleAddCommandParams) {
     for (const componentId of selectedComponentsId) {
       const result = await handleComponentRegistry({
         registries,
+        version,
         componentId,
         processedComponentIds,
         allDependencies,
@@ -63,6 +69,12 @@ export async function handleAddCommand({ components }: HandleAddCommandParams) {
       (selectedComponentsId.length > 1 && missingComponents > 0)
     ) {
       logger.success("Components added successfully!");
+
+      if (version === "3.0") {
+        logger.dim(
+          "This project uses Tailgrids v3.0 components. Run npx @tailgrids/cli@latest migrate to move to v3.1."
+        );
+      }
     }
   } catch (error) {
     logger.error("Failed to add components:\n" + (error as Error).message);
@@ -73,6 +85,7 @@ export async function handleAddCommand({ components }: HandleAddCommandParams) {
 type HandleComponentRegistryParams = {
   componentId: string;
   registries: Registry[];
+  version: RegistryVersion;
   processedComponentIds: Set<string>;
   allDependencies: Set<string>;
   allDevDependencies: Set<string>;
@@ -82,6 +95,7 @@ type ComponentAddResult = "added" | "missing" | "skipped";
 
 async function handleComponentRegistry({
   registries,
+  version,
   componentId,
   processedComponentIds,
   allDependencies,
@@ -101,7 +115,8 @@ async function handleComponentRegistry({
   }
 
   const fileTargets = await getFileTargets({
-    files: componentRegistry.files
+    files: componentRegistry.files,
+    version
   });
   const existingFiles = fileTargets.filter(file => file.exists);
 
@@ -121,7 +136,8 @@ async function handleComponentRegistry({
 
   await addFiles({
     files: componentRegistry.files,
-    overwriteExisting: existingFiles.length > 0
+    overwriteExisting: existingFiles.length > 0,
+    version
   });
 
   await addComponentCssVars(componentRegistry);
@@ -136,6 +152,7 @@ async function handleComponentRegistry({
     for (const requiredId of componentRegistry.requires) {
       await handleComponentRegistry({
         registries,
+        version,
         componentId: requiredId,
         processedComponentIds,
         allDependencies,

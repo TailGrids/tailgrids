@@ -35,8 +35,10 @@ const result = await migrate({ cwd, dryRun });
    basename equals `codemod.registryFile` and every `codemod.detect.exports`
    name is exported.
 3. A detected copy that matches a `codemod.pristineV3` hash is replaced with the
-   registry source (read from `dist/registry/<registryFile>`, falling back to
-   `apps/docs/src/registry/core/<registryFile>` in this monorepo). A
+   v3.1 source, downloaded with `readRegistryFile("3.1", "/<registryFile>")`
+   (the CLI bundles no sources; tests and local runs point
+   `TAILGRIDS_REGISTRY_V3_1` at `apps/docs/src/registry/ui`). A failed download
+   aborts the run before anything is written. A
    customised copy is left structurally intact, token-rewritten, and reported
    as unresolved at line 1.
 4. Imports that resolve to a detected copy get their call sites rewritten
@@ -45,6 +47,18 @@ const result = await migrate({ cwd, dryRun });
    not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
 5. String literals, no-substitution templates and template text in every scanned
    file are token-rewritten.
+6. Every file under `components/tailgrids/core/` (also `src/…`, and subfolders
+   such as `combobox/`) moves up to `components/tailgrids/`, including files the
+   user changed. A target that already exists is not overwritten: the source is
+   reported as unresolved and stays in `core/`. `core/` is removed only when
+   empty. Report paths (`changedFiles`, `replaced`, items) use the new location.
+7. Imports are rewritten to match, in all scanned files: `…/tailgrids/core/<x>`
+   becomes `…/tailgrids/<x>` (any alias), and relative specifiers are
+   recomputed for moved importers and targets, including imports between moved
+   files. `import()`/`require()` literals are covered too.
+8. A non-dry run ends by setting `registryVersion: "3.1"` in
+   `tailgrids.config.json`, also when unresolved items remain. `--dry-run`
+   moves, rewrites and writes nothing (it lists `Moved files`).
 
 ## Adding a component (tickets 06–13)
 
@@ -179,7 +193,7 @@ Recommended cases per component (see `button/`):
   Prettier changed is still pristine).
 
 Copy the `after` version of a replaced file from
-`apps/docs/src/registry/core/<registryFile>`; if the registry file changes
+`apps/docs/src/registry/ui/<registryFile>`; if the registry file changes
 later, update the snapshot in the same commit.
 
 ### 4. Coverage test

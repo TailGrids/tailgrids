@@ -3,7 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_THEME_PATH } from "../scripts/token-contract.ts";
-import { REGISTRIES } from "../src/registries.ts";
+import { REGISTRIES_V3_1 as REGISTRIES } from "../src/registries/v3-1.ts";
+import { REGISTRY_OVERRIDE_ENV } from "../src/registry-source/index.ts";
 
 const prompts = vi.hoisted(() => ({
   checkbox: vi.fn(),
@@ -14,10 +15,7 @@ vi.mock("../src/utils/installing-dependencies.ts", () => ({
   installDependencies: vi.fn()
 }));
 
-const CORE_DIR = path.resolve(
-  __dirname,
-  "../../../apps/docs/src/registry/core"
-);
+const UI_DIR = path.resolve(__dirname, "../../../apps/docs/src/registry/ui");
 const THEME = fs.readFileSync(DEFAULT_THEME_PATH, "utf-8");
 
 let project: string;
@@ -31,17 +29,19 @@ beforeEach(() => {
   prompts.checkbox.mockReset();
   prompts.confirm.mockReset().mockResolvedValue(true);
 
-  // Serve registry sources from this checkout instead of the network.
-  fetchMock = vi.fn(async (url: string) => {
-    const name = path.basename(url);
-    const source = fs.readFileSync(path.join(CORE_DIR, name), "utf-8");
-    return { ok: true, text: async () => source } as unknown as Response;
-  });
+  // CSS variables only exist in the v3.1 list; read sources from this checkout.
+  fs.writeFileSync(
+    "tailgrids.config.json",
+    JSON.stringify({ registryVersion: "3.1" })
+  );
+  vi.stubEnv(REGISTRY_OVERRIDE_ENV, UI_DIR);
+  fetchMock = vi.fn();
   vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   process.chdir(cwd);
 });
 
@@ -80,7 +80,7 @@ describe("tailgrids add — component CSS variables", () => {
     expect(css).toMatch(/\.dark\s*{[^}]*--chart-1:/s);
     // The theme tokens are still present; only additions were made.
     expect(css).toContain("--color-primary-foreground");
-    expect(fs.existsSync("src/components/tailgrids/core/chart.tsx")).toBe(true);
+    expect(fs.existsSync("src/components/tailgrids/chart.tsx")).toBe(true);
   });
 
   it("writes the sidebar variables into the consumer stylesheet", async () => {

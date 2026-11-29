@@ -2,17 +2,17 @@
   "replaced": [],
   "review": [
     {
-      "file": "src/components/tailgrids/core/link.tsx",
+      "file": "src/components/tailgrids/link.tsx",
       "line": 10,
       "messageSubstring": "hover:text-primary-600 → hover:text-primary/70 (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/link.tsx",
+      "file": "src/components/tailgrids/link.tsx",
       "line": 11,
       "messageSubstring": "text-button-outline-text → text-foreground (derived value: verify visually)"
     },
     {
-      "file": "src/components/tailgrids/core/link.tsx",
+      "file": "src/components/tailgrids/link.tsx",
       "line": 11,
       "messageSubstring": "hover:text-text-100 → hover:text-muted-foreground (derived value: verify visually)"
     }
@@ -29,7 +29,7 @@
       "messageSubstring": "spread props: cannot verify `variant` in spread"
     },
     {
-      "file": "src/components/tailgrids/core/link.tsx",
+      "file": "src/components/tailgrids/link.tsx",
       "line": 1,
       "messageSubstring": "customized copy of link: could not replace with the v3.1 source; re-add with `tailgrids add link --overwrite` and port your changes, or use the agent prompt"
     }

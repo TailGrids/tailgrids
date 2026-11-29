@@ -1,4 +1,4 @@
-import { Progress } from "@/components/tailgrids/core/progress";
+import { Progress } from "@/components/tailgrids/progress";
 import { Progress as UIProgress } from "@/components/ui/progress";
 
 export function Page({ props, value }) {

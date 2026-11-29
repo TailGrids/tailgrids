@@ -1,5 +1,5 @@
 {
-  "replaced": ["src/components/tailgrids/core/calendar.tsx"],
+  "replaced": ["src/components/tailgrids/calendar.tsx"],
   "review": [],
   "unresolved": [
     {

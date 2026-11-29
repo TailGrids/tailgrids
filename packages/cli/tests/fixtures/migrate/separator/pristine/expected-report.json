@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/separator.tsx"
+    "src/components/tailgrids/separator.tsx"
   ],
   "review": [],
   "unresolved": []

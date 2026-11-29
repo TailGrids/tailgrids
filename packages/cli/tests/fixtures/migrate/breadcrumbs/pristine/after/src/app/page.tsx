@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@/components/tailgrids/core/breadcrumbs";
+import { Breadcrumbs } from "@/components/tailgrids/breadcrumbs";
 
 export function Page() {
   return (

@@ -1,6 +1,6 @@
 {
   "replaced": [
-    "src/components/tailgrids/core/command.tsx"
+    "src/components/tailgrids/command.tsx"
   ],
   "review": [],
   "unresolved": []
