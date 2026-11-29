@@ -25,18 +25,28 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 44,
-      "messageSubstring": "`MenubarRadioGroup`/`MenubarRadioItem` were folded into `MenubarItem`: put `selectionMode=\"single\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+      "line": 4,
+      "messageSubstring": "`Menubar` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 45,
-      "messageSubstring": "`MenubarRadioGroup`/`MenubarRadioItem` were folded into `MenubarItem`: put `selectionMode=\"single\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+      "line": 5,
+      "messageSubstring": "`MenubarCheckboxItem` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 48,
-      "messageSubstring": "`MenubarCheckboxItem` was folded into `MenubarItem`: put `selectionMode=\"multiple\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+      "line": 10,
+      "messageSubstring": "`MenubarMenu` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`MenubarRadioGroup` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`MenubarRadioItem` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/menubar.tsx",

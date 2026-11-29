@@ -7,7 +7,7 @@ export function Page({ props, ratio }) {
       <AspectRatio ratio="video">Video</AspectRatio>
       <AspectRatio ratio="square">Square</AspectRatio>
       <AspectRatio ratio="4/3">Four by three</AspectRatio>
-      <AspectRatio ratio={1.5}>Custom</AspectRatio>
+      <AspectRatio customRatio={1.5}>Custom</AspectRatio>
       <AspectRatio ratio="video" customRatio={2}>
         Both
       </AspectRatio>

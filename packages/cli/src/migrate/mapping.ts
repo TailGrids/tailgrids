@@ -179,6 +179,54 @@ export function getReadyComponents(): ReadyComponent[] {
   return result;
 }
 
+/** `switch` → `Switch`, `alert-dialog` → `Alert Dialog`. */
+export function displayName(component: string): string {
+  return component
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+export interface RenamedEntry {
+  /** display names, e.g. `Toggle` → `Switch` */
+  from: string;
+  to: string;
+}
+
+export interface RemovedEntry {
+  /** display name, e.g. `Modal` */
+  name: string;
+  /** display name of the replacement, e.g. `Dialog` */
+  replaceWith?: string;
+}
+
+/** Components that continue in v3.1 under another name. */
+export function getRenamedComponents(): RenamedEntry[] {
+  return getReadyComponents()
+    .filter((c) => c.codemod.renamed)
+    .map((c) => ({ from: displayName(c.name), to: displayName(c.codemod.renamed!.component) }));
+}
+
+/** Components that no longer ship in v3.1. */
+export function getRemovedComponents(): RemovedEntry[] {
+  return getReadyComponents()
+    .filter((c) => c.codemod.removed)
+    .map((c) => {
+      const replaceWith = c.codemod.removed!.replaceWith;
+      return {
+        name: displayName(c.name),
+        ...(replaceWith ? { replaceWith: displayName(replaceWith) } : {})
+      };
+    });
+}
+
+/** What to do about a removed component, for the summary: `rebuild with dialog` or `no v3.1 replacement`. */
+export function getRemovedHint(component: string): string {
+  const replaceWith = getReadyComponents().find((c) => c.name === component)?.codemod.removed
+    ?.replaceWith;
+  return replaceWith ? `rebuild with ${replaceWith}` : "no v3.1 replacement";
+}
+
 export function getTokenRows(): TokenRow[] {
   return mapping.tokens;
 }

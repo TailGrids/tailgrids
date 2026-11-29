@@ -1,41 +1,41 @@
 "use client";
 
-import { TabsContent, TabsList, Tabs, TabsTrigger } from "@/components/tailgrids/tabs";
+import { TabContent, TabList, TabRoot, TabTrigger } from "@/components/tailgrids/tabs";
 
 export function Page() {
   return (
     <div>
-      <Tabs defaultSelectedKey="overview" variant="default">
-        <TabsList>
-          <TabsTrigger id="overview">Overview</TabsTrigger>
-          <TabsTrigger id="analytics" icon={<Icon />} badge={3}>
+      <TabRoot defaultValue="overview" variant="default">
+        <TabList>
+          <TabTrigger value="overview">Overview</TabTrigger>
+          <TabTrigger value="analytics" icon={<Icon />} badge={3}>
             Analytics
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent id="overview">Overview content</TabsContent>
-        <TabsContent id="analytics">Analytics content</TabsContent>
-      </Tabs>
+          </TabTrigger>
+        </TabList>
+        <TabContent value="overview">Overview content</TabContent>
+        <TabContent value="analytics">Analytics content</TabContent>
+      </TabRoot>
 
-      <Tabs defaultSelectedKey="home" variant="line">
-        <TabsList>
-          <TabsTrigger id="home">Home</TabsTrigger>
-        </TabsList>
-        <TabsContent id="home">Home content</TabsContent>
-      </Tabs>
+      <TabRoot defaultValue="home" variant="minimal">
+        <TabList>
+          <TabTrigger value="home">Home</TabTrigger>
+        </TabList>
+        <TabContent value="home">Home content</TabContent>
+      </TabRoot>
 
-      <Tabs defaultSelectedKey="team" orientation="horizontal" variant="default">
-        <TabsList>
-          <TabsTrigger id="team">Team</TabsTrigger>
-        </TabsList>
-        <TabsContent id="team">Team content</TabsContent>
-      </Tabs>
+      <TabRoot defaultValue="team" direction="horizontal" variant="default">
+        <TabList>
+          <TabTrigger value="team">Team</TabTrigger>
+        </TabList>
+        <TabContent value="team">Team content</TabContent>
+      </TabRoot>
 
-      <Tabs defaultSelectedKey="stats" orientation="vertical">
-        <TabsList>
-          <TabsTrigger id="stats">Stats</TabsTrigger>
-        </TabsList>
-        <TabsContent id="stats">Stats content</TabsContent>
-      </Tabs>
+      <TabRoot defaultValue="stats" direction="vertical">
+        <TabList>
+          <TabTrigger value="stats">Stats</TabTrigger>
+        </TabList>
+        <TabContent value="stats">Stats content</TabContent>
+      </TabRoot>
     </div>
   );
 }

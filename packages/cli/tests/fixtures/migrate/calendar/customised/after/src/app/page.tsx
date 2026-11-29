@@ -14,7 +14,7 @@ import { Calendar as OtherCalendar } from "@/components/ui/calendar";
 export function Page({ props, isBlocked }) {
   return (
     <div>
-      <Calendar aria-label="Appointment" isDisabled>
+      <Calendar aria-label="Appointment" disabled>
         <CalendarHeader>
           <NavButton slot="previous" />
           <CalendarHeading />
@@ -28,7 +28,7 @@ export function Page({ props, isBlocked }) {
         </CalendarGrid>
       </Calendar>
 
-      <Calendar aria-label="Read only" isReadOnly />
+      <Calendar aria-label="Read only" readonly />
 
       <Calendar aria-label="Year picker">
         <CalendarHeader>

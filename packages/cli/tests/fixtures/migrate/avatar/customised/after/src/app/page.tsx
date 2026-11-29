@@ -11,10 +11,10 @@ import { Avatar as UIAvatar } from "@/components/ui/avatar";
 export function Page({ props, size }) {
   return (
     <div>
-      <Avatar size="default">
+      <Avatar size="md">
         <AvatarImage src="/a.png" alt="A" />
         <AvatarFallback>A</AvatarFallback>
-        <AvatarBadge size="default" status="online" />
+        <AvatarBadge size="md" status="online" />
       </Avatar>
       <Avatar size="sm">
         <AvatarFallback>B</AvatarFallback>
@@ -23,7 +23,7 @@ export function Page({ props, size }) {
         <Avatar size="lg">
           <AvatarFallback>C</AvatarFallback>
         </Avatar>
-        <AvatarGroupCount size="default">+3</AvatarGroupCount>
+        <AvatarGroupCount size="md">+3</AvatarGroupCount>
       </AvatarGroup>
       <UIAvatar size="md">Other library</UIAvatar>
       <Avatar size={size}>Dynamic</Avatar>

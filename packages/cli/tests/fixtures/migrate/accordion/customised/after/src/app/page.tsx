@@ -1,36 +1,36 @@
 import {
   AccordionContent,
   AccordionItem,
-  Accordion,
+  AccordionRoot,
   AccordionTrigger
 } from "@/components/tailgrids/accordion";
-import { Accordion as OtherAccordionRoot } from "@/components/ui/accordion";
+import { AccordionRoot as OtherAccordionRoot } from "@/components/ui/accordion";
 
 export function Page({ dynamic }: { dynamic: string }) {
   return (
     <div>
-      <Accordion variant="style_five">
-        <AccordionItem id="one">
+      <AccordionRoot variant="style_five">
+        <AccordionItem value="one">
           <AccordionTrigger>One</AccordionTrigger>
           <AccordionContent>Body</AccordionContent>
         </AccordionItem>
-        <AccordionItem id={dynamic}>
+        <AccordionItem value={dynamic}>
           <AccordionTrigger>Dynamic</AccordionTrigger>
           <AccordionContent>Body</AccordionContent>
         </AccordionItem>
-      </Accordion>
-      <Accordion type="multiple" collapsible>
+      </AccordionRoot>
+      <AccordionRoot type="multiple" collapsible>
         <AccordionItem id="two">
           <AccordionTrigger>Two</AccordionTrigger>
           <AccordionContent>Body</AccordionContent>
         </AccordionItem>
-      </Accordion>
-      <Accordion {...{ variant: "style_one" }}>
+      </AccordionRoot>
+      <AccordionRoot {...{ variant: "style_one" }}>
         <AccordionItem id="three">
           <AccordionTrigger>Three</AccordionTrigger>
           <AccordionContent>Body</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </AccordionRoot>
       <OtherAccordionRoot>Other library</OtherAccordionRoot>
     </div>
   );

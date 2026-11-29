@@ -3,15 +3,15 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  Table,
+  TableRoot,
   TableRow
 } from "@/components/tailgrids/table";
-import { Table as OtherTableRoot } from "@/components/ui/table";
+import { TableRoot as OtherTableRoot } from "@/components/ui/table";
 
 export function Page({ props }: { props: object }) {
   return (
     <div>
-      <Table fullBleed>
+      <TableRoot fullBleed>
         <TableHeader>
           <TableRow>
             <TableHead>Product</TableHead>
@@ -22,28 +22,28 @@ export function Page({ props }: { props: object }) {
             <TableCell>Laptop</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
-      <Table className="rounded-none">
+      </TableRoot>
+      <TableRoot className="rounded-none">
         <TableBody>
           <TableRow>
             <TableCell>Mouse</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
-      <Table fullBleed={false}>
+      </TableRoot>
+      <TableRoot fullBleed={false}>
         <TableBody>
           <TableRow>
             <TableCell>Keyboard</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
-      <Table {...props}>
+      </TableRoot>
+      <TableRoot {...props}>
         <TableBody>
           <TableRow>
             <TableCell>Spread</TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </TableRoot>
       <OtherTableRoot>Other library</OtherTableRoot>
     </div>
   );

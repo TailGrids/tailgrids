@@ -3,11 +3,11 @@ import { NativeSelect } from "@/components/tailgrids/native-select";
 export function Page() {
   return (
     <div>
-      <NativeSelect isInvalid>
+      <NativeSelect variant="error">
         <option>One</option>
       </NativeSelect>
-      <NativeSelect state="success" />
-      <NativeSelect disabled />
+      <NativeSelect variant="success" />
+      <NativeSelect variant="default" disabled />
     </div>
   );
 }

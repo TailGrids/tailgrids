@@ -12,7 +12,7 @@ You are migrating a project that uses Tailgrids Core components (copied into the
 4. Visit every entry under **Needs visual review**: the codemod applied a derived value (not a 1:1 Figma token). Check the result against the surrounding design in both light and dark mode, adjust with the semantic token / tint listed in the table if needed, and leave it otherwise.
 5. **Project tokens left unchanged** lists custom properties the project defined itself. `migrate` never rewrites them. Only if the user asks, map them onto the v3.1 semantic tokens; otherwise leave them.
 6. Handle the caveats in the *Not rewritten by `migrate`* section even when the report does not list them: `migrate` cannot see all of them (e.g. default imports, raw `<button>` children, tabs layout).
-7. Renames and removals: the Core component Toggle is now Switch (`migrate` renames the file and call sites). Modal and Overlay no longer exist: move their usages to Dialog (or Sheet / Alert Dialog) by hand.
+7. Renames and removals: the Core component Toggle is now Switch (`migrate` renames the file and call sites). Modal and Overlay no longer exist: move their usages to Dialog by hand.
 8. Re-run `npx @tailgrids/cli@latest migrate --dry-run`: it must report no diff and no unresolved cases that you have not deliberately kept. Then run the project's type-check, lint and tests, and look at the pages in the browser in both modes. `.bak` files next to changed stylesheets are backups of the originals; leave them for the user to delete.
 
 ## Rules
@@ -22,7 +22,7 @@ You are migrating a project that uses Tailgrids Core components (copied into the
 - Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.
 - Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.
 - Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.
-- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure.
+- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure. Call sites of a customised copy are left at the v3.0 API on purpose: update them once the copy is ported.
 
 ## How the token mapping works
 

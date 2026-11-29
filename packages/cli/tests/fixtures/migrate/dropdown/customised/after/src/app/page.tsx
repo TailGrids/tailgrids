@@ -2,8 +2,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuGroup,
+  DropdownMenuHeader,
+  DropdownMenuSection,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/tailgrids/dropdown";
@@ -17,12 +17,12 @@ export function Page({ items }) {
           Open
         </DropdownMenuTrigger>
         <DropdownMenuContent className="text-muted-foreground">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Account</DropdownMenuLabel>
+          <DropdownMenuSection>
+            <DropdownMenuHeader>Account</DropdownMenuHeader>
             <DropdownMenuItem className="focus:bg-accent">
               Edit
             </DropdownMenuItem>
-          </DropdownMenuGroup>
+          </DropdownMenuSection>
           <DropdownMenuSeparator className="bg-(--border-color-base-100)" />
           <DropdownMenuItem>Delete</DropdownMenuItem>
         </DropdownMenuContent>

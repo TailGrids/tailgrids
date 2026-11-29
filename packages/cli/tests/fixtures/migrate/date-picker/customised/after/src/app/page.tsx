@@ -10,7 +10,7 @@ import { DatePicker as OtherDatePicker } from "@/components/ui/date-picker";
 export function Page({ props }) {
   return (
     <div>
-      <DatePicker isDisabled>
+      <DatePicker disabled>
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
           <DatePickerTrigger />
@@ -18,7 +18,7 @@ export function Page({ props }) {
         <DatePickerPopover />
       </DatePicker>
 
-      <DatePicker isReadOnly>
+      <DatePicker readOnly>
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
           <DatePickerTrigger />
@@ -26,7 +26,7 @@ export function Page({ props }) {
         <DatePickerPopover />
       </DatePicker>
 
-      <DatePicker isRequired>
+      <DatePicker required>
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
           <DatePickerTrigger />
@@ -34,7 +34,7 @@ export function Page({ props }) {
         <DatePickerPopover />
       </DatePicker>
 
-      <DatePicker isInvalid>
+      <DatePicker invalid>
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
           <DatePickerTrigger />

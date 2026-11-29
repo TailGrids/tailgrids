@@ -35,13 +35,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 31,
-      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 32,
-      "messageSubstring": "spread props: cannot verify `status`/`variant` in spread"
+      "line": 2,
+      "messageSubstring": "`Alert` comes from your customised alert copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/alert.tsx",

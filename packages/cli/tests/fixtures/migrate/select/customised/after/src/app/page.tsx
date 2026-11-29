@@ -6,7 +6,7 @@ import {
   SelectIndicator,
   SelectItem,
   SelectLabel,
-  SelectGroup,
+  SelectSection,
   SelectTrigger,
   SelectValue
 } from "@/components/tailgrids/select";
@@ -21,10 +21,10 @@ export function Page({ fruits }) {
       </SelectTrigger>
       <SelectDescription>Pick one</SelectDescription>
       <SelectContent>
-        <SelectGroup>
+        <SelectSection>
           <SelectHeader>Fruits</SelectHeader>
           <SelectItem id="apple">Apple</SelectItem>
-        </SelectGroup>
+        </SelectSection>
       </SelectContent>
     </Select>
   );

@@ -40,18 +40,23 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 22,
-      "messageSubstring": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+      "line": 2,
+      "messageSubstring": "`AccordionContent` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 22,
-      "messageSubstring": "`type`/`collapsible` are replaced by React Aria's `allowsMultipleExpanded` / `defaultExpandedKeys`."
+      "line": 3,
+      "messageSubstring": "`AccordionItem` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 28,
-      "messageSubstring": "spread props: cannot verify `value`/`type`/`collapsible` in spread"
+      "line": 4,
+      "messageSubstring": "`AccordionRoot` (`Accordion` in v3.1) comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`AccordionTrigger` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/accordion.tsx",

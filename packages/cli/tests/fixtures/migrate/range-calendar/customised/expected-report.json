@@ -4,159 +4,109 @@
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 37,
-      "messageSubstring": "bg-background-50 \u2192 bg-popover"
+      "messageSubstring": "bg-background-50 → bg-popover"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 106,
-      "messageSubstring": "text-text-50 \u2192 text-foreground"
+      "messageSubstring": "text-text-50 → text-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 165,
-      "messageSubstring": "bg-background-50 \u2192 bg-popover"
+      "messageSubstring": "bg-background-50 → bg-popover"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 165,
-      "messageSubstring": "text-text-100 \u2192 text-muted-foreground"
+      "messageSubstring": "text-text-100 → text-muted-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
-      "messageSubstring": "data-[outside-month=true]:text-text-200 \u2192 data-[outside-month=true]:text-muted-foreground"
+      "messageSubstring": "data-[outside-month=true]:text-text-200 → data-[outside-month=true]:text-muted-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
-      "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100 \u2192 group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-muted-foreground"
+      "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100 → group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-muted-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
-      "messageSubstring": "group-data-[unavailable=true]:text-text-100 \u2192 group-data-[unavailable=true]:text-muted-foreground"
+      "messageSubstring": "group-data-[unavailable=true]:text-text-100 → group-data-[unavailable=true]:text-muted-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 207,
-      "messageSubstring": "data-[focus-visible=true]:ring-offset-background-50 \u2192 data-[focus-visible=true]:ring-offset-background"
+      "messageSubstring": "data-[focus-visible=true]:ring-offset-background-50 → data-[focus-visible=true]:ring-offset-background"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 243,
-      "messageSubstring": "bg-background-50 \u2192 bg-popover"
+      "messageSubstring": "bg-background-50 → bg-popover"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 386,
-      "messageSubstring": "bg-background-100 \u2192 bg-popover"
+      "messageSubstring": "bg-background-100 → bg-popover"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 393,
-      "messageSubstring": "text-text-100 \u2192 text-muted-foreground"
+      "messageSubstring": "text-text-100 → text-muted-foreground"
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",
       "line": 433,
-      "messageSubstring": "text-text-50 \u2192 text-foreground"
+      "messageSubstring": "text-text-50 → text-foreground"
     }
   ],
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 18,
-      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
+      "line": 2,
+      "messageSubstring": "`RangeCalendar` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 19,
-      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+      "line": 3,
+      "messageSubstring": "`RangeCalendarCell` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 20,
-      "messageSubstring": "RangeCalendarHeading was removed: RangeCalendar renders its caption itself. Delete it."
+      "line": 4,
+      "messageSubstring": "`RangeCalendarGrid` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 21,
-      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+      "line": 5,
+      "messageSubstring": "`RangeCalendarGridBody` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 23,
-      "messageSubstring": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it."
+      "line": 6,
+      "messageSubstring": "`RangeCalendarGridHeader` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 24,
-      "messageSubstring": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it."
+      "line": 7,
+      "messageSubstring": "`RangeCalendarHeader` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 25,
-      "messageSubstring": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it."
+      "line": 8,
+      "messageSubstring": "`RangeCalendarHeading` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 26,
-      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
+      "line": 9,
+      "messageSubstring": "`RangeCalendarYearPicker` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 34,
-      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 35,
-      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 36,
-      "messageSubstring": "RangeCalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on RangeCalendar. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 37,
-      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 39,
-      "messageSubstring": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 40,
-      "messageSubstring": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 41,
-      "messageSubstring": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 42,
-      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 47,
-      "messageSubstring": "`visibleDuration` is now `numberOfMonths` (a number). Replace it by hand."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 50,
-      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 53,
-      "messageSubstring": "spread props: cannot verify `disabled`/`readonly`/`visibleDuration` in spread"
+      "line": 10,
+      "messageSubstring": "`RangeNavButton` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/range-calendar.tsx",

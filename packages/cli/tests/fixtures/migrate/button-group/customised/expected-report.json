@@ -10,33 +10,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "ButtonGroup `size` was removed (D16); give each child Button its own `size`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 14,
-      "messageSubstring": "ButtonGroup `size` was removed (D16); give each child Button its own `size`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 27,
-      "messageSubstring": "ButtonGroup `variant` was removed (D16); give each child Button its own `variant`/`appearance`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 28,
-      "messageSubstring": "spread props: cannot verify `variant`/`size` in spread"
+      "line": 1,
+      "messageSubstring": "`ButtonGroup` comes from your customised button-group copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/button-group.tsx",

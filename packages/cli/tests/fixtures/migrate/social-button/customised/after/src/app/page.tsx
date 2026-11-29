@@ -4,21 +4,21 @@ import { SocialButton as UISocialButton } from "@/components/ui/social-button";
 export function Page({ props, tone }) {
   return (
     <div>
-      <SocialButton variant="default">Google</SocialButton>
-      <SocialButton variant="destructive" size="sm">
+      <SocialButton variant="primary">Google</SocialButton>
+      <SocialButton variant="danger" size="sm">
         Danger
       </SocialButton>
-      <SocialButton variant="ghost">
+      <SocialButton variant="ghost" appearance="outline">
         Ghost
       </SocialButton>
-      <SocialButton appearance="default">Fill</SocialButton>
-      <SocialButton size="default" isDisabled isPending onPress={() => {}}>
+      <SocialButton appearance="fill">Fill</SocialButton>
+      <SocialButton size="md" disabled pending onPress={() => {}}>
         Saving
       </SocialButton>
-      <SocialButton size="icon">
+      <SocialButton iconOnly>
         <Icon />
       </SocialButton>
-      <SocialButton size="lg">
+      <SocialButton iconOnly={false} size="lg">
         Large
       </SocialButton>
       <SocialButton readOnly>Read only</SocialButton>

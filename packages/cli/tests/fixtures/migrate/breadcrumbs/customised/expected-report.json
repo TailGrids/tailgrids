@@ -15,18 +15,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 15,
-      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+      "line": 1,
+      "messageSubstring": "`Breadcrumbs` comes from your customised breadcrumbs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/breadcrumbs.tsx",

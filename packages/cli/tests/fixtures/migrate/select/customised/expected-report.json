@@ -25,43 +25,53 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "`label` → `<FieldLabel>` child"
+      "line": 2,
+      "messageSubstring": "`Select` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "`description` → `<FieldDescription>` child"
+      "line": 3,
+      "messageSubstring": "`SelectContent` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "`errorMessage` → `<FieldError>` child"
+      "line": 4,
+      "messageSubstring": "`SelectDescription` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "`items` now goes on `<SelectList>`/its children"
+      "line": 5,
+      "messageSubstring": "`SelectHeader` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 17,
-      "messageSubstring": "`SelectLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `SelectLabel` is the group heading, formerly `SelectHeader`)"
+      "line": 6,
+      "messageSubstring": "`SelectIndicator` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 20,
-      "messageSubstring": "`SelectIndicator` was removed: the trigger renders its own chevron; delete the `SelectIndicator` child"
+      "line": 7,
+      "messageSubstring": "`SelectItem` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 22,
-      "messageSubstring": "`SelectDescription` was removed: use `FieldDescription` from `field`"
+      "line": 8,
+      "messageSubstring": "`SelectLabel` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 25,
-      "messageSubstring": "`SelectHeader` was renamed `SelectLabel` (the group heading); rename it by hand, as `SelectLabel` also names the v3 field label"
+      "line": 9,
+      "messageSubstring": "`SelectSection` (`SelectGroup` in v3.1) comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`SelectTrigger` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`SelectValue` comes from your customised select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/select.tsx",

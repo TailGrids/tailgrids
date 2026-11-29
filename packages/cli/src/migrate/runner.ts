@@ -3,8 +3,8 @@ import path from "node:path";
 import chalk from "chalk";
 import ora from "ora";
 import { AGENT_PROMPT_URL, GUIDE_URL, renderAgentPrompt } from "./docs.ts";
-import { migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult } from "./index.ts";
-import { getReadyComponents } from "./mapping.ts";
+import { isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult } from "./index.ts";
+import { getRemovedHint } from "./mapping.ts";
 import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
 
 /**
@@ -29,6 +29,14 @@ export class MissingAnswer extends Error {
   constructor(readonly question: string, readonly flag: string) {
     super(`"${question}" needs an answer, but stdin is not a terminal. Pass ${flag}.`);
     this.name = "MissingAnswer";
+  }
+}
+
+/** Flags that contradict each other. */
+export class InvalidFlags extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "InvalidFlags";
   }
 }
 
@@ -147,12 +155,6 @@ function wrap(names: string[]): string {
   }
   lines.push(current);
   return lines.join(`\n${" ".repeat(LABEL + 2)}`);
-}
-
-function removedHint(component: string): string {
-  const entry = getReadyComponents().find((c) => c.name === component);
-  const replaceWith = entry?.codemod.removed?.replaceWith;
-  return replaceWith ? `rebuild with ${replaceWith}` : "no v3.1 replacement";
 }
 
 /**
@@ -328,7 +330,7 @@ function renderSummary(
     line(out, `${" ".repeat(LABEL + 2)}${chalk.dim(wrap(customised.map((c) => c.component)))}`);
   }
   for (const c of removed) {
-    line(out, row("Removed", `${c.component}  ${chalk.dim(`${removedHint(c.component)} by hand`)}`));
+    line(out, row("Removed", `${c.component}  ${chalk.dim(`${getRemovedHint(c.component)} by hand`)}`));
   }
   if (pristine.length + renamed.length + customised.length + removed.length === 0) {
     line(out, row("Components", chalk.dim("none found")));
@@ -510,6 +512,34 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
   return L.join("\n");
 }
 
+/**
+ * The theme and compatibility answers, shared by the dry run and the real run.
+ * `ask` answers a question (the flag, then the default, then the prompt). The
+ * compatibility stylesheet imports on top of the v3.1 theme, so it is only
+ * asked, and only defaults to yes, when the theme is replaced.
+ */
+async function resolveAnswers(
+  plan: MigratePlan,
+  flags: MigrateFlags,
+  ask: (question: Question<boolean>) => Promise<boolean>
+): Promise<CssAnswers> {
+  if (plan.mainStylesheet === null) return { css: false, compat: false };
+  const css = await ask({
+    message: `Replace the Tailgrids theme in ${plan.mainStylesheet} with the v3.1 theme stylesheet?`,
+    flag: "--css/--no-css",
+    value: flags.css,
+    default: true
+  });
+  if (!css) return { css, compat: false };
+  const compat = await ask({
+    message: `Add the compatibility stylesheet (${COMPAT_STYLESHEET}) so unmigrated code keeps rendering?`,
+    flag: "--compat/--no-compat",
+    value: flags.compat,
+    default: plan.recommendCompat
+  });
+  return { css, compat };
+}
+
 function isCancel(error: unknown): boolean {
   return (
     error instanceof PromptCancelled ||
@@ -546,16 +576,24 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
   line(out);
 
   try {
+    if (flags.compat === true && flags.css === false) {
+      throw new InvalidFlags(
+        "--compat needs the v3.1 theme: the compatibility stylesheet is imported after it. Drop --no-css, or drop --compat."
+      );
+    }
+    if (await isAlreadyMigrated(cwd)) {
+      line(out, `${ok} Already on v3.1: nothing to migrate.`);
+      line(out);
+      return 0;
+    }
+
     if (dryRun) {
       const scan = await step(out, spinner, "Scanning project", "Scanned project", () =>
         migrate({ cwd, dryRun: true })
       );
       const plan = scan.plan;
       renderPlan(out, plan);
-      const answers: CssAnswers = {
-        css: plan.mainStylesheet !== null && (flags.css ?? true),
-        compat: plan.mainStylesheet !== null && (flags.compat ?? plan.recommendCompat)
-      };
+      const answers = await resolveAnswers(plan, flags, async (q) => q.value ?? q.default);
       const result =
         answers.css || answers.compat ? await migrate({ cwd, dryRun: true, answers }) : scan;
       line(out, chalk.bold("Answers"));
@@ -589,21 +627,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
     const plan = scan.plan;
     renderPlan(out, plan);
 
-    const answers: CssAnswers = { css: false, compat: false };
-    if (plan.mainStylesheet !== null) {
-      answers.css = await confirm({
-        message: `Replace the Tailgrids theme in ${plan.mainStylesheet} with the v3.1 theme stylesheet?`,
-        flag: "--css/--no-css",
-        value: flags.css,
-        default: true
-      });
-      answers.compat = await confirm({
-        message: `Add the compatibility stylesheet (${COMPAT_STYLESHEET}) so unmigrated code keeps rendering?`,
-        flag: "--compat/--no-compat",
-        value: flags.compat,
-        default: plan.recommendCompat
-      });
-    }
+    const answers = await resolveAnswers(plan, flags, confirm);
 
     const asked = await hooks?.ask?.({ cwd, plan, answers: { ...answers }, flags, confirm, select });
 
@@ -641,7 +665,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
     return 0;
   } catch (error) {
     if (isCancel(error)) return cancelled(out);
-    if (error instanceof MissingAnswer) {
+    if (error instanceof MissingAnswer || error instanceof InvalidFlags) {
       line(out, `${fail} ${chalk.red(error.message)}`);
       return 1;
     }

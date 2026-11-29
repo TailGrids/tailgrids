@@ -1,30 +1,30 @@
-import { Button, buttonVariants } from "@/components/tailgrids/button";
+import { Button, buttonStyles } from "@/components/tailgrids/button";
 import { Button as UIButton } from "@/components/ui/button";
 
 export function Page({ props, isDanger, flag }) {
-  const cls = buttonVariants({ variant: "destructive", appearance: "outline", size: "default" });
+  const cls = buttonStyles({ variant: "danger", appearance: "outline", size: "md" });
   return (
     <div>
-      <Button variant="default">Save</Button>
-      <Button variant="destructive" appearance="outline" size="sm">
+      <Button variant="primary">Save</Button>
+      <Button variant="danger" appearance="outline" size="sm">
         Delete
       </Button>
-      <Button variant="success">
+      <Button variant="success" appearance="fill">
         Ok
       </Button>
-      <Button variant="ghost">
+      <Button variant="ghost" appearance="outline">
         Ghost
       </Button>
-      <Button size="default" isDisabled isPending onPress={() => {}}>
+      <Button size="md" disabled pending onPress={() => {}}>
         Saving
       </Button>
-      <Button size="icon">
+      <Button iconOnly>
         <Icon />
       </Button>
-      <Button size="icon-sm">
+      <Button iconOnly size="sm">
         <Icon />
       </Button>
-      <Button size="lg">
+      <Button iconOnly={false} size="lg">
         Large
       </Button>
       <Button className="bg-primary hover:bg-primary/70 px-2">
