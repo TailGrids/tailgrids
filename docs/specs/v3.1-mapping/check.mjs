@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../../..");
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : d; };
-const legacyCss = arg("--legacy-css", join(root, "apps/docs/content/get-started/themes/tailgrids-compat.css"));
+const legacyCss = arg("--legacy-css", join(root, "apps/docs/content/get-started/themes/tailgrids-v3.0-compat.css"));
 const coreDir = arg("--core", join(root, "apps/docs/src/registry/core"));
 const map = JSON.parse(readFileSync(join(here, "mapping.json"), "utf8"));
 const errors = [];

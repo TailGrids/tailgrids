@@ -9,17 +9,23 @@ import type { Config } from "./index.ts";
 const __dirname = getDirname();
 
 const THEME_TEMPLATE = "tailgrids.css";
+const COMPAT_TEMPLATE = "tailgrids-v3.0-compat.css";
 
-function getThemeTemplatePath() {
-  const templatePath = path.resolve(
-    __dirname,
-    "./templates/themes",
-    THEME_TEMPLATE
-  );
+function getTemplatePath(fileName: string, label: string) {
+  const templatePath = path.resolve(__dirname, "./templates/themes", fileName);
   if (!existsSync(templatePath)) {
-    throw new Error("Theme stylesheet template not found");
+    throw new Error(`${label} template not found`);
   }
   return templatePath;
+}
+
+function getThemeTemplatePath() {
+  return getTemplatePath(THEME_TEMPLATE, "Theme stylesheet");
+}
+
+/** Path to the Compatibility stylesheet shipped in the CLI templates. */
+export function getCompatStylesheetPath() {
+  return getTemplatePath(COMPAT_TEMPLATE, "Compatibility stylesheet");
 }
 
 export async function createCSSFile(spinner: Ora) {
