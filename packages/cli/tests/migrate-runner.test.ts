@@ -1,0 +1,414 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { stripVTControlCharacters } from "node:util";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { copyTemplates } from "../scripts/copy-templates.ts";
+import {
+  PromptCancelled,
+  runMigrate,
+  type MigrateFlags,
+  type MigrateRunnerHooks,
+  type Prompter
+} from "../src/migrate/runner.ts";
+
+// The `migrate` command runner, driven with a scripted prompter and a fake
+// output stream against a real project on disk.
+const dist = await vi.hoisted(async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  return { dir: fs.mkdtempSync(path.join(os.tmpdir(), "cli-dist-")) };
+});
+vi.mock("../src/utils/get-dirname.ts", () => ({
+  getDirname: () => dist.dir
+}));
+
+const FIXTURES = path.resolve(__dirname, "fixtures");
+
+beforeAll(async () => {
+  await copyTemplates(
+    path.resolve(__dirname, "../src/templates"),
+    path.join(dist.dir, "templates")
+  );
+});
+
+function copyDir(from: string, to: string): void {
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const source = path.join(from, entry.name);
+    const target = path.join(to, entry.name);
+    if (entry.isDirectory()) copyDir(source, target);
+    else fs.copyFileSync(source, target);
+  }
+}
+
+function snapshot(dir: string): Record<string, string> {
+  const files: Record<string, string> = {};
+  const walk = (current: string) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else files[path.relative(dir, full)] = fs.readFileSync(full, "utf8");
+    }
+  };
+  walk(dir);
+  return files;
+}
+
+const created: string[] = [];
+afterEach(() => {
+  for (const directory of created.splice(0)) {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+/** Components (pristine button, customised badge, Toggle, Modal) plus a main stylesheet. */
+function tempProject(): string {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), "tailgrids-runner-"));
+  created.push(project);
+  copyDir(path.join(FIXTURES, "migrate-plan/components/before"), project);
+  copyDir(path.join(FIXTURES, "migrate-theme/single/before"), project);
+  return project;
+}
+
+interface Asked {
+  message: string;
+  default?: boolean;
+}
+
+/**
+ * Answers confirms by matching the message; `"cancel"` throws like Ctrl-C.
+ * `onAsk` runs before answering (e.g. to snapshot the project).
+ */
+function scripted(
+  answers: [RegExp, boolean | "cancel"][],
+  onAsk?: (message: string) => void
+): Prompter & { asked: Asked[] } {
+  const asked: Asked[] = [];
+  return {
+    asked,
+    async confirm({ message, default: def }) {
+      asked.push({ message, default: def });
+      onAsk?.(message);
+      const match = answers.find(([pattern]) => pattern.test(message));
+      if (!match) throw new Error(`unexpected question: ${message}`);
+      if (match[1] === "cancel") throw new PromptCancelled();
+      return match[1];
+    },
+    async select() {
+      throw new Error("unexpected select");
+    }
+  };
+}
+
+const START = /^Migrate this project from v3\.0 to v3\.1\?/;
+const CSS = /^Replace the Tailgrids theme/;
+const COMPAT = /^Add the compatibility stylesheet/;
+const FINAL = /^Apply these changes\?/;
+const ALL_YES: [RegExp, boolean][] = [
+  [START, true],
+  [CSS, true],
+  [COMPAT, true],
+  [FINAL, true]
+];
+
+async function run(
+  cwd: string,
+  options: {
+    prompter?: Prompter;
+    flags?: MigrateFlags;
+    isTTY?: boolean;
+    hooks?: MigrateRunnerHooks;
+  } = {}
+) {
+  let text = "";
+  const code = await runMigrate({
+    cwd,
+    flags: options.flags ?? {},
+    prompter: options.prompter ?? scripted([]),
+    out: { write: (chunk: string) => void (text += chunk) },
+    isTTY: options.isTTY ?? true,
+    hooks: options.hooks
+  });
+  return { code, text: stripVTControlCharacters(text) };
+}
+
+describe("migrate command runner", () => {
+  it("asks start, theme, compatibility and final questions in order, writing nothing before the final confirm", async () => {
+    const cwd = tempProject();
+    const before = snapshot(cwd);
+    const prompter = scripted(ALL_YES, () => {
+      expect(snapshot(cwd)).toEqual(before);
+    });
+
+    const { code } = await run(cwd, { prompter });
+
+    expect(code).toBe(0);
+    expect(prompter.asked.map((q) => q.message)).toEqual([
+      expect.stringMatching(START),
+      expect.stringMatching(CSS),
+      expect.stringMatching(COMPAT),
+      expect.stringMatching(FINAL)
+    ]);
+    expect(snapshot(cwd)).not.toEqual(before);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids-v3.0-compat.css"))).toBe(true);
+    expect(fs.existsSync(path.join(cwd, "styles/main.css.bak"))).toBe(true);
+    expect(fs.existsSync(path.join(cwd, "tailgrids-migrate-report.md"))).toBe(true);
+  });
+
+  for (const [label, at] of [
+    ["start", START],
+    ["theme", CSS],
+    ["compatibility", COMPAT],
+    ["final", FINAL]
+  ] as const) {
+    it(`cancelling at the ${label} question exits 0 and writes nothing`, async () => {
+      const cwd = tempProject();
+      const before = snapshot(cwd);
+      const prompter = scripted([
+        ...ALL_YES.filter(([pattern]) => pattern !== at),
+        [at, "cancel"]
+      ]);
+
+      const { code, text } = await run(cwd, { prompter });
+
+      expect(code).toBe(0);
+      expect(snapshot(cwd)).toEqual(before);
+      expect(text).toContain("Nothing was changed");
+    });
+  }
+
+  it("answering No to the start or final confirm exits 0 and writes nothing", async () => {
+    for (const at of [START, FINAL]) {
+      const cwd = tempProject();
+      const before = snapshot(cwd);
+      const prompter = scripted([
+        ...ALL_YES.filter(([pattern]) => pattern !== at),
+        [at, false]
+      ]);
+      const { code } = await run(cwd, { prompter });
+      expect(code).toBe(0);
+      expect(snapshot(cwd)).toEqual(before);
+    }
+  });
+
+  it("shows the plan before the theme question", async () => {
+    const cwd = tempProject();
+    let shown = "";
+    let text = "";
+    await runMigrate({
+      cwd,
+      flags: {},
+      isTTY: true,
+      out: { write: (chunk: string) => void (text += chunk) },
+      prompter: scripted([[START, true], [CSS, "cancel"]], (message) => {
+        if (CSS.test(message)) shown = stripVTControlCharacters(text);
+      })
+    });
+
+    expect(shown).toMatch(/Components\s+4 found · 1 pristine · 1 customised · 1 renamed · 1 removed/);
+    expect(shown).toMatch(/Stylesheet\s+styles\/main\.css/);
+    expect(shown).toMatch(/Project tokens\s+1 \(left unchanged\)/);
+  });
+
+  it("defaults the compatibility question to Yes when customised or removed copies remain", async () => {
+    const cwd = tempProject();
+    const prompter = scripted([[START, true], [CSS, true], [COMPAT, "cancel"]]);
+    await run(cwd, { prompter });
+    expect(prompter.asked.find((q) => COMPAT.test(q.message))?.default).toBe(true);
+  });
+
+  it("defaults the compatibility question to No for a clean project", async () => {
+    const cwd = tempProject();
+    for (const name of ["badge.tsx", "modal.tsx", "toggle.tsx"]) {
+      fs.rmSync(path.join(cwd, "src/components/tailgrids/core", name));
+    }
+    // brand-500 is a project token, not a reason for compatibility
+    const prompter = scripted([[START, true], [CSS, true], [COMPAT, "cancel"]]);
+    await run(cwd, { prompter });
+    expect(prompter.asked.find((q) => COMPAT.test(q.message))?.default).toBe(false);
+  });
+
+  it("does not ask the theme questions without a main stylesheet", async () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "tailgrids-runner-"));
+    created.push(cwd);
+    copyDir(path.join(FIXTURES, "migrate-plan/components/before"), cwd);
+    const prompter = scripted([[START, true], [FINAL, true]]);
+
+    const { code, text } = await run(cwd, { prompter });
+
+    expect(code).toBe(0);
+    expect(prompter.asked).toHaveLength(2);
+    expect(text).toMatch(/Stylesheet\s+none found — theme steps skipped/);
+  });
+
+  it("flags answer their questions; --yes accepts the confirms and defaults", async () => {
+    const cwd = tempProject();
+    const prompter = scripted([]);
+
+    const { code } = await run(cwd, {
+      prompter,
+      flags: { yes: true, css: true, compat: false },
+      isTTY: false
+    });
+
+    expect(code).toBe(0);
+    expect(prompter.asked).toEqual([]);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids.css"))).toBe(true);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids-v3.0-compat.css"))).toBe(false);
+  });
+
+  it("--yes uses the recommended defaults for questions without a flag", async () => {
+    const cwd = tempProject();
+    const { code } = await run(cwd, { flags: { yes: true }, isTTY: false });
+    expect(code).toBe(0);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids.css"))).toBe(true);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids-v3.0-compat.css"))).toBe(true);
+  });
+
+  it("asks only the questions without a flag", async () => {
+    const cwd = tempProject();
+    const prompter = scripted([[START, true], [COMPAT, false], [FINAL, true]]);
+    await run(cwd, { prompter, flags: { css: false } });
+    expect(prompter.asked.map((q) => q.message)).toEqual([
+      expect.stringMatching(START),
+      expect.stringMatching(COMPAT),
+      expect.stringMatching(FINAL)
+    ]);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids.css"))).toBe(false);
+  });
+
+  it("fails without a terminal when an answer is missing, naming the flag", async () => {
+    const cwd = tempProject();
+    const before = snapshot(cwd);
+
+    const { code, text } = await run(cwd, { isTTY: false, flags: { css: true, compat: true } });
+
+    expect(code).not.toBe(0);
+    expect(text).toContain("--yes");
+    expect(snapshot(cwd)).toEqual(before);
+  });
+
+  it("prints steps and a short summary without diffs", async () => {
+    const cwd = tempProject();
+    const { text } = await run(cwd, { flags: { yes: true }, isTTY: false });
+
+    expect(text).toMatch(/✔ Scanned project/);
+    for (const step of [
+      "Components",
+      "Renames",
+      "Tokens",
+      "Imports & moves",
+      "Theme",
+      "Compatibility",
+      "Config"
+    ]) {
+      expect(text).toMatch(new RegExp(`✔ ${step}`));
+    }
+    expect(text).toMatch(/Renamed\s+toggle → switch/);
+    expect(text).toMatch(/Removed\s+modal/);
+    expect(text).toContain("src/components/tailgrids/badge.tsx");
+    expect(text).toContain("Project tokens left unchanged");
+    expect(text).toMatch(/brand-500\s+0 uses/);
+    expect(text).toContain("Next steps");
+    expect(text).toContain("tailgrids-migrate-report.md");
+    expect(text).not.toContain("@@");
+    expect(text).not.toContain("+++");
+  });
+
+  it("--verbose prints the diff", async () => {
+    const cwd = tempProject();
+    const { text } = await run(cwd, { flags: { yes: true, verbose: true }, isTTY: false });
+    expect(text).toContain("+++ b/src/app/page.tsx");
+  });
+
+  it("writes a report with plan, answers, changes, items, project tokens, agent prompt and diff", async () => {
+    const cwd = tempProject();
+    await run(cwd, { flags: { yes: true, compat: false }, isTTY: false });
+
+    const report = fs.readFileSync(path.join(cwd, "tailgrids-migrate-report.md"), "utf8");
+    expect(report).toMatch(/^# Tailgrids migration report/);
+    expect(report).toContain("## Plan");
+    expect(report).toContain("## Answers");
+    expect(report).toContain("- Replace theme: yes");
+    expect(report).toContain("- Compatibility stylesheet: no");
+    expect(report).toContain("## Changed files");
+    expect(report).toContain("- styles/main.css");
+    expect(report).toContain("## Moved files");
+    expect(report).toContain(
+      "- src/components/tailgrids/core/button.tsx → src/components/tailgrids/button.tsx"
+    );
+    expect(report).toContain("## Backups");
+    expect(report).toContain("- styles/main.css.bak");
+    expect(report).toContain("## Renamed components");
+    expect(report).toContain("## Unresolved");
+    expect(report).toMatch(/src\/components\/tailgrids\/badge\.tsx:1/);
+    expect(report).toContain("## Project tokens");
+    expect(report).toContain("| brand-500 | 0 |");
+    expect(report).toContain("## Agent prompt");
+    expect(report).toContain("## Diff");
+    expect(report).toContain("```diff");
+    expect(report).toContain("+++ b/src/app/page.tsx");
+  });
+
+  it("--dry-run shows the plan and answers and writes nothing, without asking", async () => {
+    const cwd = tempProject();
+    const before = snapshot(cwd);
+    const prompter = scripted([]);
+
+    const { code, text } = await run(cwd, { prompter, flags: { dryRun: true }, isTTY: false });
+
+    expect(code).toBe(0);
+    expect(prompter.asked).toEqual([]);
+    expect(snapshot(cwd)).toEqual(before);
+    expect(text).toMatch(/Replace theme\s+yes/);
+    expect(text).toMatch(/Compatibility\s+yes/);
+    expect(text).toContain("Dry run");
+  });
+
+  it("runs the hand-off hooks: questions before the final confirm, after-summary last", async () => {
+    const cwd = tempProject();
+    const order: string[] = [];
+    const prompter = scripted([...ALL_YES, [/^Hand off/, true]], (message) =>
+      order.push(message.split(" ")[0]!)
+    );
+
+    await run(cwd, {
+      prompter,
+      hooks: {
+        async ask(context) {
+          expect(context.plan.hasFollowUp).toBe(true);
+          expect(context.answers).toEqual({ css: true, compat: true });
+          const yes = await context.confirm({
+            message: "Hand off to an agent?",
+            flag: "--agent",
+            default: true
+          });
+          order.push(`asked:${yes}`);
+        },
+        async afterSummary(context) {
+          expect(context.reportPath).toBe(path.join(cwd, "tailgrids-migrate-report.md"));
+          expect(context.result.plan.components.pristine).toHaveLength(1);
+          order.push("after");
+        }
+      }
+    });
+
+    expect(order).toEqual(["Migrate", "Replace", "Add", "Hand", "asked:true", "Apply", "after"]);
+  });
+
+  it("names the failing step and exits non-zero", async () => {
+    const cwd = tempProject();
+    const previous = process.env.TAILGRIDS_REGISTRY_V3_1;
+    process.env.TAILGRIDS_REGISTRY_V3_1 = path.join(cwd, "missing-registry");
+    try {
+      const { code, text } = await run(cwd, { flags: { yes: true }, isTTY: false });
+      expect(code).toBe(1);
+      expect(text).toMatch(/✖ Scanning project/);
+      expect(text).toContain("Could not download");
+    } finally {
+      process.env.TAILGRIDS_REGISTRY_V3_1 = previous;
+    }
+  });
+});

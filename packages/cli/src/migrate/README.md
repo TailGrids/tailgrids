@@ -32,8 +32,63 @@ the v3.1 **Theme stylesheet**, `compat` adds the **Compatibility stylesheet**.
 `changedFiles` and `diff` include the stylesheets these change or write.
 
 `dryRun: true` computes everything but writes nothing (no stylesheets, backups
-or config). The commander command is
-`tailgrids migrate [dir] --dry-run`.
+or config). `moved` lists `{ from, to }` for files moved out of `core/`.
+`output` is the legacy plain-text report; the command no longer prints it (the
+runner below renders its own output).
+
+## Command runner (`runner.ts`)
+
+`tailgrids migrate [dir] [--yes] [--css|--no-css] [--compat|--no-compat]
+[--verbose] [--dry-run]` is commander wiring around one call:
+
+```ts
+import { runMigrate } from "./src/migrate/runner.ts";
+
+const exitCode: number = await runMigrate({
+  cwd,
+  flags,      // { yes?, css?, compat?, verbose?, dryRun? }
+  prompter,   // { confirm({ message, default }), select({ message, choices, default }) }
+  out,        // { write(chunk) }
+  isTTY,      // stdin is a terminal: questions may be asked
+  spinner,    // optional: animate steps with ora (real terminal); else one line per finished step
+  hooks       // optional: MigrateRunnerHooks (agent hand-off, ticket 08)
+});
+```
+
+Flow: start confirm → `migrate({ dryRun: true })` (✔ Scanned project) →
+plan → theme question → compatibility question (default
+`plan.recommendCompat`) → `hooks.ask` → final confirm → `migrate({ answers })`
+→ step lines (Components, Renames, Tokens, Imports & moves, Theme,
+Compatibility, Config) → `tailgrids-migrate-report.md` → summary → `hooks.afterSummary`.
+
+* The theme questions are skipped (answers `false`) when there is no main
+  stylesheet.
+* An answer comes from its flag, else `--yes` (recommended default), else the
+  prompter; without a TTY a missing answer is a `MissingAnswer` naming the flag
+  → exit 1. Start/final confirms are `--yes`.
+* Cancelling (prompter throws `PromptCancelled` or inquirer's
+  `ExitPromptError`) or "No" at a confirm → exit 0, nothing written.
+* A thrown error → `✖ <step>` + message, exit 1.
+* The summary shows component groups, then "Needs attention" (every item when
+  ≤ 12 or `--verbose`; otherwise the files with the most items, counts only),
+  "Project tokens left unchanged" (top 8) and "Next steps". No diff unless
+  `--verbose`. `renderReport(result, answers)` builds the report (plan,
+  answers, changed/moved files, backups, replaced, renamed, unresolved, review,
+  project tokens table, agent prompt, diff).
+* `--dry-run`: no prompts; answers from flags or defaults; plan, answers and
+  summary; nothing written (no report).
+
+Hooks (`MigrateRunnerHooks`):
+
+* `ask(ctx)`: extra questions before the final confirm. `ctx` has `plan`,
+  `answers`, `flags`, and `confirm` / `select` taking a
+  `Question` (`{ message, flag, value?, default }`) that follow the same
+  flag → `--yes` → prompt / non-TTY rules. Nothing is written yet.
+* `afterSummary(ctx)`: last, non-dry only; `ctx` has `result`, `answers`,
+  `reportPath`, `out`, `isTTY`. Its errors are printed, the exit code stays 0.
+
+Tests: `tests/migrate-runner.test.ts` (scripted prompter, fake stream, ANSI
+stripped).
 
 ### `plan` (`MigratePlan`)
 
