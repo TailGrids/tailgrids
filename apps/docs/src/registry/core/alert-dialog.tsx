@@ -6,8 +6,8 @@ import {
   Dialog as AlertDialogPrimitive,
   DialogTrigger as AlertDialogTriggerPrimitive,
   Heading,
-  Modal as ModalPrimitive,
   ModalOverlay as ModalOverlayPrimitive,
+  Modal as ModalPrimitive,
   Text,
   type DialogProps as AlertDialogPrimitiveProps,
   type DialogTriggerProps as AlertDialogTriggerPrimitiveProps,
@@ -15,21 +15,18 @@ import {
 } from "react-aria-components";
 import { Button, type ButtonProps } from "./button";
 
-export interface AlertDialogTriggerProps
-  extends AlertDialogTriggerPrimitiveProps {}
+export interface AlertDialogTriggerProps extends AlertDialogTriggerPrimitiveProps {}
 
 export function AlertDialogTrigger({ ...props }: AlertDialogTriggerProps) {
   return (
-    <AlertDialogTriggerPrimitive
-      data-slot="alert-dialog-trigger"
-      {...props}
-    />
+    <AlertDialogTriggerPrimitive data-slot="alert-dialog-trigger" {...props} />
   );
 }
 
-export interface AlertDialogOverlayProps
-  extends
-    Omit<ModalOverlayPrimitiveProps, "className" | "children"> {
+export interface AlertDialogOverlayProps extends Omit<
+  ModalOverlayPrimitiveProps,
+  "className" | "children"
+> {
   className?: string;
   children: ReactNode;
 }
@@ -53,9 +50,10 @@ export function AlertDialogOverlay({
   );
 }
 
-export interface AlertDialogProps
-  extends
-    Omit<ModalOverlayPrimitiveProps, "className" | "children" | "role"> {
+export interface AlertDialogProps extends Omit<
+  ModalOverlayPrimitiveProps,
+  "className" | "children" | "role"
+> {
   className?: string;
   children: AlertDialogPrimitiveProps["children"];
 }
@@ -63,8 +61,8 @@ export interface AlertDialogProps
 export function AlertDialog({
   className,
   children,
-  isDismissable = false,
-  isKeyboardDismissDisabled = true,
+  isDismissable = true,
+  isKeyboardDismissDisabled = false,
   ...props
 }: AlertDialogProps) {
   return (
@@ -92,8 +90,7 @@ export function AlertDialog({
   );
 }
 
-export interface AlertDialogContentProps
-  extends AlertDialogProps {}
+export interface AlertDialogContentProps extends AlertDialogProps {}
 
 export function AlertDialogContent(props: AlertDialogContentProps) {
   return <AlertDialog {...props} />;
