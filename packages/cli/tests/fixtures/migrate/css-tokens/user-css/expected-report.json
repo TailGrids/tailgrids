@@ -1,0 +1,17 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/globals.css",
+      "line": 21,
+      "messageSubstring": "var(--color-button-outline-text) → var(--color-title)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/globals.css",
+      "line": 22,
+      "messageSubstring": "`var(--color-primary-50)` has no single v3.1 color"
+    }
+  ]
+}

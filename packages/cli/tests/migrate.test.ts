@@ -163,6 +163,20 @@ describe("tailgrids migrate", () => {
     expect(result.output).toContain("https://tailgrids.com/docs/migrate/agent-prompt.md");
   });
 
+  it("rewrites user CSS only in the diff with --dry-run", async () => {
+    const project = tempProject("css-tokens/user-css");
+    created.push(project);
+
+    const before = readTree(project);
+    const result = await migrate({ cwd: project, dryRun: true });
+
+    expect(readTree(project)).toEqual(before);
+    expect(result.changedFiles).toEqual(["src/app/globals.css"]);
+    expect(result.diff).toContain("-  @apply bg-primary-500 text-white hover:bg-primary-500/90;");
+    expect(result.diff).toContain("+  @apply bg-primary text-white hover:bg-primary/90;");
+    expect(result.diff).toContain("+  --brand: var(--color-primary);");
+  });
+
   it.each(["toggle/pristine", "toggle/customised"])(
     "renames %s to Switch in a dry run without writing anything",
     async (fixture) => {

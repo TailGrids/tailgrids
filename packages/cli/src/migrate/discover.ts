@@ -2,10 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SKIP_DIRECTORIES = new Set(["node_modules", "dist", ".next", ".git"]);
-const EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx"]);
+export const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx"]);
+export const STYLESHEET_EXTENSIONS = new Set([".css"]);
 
-/** Recursively lists source files under `root`, skipping build and vendor dirs. */
-export function discoverFiles(root: string): string[] {
+/**
+ * Recursively lists files with one of `extensions` (default: JS/TS sources)
+ * under `root`, skipping build and vendor dirs.
+ */
+export function discoverFiles(
+  root: string,
+  extensions: Set<string> = SOURCE_EXTENSIONS
+): string[] {
   const files: string[] = [];
 
   const walk = (directory: string) => {
@@ -23,7 +30,7 @@ export function discoverFiles(root: string): string[] {
         walk(full);
         continue;
       }
-      if (entry.isFile() && EXTENSIONS.has(path.extname(entry.name))) {
+      if (entry.isFile() && extensions.has(path.extname(entry.name))) {
         files.push(full);
       }
     }

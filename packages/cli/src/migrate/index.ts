@@ -10,6 +10,7 @@ import {
   ts
 } from "ts-morph";
 import {
+  getMapping,
   getReadyComponents,
   getTokenRows,
   type PropRule,
@@ -24,9 +25,11 @@ import {
   discoverFiles,
   listAllFiles,
   relativeFile,
+  STYLESHEET_EXTENSIONS,
   toPosix,
   withoutExtension
 } from "./discover.ts";
+import { isExcludedStylesheet, rewriteCssTokens } from "./css.ts";
 import {
   TokenRewriter,
   type TokenIssue
@@ -467,6 +470,26 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
 
     const updated = sourceFile.getFullText();
     if (updated !== original) output.set(file, updated);
+  }
+
+  for (const file of discoverFiles(cwd, STYLESHEET_EXTENSIONS)) {
+    if (isExcludedStylesheet(file)) continue;
+    const original = fs.readFileSync(file, "utf8");
+    contents.set(file, original);
+    const relative = relativeFile(cwd, finalPath(file));
+    const result = rewriteCssTokens(original, {
+      rows: tokenRows,
+      cssVariableRefs: getMapping().cssVariableRefs,
+      readyComponents: readyNames,
+      basename: path.basename(file, path.extname(file))
+    });
+    for (const issue of result.issues) {
+      unresolved.push({ file: relative, ...toItem(issue) });
+    }
+    for (const item of result.reviews) {
+      review.push({ file: relative, ...toItem(item) });
+    }
+    if (result.text !== original) output.set(file, result.text);
   }
 
   if (plan.moves.size > 0 || plan.renames.size > 0) {
