@@ -30,8 +30,38 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 24,
-      "messageSubstring": "`DialogBody` was removed from Dialog in v3.1 (D17): render its children directly inside `Dialog`."
+      "line": 3,
+      "messageSubstring": "`Dialog` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`DialogBody` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`DialogClose` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`DialogDescription` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`DialogFooter` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`DialogHeader` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`DialogTitle` comes from your customised dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/dialog.tsx",

@@ -1,4 +1,4 @@
-import { getMapping } from "./mapping.ts";
+import { getMapping, getRemovedComponents, getRenamedComponents } from "./mapping.ts";
 import type { ComponentRow } from "./mapping.ts";
 
 /**
@@ -133,6 +133,23 @@ function decisions(esc: Esc): string[] {
   return lines;
 }
 
+const joinNames = (names: string[]): string =>
+  names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+
+/** "the Core component Toggle is now Switch (note)." from the mapping's renamed components. */
+function renamedSentence(prefix: string, note: string): string {
+  const renamed = getRenamedComponents();
+  const parts = renamed.map((r) => `${r.from} is now ${r.to}`);
+  return `${prefix}${joinNames(parts)} (${note}).`;
+}
+
+/** "Modal and Overlay no longer exist. <tail>" from the mapping's removed components; `{replace}` is the replacement list. */
+function removedSentence(tail: string): string {
+  const removed = getRemovedComponents();
+  const replacements = [...new Set(removed.flatMap((r) => (r.replaceWith ? [r.replaceWith] : [])))];
+  return `${joinNames(removed.map((r) => r.name))} no longer exist${removed.length === 1 ? "s" : ""}${tail.replace("{replace}", joinNames(replacements))}`;
+}
+
 export function renderAgentPrompt(): string {
   const m = getMapping();
   const c = m.conventions;
@@ -154,7 +171,7 @@ export function renderAgentPrompt(): string {
     "4. Visit every entry under **Needs visual review**: the codemod applied a derived value (not a 1:1 Figma token). Check the result against the surrounding design in both light and dark mode, adjust with the semantic token / tint listed in the table if needed, and leave it otherwise.",
     "5. **Project tokens left unchanged** lists custom properties the project defined itself. `migrate` never rewrites them. Only if the user asks, map them onto the v3.1 semantic tokens; otherwise leave them.",
     "6. Handle the caveats in the *Not rewritten by `migrate`* section even when the report does not list them: `migrate` cannot see all of them (e.g. default imports, raw `<button>` children, tabs layout).",
-    "7. Renames and removals: the Core component Toggle is now Switch (`migrate` renames the file and call sites). Modal and Overlay no longer exist: move their usages to Dialog (or Sheet / Alert Dialog) by hand.",
+    `7. Renames and removals: ${renamedSentence("the Core component ", "`migrate` renames the file and call sites")} ${removedSentence(": move their usages to {replace} by hand.")}`,
     "8. Re-run `npx @tailgrids/cli@latest migrate --dry-run`: it must report no diff and no unresolved cases that you have not deliberately kept. Then run the project's type-check, lint and tests, and look at the pages in the browser in both modes. `.bak` files next to changed stylesheets are backups of the originals; leave them for the user to delete.",
     "",
     "## Rules",
@@ -164,7 +181,7 @@ export function renderAgentPrompt(): string {
     "- Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.",
     "- Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.",
     "- Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.",
-    "- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure.",
+    "- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure. Call sites of a customised copy are left at the v3.0 API on purpose: update them once the copy is ported.",
     "",
     "## How the token mapping works",
     ""
@@ -254,9 +271,11 @@ export function renderMigrationGuide(): string {
     "",
     "### What `migrate` changes",
     "",
-    "- Unedited Core component copies are replaced with the v3.1 source. Edited copies are kept, token-rewritten and listed as unresolved so you can port your edits.",
-    "- Toggle is renamed Switch: the file and every import and call site are updated.",
-    "- Modal and Overlay no longer exist. They are reported, not rewritten; use Dialog (or Sheet, Alert Dialog).",
+    "- Unedited Core component copies are replaced with the v3.1 source. Edited copies are kept, token-rewritten and listed as unresolved so you can port your edits. Their call sites are left at the v3.0 API (the copy still has it) and listed as unresolved too.",
+    ...getRenamedComponents().map(
+      (r) => `- ${r.from} is renamed ${r.to}: the file and every import and call site are updated.`
+    ),
+    `- ${removedSentence(". They are reported, not rewritten; use {replace}.")}`,
     "- Old token classes and changed props at call sites are rewritten, and files move out of `components/tailgrids/core/`.",
     "- Project tokens, the custom properties you defined yourself, are left unchanged. The summary and the report list them under **Project tokens left unchanged**, with how often each is used.",
     "",

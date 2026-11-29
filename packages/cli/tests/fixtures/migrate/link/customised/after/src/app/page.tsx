@@ -1,11 +1,11 @@
-import { Link, linkVariants } from "@/components/tailgrids/link";
+import { Link, linkStyles } from "@/components/tailgrids/link";
 import { Link as UILink } from "@/components/ui/link";
 
 export function Page({ props, tone }) {
-  const cls = linkVariants({ variant: "default", size: "md" });
+  const cls = linkStyles({ variant: "dark", size: "md" });
   return (
     <div>
-      <Link href="/a" variant="default">
+      <Link href="/a" variant="dark">
         Dark
       </Link>
       <Link href="/b" variant="primary" size="md">

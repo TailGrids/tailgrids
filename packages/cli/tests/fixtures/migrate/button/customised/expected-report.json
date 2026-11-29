@@ -45,23 +45,13 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 34,
-      "messageSubstring": "`readOnly` was removed from Button"
+      "line": 1,
+      "messageSubstring": "`Button` comes from your customised button copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 35,
-      "messageSubstring": "dynamic value for `variant`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 36,
-      "messageSubstring": "dynamic value for `iconOnly`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 37,
-      "messageSubstring": "spread props: cannot verify"
+      "line": 1,
+      "messageSubstring": "`buttonStyles` (`buttonVariants` in v3.1) comes from your customised button copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/button.tsx",

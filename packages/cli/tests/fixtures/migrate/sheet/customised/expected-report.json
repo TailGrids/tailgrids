@@ -45,18 +45,53 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 19,
-      "messageSubstring": "`SheetOverlay` is internal in v3.1: render `Sheet` directly inside `SheetTrigger`."
+      "line": 3,
+      "messageSubstring": "`Sheet` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 20,
-      "messageSubstring": "`SheetContent` was removed from Sheet in v3.1 (D17): use `Sheet` with `side`/`showCloseButton`/`className`."
+      "line": 4,
+      "messageSubstring": "`SheetBody` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 25,
-      "messageSubstring": "`SheetBody` was removed from Sheet in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
+      "line": 5,
+      "messageSubstring": "`SheetClose` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`SheetContent` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`SheetDescription` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`SheetFooter` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`SheetHeader` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`SheetOverlay` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`SheetTitle` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`SheetTrigger` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/sheet.tsx",

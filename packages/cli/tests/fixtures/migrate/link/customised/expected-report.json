@@ -20,13 +20,13 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 18,
-      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
+      "line": 1,
+      "messageSubstring": "`Link` comes from your customised link copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 21,
-      "messageSubstring": "spread props: cannot verify `variant` in spread"
+      "line": 1,
+      "messageSubstring": "`linkStyles` (`linkVariants` in v3.1) comes from your customised link copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/link.tsx",

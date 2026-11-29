@@ -4,23 +4,23 @@ import { Badge as UIBadge } from "@/components/ui/badge";
 export function Page({ props, tone }) {
   return (
     <div>
-      <Badge variant="secondary">Gray</Badge>
-      <Badge variant="default" size="md">
+      <Badge color="gray">Gray</Badge>
+      <Badge color="primary" size="md">
         Primary
       </Badge>
-      <Badge variant="destructive">Error</Badge>
-      <Badge variant="success">Success</Badge>
-      <Badge variant="warning" size="lg">
+      <Badge color="error">Error</Badge>
+      <Badge color="success">Success</Badge>
+      <Badge color="warning" size="lg">
         Warning
       </Badge>
-      <Badge variant="cyan">Cyan</Badge>
-      <Badge variant="rose">Rose</Badge>
-      <Badge leadingIcon={<Icon />} trailingIcon={<Icon />}>
+      <Badge color="cyan">Cyan</Badge>
+      <Badge color="rose">Rose</Badge>
+      <Badge prefixIcon={<Icon />} suffixIcon={<Icon />}>
         Icons
       </Badge>
       <Badge>Default</Badge>
       <UIBadge color="primary">Other library</UIBadge>
-      <Badge variant={tone}>Dynamic</Badge>
+      <Badge color={tone}>Dynamic</Badge>
       <Badge {...props}>Spread</Badge>
     </div>
   );

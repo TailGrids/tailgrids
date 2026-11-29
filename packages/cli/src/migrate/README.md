@@ -62,7 +62,16 @@ plan → theme question → compatibility question (default
 Compatibility, Config) → `tailgrids-migrate-report.md` → summary → `hooks.afterSummary`.
 
 * The theme questions are skipped (answers `false`) when there is no main
-  stylesheet.
+  stylesheet. One helper, `resolveAnswers`, produces the answers for the dry
+  run and the real run alike. Compatibility is only asked (and only defaults to
+  `recommendCompat`) when the theme is replaced: with `--no-css` or a "No" to
+  the theme question it is `false`, since the compat file imports after
+  `tailgrids.css`. `--compat` together with `--no-css` fails early (exit 1,
+  `InvalidFlags`), before anything is asked or written.
+* Already migrated: when `tailgrids.config.json` says `registryVersion` "3.1"
+  and no `components/tailgrids/core/` folder is left (`isAlreadyMigrated`), the
+  run prints "Already on v3.1", exits 0 and touches nothing (no scan, no
+  report overwrite), with or without `--dry-run`.
 * An answer comes from its flag, else `--yes` (recommended default), else the
   prompter; without a TTY a missing answer is a `MissingAnswer` naming the flag
   → exit 1. Start/final confirms are `--yes`.
@@ -167,7 +176,13 @@ interface MigratePlan {
    customised copy is left structurally intact, token-rewritten, and reported
    as unresolved at line 1.
 4. Imports that resolve to a detected copy get their call sites rewritten
-   (`renameExports`, `elements`, `calls` + `propRules`). An alias import
+   (`renameExports`, `elements`, `calls` + `propRules`), except when the copy
+   is a *kept customised* v3.0-API copy (customised, not renamed, not
+   removed): its call sites keep the v3.0 API, so nothing is renamed or
+   rewritten there and each import v3.1 would have changed is reported as
+   unresolved ("comes from your customised X copy ... call sites were not
+   rewritten"). A customised Toggle is not kept in that sense: Switch is
+   installed, so its call sites are repointed and rewritten. An alias import
    (`Button as B`) is handled by matching the local binding. Imports that do
    not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
 5. String literals, no-substitution templates and template text in every scanned
@@ -384,6 +399,7 @@ Recommended cases per component (see `button/`):
   unresolved cases (dynamic values, spreads, manual props).
 * `customised/` — the v3 copy with a local edit and every old token the
   component used; it is token-rewritten in place and flagged as customised.
+  Its `page.tsx` call sites stay at the v3.0 API and are reported.
 * anything component-specific (e.g. `button/reformatted/`: a copy only
   Prettier changed is still pristine).
 

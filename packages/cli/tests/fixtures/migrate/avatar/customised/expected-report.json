@@ -20,13 +20,18 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 29,
-      "messageSubstring": "dynamic value for `size` cannot be migrated automatically"
+      "line": 2,
+      "messageSubstring": "`Avatar` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 30,
-      "messageSubstring": "spread props: cannot verify `size` in spread"
+      "line": 3,
+      "messageSubstring": "`AvatarBadge` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`AvatarGroupCount` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/avatar.tsx",

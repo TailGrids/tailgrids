@@ -30,8 +30,18 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 13,
-      "messageSubstring": "`HoverCardContent` was removed in v3.1: `HoverCard` is now the content and `HoverCardTrigger` is the root. Move the trigger element and the hover card inside one `HoverCardTrigger`."
+      "line": 2,
+      "messageSubstring": "`HoverCard` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`HoverCardContent` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`HoverCardTrigger` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/hover-card.tsx",

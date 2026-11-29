@@ -14,7 +14,7 @@ import { RangeCalendar as OtherRangeCalendar } from "@/components/ui/range-calen
 export function Page({ props, isBlocked }) {
   return (
     <div>
-      <RangeCalendar aria-label="Stay dates" isDisabled>
+      <RangeCalendar aria-label="Stay dates" disabled>
         <RangeCalendarHeader>
           <RangeNavButton slot="previous" />
           <RangeCalendarHeading />
@@ -28,7 +28,7 @@ export function Page({ props, isBlocked }) {
         </RangeCalendarGrid>
       </RangeCalendar>
 
-      <RangeCalendar aria-label="Read only" isReadOnly />
+      <RangeCalendar aria-label="Read only" readonly />
 
       <RangeCalendar aria-label="Year picker">
         <RangeCalendarHeader>

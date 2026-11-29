@@ -60,28 +60,28 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 21,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "line": 3,
+      "messageSubstring": "`ContextMenuCheckboxItem` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 24,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "line": 4,
+      "messageSubstring": "`ContextMenuContent` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 41,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "line": 8,
+      "messageSubstring": "`ContextMenuRadioGroup` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 42,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "line": 9,
+      "messageSubstring": "`ContextMenuRadioItem` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 43,
-      "messageSubstring": "Context menu structure changed: `ContextMenuTrigger` is now the RAC MenuTrigger root (right-click target) and `ContextMenu` is the menu content. Selection parts were removed in favor of `selectionMode`/`selectedKeys` on `ContextMenu` (D06, D18)."
+      "line": 15,
+      "messageSubstring": "`ContextMenuTrigger` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/context-menu.tsx",

@@ -4,18 +4,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`orientation` was removed from SearchField; wrap the field in `Field orientation` (D03)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 10,
-      "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid`/`orientation` in spread"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 10,
-      "messageSubstring": "`orientation` was removed from SearchField; wrap the field in `Field orientation` (D03)."
+      "line": 1,
+      "messageSubstring": "`SearchField` comes from your customised search-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/search-field.tsx",

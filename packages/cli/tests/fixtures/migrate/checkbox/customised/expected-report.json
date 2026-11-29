@@ -15,23 +15,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`checked` → `isSelected`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`onChange` now receives a boolean (`isSelected`), not an event"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`defaultChecked` → `defaultSelected`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`size` is Tailgrids-only and still `sm | md`; verify the value"
+      "line": 1,
+      "messageSubstring": "`Checkbox` comes from your customised checkbox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/checkbox.tsx",

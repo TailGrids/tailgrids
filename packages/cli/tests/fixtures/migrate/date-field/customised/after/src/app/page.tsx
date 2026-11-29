@@ -5,22 +5,22 @@ import { DateField as OtherDateField } from "@/components/ui/date-field";
 export function Page({ props }) {
   return (
     <div>
-      <DateField isInvalid>
+      <DateField invalid>
         <Label>Invalid</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>
 
-      <DateField isRequired>
+      <DateField required>
         <Label>Required</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>
 
-      <DateField isDisabled>
+      <DateField disabled>
         <Label>Disabled</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>
 
-      <DateField isReadOnly>
+      <DateField readOnly>
         <Label>Read only</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>
@@ -31,7 +31,7 @@ export function Page({ props }) {
       </DateField>
 
       <DateField>
-        <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
+        <DateInput state="error">{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>
 
       <DateField>

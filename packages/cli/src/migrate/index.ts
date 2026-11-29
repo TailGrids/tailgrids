@@ -19,7 +19,7 @@ import {
 import { AGENT_PROMPT_URL, GUIDE_URL } from "./docs.ts";
 import { hashNormalised } from "./normalise.ts";
 import { readRegistryFile } from "../registry-source/index.ts";
-import { setRegistryVersion } from "../utils/project-config.ts";
+import { readProjectConfig, setRegistryVersion } from "../utils/project-config.ts";
 import { applyMoves, planMoves, rewriteImports } from "./move.ts";
 import {
   discoverFiles,
@@ -122,10 +122,18 @@ export interface MigrateResult {
   output: string;
 }
 
+/** A detected copy. `kept`: a customised copy that stays at the v3.0 API. */
+interface CopyInfo {
+  component: ReadyComponent;
+  kept: boolean;
+}
+
 interface Binding {
   local: string;
   imported: string;
   component: ReadyComponent;
+  /** the copy is a customised v3.0-API copy that was kept, not replaced */
+  kept: boolean;
   specifier: ImportSpecifier;
 }
 
@@ -167,8 +175,8 @@ function exportedNames(sourceFile: SourceFile): Set<string> {
 function resolveImport(
   importer: string,
   specifier: string,
-  copies: Map<string, ReadyComponent>
-): ReadyComponent | undefined {
+  copies: Map<string, CopyInfo>
+): CopyInfo | undefined {
   if (specifier.startsWith(".")) {
     const resolved = toPosix(
       withoutExtension(path.resolve(path.dirname(importer), specifier))
@@ -192,19 +200,20 @@ function resolveImport(
 function collectBindings(
   sourceFile: SourceFile,
   importer: string,
-  copies: Map<string, ReadyComponent>
+  copies: Map<string, CopyInfo>
 ): Binding[] {
   const bindings: Binding[] = [];
 
   for (const declaration of sourceFile.getImportDeclarations()) {
     if (declaration.isTypeOnly()) continue;
 
-    const component = resolveImport(
+    const copy = resolveImport(
       importer,
       declaration.getModuleSpecifierValue(),
       copies
     );
-    if (!component) continue;
+    if (!copy) continue;
+    const { component, kept } = copy;
 
     for (const named of declaration.getNamedImports()) {
       if (named.isTypeOnly()) continue;
@@ -214,6 +223,7 @@ function collectBindings(
         imported,
         local: alias ? alias.getText() : imported,
         component,
+        kept,
         specifier: named
       });
     }
@@ -340,6 +350,17 @@ function buildOutput(
   return lines.join("\n");
 }
 
+/**
+ * The project's config says v3.1 and no `components/tailgrids/core/` folder is
+ * left: there is nothing to migrate (re-scanning would misread the v3.1 files
+ * as customised v3.0 copies).
+ */
+export async function isAlreadyMigrated(cwd: string): Promise<boolean> {
+  const root = path.resolve(cwd);
+  if ((await readProjectConfig(root)).registryVersion !== "3.1") return false;
+  return planMoves(discoverFiles(root), listAllFiles).coreDirs.length === 0;
+}
+
 export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   const cwd = path.resolve(options.cwd);
   const dryRun = options.dryRun === true;
@@ -369,7 +390,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     project.createSourceFile(file, content, { overwrite: true });
   }
 
-  const copies = new Map<string, ReadyComponent>();
+  const copies = new Map<string, CopyInfo>();
   const fileCopies = new Map<string, ReadyComponent>();
 
   for (const file of files) {
@@ -387,7 +408,12 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         );
       if (!detected) continue;
 
-      copies.set(toPosix(withoutExtension(file)), component);
+      const { codemod } = component;
+      const kept =
+        !codemod.removed &&
+        !codemod.renamed &&
+        !codemod.pristineV3.includes(hashNormalised(sourceFile.getFullText()));
+      copies.set(toPosix(withoutExtension(file)), { component, kept });
       fileCopies.set(file, component);
       break;
     }
@@ -709,13 +735,20 @@ function toItem(issue: TokenIssue | Item): Pick<Item, "line" | "message"> {
 function applyImportRewrites(
   sourceFile: SourceFile,
   importer: string,
-  copies: Map<string, ReadyComponent>,
+  copies: Map<string, CopyInfo>,
   unresolved: Item[],
   relative: string
 ): void {
   const bindings = collectBindings(sourceFile, importer, copies);
 
   for (const binding of bindings) {
+    if (binding.kept) {
+      reportKeptUsage(sourceFile, binding, unresolved, relative);
+    }
+  }
+
+  for (const binding of bindings) {
+    if (binding.kept) continue;
     const { codemod } = binding.component;
     const removal = codemod.removed;
 
@@ -776,7 +809,7 @@ function applyImportRewrites(
   }
 
   for (const binding of bindings) {
-    if (binding.component.codemod.removed) continue;
+    if (binding.kept || binding.component.codemod.removed) continue;
     const message = binding.component.codemod.reportExports?.[binding.imported];
     if (message === undefined) continue;
 
@@ -802,7 +835,7 @@ function applyImportRewrites(
   }
 
   for (const binding of bindings) {
-    if (binding.component.codemod.removed) continue;
+    if (binding.kept || binding.component.codemod.removed) continue;
     const next = binding.component.codemod.renameExports[binding.imported];
     if (next === undefined) continue;
 
@@ -821,4 +854,31 @@ function applyImportRewrites(
       }
     }
   }
+}
+
+/**
+ * A customised copy stays at the v3.0 API, so its call sites must not move to
+ * the v3.1 API: leave them as they are and report each import that v3.1 would
+ * have changed.
+ */
+function reportKeptUsage(
+  sourceFile: SourceFile,
+  binding: Binding,
+  unresolved: Item[],
+  relative: string
+): void {
+  const { codemod, name } = binding.component;
+  const v31Changes =
+    binding.imported in codemod.renameExports ||
+    codemod.elements.includes(binding.imported) ||
+    codemod.calls.includes(binding.imported) ||
+    codemod.reportExports?.[binding.imported] !== undefined;
+  if (!v31Changes) return;
+  const next = codemod.renameExports[binding.imported];
+  const rename = next === undefined ? "" : ` (\`${next}\` in v3.1)`;
+  unresolved.push({
+    file: relative,
+    line: binding.specifier.getStartLineNumber(),
+    message: `\`${binding.imported}\`${rename} comes from your customised ${name} copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages.`
+  });
 }

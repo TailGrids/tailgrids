@@ -10,38 +10,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`withLabel` became a `<ProgressValue/>` child (D07)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 9,
-      "messageSubstring": "`progress` became `value`, and the bar is composed: `<Progress value={n}><ProgressTrack><ProgressIndicator/></ProgressTrack></Progress>` (D07)."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 9,
-      "messageSubstring": "`trackColor` was removed; style `<ProgressTrack className>` instead."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 9,
-      "messageSubstring": "`barColor` was removed; style `<ProgressIndicator className>` instead."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "spread props: cannot verify `progress`/`withLabel`/`trackColor`/`barColor` in spread"
+      "line": 1,
+      "messageSubstring": "`Progress` comes from your customised progress copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/progress.tsx",

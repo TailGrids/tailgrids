@@ -25,13 +25,23 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 15,
-      "messageSubstring": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
+      "line": 2,
+      "messageSubstring": "`DropdownMenu` comes from your customised dropdown copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 19,
-      "messageSubstring": "Dropdown/context menu nesting changed: `DropdownMenuTrigger` is the RAC MenuTrigger root and `DropdownMenu` is the popover+menu content. Move the trigger's content into `DropdownMenuTrigger`, and rename the old content element to `DropdownMenu` (D18)."
+      "line": 3,
+      "messageSubstring": "`DropdownMenuContent` comes from your customised dropdown copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`DropdownMenuHeader` (`DropdownMenuLabel` in v3.1) comes from your customised dropdown copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`DropdownMenuSection` (`DropdownMenuGroup` in v3.1) comes from your customised dropdown copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/dropdown.tsx",

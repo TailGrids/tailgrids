@@ -45,13 +45,48 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 17,
-      "messageSubstring": "`showHandle` was renamed: pass `showSwipeHandle` to `Drawer` (or render `DrawerSwipeHandle`)."
+      "line": 2,
+      "messageSubstring": "`Drawer` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 22,
-      "messageSubstring": "`DrawerBody` was removed from Drawer in v3.1 (D17): render its children directly and make the scroll region `flex-1 overflow-y-auto`."
+      "line": 3,
+      "messageSubstring": "`DrawerBody` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`DrawerClose` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`DrawerContent` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`DrawerDescription` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`DrawerFooter` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`DrawerHeader` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`DrawerTitle` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`DrawerTrigger` comes from your customised drawer copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/drawer.tsx",

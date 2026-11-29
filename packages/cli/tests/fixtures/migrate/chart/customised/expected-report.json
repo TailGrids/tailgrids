@@ -20,13 +20,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`indicator=\"square\"` was removed from ChartTooltipContent"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 10,
-      "messageSubstring": "dynamic value for `indicator`"
+      "line": 1,
+      "messageSubstring": "`ChartTooltipContent` comes from your customised chart copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/chart.tsx",

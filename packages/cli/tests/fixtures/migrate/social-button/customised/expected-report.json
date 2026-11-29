@@ -4,18 +4,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 24,
-      "messageSubstring": "`readOnly` was removed from Button (no React Aria equivalent; it was a no-op). Delete it."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 26,
-      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 27,
-      "messageSubstring": "spread props: cannot verify `variant`/`appearance`/`iconOnly`/`size`/`disabled`/`pending`/`readOnly` in spread"
+      "line": 1,
+      "messageSubstring": "`SocialButton` comes from your customised social-button copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/social-button.tsx",

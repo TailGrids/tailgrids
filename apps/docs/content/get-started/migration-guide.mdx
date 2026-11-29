@@ -48,9 +48,9 @@ Without a terminal (CI) every question needs its flag or `--yes`; a missing answ
 
 ### What `migrate` changes
 
-- Unedited Core component copies are replaced with the v3.1 source. Edited copies are kept, token-rewritten and listed as unresolved so you can port your edits.
+- Unedited Core component copies are replaced with the v3.1 source. Edited copies are kept, token-rewritten and listed as unresolved so you can port your edits. Their call sites are left at the v3.0 API (the copy still has it) and listed as unresolved too.
 - Toggle is renamed Switch: the file and every import and call site are updated.
-- Modal and Overlay no longer exist. They are reported, not rewritten; use Dialog (or Sheet, Alert Dialog).
+- Modal and Overlay no longer exist. They are reported, not rewritten; use Dialog.
 - Old token classes and changed props at call sites are rewritten, and files move out of `components/tailgrids/core/`.
 - Project tokens, the custom properties you defined yourself, are left unchanged. The summary and the report list them under **Project tokens left unchanged**, with how often each is used.
 

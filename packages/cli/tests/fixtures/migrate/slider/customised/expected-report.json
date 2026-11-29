@@ -10,13 +10,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`thumbLabels` → an `aria-label` on each thumb is now automatic for multi-thumb sliders; `thumbLabels` is still accepted"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`thumbValueType` is Tailgrids-only and still `hidden | text | tooltip`; verify the value"
+      "line": 1,
+      "messageSubstring": "`Slider` comes from your customised slider copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/slider.tsx",

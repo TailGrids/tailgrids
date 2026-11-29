@@ -9,6 +9,11 @@
   ],
   "unresolved": [
     {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`NativeSelect` comes from your customised native-select copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
       "file": "src/components/tailgrids/native-select.tsx",
       "line": 1,
       "messageSubstring": "customized copy of native-select: could not replace with the v3.1 source; re-add with `tailgrids add native-select --overwrite` and port your changes, or use the agent prompt"

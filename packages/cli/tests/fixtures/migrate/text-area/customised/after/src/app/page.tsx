@@ -1,15 +1,15 @@
-import { Textarea } from "@/components/tailgrids/text-area";
-import { Textarea as UITextArea } from "@/components/ui/textarea";
+import { TextArea } from "@/components/tailgrids/text-area";
+import { TextArea as UITextArea } from "@/components/ui/textarea";
 
 export function Page({ props, mode }) {
   return (
     <div>
-      <Textarea rows={4} placeholder="Bio" />
-      <Textarea state="error" />
-      <Textarea state="success" />
-      <Textarea state={mode} />
-      <Textarea label="Bio" hint="Tell us more" />
-      <Textarea {...props} />
+      <TextArea rows={4} placeholder="Bio" />
+      <TextArea state="error" />
+      <TextArea state="success" />
+      <TextArea state={mode} />
+      <TextArea label="Bio" hint="Tell us more" />
+      <TextArea {...props} />
       <UITextArea state="error" />
     </div>
   );

@@ -269,11 +269,10 @@ describe("migrate command runner", () => {
 
   it("asks only the questions without a flag", async () => {
     const cwd = tempProject();
-    const prompter = scripted([[START, true], [COMPAT, false], [FINAL, true]]);
+    const prompter = scripted([[START, true], [FINAL, true]]);
     await run(cwd, { prompter, flags: { css: false } });
     expect(prompter.asked.map((q) => q.message)).toEqual([
       expect.stringMatching(START),
-      expect.stringMatching(COMPAT),
       expect.stringMatching(FINAL)
     ]);
     expect(fs.existsSync(path.join(cwd, "styles/tailgrids.css"))).toBe(false);
@@ -438,5 +437,66 @@ describe("agent hand-off in the runner", () => {
       }
     });
     expect(calls).toEqual([]);
+  });
+});
+
+describe("already migrated projects", () => {
+  it.each([{ yes: true }, { yes: true, dryRun: true }])(
+    "is a no-op that says so, with %o",
+    async (flags) => {
+      const cwd = tempProject();
+      const first = await run(cwd, { flags: { yes: true }, isTTY: false });
+      expect(first.code).toBe(0);
+      const before = snapshot(cwd);
+
+      const { code, text } = await run(cwd, { flags, isTTY: false });
+
+      expect(code).toBe(0);
+      expect(text).toContain("Already on v3.1");
+      expect(snapshot(cwd)).toEqual(before);
+    }
+  );
+
+  it("still runs when v3.1 is configured but a core/ folder is left", async () => {
+    const cwd = tempProject();
+    fs.writeFileSync(path.join(cwd, "tailgrids.config.json"), JSON.stringify({ registryVersion: "3.1" }));
+    const { text } = await run(cwd, { flags: { yes: true, dryRun: true }, isTTY: false });
+    expect(text).not.toContain("Already on v3.1");
+  });
+});
+
+describe("the compatibility stylesheet needs the theme", () => {
+  it("does not default compat to yes or write it when the theme is declined", async () => {
+    const cwd = tempProject();
+    const { code } = await run(cwd, { flags: { yes: true, css: false }, isTTY: false });
+    expect(code).toBe(0);
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids-v3.0-compat.css"))).toBe(false);
+    expect(fs.readFileSync(path.join(cwd, "styles/main.css"), "utf8")).not.toContain("compat");
+  });
+
+  it("does not ask about compat when the theme question is answered No", async () => {
+    const cwd = tempProject();
+    const prompter = scripted([[START, true], [CSS, false], [FINAL, true]]);
+    const { code } = await run(cwd, { prompter });
+    expect(code).toBe(0);
+    expect(prompter.asked.map((q) => q.message)).not.toContainEqual(expect.stringMatching(COMPAT));
+    expect(fs.existsSync(path.join(cwd, "styles/tailgrids-v3.0-compat.css"))).toBe(false);
+  });
+
+  it.each([{}, { dryRun: true }])("--compat with --no-css fails early and writes nothing (%o)", async (extra) => {
+    const cwd = tempProject();
+    const before = snapshot(cwd);
+    const { code, text } = await run(cwd, {
+      flags: { yes: true, css: false, compat: true, ...extra },
+      isTTY: false
+    });
+    expect(code).toBe(1);
+    expect(text).toContain("--compat needs the v3.1 theme");
+    expect(snapshot(cwd)).toEqual(before);
+  });
+
+  it("a dry run with --no-css reports compat as no", async () => {
+    const { text } = await run(tempProject(), { flags: { dryRun: true, css: false }, isTTY: false });
+    expect(text).toMatch(/Compatibility\s+no/);
   });
 });

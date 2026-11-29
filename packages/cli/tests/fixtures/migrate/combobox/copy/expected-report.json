@@ -35,48 +35,43 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 14,
-      "messageSubstring": "`label` → `<FieldLabel>` child"
+      "line": 2,
+      "messageSubstring": "`Combobox` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 14,
-      "messageSubstring": "`description` → `<FieldDescription>` child"
+      "line": 3,
+      "messageSubstring": "`ComboboxDescription` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 14,
-      "messageSubstring": "`errorMessage` → `<FieldError>` child"
+      "line": 4,
+      "messageSubstring": "`ComboboxErrorMessage` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 15,
-      "messageSubstring": "`ComboboxLabel` was the field label in v3; use `FieldLabel` from `field` (in v3.1 `ComboboxLabel` is the group heading, formerly `ComboboxHeader`)"
+      "line": 5,
+      "messageSubstring": "`ComboboxHeader` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 16,
-      "messageSubstring": "`ComboboxInputWrapper` was merged into `ComboboxInput` (D14): delete the wrapper and render `ComboboxTrigger` as a child of `ComboboxInput`"
+      "line": 6,
+      "messageSubstring": "`ComboboxInput` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 17,
-      "messageSubstring": "`ComboboxInput` now renders the whole input group (the v3 `ComboboxInputWrapper`): render `ComboboxTrigger` as its child instead of nesting it beside the input"
+      "line": 7,
+      "messageSubstring": "`ComboboxInputWrapper` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 19,
-      "messageSubstring": "`ComboboxDescription` was removed: use `FieldDescription` from `field`"
+      "line": 8,
+      "messageSubstring": "`ComboboxLabel` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 20,
-      "messageSubstring": "`ComboboxErrorMessage` was removed: use `FieldError` from `field`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 22,
-      "messageSubstring": "`ComboboxHeader` was renamed `ComboboxLabel` (the group heading)"
+      "line": 9,
+      "messageSubstring": "`ComboboxSection` (`ComboboxGroup` in v3.1) comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/combobox/combobox.tsx",

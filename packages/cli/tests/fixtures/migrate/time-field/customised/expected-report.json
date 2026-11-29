@@ -4,13 +4,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 29,
-      "messageSubstring": "`orientation` was removed from TimeField: use `Field` for layout."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 36,
-      "messageSubstring": "spread props: cannot verify `invalid`/`required`/`disabled`/`readOnly`/`orientation` in spread"
+      "line": 2,
+      "messageSubstring": "`TimeField` comes from your customised time-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/time-field.tsx",

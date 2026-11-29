@@ -15,28 +15,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`state=\"error\"` on TextArea becomes `isInvalid` (D04); success is read from the Field."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 10,
-      "messageSubstring": "dynamic value for `state` cannot be migrated automatically"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "`label` was removed from TextArea; compose `FieldLabel` inside `TextField`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "`hint` was removed from TextArea; compose `FieldDescription` inside `TextField`."
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 12,
-      "messageSubstring": "spread props: cannot verify `state`/`label`/`hint` in spread"
+      "line": 1,
+      "messageSubstring": "`TextArea` (`Textarea` in v3.1) comes from your customised text-area copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/text-area.tsx",

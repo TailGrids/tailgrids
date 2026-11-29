@@ -15,13 +15,23 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "`icon` moved from a prop to children on `TabTrigger`; render the icon inside the element (D07)."
+      "line": 3,
+      "messageSubstring": "`TabContent` (`TabsContent` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/app/page.tsx",
-      "line": 11,
-      "messageSubstring": "`badge` moved from a prop to children on `TabTrigger`; render a `<Badge>` inside the element (D07)."
+      "line": 3,
+      "messageSubstring": "`TabList` (`TabsList` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabRoot` (`Tabs` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabTrigger` (`TabsTrigger` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/tabs.tsx",

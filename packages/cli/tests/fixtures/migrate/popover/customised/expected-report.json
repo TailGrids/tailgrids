@@ -30,8 +30,13 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`PopoverArrow` was removed from Popover in v3.1: the arrow is rendered by `Popover` automatically. Delete the `<PopoverArrow />` element."
+      "line": 1,
+      "messageSubstring": "`Popover` comes from your customised popover copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`PopoverArrow` comes from your customised popover copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/popover.tsx",

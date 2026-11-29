@@ -10,38 +10,8 @@
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`checked` → `RadioGroup value` (controlled)"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 6,
-      "messageSubstring": "`onChange` → `RadioGroup onChange(value)`, called with the selected string"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`defaultChecked` → `RadioGroup defaultValue`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`name` was removed: wrap the radios in `<RadioGroup>`"
-    },
-    {
-      "file": "src/app/page.tsx",
-      "line": 8,
-      "messageSubstring": "`size` is still `sm | md` (Tailgrids-only); verify the value"
+      "line": 1,
+      "messageSubstring": "`RadioInput` (`RadioGroupItem` in v3.1) comes from your customised radio-input copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
     },
     {
       "file": "src/components/tailgrids/radio-input.tsx",

@@ -222,6 +222,26 @@ describe("tailgrids migrate", () => {
     }
   );
 
+  it("leaves call sites of a kept customised copy at the v3.0 API and reports them", async () => {
+    const project = tempProject("table/customised");
+    created.push(project);
+
+    const page = fs.readFileSync(path.join(project, "src/app/page.tsx"), "utf8");
+    const result = await migrate({ cwd: project });
+
+    expect(fs.readFileSync(path.join(project, "src/app/page.tsx"), "utf8")).toBe(
+      page.replace("/tailgrids/core/table", "/tailgrids/table")
+    );
+    expect(page).toContain("<TableRoot");
+    expect(
+      result.report.unresolved.some(
+        (item) =>
+          item.file === "src/app/page.tsx" &&
+          item.message.includes("`TableRoot` (`Table` in v3.1) comes from your customised table copy")
+      )
+    ).toBe(true);
+  });
+
   it("flags a customised copy instead of replacing it", async () => {
     const project = tempProject("button/customised");
     created.push(project);

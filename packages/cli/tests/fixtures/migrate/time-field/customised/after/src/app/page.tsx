@@ -6,22 +6,22 @@ import { TimeField as OtherTimeField } from "@/components/ui/time-field";
 export function Page({ props }) {
   return (
     <div>
-      <TimeField isInvalid>
+      <TimeField invalid>
         <Label>Invalid</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </TimeField>
 
-      <TimeField isRequired>
+      <TimeField required>
         <Label>Required</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </TimeField>
 
-      <TimeField isDisabled>
+      <TimeField disabled>
         <Label>Disabled</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </TimeField>
 
-      <TimeField isReadOnly>
+      <TimeField readOnly>
         <Label>Read only</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </TimeField>

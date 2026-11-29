@@ -6,7 +6,7 @@ import {
   ComboboxInput,
   ComboboxInputWrapper,
   ComboboxLabel,
-  ComboboxGroup
+  ComboboxSection
 } from "@/components/tailgrids/combobox/combobox";
 
 export function Page({ items }) {
@@ -18,9 +18,9 @@ export function Page({ items }) {
       </ComboboxInputWrapper>
       <ComboboxDescription>Pick one</ComboboxDescription>
       <ComboboxErrorMessage>Required</ComboboxErrorMessage>
-      <ComboboxGroup>
+      <ComboboxSection>
         <ComboboxHeader>Group</ComboboxHeader>
-      </ComboboxGroup>
+      </ComboboxSection>
     </Combobox>
   );
 }
