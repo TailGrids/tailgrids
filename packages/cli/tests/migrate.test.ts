@@ -2,9 +2,29 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { copyTemplates } from "../scripts/copy-templates.ts";
 import { migrate, type Item, type MigrateReport } from "../src/migrate/index.ts";
 import { getMapping } from "../src/migrate/mapping.ts";
+
+// The project-token check reads the v3.1 Theme stylesheet from the CLI
+// templates: a fake dist/ built the way tsup builds it.
+const dist = await vi.hoisted(async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  return { dir: fs.mkdtempSync(path.join(os.tmpdir(), "cli-dist-")) };
+});
+vi.mock("../src/utils/get-dirname.ts", () => ({
+  getDirname: () => dist.dir
+}));
+
+beforeAll(async () => {
+  await copyTemplates(
+    path.resolve(__dirname, "../src/templates"),
+    path.join(dist.dir, "templates")
+  );
+});
 
 const FIXTURES = path.resolve(__dirname, "fixtures/migrate");
 const PACKAGE_ROOT = path.resolve(__dirname, "..");
