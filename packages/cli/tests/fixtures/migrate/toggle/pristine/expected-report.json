@@ -1,26 +1,27 @@
 {
-  "replaced": [],
+  "replaced": ["src/components/tailgrids/switch.tsx"],
+  "renamed": [
+    {
+      "from": "src/components/tailgrids/core/toggle.tsx",
+      "to": "src/components/tailgrids/switch.tsx"
+    }
+  ],
   "review": [],
   "unresolved": [
     {
       "file": "src/app/page.tsx",
-      "line": 1,
-      "messageSubstring": "`Toggle` was renamed `Switch` in v3.1 (D05): re-add it with `tailgrids add switch`; `label` → children, `checked` → `isSelected`, `onChange` receives a boolean, `disabled` → `isDisabled`, `size=\"md\"` → `\"default\"`."
-    },
-    {
-      "file": "src/app/page.tsx",
       "line": 6,
-      "messageSubstring": "`<Toggle>` is from `toggle`, which was removed in v3.1. Recompose with `switch`."
+      "messageSubstring": "`onChange` now receives a boolean (`isSelected`), not an event"
     },
     {
       "file": "src/app/page.tsx",
-      "line": 7,
-      "messageSubstring": "`<Toggle>` is from `toggle`, which was removed in v3.1. Recompose with `switch`."
+      "line": 9,
+      "messageSubstring": "spread props: cannot verify"
     },
     {
-      "file": "src/components/tailgrids/toggle.tsx",
-      "line": 1,
-      "messageSubstring": "`Toggle` was renamed `Switch` in v3.1 (D05): re-add it with `tailgrids add switch`; `label` → children, `checked` → `isSelected`, `onChange` receives a boolean, `disabled` → `isDisabled`, `size=\"md\"` → `\"default\"`."
+      "file": "src/components/settings.tsx",
+      "line": 3,
+      "messageSubstring": "`onChange` now receives a boolean (`isSelected`), not an event"
     }
   ]
 }

@@ -14,6 +14,12 @@ export interface MovePlan {
   collisions: Collision[];
   /** absolute `components/tailgrids/core` directories found */
   coreDirs: string[];
+  /**
+   * Renamed component copies: old absolute path (before any move) -> new
+   * basename without extension (`switch`). Imports of the old file are
+   * repointed at the new name, in the same directory the copy ends up in.
+   */
+  renames: Map<string, string>;
 }
 
 const CORE_DIR = /^(.*\/components\/tailgrids)\/core\//;
@@ -47,7 +53,7 @@ export function planMoves(
     }
   }
 
-  return { moves, collisions, coreDirs: [...coreDirs].sort() };
+  return { moves, collisions, coreDirs: [...coreDirs].sort(), renames: new Map() };
 }
 
 /** Moves files and removes `core/` directories that end up empty. */
@@ -94,12 +100,29 @@ export function rewriteImports(
   text: string,
   plan: MovePlan
 ): string {
-  if (plan.moves.size === 0) {
+  if (plan.moves.size === 0 && plan.renames.size === 0) {
     return text;
   }
 
   const movedByKey = new Map<string, string>();
   for (const [from, to] of plan.moves) movedByKey.set(stripKey(from), stripKey(to));
+  const renamedByKey = new Map<string, string>();
+  for (const [from, base] of plan.renames) renamedByKey.set(stripKey(from), base);
+  const outOfCore = (key: string) =>
+    key.replace(/\/components\/tailgrids\/core\//, "/components/tailgrids/");
+
+  /** New basename for an alias specifier (`@/…/toggle`) that resolves to a renamed copy. */
+  const aliasRename = (specifier: string): string | undefined => {
+    const prefix = ["@/", "~/"].find((candidate) => specifier.startsWith(candidate));
+    if (!prefix) return undefined;
+    const remainder = stripKey(specifier.slice(prefix.length));
+    for (const [key, base] of renamedByKey) {
+      if (key.endsWith(`/${remainder}`) || outOfCore(key).endsWith(`/${remainder}`)) {
+        return base;
+      }
+    }
+    return undefined;
+  };
   const collidedKeys = plan.collisions.map((entry) => stripKey(entry.file));
 
   const newImporter = plan.moves.get(importer) ?? importer;
@@ -117,7 +140,11 @@ export function rewriteImports(
       // A file that is not on disk but lives under core/ is assumed to follow
       // its siblings, unless it is one that stayed behind.
       if (target === bare && !collidedKeys.includes(bare)) {
-        target = bare.replace(/\/components\/tailgrids\/core\//, "/components/tailgrids/");
+        target = outOfCore(bare);
+      }
+      const renamed = renamedByKey.get(bare);
+      if (renamed !== undefined) {
+        target = path.posix.join(path.posix.dirname(target), renamed);
       }
       if (target === bare && newImporter === importer) return undefined;
       let next = toPosix(path.relative(path.dirname(newImporter), target));
@@ -126,13 +153,21 @@ export function rewriteImports(
       return next === specifier ? undefined : next;
     }
 
+    let next = specifier;
     const match = /^(.*\/tailgrids\/)core\/(.+)$/.exec(specifier);
-    if (!match) return undefined;
-    const remainder = stripKey(match[2]!);
-    const stayed = collidedKeys.some((key) =>
-      key.endsWith(`/components/tailgrids/core/${remainder}`)
-    );
-    return stayed ? undefined : `${match[1]}${match[2]}`;
+    if (match) {
+      const remainder = stripKey(match[2]!);
+      const stayed = collidedKeys.some((key) =>
+        key.endsWith(`/components/tailgrids/core/${remainder}`)
+      );
+      if (!stayed) next = `${match[1]}${match[2]}`;
+    }
+    const renamed = aliasRename(specifier);
+    if (renamed !== undefined) {
+      const extension = /\.(?:tsx?|jsx?)$/.exec(next)?.[0] ?? "";
+      next = next.replace(/[^/]+$/, `${renamed}${extension}`);
+    }
+    return next === specifier ? undefined : next;
   };
 
   const edits: Array<{ node: Node; value: string }> = [];

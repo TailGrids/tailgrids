@@ -18,7 +18,7 @@ export function Toggle({
     <label
       htmlFor={id}
       className={cn(
-        "flex max-w-fit cursor-pointer items-center gap-2 select-none",
+        "flex max-w-fit cursor-pointer items-center gap-3 select-none",
         inputProps.disabled && "cursor-not-allowed"
       )}
     >
@@ -32,7 +32,7 @@ export function Toggle({
 
         <div
           className={cn(
-            "peer-checked:bg-toggle-active-background peer-focus:ring-toggle-active-background/20 h-5 w-9 rounded-full bg-toggle-default-background peer-focus:ring-4 peer-disabled:bg-toggle-disabled-background",
+            "peer-checked:bg-primary peer-focus:ring-ring/20 h-5 w-9 rounded-full bg-input peer-focus:ring-4 peer-disabled:opacity-50",
             {
               "h-5 w-9": size === "sm",
               "h-6 w-11": size === "md"
@@ -42,7 +42,7 @@ export function Toggle({
 
         <div
           className={cn(
-            "absolute top-1/2 left-0.5 flex -translate-y-1/2 items-center justify-center rounded-full bg-white peer-disabled:bg-toggle-disabled-foreground shadow-sm transition-all peer-checked:right-0.5 peer-checked:translate-x-full",
+            "absolute top-1/2 left-0.5 flex -translate-y-1/2 items-center justify-center rounded-full bg-white peer-disabled:opacity-50 shadow-sm transition-all peer-checked:right-0.5 peer-checked:translate-x-full",
             {
               "size-4": size === "sm",
               "size-5": size === "md"
@@ -54,8 +54,8 @@ export function Toggle({
       {label && (
         <span
           className={cn(
-            "text-sm font-medium text-text-50",
-            inputProps.disabled && "text-text-200"
+            "text-sm font-medium text-foreground",
+            inputProps.disabled && "text-muted-foreground"
           )}
         >
           {label}

@@ -11,6 +11,7 @@ const PACKAGE_ROOT = path.resolve(__dirname, "..");
 
 interface ExpectedReport {
   replaced: string[];
+  renamed?: Array<{ from: string; to: string }>;
   review: Array<{ file: string; line: number; messageSubstring: string }>;
   unresolved: Array<{ file: string; line: number; messageSubstring: string }>;
 }
@@ -70,7 +71,14 @@ function fixtureCases(): Array<{ component: string; name: string; dir: string }>
 }
 
 function expectTree(project: string, fixture: string): void {
-  for (const [file, expected] of readTree(path.join(FIXTURES, fixture, "after"))) {
+  const after = readTree(path.join(FIXTURES, fixture, "after"));
+  const actualFiles = [...readTree(project).keys()]
+    .filter((file) => file !== "tailgrids.config.json")
+    .sort();
+  expect(actualFiles, `unexpected file set in ${fixture}`).toEqual(
+    [...after.keys()].sort()
+  );
+  for (const [file, expected] of after) {
     expect(
       fs.readFileSync(path.join(project, file), "utf8"),
       `unexpected content in ${fixture}: ${file}`
@@ -96,6 +104,7 @@ function expectReport(actual: MigrateReport, fixture: string): void {
   ) as ExpectedReport;
 
   expect(actual.replaced).toEqual(expected.replaced);
+  expect(actual.renamed).toEqual(expected.renamed ?? []);
   expectItems(actual.review, expected.review);
   expectItems(actual.unresolved, expected.unresolved);
 }
@@ -153,6 +162,31 @@ describe("tailgrids migrate", () => {
     expect(result.output).toContain("Needs visual review");
     expect(result.output).toContain("https://tailgrids.com/docs/migrate/agent-prompt.md");
   });
+
+  it.each(["toggle/pristine", "toggle/customised"])(
+    "renames %s to Switch in a dry run without writing anything",
+    async (fixture) => {
+      const project = tempProject(fixture);
+      created.push(project);
+
+      const before = readTree(project);
+      const result = await migrate({ cwd: project, dryRun: true });
+
+      expect(readTree(project)).toEqual(before);
+      expect(result.report.renamed).toEqual([
+        {
+          from: "src/components/tailgrids/core/toggle.tsx",
+          to: "src/components/tailgrids/switch.tsx"
+        }
+      ]);
+      expect(result.changedFiles).toContain("src/components/tailgrids/switch.tsx");
+      expect(result.diff).toContain("b/src/components/tailgrids/switch.tsx");
+      expect(result.diff).toContain('+import { Switch } from "@/components/tailgrids/switch";');
+      expect(result.output).toContain(
+        "Renamed components\n  src/components/tailgrids/core/toggle.tsx -> src/components/tailgrids/switch.tsx"
+      );
+    }
+  );
 
   it("flags a customised copy instead of replacing it", async () => {
     const project = tempProject("button/customised");

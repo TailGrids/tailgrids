@@ -74,7 +74,9 @@ function componentSection(c: ComponentRow, esc: Esc, heading: string): string[] 
   const lines = [`${heading} \`${c.name}\``, ""];
   const status = c.codemod?.removed
     ? "removed in v3.1"
-    : c.codemod?.ready
+    : c.codemod?.renamed
+      ? `renamed \`${c.codemod.renamed.component}\` in v3.1 (codemod: ${c.automation})`
+      : c.codemod?.ready
       ? `codemod: ${c.automation}`
       : "not codemod-ready — re-add with `--overwrite`";
   lines.push(`Automation: ${esc(status)}.${c.notes ? ` ${esc(c.notes)}` : ""}`, "");

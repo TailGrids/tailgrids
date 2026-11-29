@@ -20,6 +20,7 @@ const result = await migrate({ cwd, dryRun });
 | `changedFiles` | relative, sorted paths of every file the run changed (including replaced copies) |
 | `diff` | unified diff (`a/` + `b/` paths) of all changes, always computed |
 | `report.replaced` | relative paths of pristine component copies replaced wholesale |
+| `report.renamed` | `{ from, to }[]` renamed components (Toggle → Switch): the old copy and the v3.1 file call sites now import |
 | `report.review` | `{ file, line, message }[]` needing a visual check |
 | `report.unresolved` | `{ file, line, message }[]` the codemod could not resolve |
 | `output` | human-readable report (`Changed files`, `Replaced with v3.1 source`, `Needs visual review`, `Unresolved cases (N)`, agent-prompt line) |
@@ -97,6 +98,19 @@ Only add data and fixtures. Do not add code under `src/migrate`.
   copy and every import/call site are reported. Set `ready: true` with an empty
   `pristineV3` if the copy should only be reported.
 
+* `renamed`: the component continues in v3.1 under another name (Toggle →
+  Switch). Shape: `{ "component": "switch", "registryFile": "switch.tsx" }`;
+  the call-site rename itself is `renameExports` (`Toggle` → `Switch`) plus
+  `elements` / `propRules`, as for any component. A pristine copy is replaced by
+  the v3.1 `registryFile` at the new name next to it (the old file is removed,
+  listed in `report.replaced` and `report.renamed`). A customised copy is kept,
+  token-rewritten and reported unresolved; the v3.1 file is installed next to
+  it (`report.renamed`). Either way, imports of the old file (relative and
+  `@/`/`~/` aliases) are repointed at the new name and call sites are
+  rewritten. If the new file already exists it is not overwritten: the copy is
+  kept, imports are repointed at the existing file and the copy is reported.
+  Distinct from `removed`, which only reports.
+
 * `pristineV3`: one hash per **released** v3 version of the component (every
   version whose call-site API the `propRules` describe), so unmodified copies
   from older CLI installs are replaced too. The hash is taken over the file's
@@ -128,6 +142,11 @@ Only add data and fixtures. Do not add code under `src/migrate`.
       unresolved item.
     * `{ "report": "message" }` — unresolved item at the referenced prop's
       line, attribute/property left in place.
+    * `{ "toChildren": "label" }` — JSX only: moves the prop's value into the
+      children of a self-closing element (`<Toggle label="Wi-Fi" />` →
+      `<Toggle>Wi-Fi</Toggle>`, `label={x}` → `{x}`). It runs after every
+      other rule of that element. An element that already has children is
+      reported instead.
   * A JSX spread attribute adds an unresolved item listing the props the rules
   reference; explicit attributes are still rewritten.
   * Object-literal call arguments treat shorthand properties as dynamic.

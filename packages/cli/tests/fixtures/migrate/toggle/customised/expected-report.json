@@ -1,0 +1,38 @@
+{
+  "replaced": [],
+  "renamed": [
+    {
+      "from": "src/components/tailgrids/core/toggle.tsx",
+      "to": "src/components/tailgrids/switch.tsx"
+    }
+  ],
+  "review": [
+    {
+      "file": "src/components/tailgrids/toggle.tsx",
+      "line": 35,
+      "messageSubstring": "bg-toggle-default-background → bg-input (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/toggle.tsx",
+      "line": 57,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/toggle.tsx",
+      "line": 58,
+      "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`onChange` now receives a boolean (`isSelected`), not an event"
+    },
+    {
+      "file": "src/components/tailgrids/toggle.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of toggle: kept in place. `Toggle` was renamed `Switch` in v3.1; the v3.1 Switch was installed at `src/components/tailgrids/switch.tsx`"
+    }
+  ]
+}
