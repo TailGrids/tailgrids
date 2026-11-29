@@ -101,7 +101,8 @@ passes a `read` that sees its own unwritten edits.
   stylesheet and imported after the theme import (else after Tailwind).
 * **Backups**: every changed existing file (including a differing existing
   `tailgrids.css`) gets `<name>.bak` first; if that exists, `<name>.1.bak`,
-  `<name>.2.bak`, …
+  `<name>.2.bak`, … The backup is the file as it was on disk, before the CSS
+  token rewrite (which runs first; the theme step builds on its output).
 * Idempotent: an existing identical stylesheet or import is left alone.
 
 `CssOutcome`: `{ mainStylesheet, skipped, changedFiles, backups, written,
@@ -309,7 +310,8 @@ report). Items carry the line of the `@apply` / reference.
   `theme(colors.<new>)` / `theme(--color-<new>)`.
 * Not touched: comments, and the whole declaration (name and value) of a
   custom property that is itself a v3.0 Tailgrids token (`--color-primary-500:
-  …`), which belongs to theme replacement. Project-defined properties are
+  …`; the same `getThemeTokenNames()` set theme replacement removes), which
+  belongs to theme replacement. Project-defined properties are
   never renamed; only their values' Tailgrids references are rewritten
   (`--brand: var(--color-primary-500)` → `var(--color-primary)`).
 

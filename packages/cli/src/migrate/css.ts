@@ -1,9 +1,10 @@
 import path from "node:path";
-import type { CssVariableRef, TokenRow } from "./mapping.ts";
+import { getThemeTokenNames, type CssVariableRef, type TokenRow } from "./mapping.ts";
+import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
 import { rowApplies, TokenRewriter, type TokenIssue } from "./tokens.ts";
 
 /** Stylesheets `migrate` writes or ships itself; never token-rewritten. */
-const EXCLUDED_STYLESHEETS = new Set(["tailgrids.css", "tailgrids-v3.0-compat.css"]);
+const EXCLUDED_STYLESHEETS = new Set([THEME_STYLESHEET, COMPAT_STYLESHEET]);
 
 export function isExcludedStylesheet(file: string): boolean {
   return EXCLUDED_STYLESHEETS.has(path.basename(file));
@@ -63,9 +64,9 @@ function tokenOf(property: string, rowByOld: Map<string, TokenRow>): TokenRow | 
 /**
  * Rewrites Tailgrids v3.0 token references in a user stylesheet: class tokens
  * in `@apply`, `var(--<old>)` / `var(--color-<old>)` references and
- * `theme(colors.<old>)` / `theme(--color-<old>)`. Custom
- * property declarations of Tailgrids tokens (name and value) and comments are
- * left alone; replacing those is the theme step's job.
+ * `theme(colors.<old>)` / `theme(--color-<old>)`. Custom property
+ * declarations of v3.0 Tailgrids tokens (`getThemeTokenNames()`, name and
+ * value) and comments are left alone; removing those is the theme step's job.
  */
 export function rewriteCssTokens(
   text: string,
@@ -75,7 +76,6 @@ export function rewriteCssTokens(
   const reviews: TokenIssue[] = [];
   const edits: Edit[] = [];
 
-  const allRows = new Map(ctx.rows.map((row) => [row.old, row]));
   const applicable = new Map(
     ctx.rows
       .filter((row) =>
@@ -93,12 +93,13 @@ export function rewriteCssTokens(
       .map((ref) => [ref.ref, ref])
   );
 
+  const themeTokens = getThemeTokenNames();
   const skipped: Range[] = [];
   for (const match of text.matchAll(/\/\*[\s\S]*?\*\//g)) {
     skipped.push([match.index!, match.index! + match[0].length]);
   }
   for (const match of text.matchAll(/(--[A-Za-z0-9_-]+)\s*:[^;{}]*/g)) {
-    if (tokenOf(match[1]!, allRows)) {
+    if (themeTokens.has(match[1]!)) {
       skipped.push([match.index!, match.index! + match[0].length]);
     }
   }

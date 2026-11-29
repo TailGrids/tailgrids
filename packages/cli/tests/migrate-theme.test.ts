@@ -261,4 +261,88 @@ describe("migrate: theme replacement and compatibility", () => {
     expect(result.output).toContain("Theme\n  skipped: no main stylesheet found");
     expect(registryVersion(project)).toBe("3.1");
   });
+  it("removes theme declarations and rewrites token references in the same stylesheet", async () => {
+    const project = fs.mkdtempSync(path.join(os.tmpdir(), "tailgrids-theme-"));
+    created.push(project);
+    const main = [
+      '@import "tailwindcss";',
+      "",
+      "@theme {",
+      "  --color-primary-500: #3758f9;",
+      "  --color-text-50: #374151;",
+      "  --font-display: var(--color-primary-500);",
+      "}",
+      "",
+      ":root {",
+      "  --brand: var(--color-primary-500);",
+      "}",
+      "",
+      ".btn-brand {",
+      "  @apply bg-primary-500 text-white hover:bg-primary-500/90;",
+      "}",
+      "",
+      ".divider {",
+      "  border-color: var(--border-color-base-50);",
+      "  fill: theme(--color-primary-500);",
+      "}",
+      ""
+    ].join("\n");
+    fs.writeFileSync(
+      path.join(project, "package.json"),
+      '{ "dependencies": { "vite": "1.0.0" } }\n'
+    );
+    fs.writeFileSync(
+      path.join(project, "tailgrids.config.json"),
+      '{ "mainCssFile": "styles/main.css" }\n'
+    );
+    fs.mkdirSync(path.join(project, "styles"));
+    fs.writeFileSync(path.join(project, "styles/main.css"), main);
+
+    const result = await migrate({
+      cwd: project,
+      answers: { css: true, compat: true }
+    });
+
+    expect(fs.readFileSync(path.join(project, "styles/main.css"), "utf8")).toBe(
+      [
+        '@import "tailwindcss";',
+        '@import "./tailgrids.css";',
+        '@import "./tailgrids-v3.0-compat.css";',
+        "",
+        "@theme {",
+        "  --font-display: var(--color-primary);",
+        "}",
+        "",
+        ":root {",
+        "  --brand: var(--color-primary);",
+        "}",
+        "",
+        ".btn-brand {",
+        "  @apply bg-primary text-white hover:bg-primary/90;",
+        "}",
+        "",
+        ".divider {",
+        "  border-color: var(--muted);",
+        "  fill: theme(--color-primary);",
+        "}",
+        ""
+      ].join("\n")
+    );
+    // The backup and the diff start from the file on disk, before either step.
+    expect(fs.readFileSync(path.join(project, "styles/main.css.bak"), "utf8")).toBe(main);
+    expect(result.diff.match(/^\+\+\+ b\/styles\/main\.css$/gm)).toHaveLength(1);
+    // The written stylesheets are the shipped ones, not token-rewritten.
+    expect(fs.readFileSync(path.join(project, "styles/tailgrids.css"), "utf8")).toBe(
+      THEME.slice('@import "tailwindcss";\n'.length)
+    );
+    expect(
+      fs.readFileSync(path.join(project, "styles/tailgrids-v3.0-compat.css"), "utf8")
+    ).toBe(COMPAT);
+    expect(result.css.changedFiles).toEqual(["styles/main.css"]);
+    expect(result.changedFiles).toEqual([
+      "styles/main.css",
+      "styles/tailgrids-v3.0-compat.css",
+      "styles/tailgrids.css"
+    ]);
+  });
 });

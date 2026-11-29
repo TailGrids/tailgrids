@@ -149,8 +149,10 @@ export async function planCss(options: PlanCssOptions): Promise<CssPlan> {
   }
 
   for (const [file, content] of current) {
-    const original = read(file);
-    if (content === original) continue;
+    if (content === read(file)) continue;
+    // Backups and the diff start from the file on disk, not from earlier
+    // unwritten migrate edits (`read`), which this write includes.
+    const original = fs.readFileSync(file, "utf8");
     plan.originals.set(file, original);
     plan.writes.set(file, content);
     outcome.changedFiles.push(relativeFile(cwd, file));

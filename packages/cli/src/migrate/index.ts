@@ -539,6 +539,8 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     },
     read: (file) => output.get(file) ?? fs.readFileSync(file, "utf8")
   });
+  // A stylesheet the CSS plan changes already includes its token rewrite.
+  for (const file of cssPlan.writes.keys()) output.delete(file);
 
   const changedSet = new Set(output.keys());
   for (const file of plan.moves.keys()) changedSet.add(file);
