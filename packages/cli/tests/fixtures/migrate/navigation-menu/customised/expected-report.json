@@ -2,6 +2,11 @@
   "replaced": [],
   "review": [
     {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
       "file": "src/components/tailgrids/navigation-menu.tsx",
       "line": 100,
       "messageSubstring": "group-data-[viewport=false]/navigation-menu:text-text-50 → group-data-[viewport=false]/navigation-menu:text-foreground (derived value: verify visually)"

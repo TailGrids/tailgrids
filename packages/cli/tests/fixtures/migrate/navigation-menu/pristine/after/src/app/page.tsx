@@ -14,8 +14,8 @@ export function Page() {
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
-          <NavigationMenuContent className="bg-popover border-base-100 text-text-50">
-            <NavigationMenuLink href="/pricing" className="text-title-50">
+          <NavigationMenuContent className="bg-popover border-border text-foreground">
+            <NavigationMenuLink href="/pricing" className="text-title">
               Pricing
             </NavigationMenuLink>
           </NavigationMenuContent>

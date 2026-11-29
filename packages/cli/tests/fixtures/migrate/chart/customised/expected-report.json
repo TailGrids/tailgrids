@@ -2,6 +2,16 @@
   "replaced": [],
   "review": [
     {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "bg-background-soft-50 → bg-muted/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
       "file": "src/components/tailgrids/chart.tsx",
       "line": 131,
       "messageSubstring": "bg-background-soft-50 → bg-muted/50"

@@ -2,7 +2,18 @@
   "replaced": [
     "src/components/tailgrids/hover-card.tsx"
   ],
-  "review": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
+    }
+  ],
   "unresolved": [
     {
       "file": "src/app/page.tsx",

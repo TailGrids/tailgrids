@@ -1,5 +1,7 @@
 {
-  "replaced": ["src/components/tailgrids/button.tsx"],
+  "replaced": [
+    "src/components/tailgrids/button.tsx"
+  ],
   "review": [
     {
       "file": "src/app/page.tsx",
@@ -27,6 +29,11 @@
       "file": "src/app/page.tsx",
       "line": 37,
       "messageSubstring": "spread props: cannot verify"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 39,
+      "messageSubstring": "Ghost-button focus ring → standard focus ring tint."
     }
   ]
 }

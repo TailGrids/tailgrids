@@ -22,7 +22,7 @@ export function Page({ isOpen, onOpenChange, legacy }) {
           <DialogDescription>Description</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <p className="text-text-100">Body copy</p>
+          <p className="text-muted-foreground">Body copy</p>
         </DialogBody>
         <DialogFooter>
           <DialogClose appearance="outline">Cancel</DialogClose>
@@ -32,8 +32,8 @@ export function Page({ isOpen, onOpenChange, legacy }) {
       <Dialog isOpen={isOpen} onOpenChange={onOpenChange} showCloseButton={false}>
         <DialogTitle>Controlled</DialogTitle>
       </Dialog>
-      <Dialog className="p-6 border-base-100 bg-background-100">
-        <DialogTitle className="text-title-50">Styled</DialogTitle>
+      <Dialog className="p-6 border-border bg-background">
+        <DialogTitle className="text-title">Styled</DialogTitle>
       </Dialog>
       <UiDialog>
         <UiDialogTitle>Other library</UiDialogTitle>

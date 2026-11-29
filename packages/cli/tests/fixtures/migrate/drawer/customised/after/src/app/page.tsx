@@ -13,15 +13,15 @@ import {
 export function Page({ isOpen, onOpenChange, side }) {
   return (
     <Drawer>
-      <DrawerTrigger className="bg-primary-500">Open</DrawerTrigger>
+      <DrawerTrigger className="bg-primary">Open</DrawerTrigger>
       <DrawerContent side="bottom" showHandle={false}>
         <DrawerHeader>
           <DrawerTitle>Title</DrawerTitle>
           <DrawerDescription>Description</DrawerDescription>
         </DrawerHeader>
-        <DrawerBody className="text-text-100">Body</DrawerBody>
+        <DrawerBody className="text-muted-foreground">Body</DrawerBody>
         <DrawerFooter>
-          <DrawerClose className="border-base-100">Close</DrawerClose>
+          <DrawerClose className="border-border">Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

@@ -2,6 +2,17 @@
   "replaced": [
     "src/components/tailgrids/label.tsx"
   ],
-  "review": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
   "unresolved": []
 }

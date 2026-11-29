@@ -15,16 +15,16 @@ import {
 export function Page({ side }) {
   return (
     <Sheet>
-      <SheetTrigger className="bg-primary-500 text-title-50">Open</SheetTrigger>
+      <SheetTrigger className="bg-primary text-title">Open</SheetTrigger>
       <SheetOverlay>
-        <SheetContent side="right" showCloseButton={false} className="bg-background-100">
+        <SheetContent side="right" showCloseButton={false} className="bg-background">
           <SheetHeader>
             <SheetTitle>Title</SheetTitle>
             <SheetDescription>Description</SheetDescription>
           </SheetHeader>
-          <SheetBody className="text-text-100">Body</SheetBody>
+          <SheetBody className="text-muted-foreground">Body</SheetBody>
           <SheetFooter>
-            <SheetClose className="border-base-100">Close</SheetClose>
+            <SheetClose className="border-border">Close</SheetClose>
           </SheetFooter>
         </SheetContent>
       </SheetOverlay>

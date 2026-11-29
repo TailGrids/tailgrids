@@ -18,7 +18,7 @@ import {
 export function Page() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="border border-border-color-base-100 text-text-100">
+      <ContextMenuTrigger className="border border-border-color-base-100 text-muted-foreground">
         Right click
       </ContextMenuTrigger>
       <ContextMenuContent className="bg-popover">
@@ -27,11 +27,11 @@ export function Page() {
           <ContextMenuItem className="focus:bg-accent">
             Rename
           </ContextMenuItem>
-          <ContextMenuItem variant="destructive" className="text-error-500">
+          <ContextMenuItem variant="destructive" className="text-destructive">
             Delete
           </ContextMenuItem>
         </ContextMenuGroup>
-        <ContextMenuSeparator className="bg-dropdown-divider" />
+        <ContextMenuSeparator className="bg-border" />
         <ContextMenuSub>
           <ContextMenuSubTrigger>More</ContextMenuSubTrigger>
           <ContextMenuSubContent>

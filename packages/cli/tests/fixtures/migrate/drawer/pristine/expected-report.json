@@ -2,7 +2,13 @@
   "replaced": [
     "src/components/tailgrids/drawer.tsx"
   ],
-  "review": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 22,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
   "unresolved": [
     {
       "file": "src/app/page.tsx",

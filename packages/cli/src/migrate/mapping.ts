@@ -13,6 +13,12 @@ export interface TokenRow {
   contextOverrides: Record<string, Record<string, string>>;
   opacitySuffix: OpacitySuffix;
   automation: Automation;
+  /**
+   * `"manual"`: outside a copy of a component in `usedBy` the row only
+   * reports, because its `to` describes a component-specific role
+   * (`primary-400` → focus-ring tint) rather than a general colour.
+   */
+  outsideCopy?: "manual";
   reason?: string;
 }
 

@@ -13,10 +13,10 @@ export function Page({ items }) {
   return (
     <div>
       <DropdownMenu>
-        <DropdownMenuTrigger className="bg-popover text-text-50">
+        <DropdownMenuTrigger className="bg-popover text-foreground">
           Open
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="text-text-100">
+        <DropdownMenuContent className="text-muted-foreground">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuItem className="focus:bg-accent">

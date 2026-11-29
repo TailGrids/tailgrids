@@ -144,7 +144,15 @@ and base (leading `!`/`-` stripped), then matched against the utility prefixes
 A row applies in file F when:
 
 * F is a detected copy of a ready component `C` and `row.usedBy` includes `C`, or
-* the token is component-namespaced (`row.old` starts with `<component>-` for a component in `usedBy`, e.g. `button-primary-background`) **and every** component in `row.usedBy` is ready. Palette-named rows (`primary-400`, `white-100`) never apply outside a component copy: in app code they are ordinary colours, and the row's `to` only describes their role inside that component.
+* **every** component in `row.usedBy` is ready. This covers app code (pages,
+  project components) too, palette-named rows included (`bg-primary-500` →
+  `bg-primary`, `text-input-label-text` → `text-foreground`): every `old` is a
+  v3.0 theme token that v3.1 no longer defines.
+
+A row with `"outsideCopy": "manual"` (`primary-300`, `primary-400`,
+`primary-600`) rewrites only inside a copy of a `usedBy` component; elsewhere
+it reports `row.reason`, because its `to` encodes a component-specific role
+(focus-ring tint, link hover) rather than a general colour.
 
 Expansion:
 

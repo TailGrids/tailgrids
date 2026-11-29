@@ -3,7 +3,7 @@ import { Description } from "@/components/tailgrids/description";
 export function Page() {
   return (
     <div>
-      <Description className="text-text-50">Helper text</Description>
+      <Description className="text-foreground">Helper text</Description>
     </div>
   );
 }

@@ -8,7 +8,7 @@ export function Page({ indicatorArg }) {
       </ChartContainer>
       <ChartTooltipContent indicator="line" />
       <ChartTooltipContent indicator={indicatorArg} />
-      <p className="bg-background-soft-50 text-text-200 border-base-200 rounded">
+      <p className="bg-muted/50 text-muted-foreground border-border rounded">
         Call-site tokens stay untouched: this file is not a component copy.
       </p>
     </div>
