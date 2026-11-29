@@ -48,6 +48,8 @@ export interface MigrateFlags {
   compat?: boolean;
   verbose?: boolean;
   dryRun?: boolean;
+  /** agent name, or `false` for `--no-agent` */
+  agent?: string | boolean;
 }
 
 export interface Output {
@@ -87,7 +89,7 @@ export interface AfterSummaryContext {
 /** Extension points for the agent hand-off (ticket 08). */
 export interface MigrateRunnerHooks {
   /** Extra questions, asked after the theme questions and before the final confirm. Nothing is written yet; cancelling here is a clean exit. */
-  ask?(context: QuestionContext): Promise<void>;
+  ask?(context: QuestionContext): Promise<void | { agent: string | null }>;
   /** Runs last on a non-dry run, after the summary and report. Its outcome does not change the exit code. */
   afterSummary?(context: AfterSummaryContext): Promise<void>;
 }
@@ -291,7 +293,7 @@ function renderSummary(
   out: Output,
   result: MigrateResult,
   answers: CssAnswers,
-  options: { verbose: boolean; dryRun: boolean }
+  options: { verbose: boolean; dryRun: boolean; agent?: string | null }
 ): void {
   const { plan, report, css } = result;
   const { pristine, customised, renamed, removed } = plan.components;
@@ -439,7 +441,9 @@ function renderSummary(
       `${COMPAT_STYLESHEET} is temporary: remove its @import once nothing uses v3.0 tokens`
     );
   }
-  if (plan.hasFollowUp) {
+  if (options.agent) {
+    steps.push(`Starting ${options.agent} to finish it ${chalk.dim(`(with ${REPORT_FILE})`)}`);
+  } else if (plan.hasFollowUp) {
     steps.push(`Or let your coding agent finish it: give it ${chalk.cyan(AGENT_PROMPT_URL)} and ${REPORT_FILE}`);
   }
   if (steps.length > 0 && !options.dryRun) {
@@ -601,7 +605,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
       });
     }
 
-    await hooks?.ask?.({ cwd, plan, answers: { ...answers }, flags, confirm, select });
+    const asked = await hooks?.ask?.({ cwd, plan, answers: { ...answers }, flags, confirm, select });
 
     const go = await confirm({
       message: "Apply these changes?",
@@ -620,7 +624,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
       line(out);
       out.write(result.diff);
     }
-    renderSummary(out, result, answers, { verbose, dryRun: false });
+    renderSummary(out, result, answers, { verbose, dryRun: false, agent: asked?.agent ?? null });
     line(out);
     line(out, `${ok} ${chalk.green("Done.")} ${chalk.dim(`Full report: ${REPORT_FILE}`)}`);
     line(out);

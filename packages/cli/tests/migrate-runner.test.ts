@@ -412,3 +412,31 @@ describe("migrate command runner", () => {
     }
   });
 });
+
+describe("agent hand-off in the runner", () => {
+  it("says the agent is starting when one is chosen, and keeps the fallback line otherwise", async () => {
+    const chosen = await run(tempProject(), {
+      flags: { yes: true },
+      isTTY: false,
+      hooks: { ask: async () => ({ agent: "claude" }) }
+    });
+    expect(chosen.text).toMatch(/Starting claude to finish it/);
+    expect(chosen.text).not.toContain("Or let your coding agent finish it");
+
+    const none = await run(tempProject(), { flags: { yes: true }, isTTY: false });
+    expect(none.text).toContain("Or let your coding agent finish it");
+  });
+
+  it("never calls the agent hooks on a dry run", async () => {
+    const calls: string[] = [];
+    await run(tempProject(), {
+      flags: { dryRun: true },
+      isTTY: false,
+      hooks: {
+        ask: async () => void calls.push("ask"),
+        afterSummary: async () => void calls.push("after")
+      }
+    });
+    expect(calls).toEqual([]);
+  });
+});

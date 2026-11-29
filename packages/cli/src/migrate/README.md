@@ -84,10 +84,29 @@ Hooks (`MigrateRunnerHooks`):
   `answers`, `flags`, and `confirm` / `select` taking a
   `Question` (`{ message, flag, value?, default }`) that follow the same
   flag → `--yes` → prompt / non-TTY rules. Nothing is written yet.
+  It may return `{ agent: string | null }`; a chosen agent turns the summary's
+  "Or let your coding agent finish it" line into "Starting <agent> to finish it".
 * `afterSummary(ctx)`: last, non-dry only; `ctx` has `result`, `answers`,
   `reportPath`, `out`, `isTTY`. Its errors are printed, the exit code stays 0.
 
-Tests: `tests/migrate-runner.test.ts` (scripted prompter, fake stream, ANSI
+### Agent hand-off (`agent.ts`)
+
+`createAgentHooks({ detect?, launch? })` implements both hooks (wired in
+`commands/migrate.ts`). Fixed table `AGENTS`, detected by executable on the
+`PATH`: `claude [prompt]`, `codex [prompt]`, `gemini -i <prompt>`,
+`cursor-agent [prompt]` (interactive session, initial prompt).
+
+* Asked (select: detected agents + "No", default No) only when an agent is
+  detected and `plan.hasFollowUp`. `--agent <name>` answers it (error if unknown
+  or not on the `PATH`, before any change); `--no-agent` skips it; `--yes`
+  picks "No". Never runs on `--dry-run`.
+* Launch after the summary: `spawn(command, args, { cwd, stdio: "inherit" })`,
+  skipped with a note without a TTY. The migrate exit code ignores the agent's.
+* Prompt (`agentPrompt()`): read `tailgrids-migrate-report.md` (its "Agent
+  prompt" section holds the rules, so it works offline), resolve unresolved and
+  review items, optionally map project tokens to v3.1 semantic tokens.
+
+Tests: `tests/migrate-agent.test.ts`, `tests/migrate-runner.test.ts` (scripted prompter, fake stream, ANSI
 stripped).
 
 ### `plan` (`MigratePlan`)
