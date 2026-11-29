@@ -24,6 +24,27 @@ The `init` command will create the following files:
 
 It will also install the required dependencies (`clsx` and `tailwind-merge`).
 
+### `migrate`
+
+The `migrate` command upgrades a v3 project to v3.1: Core component copies, token classes, props at call sites and the theme.
+
+```bash
+npx @tailgrids/cli@latest migrate [dir]
+```
+
+It is a guided flow: confirm, scan and plan, questions (replace the theme, add the compatibility stylesheet, optionally hand off to a coding agent), final confirm, then the steps, a summary and a `tailgrids-migrate-report.md` file. Unedited components are replaced, Toggle becomes Switch, Modal and Overlay are reported (use Dialog), and your own project tokens are left unchanged. Changed stylesheets get a `.bak` backup. The generated `tailgrids-v3.0-compat.css` is temporary.
+
+| Flag | Effect |
+| --- | --- |
+| `--dry-run` | Show the plan; write nothing |
+| `-y, --yes` | Accept the confirmations and recommended answers |
+| `--css` / `--no-css` | Replace the theme stylesheet, or not |
+| `--compat` / `--no-compat` | Add the compatibility stylesheet, or not |
+| `--agent <name>` / `--no-agent` | Hand off to `claude`, `codex`, `gemini` or `cursor-agent`, or skip |
+| `--verbose` | Print every attention item and the full diff |
+
+See the [migration guide](https://tailgrids.com/docs/get-started/migration-guide) for details.
+
 ### `add`
 
 The `add` command adds Tailgrids components to your project. It copies the component files to your project's `components/tailgrids/core` directory and adds the required dependencies.

@@ -58,6 +58,16 @@ describe("agent prompt", () => {
     expect(prompt).toMatch(/Needs visual review/);
     expect(prompt).toContain("npx @tailgrids/cli@latest migrate");
   });
+
+  it("uses the guided flow: report file, theme and compat handled by migrate", () => {
+    expect(prompt).toContain("tailgrids-migrate-report.md");
+    expect(prompt).toContain("tailgrids-v3.0-compat.css");
+    expect(prompt).toMatch(/Project tokens left unchanged/);
+    expect(prompt).toContain("Toggle");
+    expect(prompt).toContain("Switch");
+    expect(prompt).not.toMatch(/copy `tailgrids\.css`/);
+    expect(prompt).not.toMatch(/UI primitive/i);
+  });
 });
 
 describe("migration guide", () => {
@@ -70,6 +80,34 @@ describe("migration guide", () => {
     expect(guide).toMatch(/`v3` branch/);
     expect(guide).toMatch(/text-title/);
     expect(guide).toContain(AGENT_PROMPT_URL);
+  });
+
+  it("documents the guided flow and its flags", () => {
+    for (const needle of [
+      "--yes",
+      "--css",
+      "--no-css",
+      "--compat",
+      "--no-compat",
+      "--agent",
+      "--no-agent",
+      "--verbose",
+      "--dry-run",
+      "tailgrids-migrate-report.md",
+      ".bak",
+      "Project tokens left unchanged"
+    ]) {
+      expect(guide).toContain(needle);
+    }
+    expect(guide).toMatch(/Toggle.{0,40}Switch/);
+    expect(guide).toMatch(/Modal.{0,80}Dialog/);
+    expect(guide).toMatch(/temporary/);
+  });
+
+  it("no longer tells the reader to edit CSS by hand or uses 'UI primitive'", () => {
+    expect(guide).not.toMatch(/UI primitive/i);
+    expect(guide).not.toMatch(/stylesheets? by hand|copy `tailgrids\.css`/i);
+    expect(guide).toMatch(/Core components?/);
   });
 
   it("lists every old token and every component", () => {
