@@ -280,19 +280,19 @@ describe("tailgrids migrate", () => {
     }
   );
 
-  it("works through the real CLI with --dry-run", () => {
+  it("works through the real CLI with --dry-run --verbose", () => {
     const project = tempProject("button/pristine");
     created.push(project);
     const before = readTree(project);
 
     const stdout = execFileSync(
       "npx",
-      ["tsx", "src/index.ts", "migrate", project, "--dry-run"],
+      ["tsx", "src/index.ts", "migrate", project, "--dry-run", "--verbose"],
       { cwd: PACKAGE_ROOT, encoding: "utf8", timeout: 120_000 }
     );
 
     expect(stdout).toContain("a/src/app/page.tsx");
-    expect(stdout).toContain("Unresolved cases (");
+    expect(stdout).toContain("Needs attention");
     expect(stdout).toContain("dynamic value for `variant`");
     expect(readTree(project)).toEqual(before);
   });

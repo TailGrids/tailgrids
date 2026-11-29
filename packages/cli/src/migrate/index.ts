@@ -117,6 +117,8 @@ export interface MigrateResult {
   report: MigrateReport;
   /** Outcome of theme replacement and the Compatibility stylesheet. */
   css: CssOutcome;
+  /** Files moved out of `components/tailgrids/core/` (relative, sorted by `from`). */
+  moved: { from: string; to: string }[];
   output: string;
 }
 
@@ -684,6 +686,9 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       renamed: sortedRenamed
     },
     css: cssPlan.outcome,
+    moved: [...plan.moves]
+      .map(([from, to]) => ({ from: relativeFile(cwd, from), to: relativeFile(cwd, to) }))
+      .sort((a, b) => a.from.localeCompare(b.from)),
     output: buildOutput(
       moved,
       dryRun,
