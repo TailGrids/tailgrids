@@ -21,7 +21,7 @@ export function Collapsible({ className, ...props }: CollapsibleProps) {
     <Disclosure
       data-slot="collapsible"
       className={cn(
-        "group w-full max-w-md rounded-xl border border-border bg-card text-card-foreground data-expanded:pb-5 data-disabled:cursor-not-allowed data-disabled:opacity-50 sm:data-expanded:pb-7",
+        "group w-full max-w-md border border-base-100 bg-card-background-50 rounded-xl data-expanded:pb-5 sm:data-expanded:pb-7 data-disabled:bg-button-outline-disabled-background data-disabled:cursor-not-allowed data-disabled:opacity-70",
         className
       )}
       {...props}
@@ -46,7 +46,7 @@ export function CollapsibleTrigger({
         slot="trigger"
         data-slot="collapsible-trigger"
         className={cn(
-          "group flex w-full items-center justify-between gap-2 p-5 text-left text-title outline-none sm:p-6 group-data-expanded:pb-4 group-data-expanded:font-medium group-data-expanded:text-title focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
+          "group flex w-full items-center justify-between gap-2 p-5 text-left text-title-50 outline-none sm:p-6 group-data-expanded:pb-4 group-data-expanded:font-medium group-data-expanded:text-title-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50",
           className
         )}
         {...props}
@@ -69,7 +69,7 @@ export function CollapsibleContent({
     <DisclosurePanel
       data-slot="collapsible-content"
       className={cn(
-        "text-muted-foreground group-data-expanded:px-5 sm:group-data-expanded:px-6",
+        "group-data-expanded:px-5 text-text-100 sm:group-data-expanded:px-6",
         className
       )}
       {...props}

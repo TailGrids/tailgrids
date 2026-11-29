@@ -1,101 +1,63 @@
-"use client";
-
 import { cn } from "@/utils/cn";
 import { Close } from "@tailgrids/icons";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import {
   Button as AriaButton,
-  Dialog as DialogPrimitive,
-  DialogTrigger as DialogTriggerPrimitive,
+  Dialog as AriaDialog,
+  Modal as AriaModal,
   Heading,
-  Modal as ModalPrimitive,
-  ModalOverlay as ModalOverlayPrimitive,
-  Text,
-  type DialogProps as DialogPrimitiveProps,
-  type DialogTriggerProps as DialogTriggerPrimitiveProps,
-  type ModalOverlayProps as ModalOverlayPrimitiveProps
+  type DialogProps as AriaDialogProps,
+  type HeadingProps
 } from "react-aria-components";
-import { Button, type ButtonProps } from "./button";
+import { Button, ButtonProps } from "./button";
+import { Description, DescriptionProps } from "./description";
 
-export interface DialogTriggerProps extends DialogTriggerPrimitiveProps {}
-
-export function DialogTrigger({ ...props }: DialogTriggerProps) {
-  return <DialogTriggerPrimitive data-slot="dialog-trigger" {...props} />;
-}
-
-export interface DialogOverlayProps
-  extends
-    Omit<ModalOverlayPrimitiveProps, "className" | "children"> {
-  className?: string;
-  children: ReactNode;
-}
-
-export function DialogOverlay({
-  className,
-  children,
-  ...props
-}: DialogOverlayProps) {
-  return (
-    <ModalOverlayPrimitive
-      data-slot="dialog-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-200",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </ModalOverlayPrimitive>
-  );
-}
-
-export interface DialogProps
-  extends
-    Omit<ModalOverlayPrimitiveProps, "className" | "children"> {
-  className?: string;
-  children: DialogPrimitiveProps["children"];
+export interface DialogProps extends AriaDialogProps {
+  isOpen?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
   showCloseButton?: boolean;
 }
 
 export function Dialog({
+  isOpen,
+  defaultOpen,
+  onOpenChange,
   className,
-  children,
   showCloseButton = true,
-  isDismissable = true,
+  children,
   ...props
 }: DialogProps) {
   return (
-    <DialogOverlay isDismissable={isDismissable} {...props}>
-      <ModalPrimitive
-        data-slot="dialog-content"
+    <AriaModal
+      isOpen={isOpen}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+    >
+      <AriaDialog
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex w-full max-w-140 max-sm:max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none",
+          "w-full max-w-140 max-sm:max-w-[calc(100%-2rem)] p-6 border border-base-100 bg-background-100 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl shadow-lg outline-none",
           className
         )}
+        {...props}
       >
-        <DialogPrimitive
-          data-slot="dialog"
-          className="flex flex-col gap-4 outline-none"
-        >
-          {({ close }) => (
-            <>
-              {typeof children === "function" ? children({ close }) : children}
-              {showCloseButton && (
-                <AriaButton
-                  slot="close"
-                  aria-label="Close"
-                  data-slot="dialog-close"
-                  className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none [&>svg]:size-5"
-                >
-                  <Close />
-                  <span className="sr-only">Close</span>
-                </AriaButton>
-              )}
-            </>
-          )}
-        </DialogPrimitive>
-      </ModalPrimitive>
-    </DialogOverlay>
+        {({ close }) => (
+          <>
+            {typeof children === "function" ? children({ close }) : children}
+            {showCloseButton && (
+              <AriaButton
+                onPress={close}
+                aria-label="Close"
+                className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-md text-text-100 opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none [&>svg]:size-5"
+              >
+                <Close />
+                <span className="sr-only">Close</span>
+              </AriaButton>
+            )}
+          </>
+        )}
+      </AriaDialog>
+    </AriaModal>
   );
 }
 
@@ -111,44 +73,50 @@ export function DialogHeader({ className, ...props }: DialogHeaderProps) {
   );
 }
 
-export interface DialogTitleProps extends Omit<
-  ComponentProps<typeof Heading>,
-  "slot"
-> {}
+export interface DialogTitleProps extends HeadingProps {
+  className?: string;
+}
 
 export function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <Heading
       slot="title"
-      data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold text-title", className)}
+      className={cn(
+        "text-lg font-semibold leading-none text-title-50",
+        className
+      )}
       {...props}
     />
   );
 }
 
-export interface DialogDescriptionProps extends Omit<
-  ComponentProps<typeof Text>,
-  "slot"
-> {}
+export interface DialogDescriptionProps extends DescriptionProps {}
 
-export function DialogDescription({
-  className,
-  ...props
-}: DialogDescriptionProps) {
+export function DialogDescription({ ...props }: DialogDescriptionProps) {
+  return <Description {...props} />;
+}
+
+export interface DialogBodyProps extends ComponentProps<"div"> {}
+
+export function DialogBody({ className, ...props }: DialogBodyProps) {
   return (
-    <Text
-      slot="description"
-      data-slot="dialog-description"
-      className={cn("text-sm text-muted-foreground", className)}
+    <div
+      data-slot="dialog-body"
+      className={cn("py-4 text-sm text-text-100", className)}
       {...props}
     />
   );
 }
 
-export interface DialogFooterProps extends ComponentProps<"div"> {}
+export interface DialogFooterProps extends ComponentProps<"div"> {
+  showCloseButton?: boolean;
+}
 
-export function DialogFooter({ className, ...props }: DialogFooterProps) {
+export function DialogFooter({
+  className,
+  children,
+  ...props
+}: DialogFooterProps) {
   return (
     <div
       data-slot="dialog-footer"
@@ -157,24 +125,14 @@ export function DialogFooter({ className, ...props }: DialogFooterProps) {
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </div>
   );
 }
 
 export interface DialogCloseProps extends Omit<ButtonProps, "slot"> {}
 
-export function DialogClose({
-  className,
-  appearance = "outline",
-  ...props
-}: DialogCloseProps) {
-  return (
-    <Button
-      slot="close"
-      data-slot="dialog-close"
-      appearance={appearance}
-      className={cn(className)}
-      {...props}
-    />
-  );
+export function DialogClose({ ...props }: DialogCloseProps) {
+  return <Button slot="close" {...props} />;
 }

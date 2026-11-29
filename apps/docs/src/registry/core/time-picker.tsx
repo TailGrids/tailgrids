@@ -1,8 +1,7 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { cva } from "class-variance-authority";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import {
   Button,
   MenuTrigger,
@@ -11,21 +10,18 @@ import {
 } from "react-aria-components";
 import { useMenuTriggerState } from "react-stately";
 
-export const timePickerVariants = cva(
-  "grid max-w-fit min-w-40 grid-cols-3 gap-1.5 divide-x divide-border"
-);
-
 const range = (start: number, end: number) =>
   Array.from({ length: end - start + 1 }, (_, i) =>
     String(start + i).padStart(2, "0")
   );
 
-export interface TimePickerProps {
-  children: ReactNode;
+export function TimePicker({
+  children,
+  onSelect
+}: {
+  children: React.ReactNode;
   onSelect?: (data: Date) => void;
-}
-
-export function TimePicker({ children, onSelect }: TimePickerProps) {
+}) {
   const triggerState = useMenuTriggerState({});
 
   const [hour, setHour] = useState<string>("01");
@@ -56,11 +52,8 @@ export function TimePicker({ children, onSelect }: TimePickerProps) {
   return (
     <MenuTrigger>
       {children}
-      <Popover
-        data-slot="time-picker-popover"
-        className="rounded-xl border border-border bg-popover p-2 shadow-lg outline-none"
-      >
-        <div data-slot="time-picker" className={timePickerVariants()}>
+      <Popover className="bg-background-50 rounded-xl border border-base-100 p-2 shadow-lg outline-none">
+        <div className="grid max-w-fit min-w-40 grid-cols-3 gap-1.5 divide-x">
           <TimeColumn
             values={range(1, 12)}
             onChange={v => handleChange("hour", v)}
@@ -79,24 +72,6 @@ export function TimePicker({ children, onSelect }: TimePickerProps) {
   );
 }
 
-export const timeColumnVariants = cva(
-  "flex max-h-73 flex-col gap-1 overflow-y-auto pr-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-);
-
-export const timeColumnItemVariants = cva(
-  "grid size-11.5 shrink-0 place-items-center rounded-lg text-sm text-title transition hover:bg-accent",
-  {
-    variants: {
-      isSelected: {
-        true: "bg-primary text-primary-foreground hover:bg-primary"
-      }
-    },
-    defaultVariants: {
-      isSelected: false
-    }
-  }
-);
-
 function TimeColumn({
   values,
   onChange
@@ -107,19 +82,19 @@ function TimeColumn({
   const [selected, setSelected] = useState(values[0]);
 
   return (
-    <div data-slot="time-picker-column" className={timeColumnVariants()}>
+    <div className="pr-1.5 flex max-h-73 flex-col gap-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {values.map(value => (
         <button
           key={value}
-          type="button"
-          data-slot="time-picker-item"
-          data-selected={selected === value || undefined}
           onClick={() => {
             setSelected(value);
             onChange?.(value);
           }}
           className={cn(
-            timeColumnItemVariants({ isSelected: selected === value })
+            "grid size-11.5 shrink-0 place-items-center rounded-lg text-sm transition",
+            selected === value
+              ? "bg-datepicker-selected-background text-white-100"
+              : "text-title-50 hover:bg-datepicker-selected-hover-background"
           )}
         >
           {value}
@@ -130,13 +105,7 @@ function TimeColumn({
 }
 
 export function TimePickerTrigger({ className, ...props }: ButtonProps) {
-  return (
-    <Button
-      data-slot="time-picker-trigger"
-      className={cn("outline-none", className)}
-      {...props}
-    />
-  );
+  return <Button className={cn("outline-none", className)} {...props} />;
 }
 
 type ToDateParams = {

@@ -4,10 +4,8 @@ import { cn } from "@/utils/cn";
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { cva, type VariantProps } from "class-variance-authority";
 
-type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
-
 const scrollBarStyles = cva(
-  "flex touch-none rounded-[inherit] bg-muted p-px transition-colors select-none",
+  "flex touch-none p-px transition-colors select-none bg-background-soft-100 rounded-[inherit]",
   {
     variants: {
       orientation: {
@@ -21,12 +19,50 @@ const scrollBarStyles = cva(
   }
 );
 
-const scrollBarThumbStyles = cva("relative flex-1 rounded-full bg-border");
+const scrollBarThumbStyles = cva(
+  "rounded-full relative flex-1 bg-background-soft-500"
+);
 
 interface ScrollBarProps
   extends
     Omit<ScrollAreaPrimitive.Scrollbar.Props, "orientation">,
     VariantProps<typeof scrollBarStyles> {}
+
+function ScrollArea({
+  className,
+  children,
+  ...props
+}: ScrollAreaPrimitive.Root.Props) {
+  return (
+    <ScrollAreaPrimitive.Root
+      data-slot="scroll-area"
+      className={cn("relative", className)}
+      {...props}
+    >
+      {children}
+      <ScrollAreaPrimitive.Corner />
+    </ScrollAreaPrimitive.Root>
+  );
+}
+
+function ScrollAreaViewport({
+  className,
+  children,
+  ...props
+}: ScrollAreaPrimitive.Viewport.Props) {
+  return (
+    <ScrollAreaPrimitive.Viewport
+      data-slot="scroll-area-viewport"
+      className={cn(
+        "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-input-primary-focus-border/20 focus-visible:outline-1",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </ScrollAreaPrimitive.Viewport>
+  );
+}
 
 function ScrollBar({
   className,
@@ -43,39 +79,10 @@ function ScrollBar({
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className={cn(scrollBarThumbStyles())}
+        className={cn(scrollBarThumbStyles(), className)}
       />
     </ScrollAreaPrimitive.Scrollbar>
   );
 }
 
-type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
-  orientation?: ScrollAreaOrientation;
-};
-
-function ScrollArea({
-  className,
-  children,
-  orientation = "vertical",
-  ...props
-}: ScrollAreaProps) {
-  return (
-    <ScrollAreaPrimitive.Root
-      data-slot="scroll-area"
-      className={cn("relative", className)}
-      {...props}
-    >
-      <ScrollAreaPrimitive.Viewport
-        data-slot="scroll-area-viewport"
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-4 focus-visible:ring-ring/20"
-      >
-        {children}
-      </ScrollAreaPrimitive.Viewport>
-      {orientation !== "horizontal" && <ScrollBar orientation="vertical" />}
-      {orientation !== "vertical" && <ScrollBar orientation="horizontal" />}
-      <ScrollAreaPrimitive.Corner />
-    </ScrollAreaPrimitive.Root>
-  );
-}
-
-export { ScrollArea, type ScrollAreaOrientation };
+export { ScrollArea, ScrollAreaViewport, ScrollBar };

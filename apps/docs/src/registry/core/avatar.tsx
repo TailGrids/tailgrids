@@ -4,13 +4,13 @@ import { cn } from "@/utils/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import * as React from "react";
 
-export type AvatarSize = "default" | "sm" | "lg" | "xs" | "xl" | "xxl";
+export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 export type AvatarStatus = "online" | "offline" | "busy";
 
 const sizeClasses: Record<AvatarSize, string> = {
   xs: "size-6",
   sm: "size-8",
-  default: "size-10",
+  md: "size-10",
   lg: "size-12",
   xl: "size-14",
   xxl: "size-16"
@@ -19,7 +19,7 @@ const sizeClasses: Record<AvatarSize, string> = {
 const fontWeightClasses: Record<AvatarSize, string> = {
   xs: "font-medium",
   sm: "font-medium",
-  default: "font-semibold",
+  md: "font-semibold",
   lg: "font-semibold",
   xl: "font-semibold",
   xxl: "font-semibold"
@@ -28,16 +28,16 @@ const fontWeightClasses: Record<AvatarSize, string> = {
 const badgeSizeClasses: Record<AvatarSize, string> = {
   xs: "size-1.5",
   sm: "size-2",
-  default: "size-2.5",
+  md: "size-2.5",
   lg: "size-3",
   xl: "size-3.5",
   xxl: "size-4"
 };
 
 const statusClasses: Record<AvatarStatus, string> = {
-  online: "bg-success",
-  offline: "bg-destructive",
-  busy: "bg-warning"
+  online: "bg-green-500",
+  offline: "bg-red-500",
+  busy: "bg-yellow-500"
 };
 
 export interface AvatarProps extends AvatarPrimitive.Root.Props {
@@ -46,7 +46,7 @@ export interface AvatarProps extends AvatarPrimitive.Root.Props {
 
 export function Avatar({
   className,
-  size = "default",
+  size = "md",
   children,
   ...props
 }: AvatarProps) {
@@ -74,7 +74,7 @@ export function AvatarImage({ className, ...props }: AvatarImageProps) {
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn(
-        "flex size-full aspect-square items-center rounded-full object-cover",
+        "size-full aspect-square rounded-full object-cover flex items-center",
         className
       )}
       {...props}
@@ -89,7 +89,7 @@ export function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "absolute inset-0 flex items-center justify-center rounded-full bg-primary/10 text-primary uppercase dark:bg-primary/15",
+        "flex absolute inset-0 items-center justify-center rounded-full bg-primary-50 text-primary-500 uppercase",
         className
       )}
       {...props}
@@ -107,7 +107,7 @@ export interface AvatarBadgeProps extends React.ComponentProps<"span"> {
 export function AvatarBadge({
   className,
   status = "online",
-  size = "default",
+  size = "md",
   live = false,
   ping = false,
   ...props
@@ -119,7 +119,7 @@ export function AvatarBadge({
       aria-live={live ? "polite" : undefined}
       data-status={status}
       className={cn(
-        "absolute right-0 bottom-0.5 z-10 inline-flex items-center justify-center rounded-full text-white ring-[1.5px] ring-background select-none",
+        "absolute right-0 bottom-0.5 z-10 inline-flex items-center justify-center rounded-full text-white ring-[1.5px] ring-background-50 select-none",
         badgeSizeClasses[size],
         statusClasses[status],
         className
@@ -148,7 +148,7 @@ export function AvatarGroup({
       data-slot="avatar-group"
       role="group"
       className={cn(
-        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-[1.5px] *:data-[slot=avatar]:ring-background",
+        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-[1.5px] *:data-[slot=avatar]:ring-background-50",
         className
       )}
       {...props}
@@ -160,11 +160,11 @@ export function AvatarGroup({
 
 export function AvatarGroupCount({
   className,
-  size = "default",
+  size = "md",
   children,
   "aria-label": ariaLabel,
   ...props
-}: React.ComponentProps<"div"> & { size?: "xs" | "sm" | "default" }) {
+}: React.ComponentProps<"div"> & { size?: "xs" | "sm" | "md" }) {
   const computedLabel =
     ariaLabel ??
     (typeof children === "string" ? `${children} more` : undefined);
@@ -175,7 +175,7 @@ export function AvatarGroupCount({
       data-size={size}
       aria-label={computedLabel}
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ring-[1.5px] ring-background dark:bg-primary/15",
+        "relative flex shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-500 ring-[1.5px] ring-background-50",
         sizeClasses[size],
         className
       )}

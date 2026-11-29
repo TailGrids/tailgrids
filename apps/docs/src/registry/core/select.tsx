@@ -1,134 +1,190 @@
-"use client";
-
 import { cn } from "@/utils/cn";
-import { Check, ChevronDown, Search1 } from "@tailgrids/icons";
-import * as React from "react";
+import { Check, ChevronDown } from "@tailgrids/icons";
+import type { ComponentProps } from "react";
+import React, { createContext, useContext } from "react";
 import {
-  Button as ButtonPrimitive,
-  type ButtonProps as ButtonPrimitiveProps,
-  Header as HeaderPrimitive,
-  type HeaderProps,
-  ListBox as ListBoxPrimitive,
-  ListBoxItem as ListBoxItemPrimitive,
+  Select as AriaSelect,
+  type SelectProps as AriaSelectProps,
+  Button,
+  type ButtonProps,
+  DialogTrigger,
+  FieldError,
+  Header,
+  type Key,
+  Label,
+  type LabelProps,
+  ListBox,
+  ListBoxItem,
   type ListBoxItemProps,
-  type ListBoxProps,
-  ListBoxSection as ListBoxSectionPrimitive,
+  ListBoxSection,
   type ListBoxSectionProps,
-  Popover as PopoverPrimitive,
+  Popover,
   type PopoverProps,
-  SearchField,
-  type SearchFieldProps,
-  Select as SelectPrimitive,
-  type SelectProps as SelectPrimitiveProps,
-  SelectValue as SelectValuePrimitive,
+  SelectValue,
   type SelectValueProps,
-  Separator as SeparatorPrimitive,
-  type SeparatorProps
+  Separator,
+  Text,
+  type TextProps
 } from "react-aria-components";
+import { buttonStyles } from "./button";
 
-type SelectionMode = "single" | "multiple";
+interface SelectContextValue {
+  selectionMode?: "single" | "multiple";
+  value?: Key | Iterable<Key>;
+  onChange?: (value: any) => void;
+  isRequired?: boolean;
+  isInvalid?: boolean;
+  name?: string;
+}
+
+const SelectContext = createContext<SelectContextValue | null>(null);
 
 // Select (Root)
 
-export type SelectProps<T extends object = object, M extends SelectionMode = "single"> =
-  Omit<SelectPrimitiveProps<T, M>, "className"> & {
-    className?: string;
-  };
+export interface SelectProps<T extends object> extends Omit<
+  AriaSelectProps<T>,
+  | "children"
+  | "selectionMode"
+  | "selectedKeys"
+  | "defaultSelectedKeys"
+  | "selectedKeys"
+  | "defaultSelectedKeys"
+  | "onSelectionChange"
+  | "value"
+  | "onChange"
+> {
+  label?: string;
+  description?: string;
+  errorMessage?: string | ((validation: any) => string);
+  items?: Iterable<T>;
+  children?: React.ReactNode | ((item: T) => React.ReactNode);
+  selectionMode?: "single" | "multiple";
+  value?: Key | Iterable<Key>;
+  onChange?: (value: any) => void;
+}
 
-export function Select<T extends object = object, M extends SelectionMode = "single">({
+export function Select<T extends object>({
   className,
+  children,
   ...props
-}: SelectProps<T, M>) {
+}: SelectProps<T>) {
+  if (props.selectionMode === "multiple") {
+    const childrenArray = React.Children.toArray(children as any);
+    const label = childrenArray.find(
+      child => (child as any)?.type?.displayName === "SelectLabel"
+    );
+    const description = childrenArray.find(
+      child => (child as any)?.type?.displayName === "SelectDescription"
+    );
+    const trigger = childrenArray.find(
+      child => (child as any)?.type?.displayName === "SelectTrigger"
+    );
+    const content = childrenArray.find(
+      child => (child as any)?.type?.displayName === "SelectContent"
+    );
+    const errorMessage = childrenArray.find(
+      child => (child as any)?.type?.displayName === "SelectErrorMessage"
+    );
+
+    const isValueEmpty =
+      !props.value ||
+      (Array.isArray(props.value) && props.value.length === 0) ||
+      (props.value instanceof Set && props.value.size === 0) ||
+      (typeof props.value === "object" &&
+        Symbol.iterator in props.value &&
+        Array.from(props.value as Iterable<any>).length === 0);
+
+    const isInvalid = props.isInvalid || (props.isRequired && isValueEmpty);
+
+    return (
+      <SelectContext.Provider value={{ ...props, isInvalid }}>
+        <div
+          className={cn("group flex w-full flex-col gap-2", className)}
+          data-required={props.isRequired || undefined}
+          data-invalid={isInvalid || undefined}
+        >
+          {label}
+          {description}
+          <DialogTrigger>
+            {trigger}
+            {content}
+          </DialogTrigger>
+          {errorMessage}
+          {props.name && (
+            <select
+              name={props.name}
+              multiple
+              required={props.isRequired}
+              value={
+                Array.from((props.value as Iterable<Key>) || []) as string[]
+              }
+              onChange={() => {}}
+              className="sr-only"
+              aria-hidden="true"
+              tabIndex={-1}
+            >
+              {Array.from((props.value as Iterable<Key>) || []).map(key => (
+                <option key={key.toString()} value={key.toString()}>
+                  {key}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      </SelectContext.Provider>
+    );
+  }
+
   return (
-    <SelectPrimitive
-      data-slot="select"
+    <AriaSelect
+      {...(props as any)}
       className={cn("group flex w-full flex-col gap-2", className)}
-      {...props}
-    />
+      selectedKey={props.value as Key}
+      onSelectionChange={props.onChange}
+    >
+      {children}
+    </AriaSelect>
   );
 }
 
 // SelectTrigger
 
-export type SelectTriggerProps = Omit<ButtonPrimitiveProps, "children"> & {
-  children?: React.ReactNode;
-  size?: "sm" | "default";
-};
+interface SelectTriggerProps extends ButtonProps {
+  isInvalid?: boolean;
+}
 
-export function SelectTrigger({
-  className,
-  size = "default",
-  children,
-  ...props
-}: SelectTriggerProps) {
+function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
+  const context = useContext(SelectContext);
+  const isInvalid = context?.isInvalid || props.isInvalid;
+
   return (
-    <ButtonPrimitive
-      data-slot="select-trigger"
-      data-size={size}
+    <Button
       className={cn(
-        "flex w-full items-center justify-between gap-2 rounded-lg border border-input bg-background py-2.5 pr-2 pl-2.5 text-sm whitespace-nowrap text-title transition-colors outline-none select-none",
-        "focus-visible:border-ring/50 focus-visible:ring-4 focus-visible:ring-ring/20",
-        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-        "aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/20",
-        "dark:bg-input/30",
-        "data-[size=sm]:rounded-md data-[size=sm]:py-1.5 data-[size=sm]:text-xs",
-        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+        buttonStyles({
+          appearance: "outline"
+        }),
+        "p-2 pl-2.5 text-sm data-invalid:border-input-error-focus-border data-invalid:focus:ring-input-error-focus-border/20 justify-between",
         className
       )}
+      data-invalid={isInvalid || undefined}
       {...props}
     >
       {children}
-      <span className="flex items-center">
-        <ChevronDown
-          aria-hidden="true"
-          className="size-4 text-muted-foreground transition-transform duration-200 group-data-[open]:rotate-180"
-        />
-      </span>
-    </ButtonPrimitive>
+    </Button>
   );
 }
+SelectTrigger.displayName = "SelectTrigger";
 
-// SelectValue
+// SelectDisplayValue
 
-export function SelectValue<T extends object>({
+function SelectDisplayValue<T extends object>({
   className,
-  children,
   ...props
 }: SelectValueProps<T>) {
   return (
-    <SelectValuePrimitive
-      data-slot="select-value"
+    <SelectValue
       className={cn(
-        "flex flex-1 truncate text-left data-[placeholder]:text-muted-foreground",
-        className
-      )}
-      {...props}
-    >
-      {typeof children === "function"
-        ? children
-        : ({ selectedItems, selectedText, defaultChildren }) =>
-            selectedItems.length > 1 ? selectedText : defaultChildren}
-    </SelectValuePrimitive>
-  );
-}
-
-// SelectPopover
-
-export type SelectPopoverProps = Omit<PopoverProps, "className"> & {
-  className?: string;
-};
-
-export function SelectPopover({
-  className,
-  ...props
-}: SelectPopoverProps) {
-  return (
-    <PopoverPrimitive
-      data-slot="select-content"
-      className={cn(
-        "cn-menu-target relative z-50 w-(--trigger-width) min-w-36 origin-(--trigger-anchor-point) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-md ring-1 ring-border duration-100",
-        "data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95",
+        "truncate data-placeholder:text-input-placeholder-text",
         className
       )}
       {...props}
@@ -136,122 +192,140 @@ export function SelectPopover({
   );
 }
 
-// SelectContent
+// Select Indicator
 
-export type SelectContentProps = Omit<SelectPopoverProps, "children"> & {
-  children?: React.ReactNode;
-};
-
-export function SelectContent({
+function SelectIndicator({
   className,
   children,
   ...props
-}: SelectContentProps) {
+}: ComponentProps<"span">) {
   return (
-    <SelectPopover className={className} {...props}>
-      <SelectList>{children}</SelectList>
-    </SelectPopover>
-  );
-}
-
-// SelectList
-
-export function SelectList<T extends object>({
-  className,
-  ...props
-}: ListBoxProps<T>) {
-  return (
-    <ListBoxPrimitive
-      data-slot="select-list"
+    <span
+      aria-hidden="true"
       className={cn(
-        "group/select-list max-h-[inherit] overflow-x-hidden overflow-y-auto p-1 outline-hidden data-empty:p-0",
+        "text-text-100 ml-2 shrink-0 transition-transform",
+        !children && "group-data-open:rotate-180",
         className
       )}
       {...props}
-    />
+    >
+      {children ?? <ChevronDown className="size-4" />}
+    </span>
   );
 }
 
-// SelectInput
+// Select Content
 
-export function SelectInput({ className, ...props }: SearchFieldProps) {
+type SelectContentProps = PopoverProps;
+
+function SelectContent({ children, className, ...props }: SelectContentProps) {
+  const context = useContext(SelectContext);
+
+  if (context) {
+    // Multiple selection mode - render ListBox with context props
+    return (
+      <Popover
+        className={cn(
+          "bg-dropdown-background w-(--trigger-width) overflow-auto rounded-xl border border-base-100 shadow-md",
+          "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
+          "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+          className
+        )}
+        {...props}
+      >
+        <ListBox
+          className="p-1 outline-none"
+          selectionMode={context.selectionMode}
+          selectedKeys={
+            context.value instanceof Set
+              ? context.value
+              : new Set((context.value as Iterable<Key>) || [])
+          }
+          onSelectionChange={keys => {
+            if (context.onChange) {
+              context.onChange(Array.from(keys));
+            }
+          }}
+        >
+          {children}
+        </ListBox>
+      </Popover>
+    );
+  }
+
+  // Single selection mode (standard Select)
   return (
-    <SearchField
-      data-slot="select-input"
-      className={cn("border-b border-border p-2", className)}
+    <Popover
+      className={cn(
+        "bg-dropdown-background w-(--trigger-width) overflow-auto rounded-xl border border-base-100 shadow-md",
+        "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
+        "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+        className
+      )}
       {...props}
     >
-      <div className="relative flex items-center">
-        <Search1
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
-        />
-        <div className="w-full [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-input [&_input]:bg-background [&_input]:py-1.5 [&_input]:pr-3 [&_input]:pl-9 [&_input]:text-sm [&_input]:text-foreground [&_input]:outline-none [&_input:focus-visible]:border-ring/50 [&_input:focus-visible]:ring-4 [&_input:focus-visible]:ring-ring/20" />
-      </div>
-    </SearchField>
+      <ListBox className="p-1 outline-none">{children}</ListBox>
+    </Popover>
   );
 }
+SelectContent.displayName = "SelectContent";
 
-// SelectItem
+// Select Item
 
-export function SelectItem({
-  className,
-  children,
-  ...props
-}: ListBoxItemProps) {
+function SelectItem({ className, children, ...props }: ListBoxItemProps) {
   return (
-    <ListBoxItemPrimitive
-      data-slot="select-item"
-      textValue={
-        props.textValue ?? (typeof children === "string" ? children : undefined)
-      }
+    <ListBoxItem
       className={cn(
-        "group/item relative flex w-full cursor-pointer items-center gap-3 rounded-md py-1 pr-7 pl-1.5 text-sm text-foreground outline-hidden select-none",
-        "data-focused:bg-accent data-focused:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "group/item text-text-50 focus:text-title-50 focus:bg-dropdown-hover-background relative flex w-full text-sm cursor-pointer items-center gap-3 rounded-md py-1 pl-1.5 pr-7 outline-hidden select-none",
+        "data-disabled:text-input-disabled-text data-disabled:pointer-events-none",
         className
       )}
       {...props}
     >
       {renderProps => (
         <>
-          <span className="flex flex-1 shrink-0 items-center gap-2 whitespace-nowrap">
-            {typeof children === "function" ? children(renderProps) : children}
-          </span>
+          {typeof children === "function" ? children(renderProps) : children}
           {renderProps.isSelected && (
-            <span className="pointer-events-none absolute right-1 flex size-5 items-center justify-center">
-              <Check className="size-4" />
+            <span className="size-5 absolute right-1 flex items-center justify-center">
+              <Check className="size-5" />
             </span>
           )}
         </>
       )}
-    </ListBoxItemPrimitive>
+    </ListBoxItem>
   );
 }
 
-// SelectGroup
+// Select Section
 
-export function SelectGroup<T extends object>({
+function SelectSection<T extends object>({
   className,
   ...props
 }: ListBoxSectionProps<T>) {
+  return <ListBoxSection {...props} className={cn("", className)} />;
+}
+
+// Select Header
+
+function SelectHeader({ className, ...props }: ComponentProps<typeof Header>) {
   return (
-    <ListBoxSectionPrimitive
-      data-slot="select-group"
-      className={cn("scroll-my-1", className)}
+    <Header
       {...props}
+      className={cn(
+        "px-3 py-2 text-sm font-medium text-text-100 select-none",
+        className
+      )}
     />
   );
 }
 
-// SelectLabel
+// Select Separator
 
-export function SelectLabel({ className, ...props }: HeaderProps) {
+function SelectSeparator({ className, ...props }: ComponentProps<"hr">) {
   return (
-    <HeaderPrimitive
-      data-slot="select-label"
+    <Separator
       className={cn(
-        "px-3 py-2 text-xs font-medium text-muted-foreground select-none",
+        "bg-(--border-color-base-100) mx-1 my-1 h-px border-none",
         className
       )}
       {...props}
@@ -259,35 +333,70 @@ export function SelectLabel({ className, ...props }: HeaderProps) {
   );
 }
 
-// SelectSeparator
+// Select Label
 
-export function SelectSeparator({
-  className,
-  ...props
-}: Omit<SeparatorProps, "className"> & { className?: string }) {
+function SelectLabel({ className, ...props }: LabelProps) {
   return (
-    <SeparatorPrimitive
-      data-slot="select-separator"
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
-      {...props}
-    />
-  );
-}
-
-// SelectEmpty
-
-export function SelectEmpty({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="select-empty"
+    <Label
       className={cn(
-        "flex w-full justify-center px-4 py-6 text-center text-sm text-muted-foreground select-none",
+        "max-w-fit text-sm font-medium text-input-label-text select-none",
         className
       )}
       {...props}
     />
   );
 }
+SelectLabel.displayName = "SelectLabel";
+
+// Select Description
+
+function SelectDescription({ className, ...props }: TextProps) {
+  return (
+    <Text
+      slot="description"
+      className={cn("text-sm font-normal text-text-50", className)}
+      {...props}
+    />
+  );
+}
+SelectDescription.displayName = "SelectDescription";
+
+// Select Error Message
+
+function SelectErrorMessage({ className, ...props }: TextProps) {
+  const context = useContext(SelectContext);
+
+  if (context?.selectionMode === "multiple") {
+    if (!context.isInvalid) {
+      return null;
+    }
+    return (
+      <Text
+        {...props}
+        className={cn("text-sm font-normal text-input-error", className)}
+      />
+    );
+  }
+
+  return (
+    <FieldError
+      className={cn("text-sm font-normal text-input-error", className)}
+      {...props}
+    />
+  );
+}
+SelectErrorMessage.displayName = "SelectErrorMessage";
+
+export {
+  SelectContent,
+  SelectDescription,
+  SelectErrorMessage,
+  SelectHeader,
+  SelectIndicator,
+  SelectItem,
+  SelectLabel,
+  SelectSection,
+  SelectSeparator,
+  SelectTrigger,
+  SelectDisplayValue as SelectValue
+};

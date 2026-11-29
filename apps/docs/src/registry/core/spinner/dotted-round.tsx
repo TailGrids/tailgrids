@@ -12,7 +12,7 @@ export function DottedRoundSpinner(props: ComponentProps<"svg">) {
         clipPath="url(#clip0_7444_2967)"
         fillRule="evenodd"
         clipRule="evenodd"
-        fill="var(--primary)"
+        fill="var(--color-primary-500)"
       >
         <path
           opacity={0.21}

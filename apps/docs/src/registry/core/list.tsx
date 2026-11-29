@@ -1,9 +1,9 @@
 import { cn } from "@/utils/cn";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
-const listVariants = cva(
-  "flex w-full overflow-clip rounded-lg border border-border/50 text-sm text-muted-foreground [&>li]:relative [&>li]:flex [&>li]:items-center [&>li]:gap-3 [&>li]:px-3 [&>li]:py-2.5 [&>li]:hover:bg-accent [&>li]:hover:text-foreground [&>li]:data-[active=true]:bg-primary/10 [&>li]:data-[active=true]:text-primary dark:[&>li]:data-[active=true]:bg-primary/15 [&_span]:data-[type=count]:ml-auto [&_svg]:text-current",
+const listGroupStyles = cva(
+  "[&>li]:data-[active=true]:bg-primary-50 [&>li]:data-[active=true]:text-primary-500 flex w-full overflow-clip rounded-lg border border-(--border-color-base-50) text-sm text-text-100 [&_span]:data-[type=count]:ml-auto [&_svg]:text-current [&>li]:relative [&>li]:flex [&>li]:items-center [&>li]:gap-3 [&>li]:px-3 [&>li]:py-2.5 [&>li]:hover:bg-background-soft-100 [&>li]:hover:text-text-50",
   {
     variants: {
       hideDividers: {
@@ -18,21 +18,21 @@ const listVariants = cva(
       {
         hideDividers: false,
         direction: "vertical",
-        className: "max-w-57 divide-y divide-border/50"
+        className: "max-w-57 divide-y divide-(--border-color-base-50)"
       },
       {
         hideDividers: false,
         direction: "horizontal",
-        className: "divide-x divide-border/50"
+        className: "divide-x divide-(--border-color-base-50)"
       }
     ]
   }
 );
 
-type ListProps = ComponentProps<"ul"> &
-  VariantProps<typeof listVariants> & {
-    hideDividers?: boolean;
-  };
+type PropsType = ComponentProps<"ul"> & {
+  direction?: "vertical" | "horizontal";
+  hideDividers?: boolean;
+};
 
 export function List({
   children,
@@ -40,12 +40,11 @@ export function List({
   direction = "vertical",
   className,
   ...props
-}: ListProps) {
+}: PropsType) {
   return (
     <ul
-      data-slot="list"
       className={cn(
-        listVariants({
+        listGroupStyles({
           hideDividers: Boolean(hideDividers),
           direction
         }),
@@ -57,5 +56,3 @@ export function List({
     </ul>
   );
 }
-
-export { listVariants };

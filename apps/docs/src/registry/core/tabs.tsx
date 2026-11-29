@@ -1,125 +1,282 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, type ComponentProps, useContext } from "react";
+import { cva } from "class-variance-authority";
 import {
-  Tab as TabPrimitive,
-  TabList as TabListPrimitive,
-  TabPanel as TabPanelPrimitive,
-  Tabs as TabsPrimitive
-} from "react-aria-components";
+  createContext,
+  type HTMLAttributes,
+  useContext,
+  useId,
+  useState
+} from "react";
+import { Badge } from "./badge";
 
-type TabsVariant = "default" | "line";
+type StyleVariant = "default" | "minimal";
+type TabDirection = "vertical" | "horizontal";
 
-const TabsVariantContext = createContext<TabsVariant | undefined>(undefined);
-
-type TabsProps = ComponentProps<typeof TabsPrimitive> & {
-  /** Tailgrids convenience: forwarded to `TabsList`/`TabsTrigger` when they have no `variant`. */
-  variant?: TabsVariant;
+type TabsContextType = {
+  activeTab: string;
+  setActiveTab: (id: string) => void;
+  variant: StyleVariant;
+  direction: TabDirection;
+  id: string;
 };
 
-function Tabs({ className, variant, ...props }: TabsProps) {
-  return (
-    <TabsVariantContext.Provider value={variant}>
-      <TabsPrimitive
-        data-slot="tabs"
-        className={cn(
-          "group/tabs max-w-full rounded-xl border border-border",
-          "data-[orientation=horizontal]:flex data-[orientation=horizontal]:gap-8 data-[orientation=horizontal]:p-6 data-[orientation=horizontal]:max-sm:flex-wrap",
-          className
-        )}
-        {...props}
-      />
-    </TabsVariantContext.Provider>
-  );
+const TabsContext = createContext<TabsContextType | undefined>(undefined);
+
+function useTabsContext() {
+  const context = useContext(TabsContext);
+
+  if (!context) {
+    throw new Error("useTabsContext must be used within a Tabs Component");
+  }
+
+  return context;
 }
 
-export const tabsListVariants = cva("flex overflow-x-auto overflow-y-hidden", {
+const tabRootStyles = cva("max-w-full rounded-xl border border-base-200", {
   variants: {
     variant: {
-      default:
-        "gap-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:border-b data-[orientation=vertical]:border-border data-[orientation=vertical]:p-3 data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50",
-      line: "gap-2 data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:border-b data-[orientation=vertical]:border-border data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50"
+      default: "",
+      minimal: ""
+    },
+    direction: {
+      vertical: "",
+      horizontal: "flex gap-8 p-6 max-sm:flex-wrap"
     }
   },
-  defaultVariants: {
-    variant: "default"
-  }
+  compoundVariants: [
+    {
+      variant: "minimal",
+      direction: "vertical",
+      className: "px-6 pt-3"
+    }
+  ]
 });
 
-type TabsListProps = ComponentProps<typeof TabListPrimitive> &
-  VariantProps<typeof tabsListVariants>;
+type TabsProps = {
+  defaultValue: string;
+  children: React.ReactNode;
+  className?: string;
+  variant?: StyleVariant;
+  direction?: "vertical" | "horizontal";
+};
 
-function TabsList({ className, variant, ...props }: TabsListProps) {
-  const inherited = useContext(TabsVariantContext);
-  const resolved = variant ?? inherited ?? "default";
+export function TabRoot({
+  defaultValue,
+  children,
+  className,
+  variant = "default",
+  direction = "vertical"
+}: TabsProps) {
+  const [activeTab, setActiveTab] = useState(defaultValue);
+  const id = useId();
 
   return (
-    <TabListPrimitive
-      data-slot="tabs-list"
-      data-variant={resolved}
-      className={cn(
-        tabsListVariants({ variant: resolved }),
-        "max-sm:w-full",
-        className
-      )}
-      {...props}
-    />
+    <TabsContext.Provider
+      value={{ activeTab, setActiveTab, variant, id, direction }}
+    >
+      <div className={cn(tabRootStyles({ variant, direction }), className)}>
+        {children}
+      </div>
+    </TabsContext.Provider>
   );
 }
 
-export const tabsTriggerVariants = cva(
-  "inline-flex shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-5 [&>svg]:text-current!",
+const tabListWrapperStyles = cva("max-sm:w-full", {
+  variants: {
+    variant: {
+      default: "",
+      minimal: ""
+    },
+    direction: {
+      vertical: "",
+      horizontal: ""
+    }
+  },
+  compoundVariants: [
+    {
+      direction: "vertical",
+      className: "border-b border-base-200 [&>div]:w-full"
+    },
+    {
+      direction: "vertical",
+      variant: "default",
+      className:
+        "p-3 [&>div]:rounded-lg [&>div]:bg-background-soft-100 [&>div]:p-1"
+    }
+  ]
+});
+
+const tabListStyles = cva("flex overflow-x-auto overflow-y-hidden", {
+  variants: {
+    variant: {
+      default: "",
+      minimal: ""
+    },
+    direction: {
+      vertical: "",
+      horizontal: "flex-col gap-2 max-sm:items-center sm:min-w-50"
+    }
+  },
+  compoundVariants: [
+    {
+      direction: "vertical",
+      variant: "default",
+      className: "gap-1"
+    },
+    {
+      direction: "vertical",
+      variant: "minimal",
+      className: "gap-2"
+    }
+  ]
+});
+
+type TabListProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+
+export function TabList({ children, className }: TabListProps) {
+  const { variant, direction } = useTabsContext();
+
+  return (
+    <div className={tabListWrapperStyles({ variant, direction })}>
+      <div
+        role="tablist"
+        className={cn(tabListStyles({ variant, direction }), className)}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const tabTriggerStyles = cva(
+  "flex items-center gap-2 px-3 text-sm font-medium whitespace-nowrap text-text-100 [&>svg]:size-5 [&>svg]:text-current!",
   {
     variants: {
       variant: {
-        default:
-          "py-2 data-[orientation=horizontal]:rounded-lg data-[orientation=horizontal]:p-3 data-[orientation=horizontal]:hover:bg-primary/10 data-[orientation=horizontal]:hover:text-primary data-[orientation=horizontal]:data-[selected=true]:bg-background data-[orientation=horizontal]:data-[selected=true]:text-title data-[orientation=horizontal]:data-[selected=true]:shadow-xs dark:data-[orientation=horizontal]:data-[selected=true]:bg-input/30 data-[orientation=vertical]:rounded-lg data-[orientation=vertical]:p-3 data-[orientation=vertical]:hover:bg-primary/10 data-[orientation=vertical]:hover:text-primary data-[orientation=vertical]:data-[selected=true]:bg-background data-[orientation=vertical]:data-[selected=true]:text-title data-[orientation=vertical]:data-[selected=true]:shadow-xs",
-        line: "rounded-none border-transparent py-3.5 data-[selected=true]:border-primary data-[selected=true]:text-primary data-[orientation=horizontal]:border-b-2 data-[orientation=vertical]:rounded-lg data-[orientation=vertical]:border data-[orientation=vertical]:p-3 data-[orientation=vertical]:hover:bg-primary/10 data-[orientation=vertical]:hover:text-primary"
+        default: "",
+        minimal: ""
+      },
+      direction: {
+        vertical: "",
+        horizontal:
+          "hover:bg-tab-secondary-active-background hover:text-neutral-brand-color rounded-lg p-3 max-sm:w-full max-sm:justify-center"
       }
     },
-    defaultVariants: {
-      variant: "default"
-    }
+    compoundVariants: [
+      {
+        direction: "vertical",
+        variant: "default",
+        className:
+          "rounded-md py-2 data-[active=true]:bg-tab-active-background data-[active=true]:text-title-50 data-[active=true]:shadow-xs"
+      },
+      {
+        direction: "vertical",
+        variant: "minimal",
+        className:
+          "data-[active=true]:text-neutral-brand-color data-[active=true]:border-primary-500 py-3.5 data-[active=true]:border-b-2"
+      },
+      {
+        direction: "horizontal",
+        variant: "default",
+        className:
+          "data-[active=true]:bg-tab-secondary-active-background data-[active=true]:text-neutral-brand-color"
+      },
+      {
+        direction: "horizontal",
+        variant: "minimal",
+        className:
+          "data-[active=true]:border-primary-500 data-[active=true]:text-neutral-brand-color data-[active=true]:border"
+      }
+    ]
   }
 );
 
-type TabsTriggerProps = ComponentProps<typeof TabPrimitive> &
-  VariantProps<typeof tabsTriggerVariants>;
+type TabTriggerProps = HTMLAttributes<HTMLButtonElement> & {
+  value: string;
+  icon?: React.ReactNode;
+  badge?: string | number;
+};
 
-function TabsTrigger({ className, variant, ...props }: TabsTriggerProps) {
-  const inherited = useContext(TabsVariantContext);
-  const resolved = variant ?? inherited ?? "default";
-
-  return (
-    <TabPrimitive
-      data-slot="tabs-trigger"
-      className={cn(
-        tabsTriggerVariants({ variant: resolved }),
-        "max-sm:w-full max-sm:justify-center",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function TabsContent({
+export function TabTrigger({
+  value,
+  children,
   className,
+  icon,
+  badge,
   ...props
-}: ComponentProps<typeof TabPanelPrimitive>) {
+}: TabTriggerProps) {
+  const { activeTab, setActiveTab, variant, id, direction } = useTabsContext();
+  const isActive = activeTab === value;
+
   return (
-    <TabPanelPrimitive
-      data-slot="tabs-content"
-      className={cn(
-        "text-sm font-normal text-muted-foreground outline-none",
-        "data-[orientation=horizontal]:px-6 data-[orientation=horizontal]:py-6 data-[orientation=vertical]:py-6",
-        className
-      )}
+    <button
+      data-active={isActive}
+      onClick={() => setActiveTab(value)}
+      className={cn(tabTriggerStyles({ variant, direction }), className)}
+      role="tab"
+      aria-selected={isActive}
+      id={`${id}-trigger-${value}`}
+      aria-controls={`${id}-content-${value}`}
       {...props}
-    />
+    >
+      {icon}
+      {children}
+      {badge && (
+        <Badge size={"sm"} color="primary">
+          {badge}
+        </Badge>
+      )}
+    </button>
   );
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent };
+const tabContentStyles = cva("text-sm font-normal text-text-100", {
+  variants: {
+    variant: {
+      default: "",
+      minimal: ""
+    },
+    direction: {
+      horizontal: "",
+      vertical: ""
+    }
+  },
+  compoundVariants: [
+    {
+      direction: "vertical",
+      className: "py-6"
+    },
+    {
+      direction: "vertical",
+      variant: "default",
+      className: "px-6"
+    }
+  ]
+});
+
+type TabContentProps = {
+  value: string;
+  children: React.ReactNode;
+  className?: string;
+};
+
+export function TabContent({ value, children, className }: TabContentProps) {
+  const { activeTab, id, variant, direction } = useTabsContext();
+
+  return (
+    <div
+      role="tabpanel"
+      id={`${id}-content-${value}`}
+      aria-labelledby={`${id}-trigger-${value}`}
+      className={cn(tabContentStyles({ variant, direction }), className)}
+      hidden={activeTab !== value}
+    >
+      {children}
+    </div>
+  );
+}

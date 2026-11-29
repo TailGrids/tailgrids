@@ -2,150 +2,152 @@ import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
-export const badgeVariants = cva(
-  "inline-flex items-center gap-2 rounded-full font-medium whitespace-nowrap [&>svg]:size-3 [&>svg]:shrink-0",
+const badgeStyles = cva(
+  "inline-flex items-center gap-2 rounded-full font-medium [&>svg]:size-3",
   {
     variants: {
-      variant: {
-        default:
-          "bg-primary/10 text-primary dark:bg-primary/15 [&>svg]:text-primary",
-        secondary:
-          "bg-muted text-foreground [&>svg]:text-muted-foreground",
-        destructive:
-          "bg-destructive/10 text-destructive dark:bg-destructive/15 [&>svg]:text-destructive",
-        success:
-          "bg-success/10 text-success dark:bg-success/15 [&>svg]:text-success",
-        warning:
-          "bg-warning/10 text-warning dark:bg-warning/15 [&>svg]:text-warning",
-        outline: "border border-border text-foreground",
-        ghost: "text-muted-foreground",
-        link: "text-primary underline-offset-4 hover:underline"
-      },
       size: {
         sm: "py-0.5 text-xs",
         md: "py-0.5 text-sm",
         lg: "py-1 text-sm"
       },
-      leadingIcon: { true: "", false: "" },
-      trailingIcon: { true: "", false: "" }
+      prefixIcon: { true: "", false: "" },
+      suffixIcon: { true: "", false: "" },
+      color: {
+        gray: "bg-badge-neutral-background text-badge-neutral-text [&>svg]:text-badge-neutral-icon-color",
+        primary:
+          "bg-badge-primary-background text-badge-primary-text [&>svg]:text-badge-primary-icon-color",
+        error:
+          "bg-badge-error-background text-badge-error-text [&>svg]:text-badge-error-icon-color",
+        warning:
+          "bg-badge-warning-background text-badge-warning-text [&>svg]:text-badge-warning-icon-color",
+        success:
+          "bg-badge-success-background text-badge-success-text [&>svg]:text-badge-success-icon-color",
+        cyan: "bg-badge-cyan-background text-badge-cyan-text [&>svg]:text-badge-cyan-icon-color",
+        sky: "bg-badge-sky-background text-badge-sky-text [&>svg]:text-badge-sky-icon-color",
+        blue: "bg-badge-blue-background text-badge-blue-text [&>svg]:text-badge-blue-icon-color",
+        violet:
+          "bg-badge-violet-background text-badge-violet-text [&>svg]:text-badge-violet-icon-color",
+        purple:
+          "bg-badge-purple-background text-badge-purple-text [&>svg]:text-badge-purple-icon-color",
+        pink: "bg-badge-pink-background text-badge-pink-text [&>svg]:text-badge-pink-icon-color",
+        rose: "bg-badge-rose-background text-badge-rose-text [&>svg]:text-badge-rose-icon-color",
+        orange:
+          "bg-badge-orange-background text-badge-orange-text [&>svg]:text-badge-orange-icon-color"
+      }
     },
     compoundVariants: [
       {
-        leadingIcon: true,
-        trailingIcon: true,
+        prefixIcon: true,
+        suffixIcon: true,
         size: "sm",
         className: "px-1.5"
       },
       {
-        leadingIcon: true,
-        trailingIcon: true,
+        prefixIcon: true,
+        suffixIcon: true,
         size: "md",
         className: "px-2"
       },
       {
-        leadingIcon: true,
-        trailingIcon: true,
+        prefixIcon: true,
+        suffixIcon: true,
         size: "lg",
         className: "px-2.5"
       },
       {
-        leadingIcon: false,
-        trailingIcon: false,
+        prefixIcon: false,
+        suffixIcon: false,
         size: "sm",
         className: "px-2"
       },
       {
-        leadingIcon: false,
-        trailingIcon: false,
+        prefixIcon: false,
+        suffixIcon: false,
         size: "md",
         className: "px-2.5"
       },
       {
-        leadingIcon: false,
-        trailingIcon: false,
+        prefixIcon: false,
+        suffixIcon: false,
         size: "lg",
         className: "px-3"
       },
       {
-        leadingIcon: true,
-        trailingIcon: false,
+        prefixIcon: true,
+        suffixIcon: false,
         size: "sm",
         className: "pr-2 pl-1.5"
       },
       {
-        leadingIcon: true,
-        trailingIcon: false,
+        prefixIcon: true,
+        suffixIcon: false,
         size: "md",
         className: "pr-2.5 pl-2"
       },
       {
-        leadingIcon: true,
-        trailingIcon: false,
+        prefixIcon: true,
+        suffixIcon: false,
         size: "lg",
         className: "pr-3 pl-2.5"
       },
       {
-        leadingIcon: false,
-        trailingIcon: true,
+        prefixIcon: false,
+        suffixIcon: true,
         size: "sm",
         className: "pr-1.5 pl-2"
       },
       {
-        leadingIcon: false,
-        trailingIcon: true,
+        prefixIcon: false,
+        suffixIcon: true,
         size: "md",
         className: "pr-2 pl-2.5"
       },
       {
-        leadingIcon: false,
-        trailingIcon: true,
+        prefixIcon: false,
+        suffixIcon: true,
         size: "lg",
         className: "pr-2.5 pl-3"
       }
     ],
     defaultVariants: {
-      variant: "default",
       size: "sm",
-      leadingIcon: false,
-      trailingIcon: false
+      color: "primary"
     }
   }
 );
 
-export type BadgeProps = ComponentProps<"span"> &
-  Omit<VariantProps<typeof badgeVariants>, "leadingIcon" | "trailingIcon"> & {
-    leadingIcon?: React.ReactNode;
-    trailingIcon?: React.ReactNode;
+type PropsType = ComponentProps<"span"> &
+  Omit<VariantProps<typeof badgeStyles>, "prefixIcon" | "suffixIcon"> & {
+    prefixIcon?: React.ReactNode;
+    suffixIcon?: React.ReactNode;
   };
 
 export function Badge({
-  variant,
+  color,
   size,
   className,
-  leadingIcon,
-  trailingIcon,
+  prefixIcon,
+  suffixIcon,
   children,
   ...props
-}: BadgeProps) {
+}: PropsType) {
   return (
     <span
-      data-slot="badge"
-      data-variant={variant ?? "default"}
-      data-size={size ?? "sm"}
       className={cn(
-        badgeVariants({
-          variant,
+        badgeStyles({
+          color,
           size,
-          leadingIcon: Boolean(leadingIcon),
-          trailingIcon: Boolean(trailingIcon)
+          prefixIcon: Boolean(prefixIcon),
+          suffixIcon: Boolean(suffixIcon)
         }),
         className
       )}
       {...props}
     >
-      {leadingIcon}
+      {prefixIcon}
       {children}
-      {trailingIcon}
+      {suffixIcon}
     </span>
   );
 }

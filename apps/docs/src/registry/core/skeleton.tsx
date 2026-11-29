@@ -4,8 +4,10 @@ import type { ComponentProps } from "react";
 export function Skeleton({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      data-slot="skeleton"
-      className={cn("h-3 animate-pulse rounded-full bg-muted", className)}
+      className={cn(
+        "animate-pulse-custom h-3 rounded-full bg-skeleton-gradient-50",
+        className
+      )}
       {...props}
     />
   );

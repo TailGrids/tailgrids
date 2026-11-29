@@ -9,52 +9,53 @@ import {
 } from "@tailgrids/icons";
 import { cva, type VariantProps } from "class-variance-authority";
 import { createContext, use } from "react";
-import { Heading, type HeadingProps } from "react-aria-components";
+import { Heading, HeadingProps } from "react-aria-components";
 
-const AlertContext = createContext<{ variant: AlertVariant }>({
-  variant: "default"
+const AlertContext = createContext<{ status: AlertStatus }>({
+  status: "default"
 });
 
-export const alertVariants = cva(
-  "group/alert relative flex w-full max-w-4xl items-start gap-3 rounded-lg border px-5 py-4 text-sm text-left has-data-[slot=alert-action]:pr-14",
+// Alert
+
+const alertStyles = cva(
+  "relative w-full flex items-start gap-3 max-w-4xl rounded-lg border px-5 py-4",
   {
     variants: {
-      variant: {
-        default: "border-border bg-muted/50",
-        success: "border-success/30 bg-success/10 dark:bg-success/15",
-        warning: "border-warning/30 bg-warning/10 dark:bg-warning/15",
-        destructive:
-          "border-destructive/30 bg-destructive/10 dark:bg-destructive/15",
-        info: "border-info/30 bg-info/10 dark:bg-info/15"
+      status: {
+        default: "border-alert-default-border bg-alert-default-background",
+        success: "border-alert-success-border bg-alert-success-background",
+        warning: "border-alert-warning-border bg-alert-warning-background",
+        error: "border-alert-danger-border bg-alert-danger-background",
+        info: "border-alert-info-border bg-alert-info-background"
       }
     },
     defaultVariants: {
-      variant: "default"
+      status: "default"
     }
   }
 );
 
-export type AlertVariant = NonNullable<
-  VariantProps<typeof alertVariants>["variant"]
+export type AlertStatus = NonNullable<
+  VariantProps<typeof alertStyles>["status"]
 >;
 
 export interface AlertProps extends React.ComponentProps<"div"> {
-  variant?: AlertVariant;
+  status?: AlertStatus;
 }
 
 export function Alert({
   className,
-  variant = "default",
+  status = "default",
   children,
   ...props
 }: AlertProps) {
   return (
-    <AlertContext.Provider value={{ variant }}>
+    <AlertContext.Provider value={{ status }}>
       <div
         data-slot="alert"
-        data-variant={variant}
+        data-status={status}
         role="alert"
-        className={cn(alertVariants({ variant }), className)}
+        className={cn(alertStyles({ status }), className)}
         {...props}
       >
         {children}
@@ -63,20 +64,24 @@ export function Alert({
   );
 }
 
-const indicatorVariants = cva(
-  "flex size-7 shrink-0 items-center justify-center rounded-lg [&>svg]:size-4",
+Alert.displayName = "Alert";
+
+// Alert Indicator
+
+const indicatorStyles = cva(
+  "flex size-7 items-center justify-center rounded-lg [&>svg]:size-4 text-white-100",
   {
     variants: {
-      variant: {
-        default: "bg-muted-foreground text-primary-foreground",
-        success: "bg-success text-success-foreground",
-        warning: "bg-warning text-warning-foreground",
-        destructive: "bg-destructive text-destructive-foreground",
-        info: "bg-info text-info-foreground"
+      status: {
+        default: "bg-alert-default-icon-background",
+        success: "bg-alert-success-icon-background",
+        warning: "bg-alert-warning-icon-background",
+        error: "bg-alert-danger-icon-background",
+        info: "bg-alert-info-icon-background"
       }
     },
     defaultVariants: {
-      variant: "default"
+      status: "default"
     }
   }
 );
@@ -88,15 +93,15 @@ export function AlertIndicator({
   children,
   ...props
 }: AlertIndicatorProps) {
-  const { variant } = use(AlertContext);
+  const { status } = use(AlertContext);
 
   const loadIcon = () => {
-    switch (variant) {
+    switch (status) {
       case "success":
         return <CheckCircle1 aria-hidden="true" focusable="false" />;
       case "warning":
         return <InfoTriangle aria-hidden="true" focusable="false" />;
-      case "destructive":
+      case "error":
         return <Xmark aria-hidden="true" focusable="false" />;
       case "info":
       default:
@@ -107,10 +112,10 @@ export function AlertIndicator({
   return (
     <span
       data-slot="alert-indicator"
-      data-variant={variant}
+      data-status={status}
       aria-hidden="true"
       role="presentation"
-      className={cn(indicatorVariants({ variant }), className)}
+      className={cn(indicatorStyles({ status }), className)}
       {...props}
     >
       {children ?? loadIcon()}
@@ -118,30 +123,38 @@ export function AlertIndicator({
   );
 }
 
+AlertIndicator.displayName = "AlertIndicator";
+
+// Alert Content
+
 export interface AlertContentProps extends React.ComponentProps<"div"> {}
 
 export function AlertContent({ className, ...props }: AlertContentProps) {
   return (
     <div
       data-slot="alert-content"
-      className={cn("flex flex-1 flex-col items-start gap-1", className)}
+      className={cn("flex-1 flex flex-col items-start gap-1", className)}
       {...props}
     />
   );
 }
 
-const titleVariants = cva("font-semibold leading-6 tracking-[-0.2px]", {
+AlertContent.displayName = "AlertContent";
+
+// Alert Title
+
+const titleStyles = cva("font-semibold leading-6 tracking-[-0.2px]", {
   variants: {
-    variant: {
-      default: "text-title",
-      success: "text-success",
-      warning: "text-warning",
-      destructive: "text-destructive",
-      info: "text-info"
+    status: {
+      default: "text-alert-default-title",
+      success: "text-alert-success-title",
+      warning: "text-alert-warning-title",
+      error: "text-alert-danger-title",
+      info: "text-alert-info-title"
     }
   },
   defaultVariants: {
-    variant: "default"
+    status: "default"
   }
 });
 
@@ -153,20 +166,24 @@ export function AlertTitle({
   level = 4,
   ...props
 }: AlertTitleProps) {
-  const { variant } = use(AlertContext);
+  const { status } = use(AlertContext);
 
   return (
     <Heading
       data-slot="alert-title"
-      data-variant={variant}
+      data-status={status}
       level={level}
-      className={cn(titleVariants({ variant }), className)}
+      className={cn(titleStyles({ status }), className)}
       {...props}
     >
       {children}
     </Heading>
   );
 }
+
+AlertTitle.displayName = "AlertTitle";
+
+// Alert Description
 
 export interface AlertDescriptionProps extends React.ComponentProps<"div"> {}
 
@@ -175,10 +192,16 @@ export function AlertDescription({
   children,
   ...props
 }: AlertDescriptionProps) {
+  const { status } = use(AlertContext);
+
   return (
     <div
       data-slot="alert-description"
-      className={cn("text-sm leading-5 tracking-[-0.2px] text-muted-foreground", className)}
+      data-status={status}
+      className={cn(
+        "text-sm leading-5 tracking-[-0.2px] text-text-100",
+        className
+      )}
       {...props}
     >
       {children}
@@ -186,14 +209,4 @@ export function AlertDescription({
   );
 }
 
-export interface AlertActionProps extends React.ComponentProps<"div"> {}
-
-export function AlertAction({ className, ...props }: AlertActionProps) {
-  return (
-    <div
-      data-slot="alert-action"
-      className={cn("absolute top-4 right-5", className)}
-      {...props}
-    />
-  );
-}
+AlertDescription.displayName = "AlertDescription";

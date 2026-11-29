@@ -1,65 +1,78 @@
-"use client";
-
 import { cn } from "@/utils/cn";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import {
-  Button as ButtonPrimitive,
-  type ButtonProps as ButtonPrimitiveProps,
-  Group as GroupPrimitive,
-  NumberField as NumberFieldPrimitive,
-  type GroupProps as GroupPrimitiveProps,
-  type NumberFieldProps as NumberFieldPrimitiveProps
+  Button as AriaButton,
+  ButtonProps as AriaButtonProps,
+  Group as AriaGroup,
+  NumberField as AriaNumberField,
+  type GroupProps as AriaGroupProps,
+  type NumberFieldProps as AriaNumberFieldProps
 } from "react-aria-components";
 
-export type NumberFieldProps = NumberFieldPrimitiveProps;
+export interface NumberFieldProps extends Omit<
+  AriaNumberFieldProps,
+  "isInvalid" | "isRequired" | "isDisabled" | "isReadOnly"
+> {
+  invalid?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+}
 
-export function NumberField({ className, ...props }: NumberFieldProps) {
+export function NumberField({
+  children,
+  invalid,
+  required,
+  disabled,
+  readOnly,
+  ...props
+}: NumberFieldProps) {
   return (
-    <NumberFieldPrimitive
-      data-slot="number-field"
-      className={cn("group/field flex w-full flex-col gap-2", className)}
+    <AriaNumberField
       {...props}
-    />
+      isInvalid={invalid}
+      isRequired={required}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
+    >
+      {children}
+    </AriaNumberField>
   );
 }
 
-export const numberFieldGroupVariants = cva("relative w-fit");
-
-export type NumberFieldGroupProps = GroupPrimitiveProps;
+const numberFieldStyles = cva(["relative w-fit"]);
 
 export function NumberFieldGroup({
+  children,
   className,
-  ...props
-}: NumberFieldGroupProps) {
+  ...params
+}: AriaGroupProps) {
   return (
-    <GroupPrimitive
-      data-slot="number-field-group"
-      className={cn(numberFieldGroupVariants(), className)}
-      {...props}
-    />
+    <AriaGroup className={cn(numberFieldStyles(), className)} {...params}>
+      {children}
+    </AriaGroup>
   );
 }
 
-export const numberFieldActionVariants = cva(
-  "absolute top-1/2 h-[calc(100%-2px)] -translate-y-1/2 border-input px-2 text-title transition-colors duration-300 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 [:where([slot=decrement])]:left-px [:where([slot=decrement])]:rounded-l-lg [:where([slot=decrement])]:border-r [:where([slot=increment])]:right-px [:where([slot=increment])]:rounded-r-lg [:where([slot=increment])]:border-l [:where(&>svg)]:size-5"
+const numberFieldActionStyles = cva(
+  "h-[calc(100%-2px)] px-2 border-button-outline-border absolute top-1/2 -translate-y-1/2 duration-300 hover:bg-button-outline-hover-background focus:outline-none focus:ring-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed focus:ring-button-primary-focus-ring [:where([slot=decrement])]:border-r [:where([slot=decrement])]:rounded-l-lg [:where([slot=decrement])]:left-px [:where([slot=increment])]:border-l [:where([slot=increment])]:rounded-r-lg [:where([slot=increment])]:right-px [:where(&>svg)]:size-5"
 );
 
-export interface NumberFieldActionProps
-  extends
-    Omit<ButtonPrimitiveProps, "slot">,
-    VariantProps<typeof numberFieldActionVariants> {
+export interface NumberFieldActionProps extends Omit<AriaButtonProps, "slot"> {
   slot: "decrement" | "increment";
 }
 
 export function NumberFieldAction({
+  children,
   className,
-  ...props
+  ...params
 }: NumberFieldActionProps) {
   return (
-    <ButtonPrimitive
-      data-slot="number-field-action"
-      className={cn(numberFieldActionVariants(), className)}
-      {...props}
-    />
+    <AriaButton
+      className={cn(numberFieldActionStyles(), className)}
+      {...params}
+    >
+      {children}
+    </AriaButton>
   );
 }

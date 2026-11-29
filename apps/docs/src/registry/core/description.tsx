@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { Text, type TextProps } from "react-aria-components";
+import { Text, TextProps } from "react-aria-components";
 
 export interface DescriptionProps extends Omit<TextProps, "slot"> {}
 
@@ -10,7 +10,7 @@ export function Description({ className, ...props }: DescriptionProps) {
     <Text
       slot="description"
       data-slot="description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-text-50", className)}
       {...props}
     />
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import { Calendar } from "@tailgrids/icons";
 import {
   Button as AriaButton,
   DatePicker as AriaDatePicker,
@@ -9,41 +8,59 @@ import {
   Popover as AriaPopover,
   type ButtonProps as AriaButtonProps,
   type DatePickerProps as AriaDatePickerProps,
-  type DateValue,
   type GroupProps as AriaGroupProps,
-  type PopoverProps as AriaPopoverProps
+  type PopoverProps as AriaPopoverProps,
+  type DateValue
 } from "react-aria-components";
 
-export interface DatePickerProps<
-  T extends DateValue
-> extends AriaDatePickerProps<T> {}
+export interface DatePickerProps<T extends DateValue> extends Omit<
+  AriaDatePickerProps<T>,
+  "isDisabled" | "isReadOnly" | "isRequired" | "isInvalid"
+> {
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+  invalid?: boolean;
+}
 
 export function DatePicker<T extends DateValue>({
+  children,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  invalid = false,
   className,
   ...props
 }: DatePickerProps<T>) {
   return (
     <AriaDatePicker
-      data-slot="date-picker"
-      className={cn("flex w-full flex-col gap-1.5", className)}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
+      isRequired={required}
+      isInvalid={invalid}
+      className={cn("flex flex-col gap-1 w-full", className)}
       {...props}
-    />
+    >
+      {children}
+    </AriaDatePicker>
   );
 }
 
-export interface DatePickerGroupProps extends AriaGroupProps {}
+interface DatePickerGroupProps extends AriaGroupProps {}
 
-export function DatePickerGroup({ className, ...props }: DatePickerGroupProps) {
+export function DatePickerGroup({
+  className,
+  children,
+  ...props
+}: DatePickerGroupProps) {
   return (
-    <AriaGroup
-      data-slot="date-picker-group"
-      className={cn("relative", className)}
-      {...props}
-    />
+    <AriaGroup className={cn("relative", className)} {...props}>
+      {children}
+    </AriaGroup>
   );
 }
 
-export interface DatePickerTriggerProps extends AriaButtonProps {}
+interface DatePickerTriggerProps extends AriaButtonProps {}
 
 export function DatePickerTrigger({
   className,
@@ -53,14 +70,13 @@ export function DatePickerTrigger({
   return (
     <AriaButton
       slot="trigger"
-      data-slot="date-picker-trigger"
       className={cn(
-        "absolute top-1/2 right-5 -translate-y-1/2 rounded-full text-muted-foreground outline-offset-5 transition hover:text-title focus-visible:text-title [&>svg]:size-5",
+        "absolute top-1/2 right-5 -translate-y-1/2 [:where(&>svg)]:size-5 outline-offset-5 rounded-full",
         className
       )}
       {...props}
     >
-      {children ?? <Calendar aria-hidden />}
+      {children}
     </AriaButton>
   );
 }
@@ -73,12 +89,7 @@ export function DatePickerPopover({
   ...props
 }: DatePickerPopoverProps) {
   return (
-    <AriaPopover
-      placement="bottom start"
-      data-slot="date-picker-popover"
-      className={cn("outline-none", className)}
-      {...props}
-    >
+    <AriaPopover placement="bottom start" className={cn(className)} {...props}>
       {children}
     </AriaPopover>
   );

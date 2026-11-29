@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "@/utils/cn";
 import {
   CheckCircle1,
@@ -10,28 +8,25 @@ import {
 } from "@tailgrids/icons";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
-  Toaster as Sonner,
-  type ToasterProps
-} from "sonner";
-import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
   AvatarImage,
-  type AvatarStatus
+  AvatarStatus
 } from "./avatar";
 import { Button } from "./button";
+import { linkStyles } from "./link";
 
 const iconWrapperStyle = cva(
   "grid size-9 place-items-center rounded-md [&>svg]:size-6 [&>svg]:text-current",
   {
     variants: {
       variant: {
-        success: "bg-success/10 text-success",
-        error: "bg-destructive/10 text-destructive",
-        info: "bg-info/10 text-info",
-        warning: "bg-warning/10 text-warning",
-        default: "bg-primary/10 text-primary"
+        success: "bg-success-500/10 text-success-500",
+        error: "bg-error-500/10 text-error-500",
+        info: "bg-info-500/10 text-info-500",
+        warning: "bg-warning-500/10 text-warning-500",
+        default: "bg-primary-500/10 text-primary-500"
       }
     }
   }
@@ -62,9 +57,8 @@ export function Toast({
 }: PropsType) {
   return (
     <div
-      data-slot="toast"
       className={cn(
-        "flex max-w-112.5 min-w-96.25 items-center gap-3 rounded-lg border border-border bg-popover p-3 shadow-sm",
+        "flex max-w-112.5 min-w-96.25 items-center gap-3 rounded-lg border border-base-200 p-3 shadow-sm bg-background-100",
         typeof message === "object" && "relative items-start",
         hideIcon && "py-2"
       )}
@@ -82,15 +76,15 @@ export function Toast({
         })}
       >
         {typeof message === "object" && (
-          <h4 className="mb-1.5 text-lg font-semibold text-title">
+          <h4 className="mb-1.5 text-lg font-semibold text-title-50">
             {message.title}
           </h4>
         )}
 
         <p
           className={cn({
-            "text-base font-medium text-title": typeof message === "string",
-            "text-sm text-muted-foreground": typeof message === "object",
+            "text-base text-title-50 font-medium": typeof message === "string",
+            "text-sm text-text-100": typeof message === "object",
             "ml-1": typeof message === "string" && hideIcon
           })}
         >
@@ -99,8 +93,7 @@ export function Toast({
 
         {typeof message === "string" && undoAction && (
           <button
-            type="button"
-            className="ml-auto text-sm font-medium text-primary underline-offset-4 transition-colors hover:text-primary/70 hover:underline"
+            className={linkStyles({ variant: "primary", className: "ml-auto" })}
             onClick={undoAction}
           >
             Undo
@@ -111,7 +104,8 @@ export function Toast({
 
         <Button
           variant="ghost"
-          size="icon-xs"
+          size="xs"
+          iconOnly
           className={cn({
             "ml-auto": !undoAction,
             "absolute top-1 right-1": typeof message === "object"
@@ -141,10 +135,7 @@ export function AvatarToast({
   time
 }: AvatarToastProps) {
   return (
-    <div
-      data-slot="avatar-toast"
-      className="relative flex min-w-89.5 items-start gap-4 rounded-lg border border-border bg-popover p-5 shadow-sm"
-    >
+    <div className="bg-background-100 relative flex min-w-89.5 items-start gap-4 rounded-lg border border-base-200 p-5 shadow-sm">
       <Avatar size="lg">
         <AvatarImage src={image} alt={`Image of ${name}`} />
         <AvatarFallback>{name.charAt(0)}</AvatarFallback>
@@ -152,37 +143,22 @@ export function AvatarToast({
       </Avatar>
 
       <div>
-        <h4 className="text-sm font-semibold text-title">{name}</h4>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <h4 className="text-sm font-semibold text-title-50">{name}</h4>
+        <p className="text-sm text-text-100">{description}</p>
 
-        <p className="mt-2 text-xs text-primary">{time}</p>
+        <p className="text-primary-500 mt-2 text-xs">{time}</p>
       </div>
 
-      <Button variant="ghost" size="icon-xs" className="absolute top-1 right-1">
+      <Button
+        variant="ghost"
+        size="xs"
+        iconOnly
+        className="absolute top-1 right-1"
+      >
         <span className="sr-only">Dismiss Toast</span>
         <Close />
       </Button>
     </div>
-  );
-}
-
-export function Toaster(props: ToasterProps) {
-  return (
-    <Sonner
-      className="toaster group"
-      toastOptions={{
-        classNames: {
-          toast:
-            "group toast group-[.toaster]:border-border group-[.toaster]:bg-popover group-[.toaster]:text-popover-foreground group-[.toaster]:shadow-lg",
-          description: "group-[.toast]:text-muted-foreground",
-          actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton:
-            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground"
-        }
-      }}
-      {...props}
-    />
   );
 }
 

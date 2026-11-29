@@ -1,63 +1,68 @@
-"use client";
-
 import { cn } from "@/utils/cn";
 import { Xmark2x } from "@tailgrids/icons";
-import React from "react";
-import type { Key } from "react-aria-components";
-import { Combobox, type ComboboxProps } from "./combobox";
+import React, { useContext, useState } from "react";
+import { type Key } from "react-aria-components";
+import { Badge } from "../badge";
+import { Combobox, type ComboboxProps, MultiComboboxContext } from "./combobox";
 
 // MultiCombobox (Root)
 
 export interface MultiComboboxProps<T extends object> extends Omit<
-  ComboboxProps<T, "multiple">,
-  "value" | "defaultValue" | "onChange" | "selectionMode"
+  ComboboxProps<T>,
+  "value" | "defaultValue" | "onChange"
 > {
   value?: Key[];
   defaultValue?: Key[];
   onChange?: (keys: Key[]) => void;
+  onSelectionChange?: (key: Key | null) => void;
 }
 
-/**
- * Tailgrids convenience wrapper (D13) over the multiple-selection Combobox.
- * Keeps the v3 `value` / `defaultValue` / `onChange(keys)` array API; the
- * selected keys are provided to `MultiComboboxDisplay` through context.
- */
 export function MultiCombobox<T extends object>({
   children,
   value,
   defaultValue,
   onChange,
+  onSelectionChange,
   ...props
 }: MultiComboboxProps<T>) {
-  const [internalValue, setInternalValue] = React.useState<Set<Key>>(
-    () => new Set(defaultValue ?? [])
+  const [internalValue, setInternalValue] = useState<Set<Key>>(
+    new Set(defaultValue || [])
   );
 
   const selectedKeys = value ? new Set(value) : internalValue;
 
-  const handleSelectionChange = (keys: Key[]) => {
-    if (!value) {
-      setInternalValue(new Set(keys));
+  const handleSelectionChange = (key: Key | null) => {
+    if (key === null) return;
+
+    const newKeys = new Set(selectedKeys);
+    if (newKeys.has(key)) {
+      newKeys.delete(key);
+    } else {
+      newKeys.add(key);
     }
-    onChange?.(keys);
+
+    if (!value) {
+      setInternalValue(newKeys);
+    }
+
+    onChange?.(Array.from(newKeys));
+    onSelectionChange?.(key);
   };
 
   const removeKey = (key: Key) => {
-    const next = Array.from(selectedKeys).filter(
-      selected => String(selected) !== String(key)
-    );
+    const newKeys = new Set(selectedKeys);
+    newKeys.delete(key);
     if (!value) {
-      setInternalValue(new Set(next));
+      setInternalValue(newKeys);
     }
-    onChange?.(next);
+    onChange?.(Array.from(newKeys));
   };
 
   return (
     <MultiComboboxContext.Provider value={{ selectedKeys, removeKey }}>
-      <Combobox<T, "multiple">
+      <Combobox
         {...props}
-        selectionMode="multiple"
-        value={Array.from(selectedKeys)}
+        value={null} // Keep it null so it doesn't show a selection in the input
         onChange={handleSelectionChange}
       >
         {children}
@@ -65,16 +70,6 @@ export function MultiCombobox<T extends object>({
     </MultiComboboxContext.Provider>
   );
 }
-
-// MultiCombobox context
-
-export interface MultiComboboxContextValue {
-  selectedKeys: Set<Key>;
-  removeKey: (key: Key) => void;
-}
-
-export const MultiComboboxContext =
-  React.createContext<MultiComboboxContextValue | null>(null);
 
 // MultiCombobox Display (Tags)
 
@@ -87,29 +82,30 @@ export function MultiComboboxDisplay({
   renderTag,
   ...props
 }: MultiComboboxDisplayProps) {
-  const context = React.useContext(MultiComboboxContext);
+  const context = useContext(MultiComboboxContext);
   if (!context) return null;
 
   return (
-    <div className={cn("flex flex-wrap gap-2", className)} {...props}>
+    <div className={cn("flex flex-wrap gap-2 mb-2", className)} {...props}>
       {Array.from(context.selectedKeys).map(key => (
         <React.Fragment key={key}>
           {renderTag ? (
             renderTag(key)
           ) : (
-            <span
-              data-slot="combobox-chip"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary dark:bg-primary/15"
+            <Badge
+              color="primary"
+              className="gap-1.5"
+              suffixIcon={
+                <button
+                  onClick={() => context.removeKey(key)}
+                  className="hover:text-title-50 outline-none"
+                >
+                  <Xmark2x size={16} className="size-4!" />
+                </button>
+              }
             >
               {key}
-              <button
-                type="button"
-                onClick={() => context.removeKey(key)}
-                className="outline-none hover:text-primary/70"
-              >
-                <Xmark2x size={16} className="size-4!" />
-              </button>
-            </span>
+            </Badge>
           )}
         </React.Fragment>
       ))}

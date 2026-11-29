@@ -1,125 +1,57 @@
-"use client";
-
 import { cn } from "@/utils/cn";
 import { ChevronRight } from "@tailgrids/icons";
-import {
-  Breadcrumb as BreadcrumbPrimitive,
-  Breadcrumbs as BreadcrumbsPrimitive,
-  composeRenderProps,
-  Link as LinkPrimitive,
-  type BreadcrumbProps,
-  type BreadcrumbsProps,
-  type LinkProps
-} from "react-aria-components";
-import type { ComponentProps } from "react";
 
-function Breadcrumb({ className, ...props }: ComponentProps<"nav">) {
-  return (
-    <nav
-      aria-label="breadcrumb"
-      data-slot="breadcrumb"
-      className={cn(className)}
-      {...props}
-    />
-  );
-}
-
-function BreadcrumbList<T extends object>({
-  className,
-  ...props
-}: BreadcrumbsProps<T>) {
-  return (
-    <BreadcrumbsPrimitive
-      data-slot="breadcrumb-list"
-      className={cn(
-        "flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function BreadcrumbItem({
-  className,
-  children,
-  separatorClassName,
-  ...props
-}: BreadcrumbProps & { separatorClassName?: string }) {
-  return (
-    <BreadcrumbPrimitive
-      data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1.5", className)}
-      {...props}
-    >
-      {composeRenderProps(children, (children, { isCurrent }) => (
-        <>
-          {children}
-          {!isCurrent && (
-            <span
-              data-slot="breadcrumb-separator"
-              role="presentation"
-              aria-hidden="true"
-              className={cn("[&>svg]:size-4", separatorClassName)}
-            >
-              <ChevronRight />
-            </span>
-          )}
-        </>
-      ))}
-    </BreadcrumbPrimitive>
-  );
-}
-
-function BreadcrumbLink({ className, ...props }: LinkProps) {
-  return (
-    <LinkPrimitive
-      data-slot="breadcrumb-link"
-      className={cn(
-        "flex items-center gap-1 transition-colors hover:text-foreground [&>svg]:size-4",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function BreadcrumbPage({ className, ...props }: ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
-      aria-current="page"
-      className={cn("font-normal text-title", className)}
-      {...props}
-    />
-  );
-}
-
-function BreadcrumbSeparator({
-  className,
-  children,
-  ...props
-}: ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="breadcrumb-separator"
-      role="presentation"
-      aria-hidden="true"
-      className={cn("[&>svg]:size-4", className)}
-      {...props}
-    >
-      {children ?? <ChevronRight />}
-    </span>
-  );
-}
-
-export {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator
+type PropsType = {
+  items: {
+    href: string;
+    label: string;
+    icon?: React.ReactNode;
+  }[];
+  dividerType?: "slash" | "chevron" | "dot";
+  activeHref?: string;
 };
+
+export function Breadcrumbs({ items, dividerType = "slash" }: PropsType) {
+  return (
+    <ol
+      className={cn(
+        "flex items-center gap-1.5",
+        dividerType === "dot" && "gap-2"
+      )}
+    >
+      {items.map((item, index) => (
+        <li
+          key={item.href}
+          className="contents text-text-100 [&_svg]:text-current!"
+        >
+          {index > 0 && <Divider type={dividerType} />}
+
+          <a
+            href={item.href}
+            className={cn(
+              "flex items-center gap-1 text-sm [&>svg]:size-4",
+              index + 1 === items.length && "text-title-50"
+            )}
+          >
+            {item.icon}
+
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Divider({ type }: { type: PropsType["dividerType"] }) {
+  switch (type) {
+    case "chevron":
+      return <ChevronRight className="size-4" />;
+
+    case "dot":
+      return <span className="size-1 rounded-full bg-text-200" />;
+
+    default:
+      return <span>/</span>;
+  }
+}

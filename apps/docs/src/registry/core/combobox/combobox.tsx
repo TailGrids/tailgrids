@@ -1,364 +1,354 @@
-"use client";
-
 import { cn } from "@/utils/cn";
-import { Check, ChevronDown, Xmark } from "@tailgrids/icons";
-import * as React from "react";
+import { Check, ChevronDown } from "@tailgrids/icons";
+import type { ComponentProps } from "react";
+import React, { createContext, useContext } from "react";
 import {
-  Button as TriggerButton,
+  ComboBox as AriaComboBox,
+  type ComboBoxProps as AriaComboBoxProps,
+  Input as AriaInput,
+  type InputProps as AriaInputProps,
+  Button,
   type ButtonProps,
-  Collection,
-  ComboBox as ComboBoxPrimitive,
   ComboBoxStateContext,
-  type ComboBoxProps as ComboBoxPrimitiveProps,
-  ComboBoxValue as ComboBoxValuePrimitive,
-  type ComboBoxValueProps,
-  composeRenderProps,
+  FieldError,
   Group,
   type GroupProps,
-  Header as HeaderPrimitive,
-  type HeaderProps,
-  Input as InputPrimitive,
-  type InputProps,
-  ListBox as ListBoxPrimitive,
-  ListBoxItem as ListBoxItemPrimitive,
+  Header,
+  type Key,
+  Label,
+  type LabelProps,
+  ListBox,
+  ListBoxItem,
   type ListBoxItemProps,
   type ListBoxProps,
-  ListBoxSection as ListBoxSectionPrimitive,
+  ListBoxSection,
   type ListBoxSectionProps,
-  Popover as PopoverPrimitive,
+  Popover,
   type PopoverProps,
-  type SeparatorProps,
-  Separator as SeparatorPrimitive,
-  Tag as TagPrimitive,
-  type TagProps
+  Separator,
+  Text,
+  type TextProps
 } from "react-aria-components";
 
-type SelectionMode = "single" | "multiple";
+// MultiCombobox Context
+
+export interface MultiComboboxContextValue {
+  selectedKeys: Set<Key>;
+  removeKey: (key: Key) => void;
+}
+
+export const MultiComboboxContext =
+  createContext<MultiComboboxContextValue | null>(null);
 
 // Combobox (Root)
 
-export type ComboboxProps<
-  T extends object = object,
-  M extends SelectionMode = "single"
-> = Omit<ComboBoxPrimitiveProps<T, M>, "className"> & {
-  className?: string;
-  /**
-   * A convenience wrapper around the `items` prop so a collection of objects
-   * can be mapped with `(item) => <ComboboxItem>`, as in v3.
-   */
-  children?: ComboBoxPrimitiveProps<T, M>["children"];
-};
+export interface ComboboxProps<T extends object> extends Omit<
+  AriaComboBoxProps<T>,
+  "children" | "selectedKey" | "defaultSelectedKey" | "onSelectionChange"
+> {
+  label?: string;
+  description?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  errorMessage?: string | ((validation: any) => string);
+  children?: AriaComboBoxProps<T>["children"];
+  value?: AriaComboBoxProps<T>["selectedKey"];
+  defaultValue?: AriaComboBoxProps<T>["defaultSelectedKey"];
+  onChange?: AriaComboBoxProps<T>["onSelectionChange"];
+}
 
-export function Combobox<
-  T extends object = object,
-  M extends SelectionMode = "single"
->({ className, ...props }: ComboboxProps<T, M>) {
+const ComboboxContext = createContext<{
+  isInvalid?: boolean;
+  isRequired?: boolean;
+} | null>(null);
+
+export function Combobox<T extends object>({
+  className,
+  children,
+  value,
+  defaultValue,
+  onChange,
+  allowsEmptyCollection = true,
+  menuTrigger = "focus",
+  ...props
+}: ComboboxProps<T>) {
   return (
-    <ComboBoxPrimitive
-      data-slot="combobox"
-      className={cn("group flex w-full flex-col gap-2", className)}
+    <AriaComboBox
+      selectedKey={value}
+      defaultSelectedKey={defaultValue}
+      onSelectionChange={onChange}
+      allowsEmptyCollection={allowsEmptyCollection}
+      menuTrigger={menuTrigger}
       {...props}
-    />
+      className={cn("group flex w-full flex-col gap-2", className)}
+    >
+      {values => (
+        <ComboboxContext.Provider
+          value={{
+            isInvalid: props.isInvalid ?? values.isInvalid,
+            isRequired: props.isRequired ?? values.isRequired
+          }}
+        >
+          {typeof children === "function" ? children(values) : children}
+        </ComboboxContext.Provider>
+      )}
+    </AriaComboBox>
   );
 }
 
-// ComboboxInput
+// Combobox Input Wrapper
 
-export type ComboboxInputProps = InputProps & {
-  showTrigger?: boolean;
-};
-
-export function ComboboxInput({
+export function ComboboxInputWrapper({
   className,
   children,
   ...props
-}: ComboboxInputProps) {
+}: GroupProps) {
+  const context = useContext(ComboboxContext);
   return (
     <Group
-      data-slot="combobox-input-wrapper"
-      className="group/combobox-input relative flex min-h-12 w-full items-center rounded-lg border border-input bg-background transition-colors hover:border-input focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 group-data-[invalid]/combobox:border-destructive group-data-[invalid]/combobox:focus-within:ring-destructive/20 group-data-[disabled]/combobox:opacity-50 dark:bg-input/30"
+      className={cn(
+        "bg-input-background relative flex w-full min-h-12 items-center rounded-lg border border-base-300 hover:border-base-400 focus-within:border-input-primary-focus-border focus-within:ring-4 focus-within:ring-input-primary-focus-border/20",
+        context?.isInvalid &&
+          "border-input-error-focus-border focus-within:border-input-error-focus-border focus-within:ring-input-error-focus-border/20",
+        className
+      )}
+      {...props}
     >
-      <InputPrimitive
-        data-slot="combobox-input"
-        className={cn(
-          "absolute inset-0 w-full min-h-12 bg-transparent py-2.5 pl-4 pr-10 font-medium text-foreground placeholder:text-muted-foreground outline-none disabled:cursor-not-allowed",
-          className
-        )}
-        {...props}
-      />
       {children}
     </Group>
   );
 }
 
-// ComboboxTrigger
+// Combobox Input
 
-export function ComboboxTrigger({
+export function ComboboxInput({
   className,
-  children,
+  onClick,
   ...props
-}: Omit<ButtonProps, "children"> & { children?: React.ReactNode }) {
-  const state = React.useContext(ComboBoxStateContext);
+}: AriaInputProps) {
+  const state = useContext(ComboBoxStateContext);
 
   return (
-    <TriggerButton
-      data-slot="combobox-trigger"
+    <AriaInput
       className={cn(
-        "absolute right-2 flex items-center justify-center p-1 text-muted-foreground outline-none hover:text-title data-focus-visible:text-title data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4",
+        "w-full min-h-12 bg-transparent pl-4 pr-8 py-2.5 text-text-50 font-medium absolute inset-0 placeholder:text-input-placeholder-text outline-none disabled:cursor-not-allowed disabled:text-input-disabled-text",
         className
       )}
-      {...props}
-    >
-      {children}
-      <ChevronDown
-        aria-hidden="true"
-        className={cn(
-          "size-5 transition-transform duration-200",
-          state?.isOpen && "rotate-180"
-        )}
-      />
-    </TriggerButton>
-  );
-}
-
-// ComboboxValue
-
-export function ComboboxValue<T extends object>(
-  props: ComboBoxValueProps<T>
-) {
-  return <ComboBoxValuePrimitive data-slot="combobox-value" {...props} />;
-}
-
-// ComboboxContent
-
-export type ComboboxContentProps = Omit<PopoverProps, "className"> & {
-  className?: string;
-};
-
-export function ComboboxContent({
-  className,
-  ...props
-}: ComboboxContentProps) {
-  return (
-    <PopoverPrimitive
-      data-slot="combobox-content"
-      className={cn(
-        "relative z-50 max-h-72 w-(--trigger-width) min-w-36 origin-(--trigger-anchor-point) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-md ring-1 ring-border duration-100",
-        "data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-// ComboboxList
-
-export function ComboboxList<T extends object>({
-  className,
-  ...props
-}: ListBoxProps<T>) {
-  const state = React.useContext(ComboBoxStateContext);
-
-  if (state?.collection.size === 0) {
-    return null;
-  }
-
-  return (
-    <ListBoxPrimitive
-      data-slot="combobox-list"
-      className={cn(
-        "group/combobox-content max-h-[inherit] scroll-py-1 overflow-y-auto overscroll-contain p-1 outline-hidden data-empty:p-0",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-// ComboboxItem
-
-export function ComboboxItem<T extends object>({
-  className,
-  children,
-  ...props
-}: ListBoxItemProps<T>) {
-  return (
-    <ListBoxItemPrimitive
-      data-slot="combobox-item"
-      textValue={
-        props.textValue ?? (typeof children === "string" ? children : undefined)
-      }
-      className={cn(
-        "group/item relative flex w-full cursor-pointer items-center gap-3 rounded-md py-2 pr-7 pl-2 text-sm font-medium text-title outline-hidden select-none",
-        "data-focused:bg-accent data-focused:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
-        className
-      )}
-      {...props}
-    >
-      {composeRenderProps(children, (children, { isSelected }) => (
-        <>
-          {children}
-          <span className="pointer-events-none absolute right-1 flex size-5 items-center justify-center">
-            {isSelected && <Check className="size-4" />}
-          </span>
-        </>
-      ))}
-    </ListBoxItemPrimitive>
-  );
-}
-
-// ComboboxGroup
-
-export function ComboboxGroup<T extends object>({
-  className,
-  ...props
-}: ListBoxSectionProps<T>) {
-  return (
-    <ListBoxSectionPrimitive
-      data-slot="combobox-group"
-      className={cn(className)}
-      {...props}
-    />
-  );
-}
-
-// ComboboxLabel
-
-export function ComboboxLabel({ className, ...props }: HeaderProps) {
-  return (
-    <HeaderPrimitive
-      data-slot="combobox-label"
-      className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground select-none",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-// ComboboxEmpty
-
-export function ComboboxEmpty({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
-  const state = React.useContext(ComboBoxStateContext);
-
-  if (state && state.collection.size > 0) {
-    return null;
-  }
-
-  return (
-    <div
-      data-slot="combobox-empty"
-      className={cn(
-        "flex w-full justify-center px-4 py-6 text-center text-sm text-muted-foreground select-none",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-// ComboboxSeparator
-
-export function ComboboxSeparator({
-  className,
-  ...props
-}: Omit<SeparatorProps, "className"> & { className?: string }) {
-  return (
-    <SeparatorPrimitive
-      data-slot="combobox-separator"
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
-      {...props}
-    />
-  );
-}
-
-// ComboboxCollection
-
-export const ComboboxCollection = Collection;
-
-// ComboboxChips / ComboboxChip / ComboboxChipList / ComboboxChipsInput
-
-export function ComboboxChips({ className, ...props }: GroupProps) {
-  return (
-    <Group
-      data-slot="combobox-chips"
-      className={cn(
-        "flex min-h-12 flex-wrap items-center gap-1 rounded-lg border border-input bg-background bg-clip-padding px-2.5 py-1.5 text-sm transition-colors focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 has-aria-invalid:border-destructive has-aria-invalid:ring-4 has-aria-invalid:ring-destructive/20 dark:bg-input/30",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-export function ComboboxChipList<T extends object>(
-  props: React.ComponentProps<typeof ComboBoxValuePrimitive<T>>
-) {
-  return (
-    <ComboBoxValuePrimitive<T>
-      data-slot="combobox-chip-list"
-      className="contents"
-      {...props}
-    />
-  );
-}
-
-export function ComboboxChip({
-  className,
-  children,
-  ...props
-}: Omit<TagProps, "children"> & { children?: React.ReactNode }) {
-  return (
-    <TagPrimitive
-      data-slot="combobox-chip"
-      className={cn(
-        "flex h-6 w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <TriggerButton
-        slot="remove"
-        data-slot="combobox-chip-remove"
-        className="-mr-0.5 flex shrink-0 items-center justify-center rounded-sm p-0.5 opacity-50 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/20"
-      >
-        <Xmark aria-hidden="true" className="size-3" />
-      </TriggerButton>
-    </TagPrimitive>
-  );
-}
-
-export function ComboboxChipsInput({ className, ...props }: InputProps) {
-  const state = React.useContext(ComboBoxStateContext);
-
-  return (
-    <InputPrimitive
-      data-slot="combobox-chip-input"
-      className={cn("min-w-16 flex-1 bg-transparent outline-none", className)}
-      onKeyDown={event => {
-        if (
-          event.key === "Backspace" &&
-          event.currentTarget.value === "" &&
-          Array.isArray(state?.value) &&
-          state.value.length > 0
-        ) {
-          event.preventDefault();
-          state.setValue(state.value.slice(0, -1));
+      onClick={e => {
+        if (state && !state.isOpen) {
+          state.open();
         }
-        props.onKeyDown?.(event);
+        onClick?.(e);
       }}
       {...props}
     />
   );
 }
 
-export function useComboboxAnchor() {
-  return React.useRef<HTMLDivElement | null>(null);
+// Combobox Trigger (Button)
+
+export function ComboboxTrigger({ className, ...props }: ButtonProps) {
+  return (
+    <Button
+      className={cn(
+        "text-text-100 group-data-disabled:text-input-disabled-text absolute right-2 flex items-center justify-center p-1 hover:text-title-50 focus:outline-none data-focused:text-title-50",
+        className
+      )}
+      {...props}
+    >
+      <ChevronDown className="size-5 transition-transform duration-200 group-data-open:rotate-180" />
+    </Button>
+  );
+}
+
+// Combobox Content (Popover)
+
+export interface ComboboxContentProps extends Omit<PopoverProps, "children"> {
+  children?: React.ReactNode;
+}
+
+export function ComboboxContent({
+  className,
+  children,
+  ...props
+}: ComboboxContentProps) {
+  return (
+    <Popover
+      className={cn(
+        "bg-dropdown-background w-(--trigger-width) overflow-auto rounded-xl border border-base-100 shadow-md",
+        "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
+        "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </Popover>
+  );
+}
+
+// Combobox List (ListBox)
+
+export interface ComboboxListProps<T extends object> extends ListBoxProps<T> {}
+
+export function ComboboxList<T extends object>({
+  className,
+  ...props
+}: ComboboxListProps<T>) {
+  const state = useContext(ComboBoxStateContext);
+
+  if (state?.collection.size === 0) {
+    return null;
+  }
+
+  return (
+    <ListBox
+      {...props}
+      className={values =>
+        cn(
+          "p-1 outline-none",
+          typeof className === "function" ? className(values) : className
+        )
+      }
+    />
+  );
+}
+
+// Combobox Empty
+
+export function ComboboxEmpty({ className, ...props }: ComponentProps<"div">) {
+  const state = useContext(ComboBoxStateContext);
+
+  if (!state || state.collection.size > 0) {
+    return null;
+  }
+
+  return (
+    <div
+      className={cn(
+        "px-4 py-6 text-center text-sm text-text-50 select-none",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+// Combobox Item
+
+export function ComboboxItem({
+  className,
+  children,
+  ...props
+}: ListBoxItemProps) {
+  const textValue =
+    props.textValue || (typeof children === "string" ? children : undefined);
+  const multiContext = useContext(MultiComboboxContext);
+
+  return (
+    <ListBoxItem
+      textValue={textValue}
+      className={cn(
+        "group/item text-title-50 focus:text-title-50 focus:bg-dropdown-hover-background relative flex w-full cursor-pointer items-center gap-3 rounded-md py-2.5 pr-3 pl-8 text-sm font-medium outline-hidden select-none hover:bg-dropdown-hover-background",
+        "data-disabled:text-input-disabled-text data-disabled:pointer-events-none",
+        className
+      )}
+      {...props}
+    >
+      {renderProps => {
+        const isSelected =
+          multiContext?.selectedKeys.has(props.id!) || renderProps.isSelected;
+
+        return (
+          <>
+            {isSelected && (
+              <span className="size-5 absolute left-2 flex items-center justify-center">
+                <Check className="size-5" />
+              </span>
+            )}
+            {typeof children === "function" ? children(renderProps) : children}
+          </>
+        );
+      }}
+    </ListBoxItem>
+  );
+}
+
+// Combobox Section
+
+export function ComboboxSection<T extends object>({
+  className,
+  ...props
+}: ListBoxSectionProps<T>) {
+  return <ListBoxSection className={className} {...props} />;
+}
+
+// Combobox Header
+
+export function ComboboxHeader({
+  className,
+  ...props
+}: ComponentProps<typeof Header>) {
+  return (
+    <Header
+      className={cn(
+        "px-3 py-2 text-xs text-text-100 select-none -tracking-[0.2px]",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+// Combobox Separator
+
+export function ComboboxSeparator({
+  className,
+  ...props
+}: ComponentProps<"hr">) {
+  return (
+    <Separator
+      className={cn(
+        "bg-(--border-color-base-100) mx-1 my-1 h-px border-none",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+// Combobox Label
+
+export function ComboboxLabel({ className, ...props }: LabelProps) {
+  return (
+    <Label
+      className={cn(
+        "max-w-fit text-sm font-medium text-input-label-text select-none",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+// Combobox Description
+
+export function ComboboxDescription({ className, ...props }: TextProps) {
+  return (
+    <Text
+      slot="description"
+      className={cn("text-sm font-normal text-text-50", className)}
+      {...props}
+    />
+  );
+}
+
+// Combobox Error Message
+
+export function ComboboxErrorMessage({ className, ...props }: TextProps) {
+  return (
+    <FieldError
+      className={cn("text-sm font-normal text-input-error", className)}
+      {...props}
+    />
+  );
 }

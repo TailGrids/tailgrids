@@ -2,28 +2,17 @@
 
 import { cn } from "@/utils/cn";
 import {
-  LabelContext,
-  Label as LabelPrimitive,
-  type LabelProps
+  Label as AriaLabel,
+  type LabelProps as AriaLabelProps
 } from "react-aria-components";
 
-export function Label({ className, htmlFor, slot, ...props }: LabelProps) {
-  const label = (
-    <LabelPrimitive
-      data-slot="label"
-      className={cn(
-        "flex items-center gap-2 text-sm font-normal leading-none text-foreground select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 peer-data-disabled:opacity-50",
-        className
-      )}
+export interface LabelProps extends AriaLabelProps {}
+
+export function Label({ className, ...props }: LabelProps) {
+  return (
+    <AriaLabel
+      className={cn("text-sm font-normal text-text-50", className)}
       {...props}
-      htmlFor={htmlFor}
-      slot={slot}
     />
   );
-
-  if (htmlFor && slot === undefined) {
-    return <LabelContext.Provider value={null}>{label}</LabelContext.Provider>;
-  }
-
-  return label;
 }

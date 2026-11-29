@@ -2,29 +2,35 @@
 
 import { cn } from "@/utils/cn";
 import { ChevronDown, Minus, Plus } from "@tailgrids/icons";
-import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, type ReactNode, useContext } from "react";
-import {
-  Button as AccordionTriggerPrimitive,
-  type ButtonProps,
-  Disclosure as AccordionItemPrimitive,
-  type DisclosureGroupProps,
-  DisclosureGroup as AccordionPrimitive,
-  DisclosurePanel as AccordionContentPrimitive,
-  type DisclosurePanelProps,
-  type DisclosureProps,
-  Heading,
-  type HeadingProps
-} from "react-aria-components";
+import { cva } from "class-variance-authority";
+import { createContext, useContext, useId, useState } from "react";
 
-type AccordionVariant =
+type Variant =
   | "style_one"
   | "style_two"
   | "style_three"
   | "style_four"
   | "style_five";
 
-const accordionVariants = cva("flex w-full flex-col overflow-clip", {
+type RootContextType = {
+  activeId: string | undefined;
+  toggleActiveId: (id: string) => void;
+  variant?: Variant;
+};
+
+const RootContext = createContext<RootContextType | null>(null);
+
+function useRootContext() {
+  const context = useContext(RootContext);
+  if (!context) {
+    throw new Error(
+      "useRootContext must be used within a RootContext Provider"
+    );
+  }
+  return context;
+}
+
+const accordionRootStyle = cva("flex w-full flex-col overflow-clip", {
   variants: {
     variant: {
       style_one: "gap-5",
@@ -33,179 +39,192 @@ const accordionVariants = cva("flex w-full flex-col overflow-clip", {
       style_four: "gap-4",
       style_five: "gap-x-4 gap-y-3"
     }
-  },
-  defaultVariants: {
-    variant: "style_one"
   }
 });
 
-type AccordionProps = DisclosureGroupProps &
-  VariantProps<typeof accordionVariants>;
+type AccordionRootProps = {
+  className?: string;
+  children: React.ReactNode;
+  variant?: Variant;
+};
 
-const AccordionVariantContext = createContext<AccordionVariant | undefined>(
-  undefined
-);
-
-function Accordion({
+export function AccordionRoot({
+  children,
   className,
-  variant = "style_one",
-  ...props
-}: AccordionProps) {
-  const resolved = variant ?? "style_one";
+  variant = "style_one"
+}: AccordionRootProps) {
+  const [activeId, setActiveId] = useState<string>();
+
+  function toggleActiveId(id: string) {
+    setActiveId(currentActiveId => (currentActiveId === id ? undefined : id));
+  }
 
   return (
-    <AccordionVariantContext.Provider value={resolved}>
-      <AccordionPrimitive
-        data-slot="accordion"
-        data-variant={resolved}
-        className={cn(accordionVariants({ variant: resolved }), className)}
-        {...props}
-      />
-    </AccordionVariantContext.Provider>
+    <RootContext.Provider
+      value={{
+        activeId: activeId,
+        toggleActiveId,
+        variant
+      }}
+    >
+      <div className={cn(accordionRootStyle({ variant }), className)}>
+        {children}
+      </div>
+    </RootContext.Provider>
   );
 }
 
-const accordionItemVariants = cva("group/accordion-item w-full", {
+type ItemContextType = {
+  triggerId: string;
+  contentId: string;
+  dataState: "open" | "closed";
+};
+
+const ItemContext = createContext<ItemContextType | null>(null);
+
+function useItemContext() {
+  const context = useContext(ItemContext);
+  if (!context) {
+    throw new Error(
+      "useItemContext must be used within a ItemContext Provider"
+    );
+  }
+  return context;
+}
+
+const accordionItemStyle = cva("w-full", {
   variants: {
     variant: {
-      style_one: "overflow-clip rounded-xl border border-border bg-background",
-      style_two: "border-b border-border/50",
-      style_three: "overflow-clip rounded-xl bg-background",
-      style_four: "overflow-clip rounded-xl bg-muted/50",
-      style_five: "overflow-clip rounded-xl bg-muted/50"
+      style_one:
+        "overflow-clip rounded-xl border border-base-100 bg-background-100",
+      style_two: "border-b border-base-50",
+      style_three: "overflow-clip rounded-xl bg-background-100",
+      style_four: "overflow-clip rounded-xl bg-background-soft-50",
+      style_five: "overflow-clip rounded-xl bg-background-soft-50"
     }
-  },
-  defaultVariants: {
-    variant: "style_one"
   }
 });
 
-type AccordionItemProps = DisclosureProps &
-  VariantProps<typeof accordionItemVariants>;
+type AccordionItemProps = {
+  children: React.ReactNode;
+  className?: string;
+};
 
-function AccordionItem({
-  className,
-  variant,
-  ...props
-}: AccordionItemProps) {
-  const contextVariant = useContext(AccordionVariantContext);
-  const resolved = variant ?? contextVariant ?? "style_one";
+export function AccordionItem({ children, className }: AccordionItemProps) {
+  const triggerId = useId();
+  const contentId = useId();
+
+  const { activeId, variant } = useRootContext();
+
+  const dataState = activeId === triggerId ? "open" : "closed";
 
   return (
-    <AccordionItemPrimitive
-      data-slot="accordion-item"
-      className={cn(accordionItemVariants({ variant: resolved }), className)}
-      {...props}
-    />
+    <ItemContext.Provider
+      value={{
+        triggerId,
+        contentId,
+        dataState
+      }}
+    >
+      <div
+        data-state={dataState}
+        className={cn(accordionItemStyle({ variant }), className)}
+      >
+        {children}
+      </div>
+    </ItemContext.Provider>
   );
 }
 
-const accordionTriggerVariants = cva(
-  "group flex w-full items-start justify-between gap-2 text-left text-title outline-none focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
+const accordionTriggerStyle = cva(
+  "group flex w-full items-start justify-between gap-2 text-left text-title-50",
   {
     variants: {
       variant: {
         style_one:
-          "p-5 group-data-expanded/accordion-item:pb-4 group-data-expanded/accordion-item:font-medium group-data-expanded/accordion-item:text-primary sm:p-6",
+          "data-[state=open]:text-primary-500 p-5 data-[state=open]:pb-4 data-[state=open]:font-medium sm:p-6",
         style_two:
-          "p-6 group-data-expanded/accordion-item:pb-4 group-data-expanded/accordion-item:font-medium max-sm:px-0 max-sm:py-5",
-        style_three:
-          "max-sm:p-5 max-sm:group-data-expanded/accordion-item:pb-4 sm:px-6 sm:py-5",
+          "p-6 data-[state=open]:pb-4 data-[state=open]:font-medium max-sm:px-0 max-sm:py-5",
+        style_three: "max-sm:p-5 max-sm:data-[state=open]:pb-4 sm:px-6 sm:py-5",
         style_four:
-          "font-medium max-sm:p-5 max-sm:group-data-expanded/accordion-item:pb-4 sm:px-6 sm:pt-6 sm:pb-5",
-        style_five: "p-5 group-data-expanded/accordion-item:pb-5 sm:p-6"
+          "font-medium max-sm:p-5 max-sm:data-[state=open]:pb-4 sm:px-6 sm:pt-6 sm:pb-5",
+        style_five: "p-5 data-[state=open]:pb-5 sm:p-6"
       }
-    },
-    defaultVariants: {
-      variant: "style_one"
     }
   }
 );
 
-type AccordionTriggerProps = Omit<ButtonProps, "children"> & {
-  children: ReactNode;
-  level?: HeadingProps["level"];
-  variant?: AccordionVariant;
+type AccordionTriggerProps = {
+  children: React.ReactNode;
+  className?: string;
 };
 
-function AccordionTrigger({
+export function AccordionTrigger({
   children,
-  className,
-  level = 3,
-  variant,
-  ...props
+  className
 }: AccordionTriggerProps) {
-  const contextVariant = useContext(AccordionVariantContext);
-  const resolved = variant ?? contextVariant ?? "style_one";
+  const { triggerId, contentId, dataState } = useItemContext();
+  const { toggleActiveId, activeId, variant } = useRootContext();
 
   return (
-    <Heading level={level} className="flex">
-      <AccordionTriggerPrimitive
-        slot="trigger"
-        data-slot="accordion-trigger"
-        className={cn(accordionTriggerVariants({ variant: resolved }), className)}
-        {...props}
+    <h3>
+      <button
+        type="button"
+        id={triggerId}
+        aria-controls={contentId}
+        aria-expanded={activeId === triggerId}
+        data-state={dataState}
+        className={cn(accordionTriggerStyle({ variant }), className)}
+        onClick={() => toggleActiveId(triggerId)}
       >
         {children}
+
         <span className="flex h-lh items-center">
-          {resolved === "style_four" ? (
-            <ChevronDown className="transition-all group-data-expanded/accordion-item:rotate-180" />
+          {variant === "style_four" ? (
+            <ChevronDown className="transition-all group-data-[state=open]:rotate-180" />
           ) : (
-            <>
-              <Plus className="group-data-expanded/accordion-item:hidden" />
-              <Minus className="hidden group-data-expanded/accordion-item:block" />
-            </>
+            <>{dataState === "open" ? <Minus /> : <Plus />}</>
           )}
         </span>
-      </AccordionTriggerPrimitive>
-    </Heading>
+      </button>
+    </h3>
   );
 }
 
-const accordionContentVariants = cva("text-muted-foreground", {
+const accordionContentStyle = cva("text-text-100", {
   variants: {
     variant: {
       style_one: "px-5 pb-5 sm:px-6 sm:pb-7",
       style_two: "p-6 pt-0 max-sm:px-5 max-sm:pb-5",
-      style_three: "mx-5 border-t border-border/50 pt-4 pb-5 sm:mx-6",
-      style_four: "mx-5 border-t border-border pt-4 pb-5 sm:mx-6 sm:pb-6",
+      style_three: "mx-5 border-t border-base-50 pt-4 pb-5 sm:mx-6",
+      style_four: "mx-5 border-t border-base-200 pt-4 pb-5 sm:mx-6 sm:pb-6",
       style_five: "p-5 pt-0 sm:p-6 sm:pt-0"
     }
-  },
-  defaultVariants: {
-    variant: "style_one"
   }
 });
 
-type AccordionContentProps = DisclosurePanelProps & {
-  variant?: AccordionVariant;
+type AccordionContentProps = {
+  children: React.ReactNode;
+  className?: string;
 };
 
-function AccordionContent({
-  className,
-  variant,
-  ...props
+export function AccordionContent({
+  children,
+  className
 }: AccordionContentProps) {
-  const contextVariant = useContext(AccordionVariantContext);
-  const resolved = variant ?? contextVariant ?? "style_one";
+  const { triggerId, contentId, dataState } = useItemContext();
+  const { variant } = useRootContext();
 
   return (
-    <AccordionContentPrimitive
-      data-slot="accordion-content"
-      className={cn(accordionContentVariants({ variant: resolved }), className)}
-      {...props}
-    />
+    <div
+      id={contentId}
+      role="region"
+      aria-labelledby={triggerId}
+      data-state={dataState}
+      className={cn(accordionContentStyle({ variant }), className)}
+      hidden={dataState === "closed"}
+    >
+      {dataState === "open" && children}
+    </div>
   );
 }
-
-export {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  accordionContentVariants,
-  accordionItemVariants,
-  accordionTriggerVariants,
-  accordionVariants,
-  type AccordionVariant
-};

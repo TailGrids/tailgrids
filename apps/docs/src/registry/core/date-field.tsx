@@ -6,58 +6,78 @@ import {
   DateField as AriaDateField,
   DateInput as AriaDateInput,
   DateSegment as AriaDateSegment,
+  DateValue,
   type DateFieldProps as AriaDateFieldProps,
   type DateInputProps as AriaDateInputProps,
-  type DateSegmentProps as AriaDateSegmentProps,
-  type DateValue
+  type DateSegmentProps as AriaDateSegmentProps
 } from "react-aria-components";
 
-export const dateFieldVariants = cva("flex flex-col gap-1.5");
+const dateFieldStyles = cva("flex gap-3", {
+  variants: {
+    orientation: {
+      vertical: "flex-col",
+      horizontal: "flex-row items-center",
+      responsive:
+        "flex-col @sm/field-group:flex-row @sm/field-group:items-start"
+    }
+  },
+  defaultVariants: {
+    orientation: "vertical"
+  }
+});
 
-export interface DateFieldProps<
-  T extends DateValue
-> extends AriaDateFieldProps<T> {}
+export interface DateFieldProps<T extends DateValue>
+  extends
+    Omit<
+      AriaDateFieldProps<T>,
+      "isInvalid" | "isRequired" | "isDisabled" | "isReadOnly"
+    >,
+    VariantProps<typeof dateFieldStyles> {
+  invalid?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+}
 
 export function DateField<T extends DateValue>({
   className,
+  orientation,
+  invalid,
+  required,
+  disabled,
+  readOnly,
   ...props
 }: DateFieldProps<T>) {
   return (
     <AriaDateField
-      data-slot="date-field"
-      className={renderProps =>
-        cn(
-          dateFieldVariants(),
-          typeof className === "function" ? className(renderProps) : className
-        )
-      }
+      className={cn(dateFieldStyles({ orientation }), className)}
+      isInvalid={invalid}
+      isRequired={required}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
       {...props}
     />
   );
 }
 
-export const dateInputVariants = cva(
-  "flex max-w-full items-center gap-1 rounded-lg border bg-background px-4 py-2.5 text-title outline-none peer data-focus-within:ring-4 data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:opacity-50 dark:bg-input/30",
+const dateInputStyles = cva(
+  "flex items-center gap-1 bg-input-background peer max-w-full rounded-lg border px-4 py-2.5 text-title-50 data-focus-within:ring-4 data-disabled:border-base-100 data-disabled:text-input-disabled-text data-disabled:cursor-not-allowed outline-none data-invalid:border-input-error-focus-border data-invalid:data-focus-within:ring-input-error-focus-border/20",
   {
     variants: {
       state: {
         default:
-          "border-input data-focus-within:border-ring/50 data-focus-within:ring-ring/20 data-invalid:border-destructive data-invalid:data-focus-within:ring-destructive/20",
-        success: "border-success data-focus-within:ring-success/20"
+          "data-focus-within:border-input-primary-focus-border data-focus-within:ring-input-primary-focus-border/20 border-base-300 data-invalid:border-input-error-focus-border data-invalid:data-focus-within:ring-input-error-focus-border/20",
+        error:
+          "border-input-error-focus-border data-focus-within:ring-input-error-focus-border/20",
+        success:
+          "border-input-success-focus-border data-focus-within:ring-input-success-focus-border/20"
       }
-    },
-    defaultVariants: {
-      state: "default"
     }
   }
 );
 
 export interface DateInputProps
-  extends
-    Omit<AriaDateInputProps, "className">,
-    VariantProps<typeof dateInputVariants> {
-  className?: string;
-}
+  extends AriaDateInputProps, VariantProps<typeof dateInputStyles> {}
 
 export function DateInput({
   state = "default",
@@ -66,31 +86,30 @@ export function DateInput({
 }: DateInputProps) {
   return (
     <AriaDateInput
-      data-slot="date-input"
-      className={cn(dateInputVariants({ state }), className)}
+      className={renderProps =>
+        cn(
+          dateInputStyles({ state }),
+          typeof className === "function" ? className(renderProps) : className
+        )
+      }
       {...props}
     />
   );
 }
 
-export const dateSegmentVariants = cva(
-  "inline-flex min-w-5 items-center justify-center rounded-sm px-0.5 py-0.5 caret-transparent outline-none [-webkit-tap-highlight-color:transparent] data-[type=literal]:min-w-0 data-[type=literal]:px-0 data-[type=literal]:py-0",
+const dateSegmentStyles = cva(
+  "inline-flex min-w-5 items-center justify-center rounded-sm px-0.5 py-0.5 outline-none caret-transparent [-webkit-tap-highlight-color:transparent] data-[type=literal]:min-w-0 data-[type=literal]:px-0 data-[type=literal]:py-0",
   {
     variants: {
       isPlaceholder: {
-        true: "text-muted-foreground"
+        true: "text-input-placeholder-text"
       },
       isDisabled: {
-        true: "opacity-50"
+        true: "text-input-disabled-text"
       },
       isFocused: {
-        true: "bg-ring/20 text-title"
+        true: "bg-input-primary-focus-border/20 text-title-50"
       }
-    },
-    defaultVariants: {
-      isPlaceholder: false,
-      isDisabled: false,
-      isFocused: false
     }
   }
 );
@@ -100,20 +119,17 @@ export interface DateSegmentProps extends AriaDateSegmentProps {}
 export function DateSegment({ className, ...props }: DateSegmentProps) {
   return (
     <AriaDateSegment
-      data-slot="date-segment"
       className={renderProps =>
         cn(
-          dateSegmentVariants({
+          dateSegmentStyles({
             isPlaceholder: renderProps.isPlaceholder,
             isDisabled: renderProps.isDisabled,
             isFocused: renderProps.isFocused
           }),
-          typeof className === "function" ? className(renderProps) : className
+          className
         )
       }
       {...props}
     />
   );
 }
-
-export type { DateValue };
