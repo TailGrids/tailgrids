@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+
+@variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@import "./css/default.css";
+@import "./css/dark.css";
+
+@theme {
+  --color-primary-500: var(--primary-500);
+  --color-text-50: var(--text-50);
+
+  /* Border Color */
+  --border-color-base-100: var(--border-color-base-100);
+
+  /* Project tokens */
+  --color-text-primary: var(--text-primary);
+  --color-card-border: var(--card-border);
+
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --color-brand-500: var("--brand-500");
+}
+
+@layer base {
+  body {
+    @apply bg-white text-text-primary;
+  }
+}

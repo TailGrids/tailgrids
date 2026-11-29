@@ -19,7 +19,8 @@ function getTemplatePath(fileName: string, label: string) {
   return templatePath;
 }
 
-function getThemeTemplatePath() {
+/** Path to the Theme stylesheet shipped in the CLI templates. */
+export function getThemeTemplatePath() {
   return getTemplatePath(THEME_TEMPLATE, "Theme stylesheet");
 }
 
@@ -108,13 +109,13 @@ export async function createCNUtility(alias: string, spinner: Ora) {
   }
 }
 
-export async function getProjectInfo(): Promise<{
+/** Detects the framework and its main stylesheet (relative to `cwd`). */
+export async function getProjectInfo(cwd: string = process.cwd()): Promise<{
   framework: "Next.js" | "Vite" | "Unknown";
   cssPath: string | null;
 }> {
   let framework: "Next.js" | "Vite" | "Unknown" = "Unknown";
   let cssPath: string | null = null;
-  const cwd = process.cwd();
 
   const packageJsonPath = path.resolve(cwd, "package.json");
   if (existsSync(packageJsonPath)) {

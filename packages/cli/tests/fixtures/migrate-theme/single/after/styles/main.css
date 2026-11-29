@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./tailgrids.css";
+@import "./tailgrids-v3.0-compat.css";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  /* Brand */
+  --color-brand-500: #465fff;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.card {
+  border-radius: 8px;
+}

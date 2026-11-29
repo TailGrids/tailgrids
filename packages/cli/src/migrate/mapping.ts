@@ -148,6 +148,13 @@ export interface Mapping {
   components: ComponentRow[];
   decisions: Decision[];
   migrationCaveats: MigrationCaveat[];
+  /**
+   * Every custom property the v3.0 Tailgrids theme stylesheet declared, in its
+   * `@theme` form (`--color-primary-500`, `--border-color-base-50`,
+   * `--shadow-xs`). Source: the v3.0 CLI templates `themes/default.css` and
+   * `themes/dark.css`.
+   */
+  themeTokens: string[];
 }
 
 export interface ReadyComponent {
@@ -173,4 +180,20 @@ export function getReadyComponents(): ReadyComponent[] {
 
 export function getTokenRows(): TokenRow[] {
   return mapping.tokens;
+}
+
+/**
+ * Names of the v3.0 Tailgrids theme declarations, in both forms a project
+ * declares them: the `@theme` form (`--color-primary-500`) and the raw form
+ * its value points at (`--primary-500`). Names without the `--color-` prefix
+ * (`--border-color-base-50`, `--shadow-xs`) have one form.
+ */
+export function getThemeTokenNames(): Set<string> {
+  const names = new Set<string>();
+  const add = (name: string) => {
+    names.add(name);
+    if (name.startsWith("--color-")) names.add(`--${name.slice("--color-".length)}`);
+  };
+  for (const name of mapping.themeTokens) add(name);
+  return names;
 }
