@@ -65,7 +65,7 @@ describe("migration guide", () => {
 
   it("covers the upgrade paths", () => {
     expect(guide).toContain("npx @tailgrids/cli@latest migrate --dry-run");
-    expect(guide).toContain("tailgrids-compat.css");
+    expect(guide).toContain("tailgrids-v3.0-compat.css");
     expect(guide).toContain("--overwrite");
     expect(guide).toMatch(/`v3` branch/);
     expect(guide).toMatch(/text-title/);

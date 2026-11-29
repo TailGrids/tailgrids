@@ -20,7 +20,7 @@ export const DEFAULT_THEME_PATH = path.join(
 /** Temporary stylesheet aliasing the v3 token names onto the new tokens. */
 export const DEFAULT_COMPAT_PATH = path.join(
   repoRoot,
-  "apps/docs/content/get-started/themes/tailgrids-compat.css"
+  "apps/docs/content/get-started/themes/tailgrids-v3.0-compat.css"
 );
 /**
  * Frozen list of the v3 theme tokens (custom property names) used by v3 core

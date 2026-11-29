@@ -7,7 +7,7 @@ You are migrating a project that uses Tailgrids core components (copied into the
 ## Workflow
 
 1. Make sure the project is committed to git, then run `npx @tailgrids/cli@latest migrate --dry-run` and read the report, then run `npx @tailgrids/cli@latest migrate` without `--dry-run`.
-2. Ensure the project's main stylesheet has the v3.1 theme stylesheet (`npx @tailgrids/cli@latest init`, or copy `tailgrids.css` from https://tailgrids.com/docs/get-started/global-variables) and, while any component is not yet migrated, the compatibility stylesheet `tailgrids-compat.css` imported after it.
+2. Ensure the project's main stylesheet has the v3.1 theme stylesheet (`npx @tailgrids/cli@latest init`, or copy `tailgrids.css` from https://tailgrids.com/docs/get-started/global-variables) and, while any component is not yet migrated, the compatibility stylesheet `tailgrids-v3.0-compat.css` imported after it.
 3. Resolve every entry under **Unresolved cases** in the report, file by file, using the tables below. Each line is `file:line  message`. Prefer the smallest edit; do not restyle anything the mapping does not mention.
 4. Visit every entry under **Needs visual review**: the codemod applied a derived value (not a 1:1 Figma token). Check the result against the surrounding design in both light and dark mode, adjust with the semantic token / tint listed in the table if needed, and leave it otherwise.
 5. Handle the caveats in the *Not rewritten by `migrate`* section even when the report does not list them: `migrate` cannot see all of them (e.g. default imports, raw `<button>` children, tabs layout).

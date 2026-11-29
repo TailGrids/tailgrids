@@ -2,7 +2,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_THEME_PATH } from "../scripts/token-contract.ts";
+import {
+  DEFAULT_COMPAT_PATH,
+  DEFAULT_THEME_PATH
+} from "../scripts/token-contract.ts";
 import { copyTemplates } from "../scripts/copy-templates.ts";
 
 const prompts = vi.hoisted(() => ({
@@ -95,8 +98,19 @@ describe("CLI templates", () => {
 
   it("no longer carry the old light/dark theme files", () => {
     expect(fs.existsSync(path.join(srcTemplates, "themes"))).toBe(false);
-    expect(fs.readdirSync(path.join(dist.dir, "templates/themes"))).toEqual([
-      "tailgrids.css"
-    ]);
+    expect(
+      fs.readdirSync(path.join(dist.dir, "templates/themes")).sort()
+    ).toEqual(["tailgrids-v3.0-compat.css", "tailgrids.css"]);
+  });
+
+  it("ship the compatibility stylesheet, located by getCompatStylesheetPath", async () => {
+    const { getCompatStylesheetPath } = await import(
+      "../src/actions/init/helpers.ts"
+    );
+    const compatPath = getCompatStylesheetPath();
+    expect(path.basename(compatPath)).toBe("tailgrids-v3.0-compat.css");
+    expect(fs.readFileSync(compatPath, "utf-8")).toBe(
+      fs.readFileSync(DEFAULT_COMPAT_PATH, "utf-8")
+    );
   });
 });
