@@ -109,6 +109,7 @@ export interface CssVariableRef {
   ref: string;
   to: string;
   automation: Automation;
+  usedBy?: string[];
   reason: string;
 }
 

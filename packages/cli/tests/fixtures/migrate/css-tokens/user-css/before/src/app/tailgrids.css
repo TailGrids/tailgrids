@@ -1,0 +1,5 @@
+/* shipped by tailgrids: never rewritten */
+.theme {
+  @apply bg-primary-500;
+  color: var(--color-primary-500);
+}

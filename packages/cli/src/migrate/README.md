@@ -54,6 +54,8 @@ or config). The commander command is
    not resolve to a copy (e.g. shadcn `@/components/ui/button`) are untouched.
 5. String literals, no-substitution templates and template text in every scanned
    file are token-rewritten.
+   `.css` files (same skipped dirs) are token-rewritten too, by `css.ts`; see
+   [User stylesheets](#user-stylesheets).
 6. Every file under `components/tailgrids/core/` (also `src/…`, and subfolders
    such as `combobox/`) moves up to `components/tailgrids/`, including files the
    user changed. A target that already exists is not overwritten: the source is
@@ -283,6 +285,35 @@ later, update the snapshot in the same commit.
 
 Keep fixtures derived from the mapping table; when a row changes, update the
 fixture and `after` snapshot in the same commit.
+
+## User stylesheets
+
+`css.ts` (`rewriteCssTokens`) rewrites Tailgrids v3.0 token references in every
+discovered `.css` file except `tailgrids.css` (Theme stylesheet) and
+`tailgrids-v3.0-compat.css` (Compatibility stylesheet). Rows apply as in app
+code (a stylesheet is never a component copy, so `outsideCopy: "manual"` rows
+report). Items carry the line of the `@apply` / reference.
+
+* `@apply <classes>`: the class list goes through the same `TokenRewriter` as
+  JS/TS strings (variants, opacity, review/unresolved rules, de-duplication).
+* `var(--color-<old>)`, `var(--border-color-<old>)`, `var(--<old>)`: rewritten
+  when the row's `to` is a single colour (`{p}-primary`). `@theme` forms become
+  `var(--color-primary)`, the raw form `var(--primary)`; a fallback argument is
+  kept. Otherwise the exact name is looked up in `cssVariableRefs` (auto →
+  its `var(...)` target, manual → reported; identity entries such as
+  `--sidebar-border` are ignored). A row whose `to` is not a single colour
+  (`{p}-primary/10 dark:…`, `hover:…`, `{v}:opacity-50`) or is manual is
+  reported unresolved. `auto-review` rows add a review item.
+* `theme(colors.<old>)` (dotted `colors.primary.500` too, optional quotes and
+  `/ <alpha>`) and `theme(--color-<old>)`: same resolution, written back as
+  `theme(colors.<new>)` / `theme(--color-<new>)`.
+* Not touched: comments, and the whole declaration (name and value) of a
+  custom property that is itself a v3.0 Tailgrids token (`--color-primary-500:
+  …`), which belongs to theme replacement. Project-defined properties are
+  never renamed; only their values' Tailgrids references are rewritten
+  (`--brand: var(--color-primary-500)` → `var(--color-primary)`).
+
+Fixture: `tests/fixtures/migrate/css-tokens/user-css/`.
 
 ## Interpretations worth knowing
 

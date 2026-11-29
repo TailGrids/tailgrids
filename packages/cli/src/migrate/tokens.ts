@@ -63,14 +63,20 @@ function splitOpacity(base: string): { name: string; suffix: string } {
   return { name: base, suffix: "" };
 }
 
-function appliesAsCopy(row: TokenRow, ctx: TokenContext): boolean {
+function appliesAsCopy(
+  row: TokenRow,
+  ctx: Pick<TokenContext, "copyOf">
+): boolean {
   for (const component of ctx.copyOf) {
     if (row.usedBy.includes(component)) return true;
   }
   return false;
 }
 
-function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
+export function rowApplies(
+  row: TokenRow,
+  ctx: Pick<TokenContext, "copyOf" | "readyComponents">
+): boolean {
   if (appliesAsCopy(row, ctx)) return true;
   // Outside a component copy (pages, app components) every row applies once
   // all components that used it are ready: each `old` is a v3.0 Tailgrids

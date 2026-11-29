@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --brand: var(--color-primary-500);
+  --label: var(--input-label-text);
+  --card-border: #e5e7eb;
+  --color-primary-500: #3758f9;
+  --color-primary-600: var(--color-primary-500);
+}
+
+.btn-brand {
+  @apply bg-primary-500 text-white hover:bg-primary-500/90;
+}
+
+.label {
+  @apply text-input-label-text font-medium;
+}
+
+.card {
+  border-color: var(--card-border);
+  color: var(--color-button-outline-text);
+  background: var(--color-primary-50, white);
+}
+
+.divider {
+  border-color: var(--border-color-base-50);
+  color: theme(colors.primary-500);
+  outline-color: theme("colors.input-label-text / 50%");
+  fill: theme(--color-primary-500);
+}
