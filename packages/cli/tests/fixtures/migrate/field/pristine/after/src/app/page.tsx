@@ -10,11 +10,11 @@ export function Page({ props, busy }) {
     <div>
       <FieldSet hasCheckboxGroup>
         <FieldGroup disabled>
-          <FieldLabel className="text-input-label-text text-text-100">Name</FieldLabel>
+          <FieldLabel className="text-foreground text-muted-foreground">Name</FieldLabel>
         </FieldGroup>
       </FieldSet>
       <FieldSet hasRadioGroup />
-      <FieldGroup readOnly className="text-input-error text-text-50 opacity-50" />
+      <FieldGroup readOnly className="text-destructive text-foreground opacity-50" />
       <FieldGroup disabled={busy} />
       <FieldSet {...props} />
       <UIFieldGroup disabled />

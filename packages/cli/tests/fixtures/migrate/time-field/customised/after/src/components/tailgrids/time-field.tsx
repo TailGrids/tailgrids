@@ -8,7 +8,7 @@ import {
   type TimeValue
 } from "react-aria-components";
 
-const timeFieldStyles = cva("flex gap-3 text-title-50", {
+const timeFieldStyles = cva("flex gap-3 text-title", {
   variants: {
     orientation: {
       vertical: "flex-col",

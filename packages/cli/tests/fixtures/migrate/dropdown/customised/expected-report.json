@@ -2,6 +2,16 @@
   "replaced": [],
   "review": [
     {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
       "file": "src/components/tailgrids/dropdown.tsx",
       "line": 58,
       "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"

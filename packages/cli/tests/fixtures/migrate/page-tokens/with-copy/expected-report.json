@@ -1,0 +1,13 @@
+{
+  "replaced": [
+    "src/components/tailgrids/label.tsx"
+  ],
+  "review": [
+    {
+      "file": "src/app/(forms)/form-elements/input-field.tsx",
+      "line": 9,
+      "messageSubstring": "focus:border-input-primary-focus-border → focus:border-ring/50"
+    }
+  ],
+  "unresolved": []
+}

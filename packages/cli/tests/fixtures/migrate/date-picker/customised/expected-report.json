@@ -1,6 +1,12 @@
 {
   "replaced": [],
-  "review": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/date-picker.tsx",
+      "line": 57,
+      "messageSubstring": "bg-background-50 → bg-background (derived value: verify visually)"
+    }
+  ],
   "unresolved": [
     {
       "file": "src/app/page.tsx",

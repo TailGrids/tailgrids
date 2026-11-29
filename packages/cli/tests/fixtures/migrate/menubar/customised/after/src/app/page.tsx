@@ -27,7 +27,7 @@ export function Page() {
           <MenubarItem>
             New Tab <MenubarShortcut>⌘T</MenubarShortcut>
           </MenubarItem>
-          <MenubarSeparator className="bg-dropdown-divider" />
+          <MenubarSeparator className="bg-border" />
           <MenubarSub>
             <MenubarSubTrigger>Share</MenubarSubTrigger>
             <MenubarSubContent>

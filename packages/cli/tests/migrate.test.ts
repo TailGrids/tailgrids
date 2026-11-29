@@ -149,7 +149,7 @@ describe("tailgrids migrate", () => {
     expect(result.diff).toContain("b/src/app/page.tsx");
     expect(result.diff).toContain("-      <Button variant=\"primary\">Save</Button>");
     expect(result.diff).toContain("+      <Button variant=\"default\">Save</Button>");
-    expect(result.output).toContain("Unresolved cases (4)");
+    expect(result.output).toContain("Unresolved cases (5)");
     expect(result.output).toContain("Needs visual review");
     expect(result.output).toContain("https://tailgrids.com/docs/migrate/agent-prompt.md");
   });

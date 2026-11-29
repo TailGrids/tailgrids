@@ -51,7 +51,7 @@ export function Page({ props, isBlocked }) {
       </OtherRangeCalendar>
 
       <RangeCalendar aria-label="Spread" {...props} />
-      <p className="text-title-50">Body text, not a RangeCalendar token</p>
+      <p className="text-title">Body text, not a RangeCalendar token</p>
     </div>
   );
 }

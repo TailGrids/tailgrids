@@ -54,7 +54,7 @@ export function DatePickerGroup({
   ...props
 }: DatePickerGroupProps) {
   return (
-    <AriaGroup className={cn("relative bg-background-50", className)} {...props}>
+    <AriaGroup className={cn("relative bg-background", className)} {...props}>
       {children}
     </AriaGroup>
   );

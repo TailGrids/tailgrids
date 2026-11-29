@@ -63,22 +63,20 @@ function splitOpacity(base: string): { name: string; suffix: string } {
   return { name: base, suffix: "" };
 }
 
-function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
+function appliesAsCopy(row: TokenRow, ctx: TokenContext): boolean {
   for (const component of ctx.copyOf) {
     if (row.usedBy.includes(component)) return true;
   }
-  // Outside a component copy (call sites, app code) only component-namespaced
-  // tokens are rewritten (`button-primary-background`), and only when every
-  // component that used them is ready. Palette-named tokens (`primary-400`,
-  // `white-100`) are also plain colors in consumer code, so their row `to` is
-  // only valid inside the component it was written for.
-  const namespaced = row.usedBy.some((component) =>
-    row.old.startsWith(`${component}-`)
-  );
-  return (
-    namespaced &&
-    row.usedBy.every((component) => ctx.readyComponents.has(component))
-  );
+  return false;
+}
+
+function rowApplies(row: TokenRow, ctx: TokenContext): boolean {
+  if (appliesAsCopy(row, ctx)) return true;
+  // Outside a component copy (pages, app components) every row applies once
+  // all components that used it are ready: each `old` is a v3.0 Tailgrids
+  // theme token that v3.1 no longer defines, so a leftover use (`bg-primary-500`,
+  // `text-input-label-text`) would no longer resolve.
+  return row.usedBy.every((component) => ctx.readyComponents.has(component));
 }
 
 function resolveTemplate(
@@ -190,7 +188,11 @@ export class TokenRewriter {
       const { row, prefix, chain, suffix } = matched;
       const template = resolveTemplate(row, prefix, this.ctx.basename);
 
-      if (row.automation === "manual" || template === "MANUAL") {
+      const manual =
+        row.automation === "manual" ||
+        template === "MANUAL" ||
+        (row.outsideCopy === "manual" && !appliesAsCopy(row, this.ctx));
+      if (manual) {
         issues.push({
           message:
             row.reason ||
