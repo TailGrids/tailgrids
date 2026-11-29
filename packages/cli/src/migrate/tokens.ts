@@ -30,7 +30,7 @@ interface ClassMatch {
 
 const BORDER_SIDES = ["t", "r", "b", "l", "x", "y", "s", "e"];
 
-const PREFIXES = [
+export const COLOR_PREFIXES = [
   "inset-ring",
   "ring-offset",
   "placeholder",
@@ -150,7 +150,7 @@ export class TokenRewriter {
 
     const { name, suffix } = splitOpacity(stripped);
 
-    for (const prefix of PREFIXES) {
+    for (const prefix of COLOR_PREFIXES) {
       const marker = `${prefix}-`;
       if (!name.startsWith(marker)) continue;
 

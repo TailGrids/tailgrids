@@ -34,6 +34,7 @@ import {
   TokenRewriter,
   type TokenIssue
 } from "./tokens.ts";
+import { findProjectTokens, type ProjectToken } from "./project-tokens.ts";
 import { applyCssPlan, planCss, type CssAnswers, type CssOutcome } from "./theme.ts";
 import {
   applyPropRulesToElement,
@@ -73,7 +74,44 @@ export interface MigrateReport {
   renamed: Rename[];
 }
 
+export interface PlannedComponent {
+  /** `components[].name` in the mapping */
+  component: string;
+  /** relative path where the copy was found */
+  file: string;
+}
+
+export interface PlannedRename extends PlannedComponent {
+  /** relative path of the v3.1 file call sites will import */
+  to: string;
+  /** the copy matches a released v3.0 version (it is replaced, not kept) */
+  pristine: boolean;
+}
+
+/** A custom property the project defined itself (neither v3.0 nor v3.1 Tailgrids). */
+export type { ProjectToken } from "./project-tokens.ts";
+
+/** What `migrate` found, before any change. Identical for dry and non-dry runs. */
+export interface MigratePlan {
+  components: {
+    pristine: PlannedComponent[];
+    customised: PlannedComponent[];
+    renamed: PlannedRename[];
+    removed: PlannedComponent[];
+  };
+  /** relative path of the main stylesheet, or `null` when none was found */
+  mainStylesheet: string | null;
+  /** project tokens, most used first; never rewritten */
+  projectTokens: ProjectToken[];
+  /** customised, renamed-customised or removed copies, or unresolved items: the compatibility question defaults to "Yes" */
+  recommendCompat: boolean;
+  /** `recommendCompat`, review items or project tokens: work an agent could follow up on */
+  hasFollowUp: boolean;
+}
+
 export interface MigrateResult {
+  /** What was found, before any change. */
+  plan: MigratePlan;
   changedFiles: string[];
   diff: string;
   report: MigrateReport;
@@ -384,6 +422,12 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     }
     return registry;
   };
+  const planned: MigratePlan["components"] = {
+    pristine: [],
+    customised: [],
+    renamed: [],
+    removed: []
+  };
   const plannedTargets = new Set([...files, ...plan.moves.values()]);
 
   for (const file of files) {
@@ -392,7 +436,9 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const copy = fileCopies.get(file);
 
     if (copy) {
+      const found = { component: copy.name, file: relativeFile(cwd, file) };
       if (copy.codemod.removed) {
+        planned.removed.push(found);
         const { replaceWith, message } = copy.codemod.removed;
         unresolved.push({
           file: relative,
@@ -417,6 +463,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         const oldName = copy.codemod.detect.exports[0] ?? copy.name;
         const newName = copy.codemod.renameExports[oldName] ?? rename.component;
         plan.renames.set(file, withoutExtension(rename.registryFile));
+        planned.renamed.push({ ...found, to: targetRelative, pristine });
 
         if (plannedTargets.has(target) || fs.existsSync(target)) {
           unresolved.push({
@@ -442,14 +489,18 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
           });
         }
       } else if (pristine) {
+        planned.pristine.push(found);
         output.set(file, await loadRegistry(copy.codemod.registryFile));
         replaced.push(relative);
         continue;
-      } else unresolved.push({
-        file: relative,
-        line: 1,
-        message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
-      });
+      } else {
+        planned.customised.push(found);
+        unresolved.push({
+          file: relative,
+          line: 1,
+          message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
+        });
+      }
     }
 
     const sourceFile = project.getSourceFileOrThrow(file);
@@ -586,6 +637,21 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   }
 
   const sortedReview = sortItems(review);
+  const byFile = (a: PlannedComponent, b: PlannedComponent) => a.file.localeCompare(b.file);
+  for (const group of Object.values(planned)) group.sort(byFile);
+  const recommendCompat =
+    planned.customised.length > 0 ||
+    planned.removed.length > 0 ||
+    planned.renamed.some((entry) => !entry.pristine) ||
+    unresolved.length > 0;
+  const projectTokens = findProjectTokens(contents);
+  const migratePlan: MigratePlan = {
+    components: planned,
+    mainStylesheet: cssPlan.outcome.mainStylesheet,
+    projectTokens,
+    recommendCompat,
+    hasFollowUp: recommendCompat || review.length > 0 || projectTokens.length > 0
+  };
   const sortedUnresolved = sortItems(unresolved);
   const sortedReplaced = [...replaced].sort();
   const sortedRenamed = [...renamed].sort((a, b) => a.from.localeCompare(b.from));
@@ -608,6 +674,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   }
 
   return {
+    plan: migratePlan,
     changedFiles,
     diff,
     report: {
