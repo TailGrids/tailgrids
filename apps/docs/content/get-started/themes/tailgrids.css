@@ -2,40 +2,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Light values. Source: Figma "TailGrids-v3-Variable-Compress" › "New Variable"
- * collection (Light mode). Colors are oklch.
- */
 :root {
-  --background: oklch(1 0 0); /* General/Background */
-  --foreground: oklch(0.52 0.017 264.418); /* General/Foreground */
-  --title: oklch(0.21 0.034 263.436); /* General/Title */
-  --card: oklch(1 0 0); /* General/Card */
-  --card-foreground: oklch(0.52 0.017 264.418); /* General/Card-foreground */
-  --popover: oklch(1 0 0); /* General/popover */
-  --popover-foreground: oklch(0.52 0.017 264.418); /* General/popover-foreground */
-  --primary: oklch(0.544 0.241 267.876); /* General/Primary Color */
-  --primary-foreground: oklch(1 0 0); /* General/Primary-foreground */
-  --secondary: oklch(0.967 0.003 264.542); /* General/Secondary */
-  --secondary-foreground: oklch(0.52 0.017 264.418); /* General/Secondary-foreground */
-  --muted: oklch(0.967 0.003 264.542); /* General/Muted */
-  --muted-foreground: oklch(0.551 0.027 264.328); /* General/Muted-foreground */
-  --accent: oklch(0.21 0.034 263.436 / 5%); /* General/Accent */
-  --accent-foreground: oklch(0.21 0.034 263.436); /* General/Accent-foreground */
-  --destructive: oklch(0.583 0.239 28.476); /* General/Error */
-  --destructive-foreground: oklch(1 0 0); /* not in Figma: white by decision */
-  --success: oklch(0.632 0.186 147.369); /* General/Success */
-  --success-foreground: oklch(1 0 0); /* not in Figma: white by decision */
-  --warning: oklch(0.667 0.169 53.381); /* General/Warning */
-  --warning-foreground: oklch(1 0 0); /* not in Figma: white by decision */
-  --info: oklch(0.593 0.151 245.368); /* General/Info */
-  --info-foreground: oklch(1 0 0); /* not in Figma: white by decision */
-  --border: oklch(0.928 0.006 264.531); /* General/Border */
-  --input: oklch(0.872 0.011 261.787); /* General/Input Border (dark: white 15% per spec) */
-  --ring: oklch(0.544 0.241 267.876); /* General/Ring */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.52 0.017 264.418);
+  --title: oklch(0.21 0.034 263.436);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.52 0.017 264.418);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.52 0.017 264.418);
+  --primary: oklch(0.544 0.241 267.876);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.967 0.003 264.542);
+  --secondary-foreground: oklch(0.52 0.017 264.418);
+  --muted: oklch(0.967 0.003 264.542);
+  --muted-foreground: oklch(0.551 0.027 264.328);
+  --accent: oklch(0.21 0.034 263.436 / 5%);
+  --accent-foreground: oklch(0.21 0.034 263.436);
+  --destructive: oklch(0.583 0.239 28.476);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.632 0.186 147.369);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.667 0.169 53.381);
+  --warning-foreground: oklch(1 0 0);
+  --info: oklch(0.593 0.151 245.368);
+  --info-foreground: oklch(1 0 0);
+  --border: oklch(0.928 0.006 264.531);
+  --input: oklch(0.872 0.011 261.787);
+  --ring: oklch(0.544 0.241 267.876);
 }
 
-/* Dark values. Source: the same collection, Dark mode. */
 .dark {
   --background: oklch(0.13 0.027 261.692);
   --foreground: oklch(0.707 0.022 261.749);
@@ -94,23 +89,17 @@
   --color-ring: var(--ring);
 }
 
-/* Tailwind overrides, only where Figma differs from the Tailwind defaults. */
 @theme {
   --font-sans: "DM Sans", sans-serif;
 
-  /* Figma effect styles "Shadows/shadow-*" */
   --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
   --shadow-sm: 0 1px 2px 0 rgb(16 24 40 / 0.06), 0 1px 3px 0 rgb(16 24 40 / 0.1);
-  --shadow-md:
-    0 2px 4px -2px rgb(16 24 40 / 0.06), 0 4px 8px -2px rgb(16 24 40 / 0.1);
-  --shadow-lg:
-    0 4px 6px -2px rgb(16 24 40 / 0.03), 0 12px 16px -4px rgb(16 24 40 / 0.08);
-  --shadow-xl:
-    0 8px 8px -4px rgb(16 24 40 / 0.03), 0 20px 24px -4px rgb(16 24 40 / 0.08);
+  --shadow-md: 0 2px 4px -2px rgb(16 24 40 / 0.06), 0 4px 8px -2px rgb(16 24 40 / 0.1);
+  --shadow-lg: 0 4px 6px -2px rgb(16 24 40 / 0.03), 0 12px 16px -4px rgb(16 24 40 / 0.08);
+  --shadow-xl: 0 8px 8px -4px rgb(16 24 40 / 0.03), 0 20px 24px -4px rgb(16 24 40 / 0.08);
   --shadow-2xl: 0 24px 48px -12px rgb(16 24 40 / 0.18);
   --shadow-3xl: 0 32px 64px -12px rgb(16 24 40 / 0.14);
 
-  /* Figma effect styles "Background Blurs/*" (sm = 8px already matches) */
   --blur-md: 16px;
   --blur-lg: 24px;
   --blur-xl: 40px;

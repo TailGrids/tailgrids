@@ -1,11 +1,4 @@
-/*
- * Compatibility stylesheet (v3.1). TEMPORARY: removed in the next minor.
- *
- * Maps the v3 token names that core components used onto the new theme
- * stylesheet (tailgrids.css), so components that have not been migrated yet
- * keep rendering. Import it after tailgrids.css. Pro block tokens are not
- * included. Light values live in :root, dark values in .dark.
- */
+/* Compatibility stylesheet (v3.1). TEMPORARY: removed in the next minor. */
 
 /* The v3 brand scale is constant across modes. */
 @theme {
