@@ -31,6 +31,7 @@ import {
   TokenRewriter,
   type TokenIssue
 } from "./tokens.ts";
+import { applyCssPlan, planCss, type CssAnswers, type CssOutcome } from "./theme.ts";
 import {
   applyPropRulesToElement,
   applyPropRulesToObject
@@ -39,7 +40,14 @@ import {
 export interface MigrateOptions {
   cwd: string;
   dryRun?: boolean;
+  /**
+   * Theme replacement (`css`) and the Compatibility stylesheet (`compat`).
+   * Both default to `false`.
+   */
+  answers?: Partial<CssAnswers>;
 }
+
+export type { CssAnswers, CssOutcome } from "./theme.ts";
 
 export interface Item {
   file: string;
@@ -66,6 +74,8 @@ export interface MigrateResult {
   changedFiles: string[];
   diff: string;
   report: MigrateReport;
+  /** Outcome of theme replacement and the Compatibility stylesheet. */
+  css: CssOutcome;
   output: string;
 }
 
@@ -231,9 +241,20 @@ function buildOutput(
   replaced: string[],
   renamed: Rename[],
   review: Item[],
-  unresolved: Item[]
+  unresolved: Item[],
+  css: CssOutcome
 ): string {
   const lines: string[] = [];
+
+  if (css.mainStylesheet === null || css.changedFiles.length + css.written.length > 0) {
+    lines.push("Theme");
+    if (css.skipped) lines.push(`  skipped: ${css.skipped}`);
+    for (const file of css.written) lines.push(`  wrote ${file}`);
+    for (const file of css.changedFiles) lines.push(`  updated ${file}`);
+    for (const file of css.backups) lines.push(`  backup ${file}`);
+    for (const file of css.emptied) lines.push(`  ${file} has no rules left (kept)`);
+    lines.push("");
+  }
 
   if (renamed.length > 0) {
     lines.push("Renamed components");
@@ -487,11 +508,24 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     }
   }
 
+  const cssPlan = await planCss({
+    cwd,
+    answers: {
+      css: options.answers?.css === true,
+      compat: options.answers?.compat === true
+    },
+    read: (file) => output.get(file) ?? fs.readFileSync(file, "utf8")
+  });
+
   const changedSet = new Set(output.keys());
   for (const file of plan.moves.keys()) changedSet.add(file);
   const changedFiles = [
-    ...[...changedSet].map((file) => relativeFile(cwd, finalPath(file))),
-    ...[...created.keys()].map((file) => relativeFile(cwd, file))
+    ...new Set([
+      ...[...changedSet].map((file) => relativeFile(cwd, finalPath(file))),
+      ...[...created.keys()].map((file) => relativeFile(cwd, file)),
+      ...cssPlan.outcome.changedFiles,
+      ...cssPlan.outcome.written
+    ])
   ].sort();
 
   let diff = "";
@@ -513,6 +547,19 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     if (!diff.endsWith("\n")) diff += "\n";
   }
 
+  for (const [file, updated] of [...cssPlan.writes.entries()].sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    const original = cssPlan.originals.get(file);
+    diff += createTwoFilesPatch(
+      original === undefined ? "/dev/null" : `a/${relativeFile(cwd, file)}`,
+      `b/${relativeFile(cwd, file)}`,
+      original ?? "",
+      updated
+    );
+    if (!diff.endsWith("\n")) diff += "\n";
+  }
+
   const sortedReview = sortItems(review);
   const sortedUnresolved = sortItems(unresolved);
   const sortedReplaced = [...replaced].sort();
@@ -531,6 +578,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, content);
     }
+    applyCssPlan(cssPlan);
     await setRegistryVersion(cwd, "3.1");
   }
 
@@ -543,6 +591,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       replaced: sortedReplaced,
       renamed: sortedRenamed
     },
+    css: cssPlan.outcome,
     output: buildOutput(
       moved,
       dryRun,
@@ -550,7 +599,8 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       sortedReplaced,
       sortedRenamed,
       sortedReview,
-      sortedUnresolved
+      sortedUnresolved,
+      cssPlan.outcome
     )
   };
 }

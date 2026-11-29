@@ -1,0 +1,6 @@
+/* Dark theme */
+[data-theme="dark"] {
+  /* Primary */
+  --primary-500: #3758f9;
+  --text-50: #9ca3af;
+}

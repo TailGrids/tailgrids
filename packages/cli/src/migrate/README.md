@@ -10,7 +10,7 @@ there is no component-specific code in this directory.
 ```ts
 import { migrate } from "./src/migrate/index.ts";
 
-const result = await migrate({ cwd, dryRun });
+const result = await migrate({ cwd, dryRun, answers: { css, compat } });
 ```
 
 `MigrateResult`:
@@ -23,9 +23,15 @@ const result = await migrate({ cwd, dryRun });
 | `report.renamed` | `{ from, to }[]` renamed components (Toggle → Switch): the old copy and the v3.1 file call sites now import |
 | `report.review` | `{ file, line, message }[]` needing a visual check |
 | `report.unresolved` | `{ file, line, message }[]` the codemod could not resolve |
+| `css` | `CssOutcome` of theme replacement / Compatibility stylesheet (below) |
 | `output` | human-readable report (`Changed files`, `Replaced with v3.1 source`, `Needs visual review`, `Unresolved cases (N)`, agent-prompt line) |
 
-`dryRun: true` computes everything but writes nothing. The commander command is
+`answers` (both default `false`): `css` replaces the v3.0 Tailgrids theme with
+the v3.1 **Theme stylesheet**, `compat` adds the **Compatibility stylesheet**.
+`changedFiles` and `diff` include the stylesheets these change or write.
+
+`dryRun: true` computes everything but writes nothing (no stylesheets, backups
+or config). The commander command is
 `tailgrids migrate [dir] --dry-run`.
 
 ## How a run works
@@ -57,9 +63,50 @@ const result = await migrate({ cwd, dryRun });
    becomes `…/tailgrids/<x>` (any alias), and relative specifiers are
    recomputed for moved importers and targets, including imports between moved
    files. `import()`/`require()` literals are covered too.
-8. A non-dry run ends by setting `registryVersion: "3.1"` in
+8. CSS steps (`theme.ts`, see below) run on the result of steps 1–7.
+9. A non-dry run ends by setting `registryVersion: "3.1"` in
    `tailgrids.config.json`, also when unresolved items remain. `--dry-run`
    moves, rewrites and writes nothing (it lists `Moved files`).
+
+## Theme replacement and Compatibility stylesheet (`theme.ts`)
+
+`planCss({ cwd, answers, read })` plans, `applyCssPlan` writes; `migrate`
+passes a `read` that sees its own unwritten edits.
+
+* **Main stylesheet**: config `mainCssFile` if that file exists, else `init`'s
+  detection (`getProjectInfo(cwd)`). None → `css.skipped` says so and nothing
+  CSS-related is written. Neither answer → `skipped` = "not requested" (the
+  main stylesheet is still reported).
+* **Token-name set** (`getThemeTokenNames()`): `mapping.json` `themeTokens`,
+  every custom property the v3.0 theme declared (taken from the v3.0 CLI
+  templates `themes/default.css` + `dark.css`, 318 names, a superset of
+  `tokens[].cssVar`), each in its `@theme` form (`--color-primary-500`) plus
+  its raw form (`--primary-500`). Names without `--color-`
+  (`--border-color-base-50`, `--shadow-xs`, `--font-sans`) have one form.
+* **`css: true`**: declarations with those names are removed from the main
+  stylesheet and from local stylesheets it `@import`s (one level; package
+  imports such as `tw-animate-css` are skipped). Everything else is kept
+  byte-for-byte. Inside a block, a comment heading a run of only-removed items
+  goes too; a block left with no rules is removed (recursively, e.g.
+  `@layer base { :root { … } }`); blank lines around removals are collapsed.
+  A file left with no rules is listed in `css.emptied` and kept.
+  `tailgrids.css` is written next to the main stylesheet and
+  `@import "./tailgrids.css";` is added on the line after
+  `@import "tailwindcss";` (or at the top). When the main stylesheet already
+  imports Tailwind, the written copy drops its own `@import "tailwindcss";`
+  (a second import emits preflight twice).
+* **`compat: true`**: `tailgrids-v3.0-compat.css` is written next to the main
+  stylesheet and imported after the theme import (else after Tailwind).
+* **Backups**: every changed existing file (including a differing existing
+  `tailgrids.css`) gets `<name>.bak` first; if that exists, `<name>.1.bak`,
+  `<name>.2.bak`, …
+* Idempotent: an existing identical stylesheet or import is left alone.
+
+`CssOutcome`: `{ mainStylesheet, skipped, changedFiles, backups, written,
+emptied }` (relative, sorted; `skipped` is `null` when the steps ran).
+Fixtures: `tests/fixtures/migrate-theme/<case>/{before,after}`, tested by
+`tests/migrate-theme.test.ts` (generated `tailgrids.css` / compat files are
+compared against the shipped templates, not snapshotted).
 
 ## Adding a component (tickets 06–13)
 

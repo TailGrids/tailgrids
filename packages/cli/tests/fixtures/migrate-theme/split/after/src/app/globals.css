@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "./tailgrids.css";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+
+@variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@import "./css/default.css";
+@import "./css/dark.css";
+
+@theme {
+  /* Project tokens */
+  --color-text-primary: var(--text-primary);
+  --color-card-border: var(--card-border);
+
+  --color-brand-500: var("--brand-500");
+}
+
+@layer base {
+  body {
+    @apply bg-white text-text-primary;
+  }
+}
