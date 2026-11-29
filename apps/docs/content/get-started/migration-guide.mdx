@@ -1224,11 +1224,11 @@ Automation: not codemod-ready — re-add with `--overwrite`. Rename: `Toggle` �
 
 ### `toggle`
 
-Automation: removed in v3.1. Renamed in v3.1 (D05). The codemod detects `toggle.tsx` copies and reports every import/call site with the prop changes; it needs no registry source. Props are documented on the `switch` row.
+Automation: renamed `switch` in v3.1 (codemod: partial). Renamed in v3.1 (D05). The codemod replaces a pristine `toggle.tsx` copy with the v3.1 `switch.tsx` (the old file is removed); a customised copy is kept and Switch is installed next to it. Either way imports are repointed to `switch` and call sites are rewritten (`Toggle` → `Switch`, `checked` → `isSelected`, `defaultChecked` → `defaultSelected`, `disabled` → `isDisabled`, `label` → children, `size="md"` → `"default"`); `onChange`, which now receives a boolean, is reported per call site. Props are documented on the `switch` row.
 
 | Old part | New part | Note |
 |---|---|---|
-| `Toggle (native input + custom box)` | removed — use Switch | D05: renamed `Switch`. No registry source ships under the old name. |
+| `Toggle (native input + custom box)` | renamed — Switch (`switch.tsx`) | D05: renamed `Switch`. No registry source ships under the old name. |
 
 Removed props: `Toggle` (Renamed Switch (D05)).
 

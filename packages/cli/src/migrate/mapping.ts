@@ -29,7 +29,9 @@ export type PropOp =
   | { set: Record<string, string | boolean> }
   | { remove: string[] }
   | { map: { prop: string; values: Record<string, string> } }
-  | { report: string };
+  | { report: string }
+  /** Moves a JSX prop's value into the element's children (`label` → children). */
+  | { toChildren: string };
 
 export interface PropRule {
   when?: Record<string, Condition>;
@@ -41,6 +43,18 @@ export interface RemovedComponent {
   replaceWith?: string;
   /** Report message. Defaults to a generated "removed" message. */
   message?: string;
+}
+
+/**
+ * The component continues in v3.1 under another name (Toggle → Switch). Call
+ * sites are rewritten with `renameExports` / `propRules` and imports are
+ * repointed at the new file.
+ */
+export interface RenamedComponent {
+  /** v3.1 registry component name (`switch`). */
+  component: string;
+  /** v3.1 registry file written next to the old copy (`switch.tsx`). */
+  registryFile: string;
 }
 
 export interface Codemod {
@@ -58,6 +72,7 @@ export interface Codemod {
    * replaced; no registry source is needed.
    */
   removed?: RemovedComponent;
+  renamed?: RenamedComponent;
   pristineV3: string[];
   renameExports: Record<string, string>;
   reportExports?: Record<string, string>;

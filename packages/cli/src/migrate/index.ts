@@ -47,10 +47,19 @@ export interface Item {
   message: string;
 }
 
+export interface Rename {
+  /** the old copy, where it was found */
+  from: string;
+  /** the v3.1 file call sites now import */
+  to: string;
+}
+
 export interface MigrateReport {
   review: Item[];
   unresolved: Item[];
   replaced: string[];
+  /** Renamed components (Toggle → Switch), pristine or customised. */
+  renamed: Rename[];
 }
 
 export interface MigrateResult {
@@ -220,10 +229,17 @@ function buildOutput(
   dryRun: boolean,
   changedFiles: string[],
   replaced: string[],
+  renamed: Rename[],
   review: Item[],
   unresolved: Item[]
 ): string {
   const lines: string[] = [];
+
+  if (renamed.length > 0) {
+    lines.push("Renamed components");
+    for (const entry of renamed) lines.push(`  ${entry.from} -> ${entry.to}`);
+    lines.push("");
+  }
 
   if (moved.length > 0) {
     lines.push(dryRun ? "Moved files (dry run)" : "Moved files");
@@ -324,7 +340,27 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
   const review: Item[] = [];
   const replaced: string[] = [];
   const output = new Map<string, string>();
+  /** new files (absolute path -> content), e.g. Switch installed next to a customised Toggle */
+  const created = new Map<string, string>();
+  const renamed: Rename[] = [];
   const registryCache = new Map<string, string>();
+  const loadRegistry = async (registryFile: string): Promise<string> => {
+    let registry = registryCache.get(registryFile);
+    if (registry === undefined) {
+      try {
+        registry = await readRegistryFile("3.1", `/${registryFile}`);
+      } catch (error) {
+        throw new Error(
+          `Could not download the v3.1 source for ${registryFile}: ${
+            error instanceof Error ? error.message : String(error)
+          }. Nothing was changed.`
+        );
+      }
+      registryCache.set(registryFile, registry);
+    }
+    return registry;
+  };
+  const plannedTargets = new Set([...files, ...plan.moves.values()]);
 
   for (const file of files) {
     const relative = relativeFile(cwd, finalPath(file));
@@ -350,29 +386,42 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         hashNormalised(original)
       );
 
-      if (pristine) {
-        let registry = registryCache.get(copy.codemod.registryFile);
-        if (registry === undefined) {
-          try {
-            registry = await readRegistryFile(
-              "3.1",
-              `/${copy.codemod.registryFile}`
-            );
-          } catch (error) {
-            throw new Error(
-              `Could not download the v3.1 source for ${copy.codemod.registryFile}: ${
-                error instanceof Error ? error.message : String(error)
-              }. Nothing was changed.`
-            );
-          }
-          registryCache.set(copy.codemod.registryFile, registry);
+      const rename = copy.codemod.renamed;
+      if (rename) {
+        const target = path.join(path.dirname(finalPath(file)), rename.registryFile);
+        const targetRelative = relativeFile(cwd, target);
+        const oldName = copy.codemod.detect.exports[0] ?? copy.name;
+        const newName = copy.codemod.renameExports[oldName] ?? rename.component;
+        plan.renames.set(file, withoutExtension(rename.registryFile));
+
+        if (plannedTargets.has(target) || fs.existsSync(target)) {
+          unresolved.push({
+            file: relative,
+            line: 1,
+            message: `\`${oldName}\` was renamed \`${newName}\` in v3.1, but \`${targetRelative}\` already exists: this copy was kept and imports now point at the existing file. Check it is the v3.1 ${newName}, then delete this copy.`
+          });
+        } else if (pristine) {
+          output.set(file, await loadRegistry(rename.registryFile));
+          plan.moves.set(file, target);
+          plannedTargets.add(target);
+          replaced.push(targetRelative);
+          renamed.push({ from: relativeFile(cwd, file), to: targetRelative });
+          continue;
+        } else {
+          created.set(target, await loadRegistry(rename.registryFile));
+          plannedTargets.add(target);
+          renamed.push({ from: relativeFile(cwd, file), to: targetRelative });
+          unresolved.push({
+            file: relative,
+            line: 1,
+            message: `customized copy of ${copy.name}: kept in place. \`${oldName}\` was renamed \`${newName}\` in v3.1; the v3.1 ${newName} was installed at \`${targetRelative}\` and imports and call sites now use it. Port your changes to ${newName}, then delete this file.`
+          });
         }
-        output.set(file, registry);
+      } else if (pristine) {
+        output.set(file, await loadRegistry(copy.codemod.registryFile));
         replaced.push(relative);
         continue;
-      }
-
-      unresolved.push({
+      } else unresolved.push({
         file: relative,
         line: 1,
         message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
@@ -420,7 +469,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     if (updated !== original) output.set(file, updated);
   }
 
-  if (plan.moves.size > 0) {
+  if (plan.moves.size > 0 || plan.renames.size > 0) {
     const rewriteProject = new Project({
       useInMemoryFileSystem: true,
       compilerOptions: {
@@ -440,9 +489,10 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
 
   const changedSet = new Set(output.keys());
   for (const file of plan.moves.keys()) changedSet.add(file);
-  const changedFiles = [...changedSet]
-    .map((file) => relativeFile(cwd, finalPath(file)))
-    .sort();
+  const changedFiles = [
+    ...[...changedSet].map((file) => relativeFile(cwd, finalPath(file))),
+    ...[...created.keys()].map((file) => relativeFile(cwd, file))
+  ].sort();
 
   let diff = "";
   for (const [file, updated] of [...output.entries()].sort(([a], [b]) =>
@@ -456,10 +506,17 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     );
     if (!diff.endsWith("\n")) diff += "\n";
   }
+  for (const [file, content] of [...created.entries()].sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    diff += createTwoFilesPatch("/dev/null", `b/${relativeFile(cwd, file)}`, "", content);
+    if (!diff.endsWith("\n")) diff += "\n";
+  }
 
   const sortedReview = sortItems(review);
   const sortedUnresolved = sortItems(unresolved);
   const sortedReplaced = [...replaced].sort();
+  const sortedRenamed = [...renamed].sort((a, b) => a.from.localeCompare(b.from));
 
   const moved = [...plan.moves].map(
     ([from, to]) => `${relativeFile(cwd, from)} -> ${relativeFile(cwd, to)}`
@@ -470,6 +527,10 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       if (!plan.moves.has(file)) fs.writeFileSync(file, updated);
     }
     applyMoves(plan, output);
+    for (const [file, content] of created) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, content);
+    }
     await setRegistryVersion(cwd, "3.1");
   }
 
@@ -479,13 +540,15 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     report: {
       review: sortedReview,
       unresolved: sortedUnresolved,
-      replaced: sortedReplaced
+      replaced: sortedReplaced,
+      renamed: sortedRenamed
     },
     output: buildOutput(
       moved,
       dryRun,
       changedFiles,
       sortedReplaced,
+      sortedRenamed,
       sortedReview,
       sortedUnresolved
     )

@@ -125,6 +125,7 @@ function referencedProps(rules: PropRule[]): string[] {
       else if ("set" in op) Object.keys(op.set).forEach(add);
       else if ("remove" in op) op.remove.forEach(add);
       else if ("map" in op) add(op.map.prop);
+      else if ("toChildren" in op) add(op.toChildren);
     }
   }
   return names;
@@ -142,6 +143,7 @@ export function applyPropRulesToElement(
   const reportedDynamic = new Set<string>();
   const firstDynamicLine = new Map<string, number>();
   const referenced = referencedProps(rules);
+  const toChildren: string[] = [];
 
   if (referenced.length > 0) {
     for (const spread of element.getAttributes()) {
@@ -203,10 +205,55 @@ export function applyPropRulesToElement(
     if (skip) continue;
 
     for (const op of rule.do ?? []) {
+      if ("toChildren" in op) {
+        if (!toChildren.includes(op.toChildren)) toChildren.push(op.toChildren);
+        continue;
+      }
       entries = collectJsx(element);
       applyJsxOp(element, entries, op, rule, sink, dynamic);
     }
   }
+
+  // Replaces the element node, so it runs once every other rule is done.
+  if (toChildren.length > 0) moveToChildren(element, toChildren, sink);
+}
+
+/**
+ * Moves the first present prop in `props` into the children of a
+ * self-closing element (`<Toggle label="Wi-Fi" />` → `<Toggle>Wi-Fi</Toggle>`).
+ * An element that already has children is reported instead.
+ */
+function moveToChildren(
+  element: JsxTarget,
+  props: string[],
+  sink: IssueSink
+): void {
+  const entries = collectJsx(element);
+  const prop = props.find((name) => entries.has(name));
+  if (prop === undefined) return;
+  const attr = entries.get(prop)!.node as JsxAttribute;
+  const initializer = attr.getInitializer();
+
+  if (!Node.isJsxSelfClosingElement(element) || !initializer) {
+    sink(`\`${prop}\` is now passed as children: move it by hand`, lineOf(attr));
+    return;
+  }
+
+  let child: string;
+  if (Node.isStringLiteral(initializer)) {
+    const value = initializer.getLiteralValue();
+    child =
+      /[{}<>&]/.test(value) || value !== value.trim() || value === ""
+        ? `{${JSON.stringify(value)}}`
+        : value;
+  } else {
+    child = initializer.getText();
+  }
+
+  attr.remove();
+  const tag = element.getTagNameNode().getText();
+  const opening = element.getText().replace(/\s*\/>$/, ">");
+  element.replaceWithText(`${opening}${child}</${tag}>`);
 }
 
 export function applyPropRulesToObject(
