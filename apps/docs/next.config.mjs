@@ -8,6 +8,15 @@ const config = {
   basePath: "/docs",
   assetPrefix: "/docs",
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/components/toggle",
+        destination: "/components/switch",
+        statusCode: 301
+      }
+    ];
+  },
   async rewrites() {
     return [
       {
