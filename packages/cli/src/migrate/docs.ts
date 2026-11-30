@@ -144,11 +144,22 @@ function renamedSentence(prefix: string, note: string): string {
 }
 
 /** "Modal and Overlay no longer exist. <tail>" from the mapping's removed components; `{replace}` is the replacement list. */
-function removedSentence(tail: string): string {
+export function removedSentence(tail: string): string {
   const removed = getRemovedComponents();
   const replacements = [...new Set(removed.flatMap((r) => (r.replaceWith ? [r.replaceWith] : [])))];
   return `${joinNames(removed.map((r) => r.name))} no longer exist${removed.length === 1 ? "s" : ""}${tail.replace("{replace}", joinNames(replacements))}`;
 }
+
+/**
+ * Rules shared by the public agent prompt and the generated `AGENT.md`
+ * (handoff.ts), so the two cannot drift.
+ */
+export const RULE_TOKENS =
+  "Never invent tokens. Only the semantic tokens in the mapping exist: `background`, `foreground` (body text), `title` (headings and other strong text), `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info` (each with a `-foreground` pair), `border`, `input`, `ring`. Everything else comes from the Tailwind default palette.";
+export const RULE_FOREGROUND =
+  "`-foreground` always means text/icon on a **solid fill** of that color. Text on a tinted surface uses the main color (`text-destructive` on `bg-destructive/10`).";
+export const RULE_ARIA =
+  "Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.";
 
 export function renderAgentPrompt(): string {
   const m = getMapping();
@@ -176,11 +187,11 @@ export function renderAgentPrompt(): string {
     "",
     "## Rules",
     "",
-    "- Never invent tokens. Only the semantic tokens in the mapping exist: `background`, `foreground` (body text), `title` (headings and other strong text), `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info` (each with a `-foreground` pair), `border`, `input`, `ring`. Everything else comes from the Tailwind default palette.",
-    "- `-foreground` always means text/icon on a **solid fill** of that color. Text on a tinted surface uses the main color (`text-destructive` on `bg-destructive/10`).",
+    `- ${RULE_TOKENS}`,
+    `- ${RULE_FOREGROUND}`,
     "- Headings use `text-title`; body text uses `text-foreground`. Components copied from the shadcn ecosystem use `text-foreground` for headings: change those to `text-title` where they are titles.",
     "- Dark mode is the `.dark` class, not a separate stylesheet. Do not add `dark:` variants that a semantic token already covers.",
-    "- Keep React Aria behavior props (`onPress`, `isDisabled`, `isInvalid`, `isRequired`, `isReadOnly`); the DOM-style `onClick`/`disabled`/`invalid`/`required`/`readOnly` equivalents are removed.",
+    `- ${RULE_ARIA}`,
     "- Customized component copies: re-add the component with `npx @tailgrids/cli@latest add <name> --overwrite` and port the customization onto the new source instead of patching the old structure. Call sites of a customised copy are left at the v3.0 API on purpose: update them once the copy is ported.",
     "",
     "## How the token mapping works",
