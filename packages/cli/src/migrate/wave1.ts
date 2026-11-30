@@ -3,14 +3,13 @@ import type { Item, MigrateResult } from "./index.ts";
 import { displayName, getMapping, getReadyComponents } from "./mapping.ts";
 import { getMultiFileSet } from "./multi-file.ts";
 import type { ComponentRow, TokenRow } from "./mapping.ts";
+import { HANDOFF_DIR, WAVE1_TICKET_PREFIX } from "./handoff-paths.ts";
 
 /**
  * Wave 1 of the hand-off folder: one ticket per customised component copy that
  * `migrate` kept, with the pristine v3.0 source and the v3.1 source under
  * `reference/<component>/`. Tickets are generated from `mapping.json`.
  */
-
-const HANDOFF = "tailgrids-migrate";
 
 /** A customised copy that `migrate` kept, with the two sources to merge. */
 export interface Wave1Copy {
@@ -44,7 +43,7 @@ export interface Wave1Part {
   v31: string;
 }
 
-export const wave1TicketPath = (component: string) => `tickets/wave1-${component}.md`;
+export const wave1TicketPath = (component: string) => `tickets/${WAVE1_TICKET_PREFIX}${component}.md`;
 /** `.txt` so the project's `tsc`, linter and bundler never pick the reference sources up. */
 const referencePath = (component: string, version: "v3.0" | "v3.1", part?: string) =>
   part ? `reference/${component}/${version}/${part}.txt` : `reference/${component}/${version}.tsx.txt`;
@@ -214,7 +213,7 @@ function renderMultiFileTicket(result: MigrateResult, copy: Wave1Copy, parts: Wa
   const folder = copy.file.slice(0, copy.file.lastIndexOf("/") + 1);
   const changed = parts.filter((part) => part.changed);
   const reference = (version: "v3.0" | "v3.1", part: Wave1Part) =>
-    `${HANDOFF}/${referencePath(copy.component, version, part.name)}`;
+    `${HANDOFF_DIR}/${referencePath(copy.component, version, part.name)}`;
   const lines = [
     `# Wave 1: port the ${name} copy to v3.1`,
     "",
@@ -223,8 +222,8 @@ function renderMultiFileTicket(result: MigrateResult, copy: Wave1Copy, parts: Wa
     `Port the developer's changes from the v3.0 ${name} copy (${parts.length} files in \`${folder}\`) onto the v3.1 sources, file by file.`,
     "",
     "Three-way merge for each file: the developer's copy is the file in the project; the base is the pristine v3.0 file under `" +
-      `${HANDOFF}/reference/${copy.component}/v3.0/` + "`; the target is the v3.1 file under `" +
-      `${HANDOFF}/reference/${copy.component}/v3.1/` + "`. Apply what the developer changed relative to the base onto the target. Do not write the v3.1 component from memory.",
+      `${HANDOFF_DIR}/reference/${copy.component}/v3.0/` + "`; the target is the v3.1 file under `" +
+      `${HANDOFF_DIR}/reference/${copy.component}/v3.1/` + "`. Apply what the developer changed relative to the base onto the target. Do not write the v3.1 component from memory.",
     "",
     "## Files you own",
     "",
@@ -290,8 +289,8 @@ export function renderWave1Ticket(result: MigrateResult, copy: Wave1Copy): strin
       : `Port the developer's changes from the v3.0 ${name} copy onto the v3.1 source, in \`${copy.file}\`.`,
     "",
     "Three-way merge: the developer's copy is `" + copy.file + "`; the base is `" +
-      `${HANDOFF}/${referencePath(copy.component, "v3.0")}` + "` (pristine v3.0); the target is `" +
-      `${HANDOFF}/${referencePath(copy.component, "v3.1")}` + "` (v3.1). Apply what the developer changed relative to the base onto the target. Do not write the v3.1 component from memory.",
+      `${HANDOFF_DIR}/${referencePath(copy.component, "v3.0")}` + "` (pristine v3.0); the target is `" +
+      `${HANDOFF_DIR}/${referencePath(copy.component, "v3.1")}` + "` (v3.1). Apply what the developer changed relative to the base onto the target. Do not write the v3.1 component from memory.",
     "",
     "## Files you own",
     "",
@@ -301,8 +300,8 @@ export function renderWave1Ticket(result: MigrateResult, copy: Wave1Copy): strin
     "",
     "## Reference",
     "",
-    `- \`${HANDOFF}/${referencePath(copy.component, "v3.0")}\`: pristine v3.0 source`,
-    `- \`${HANDOFF}/${referencePath(copy.component, "v3.1")}\`: v3.1 source (\`${copy.v31File}\`)`,
+    `- \`${HANDOFF_DIR}/${referencePath(copy.component, "v3.0")}\`: pristine v3.0 source`,
+    `- \`${HANDOFF_DIR}/${referencePath(copy.component, "v3.1")}\`: v3.1 source (\`${copy.v31File}\`)`,
     ""
   ];
   if (!copy.complete) {
@@ -329,19 +328,19 @@ export function renderWave1Ticket(result: MigrateResult, copy: Wave1Copy): strin
   return lines.join("\n");
 }
 
-/** Reference and ticket files for wave 1, keyed by path inside `tailgrids-migrate/`. */
+/** Reference and ticket files for wave 1, keyed by project-relative path. */
 export function buildWave1Files(result: MigrateResult, copies: Wave1Copy[]): Record<string, string> {
   const files: Record<string, string> = {};
   for (const copy of copies) {
     for (const part of copy.parts ?? []) {
-      files[`${HANDOFF}/${referencePath(copy.component, "v3.0", part.name)}`] = part.v30;
-      files[`${HANDOFF}/${referencePath(copy.component, "v3.1", part.name)}`] = part.v31;
+      files[`${HANDOFF_DIR}/${referencePath(copy.component, "v3.0", part.name)}`] = part.v30;
+      files[`${HANDOFF_DIR}/${referencePath(copy.component, "v3.1", part.name)}`] = part.v31;
     }
     if (!copy.parts) {
-      files[`${HANDOFF}/${referencePath(copy.component, "v3.0")}`] = copy.v30;
-      files[`${HANDOFF}/${referencePath(copy.component, "v3.1")}`] = copy.v31;
+      files[`${HANDOFF_DIR}/${referencePath(copy.component, "v3.0")}`] = copy.v30;
+      files[`${HANDOFF_DIR}/${referencePath(copy.component, "v3.1")}`] = copy.v31;
     }
-    files[`${HANDOFF}/${wave1TicketPath(copy.component)}`] = renderWave1Ticket(result, copy);
+    files[`${HANDOFF_DIR}/${wave1TicketPath(copy.component)}`] = renderWave1Ticket(result, copy);
   }
   return files;
 }

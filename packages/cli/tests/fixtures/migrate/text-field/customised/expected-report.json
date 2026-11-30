@@ -10,7 +10,7 @@
     {
       "file": "src/components/tailgrids/text-field.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of text-field: could not replace with the v3.1 source; re-add with `tailgrids add text-field --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of text-field: could not replace with the v3.1 source; re-add with `tailgrids add text-field --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     }
   ]
 }

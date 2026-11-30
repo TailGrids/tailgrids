@@ -21,7 +21,7 @@
     {
       "file": "src/components/tailgrids/breadcrumbs.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of breadcrumbs: could not replace with the v3.1 source; re-add with `tailgrids add breadcrumbs --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of breadcrumbs: could not replace with the v3.1 source; re-add with `tailgrids add breadcrumbs --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     }
   ]
 }

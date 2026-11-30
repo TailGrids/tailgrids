@@ -41,7 +41,7 @@
     {
       "file": "src/components/tailgrids/otp-input.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of otp-input: could not replace with the v3.1 source; re-add with `tailgrids add otp-input --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of otp-input: could not replace with the v3.1 source; re-add with `tailgrids add otp-input --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     },
     {
       "file": "src/components/tailgrids/otp-input.tsx",

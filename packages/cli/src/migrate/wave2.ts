@@ -1,6 +1,7 @@
 import { getMapping } from "./mapping.ts";
 import type { ReportItem } from "./index.ts";
 import type { HandoffContext } from "./handoff.ts";
+import { HANDOFF_PROGRESS_FILE, HANDOFF_TICKETS_DIR, WAVE2_TICKET_PREFIX } from "./handoff-paths.ts";
 
 /**
  * Wave-2 tickets: the report items outside the customised copies' own files
@@ -17,7 +18,6 @@ import type { HandoffContext } from "./handoff.ts";
 
 export const MAX_ITEMS_PER_TICKET = 40;
 export const MAX_TICKETS = 12;
-export const WAVE2_TICKET_DIR = "tailgrids-migrate/tickets";
 
 export interface Wave2Ticket {
   /** 1-based, in path order */
@@ -70,8 +70,8 @@ function split(directory: string, items: ReportItem[]): Group[] {
 }
 
 /**
- * Files that belong to a customised copy (ticket 04's) or a removed
- * component's copy (wave 3's) and are left out of wave 2.
+ * Files that belong to a customised copy (wave 1) or a Removed
+ * component copy (wave 3) and are left out of wave 2.
  */
 function copyFiles({ result }: HandoffContext): string[] {
   const { customised, renamed, removed } = result.plan.components;
@@ -130,7 +130,7 @@ const slugOf = (directory: string): string =>
     .replace(/^-+|-+$/g, "") || "project";
 
 export const wave2TicketFile = (ticket: Wave2Ticket): string =>
-  `${WAVE2_TICKET_DIR}/wave-2-${String(ticket.number).padStart(2, "0")}-${slugOf(ticket.directory)}.md`;
+  `${HANDOFF_TICKETS_DIR}/${WAVE2_TICKET_PREFIX}${String(ticket.number).padStart(2, "0")}-${slugOf(ticket.directory)}.md`;
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -185,7 +185,7 @@ export function renderWave2Ticket(ticket: Wave2Ticket): string {
     "",
     "## Goal",
     "",
-    `Resolve the report lines below (${counts.fix} \`fix\`, ${counts.decide} \`decide\`) in the files you own. Run this after every wave-1 ticket is done. A \`fix\` line must change; a \`decide\` line may stay, with a one-line note in \`tailgrids-migrate/progress.md\`.`,
+    `Resolve the report lines below (${counts.fix} \`fix\`, ${counts.decide} \`decide\`) in the files you own. Run this after every wave-1 ticket is done. A \`fix\` line must change; a \`decide\` line may stay, with a one-line note in \`${HANDOFF_PROGRESS_FILE}\`.`,
     "",
     "## Files you own",
     "",
