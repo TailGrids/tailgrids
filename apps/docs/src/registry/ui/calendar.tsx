@@ -1,9 +1,8 @@
 "use client";
 
-import { buttonVariants, type ButtonProps } from "./button";
 import { cn } from "@/utils/cn";
-import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import { getLocalTimeZone, type CalendarDate } from "@internationalized/date";
+import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import { cva } from "class-variance-authority";
 import {
   useContext,
@@ -26,10 +25,11 @@ import {
   ListBoxItem,
   Popover,
   useLocale,
-  type CalendarCellRenderProps,
   type CalendarProps as AriaCalendarProps,
+  type CalendarCellRenderProps,
   type DateValue
 } from "react-aria-components";
+import { buttonVariants, type ButtonProps } from "./button";
 
 export const calendarVariants = cva(
   "flex w-full flex-col rounded-3xl border border-border bg-popover p-4 shadow-xl sm:p-5"
@@ -60,12 +60,6 @@ export const calendarCellVariants = cva(
       isHovered: {
         true: "bg-accent"
       },
-      isToday: {
-        true: "bg-primary/90 text-primary-foreground"
-      },
-      isSelected: {
-        true: "bg-primary text-primary-foreground"
-      },
       isOutsideMonth: {
         true: "pointer-events-none text-muted-foreground"
       },
@@ -74,6 +68,12 @@ export const calendarCellVariants = cva(
       },
       isDisabled: {
         true: "cursor-not-allowed text-muted-foreground line-through opacity-50"
+      },
+      isToday: {
+        true: "bg-primary/90 text-primary-foreground"
+      },
+      isSelected: {
+        true: "bg-primary text-primary-foreground"
       },
       isPressed: {
         true: "scale-95"
@@ -180,7 +180,7 @@ function CaptionTrigger({
         triggerRef={triggerRef}
         placement="bottom"
         offset={8}
-        className="max-h-60 w-40 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 shadow-md"
+        className="w-40 overflow-hidden rounded-xl border border-border bg-popover p-1.5 shadow-md"
       >
         <ListBox
           aria-label={label}
@@ -202,7 +202,7 @@ function CaptionTrigger({
             onChange(selected);
             setIsOpen(false);
           }}
-          className="outline-none"
+          className="max-h-60 overflow-y-auto outline-none"
         >
           {items.map(item => (
             <ListBoxItem

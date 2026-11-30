@@ -2,11 +2,11 @@
 
 import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, type ComponentProps, useContext } from "react";
+import { createContext, useContext, type ComponentProps } from "react";
 import {
-  Tab as TabPrimitive,
   TabList as TabListPrimitive,
   TabPanel as TabPanelPrimitive,
+  Tab as TabPrimitive,
   Tabs as TabsPrimitive
 } from "react-aria-components";
 
@@ -26,7 +26,9 @@ function Tabs({ className, variant, ...props }: TabsProps) {
         data-slot="tabs"
         className={cn(
           "group/tabs max-w-full rounded-xl border border-border",
-          "data-[orientation=horizontal]:flex data-[orientation=horizontal]:gap-8 data-[orientation=horizontal]:p-6 data-[orientation=horizontal]:max-sm:flex-wrap",
+          "data-[orientation=vertical]:flex data-[orientation=vertical]:gap-8 data-[orientation=vertical]:p-6 data-[orientation=vertical]:max-sm:flex-wrap",
+          variant === "line" &&
+            "data-[orientation=horizontal]:px-6 data-[orientation=horizontal]:pt-3",
           className
         )}
         {...props}
@@ -39,8 +41,8 @@ export const tabsListVariants = cva("flex overflow-x-auto overflow-y-hidden", {
   variants: {
     variant: {
       default:
-        "gap-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:border-b data-[orientation=vertical]:border-border data-[orientation=vertical]:p-3 data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50",
-      line: "gap-2 data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:border-b data-[orientation=vertical]:border-border data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50"
+        "data-[orientation=horizontal]:w-full data-[orientation=horizontal]:gap-1 data-[orientation=horizontal]:rounded-lg data-[orientation=horizontal]:bg-muted data-[orientation=horizontal]:p-1 data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50",
+      line: "data-[orientation=horizontal]:gap-2 data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-border data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-2 data-[orientation=vertical]:max-sm:items-center data-[orientation=vertical]:sm:min-w-50"
     }
   },
   defaultVariants: {
@@ -55,7 +57,7 @@ function TabsList({ className, variant, ...props }: TabsListProps) {
   const inherited = useContext(TabsVariantContext);
   const resolved = variant ?? inherited ?? "default";
 
-  return (
+  const list = (
     <TabListPrimitive
       data-slot="tabs-list"
       data-variant={resolved}
@@ -67,16 +69,26 @@ function TabsList({ className, variant, ...props }: TabsListProps) {
       {...props}
     />
   );
+
+  if (resolved === "default") {
+    return (
+      <div className="max-sm:w-full group-data-[orientation=horizontal]/tabs:border-b group-data-[orientation=horizontal]/tabs:border-border group-data-[orientation=horizontal]/tabs:p-3">
+        {list}
+      </div>
+    );
+  }
+
+  return list;
 }
 
 export const tabsTriggerVariants = cva(
-  "inline-flex shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-5 [&>svg]:text-current!",
+  "inline-flex shrink-0 items-center gap-2 px-3 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none select-none cursor-pointer transition-colors focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-5 [&>svg]:text-current!",
   {
     variants: {
       variant: {
         default:
-          "py-2 data-[orientation=horizontal]:rounded-lg data-[orientation=horizontal]:p-3 data-[orientation=horizontal]:hover:bg-primary/10 data-[orientation=horizontal]:hover:text-primary data-[orientation=horizontal]:data-[selected=true]:bg-background data-[orientation=horizontal]:data-[selected=true]:text-title data-[orientation=horizontal]:data-[selected=true]:shadow-xs dark:data-[orientation=horizontal]:data-[selected=true]:bg-input/30 data-[orientation=vertical]:rounded-lg data-[orientation=vertical]:p-3 data-[orientation=vertical]:hover:bg-primary/10 data-[orientation=vertical]:hover:text-primary data-[orientation=vertical]:data-[selected=true]:bg-background data-[orientation=vertical]:data-[selected=true]:text-title data-[orientation=vertical]:data-[selected=true]:shadow-xs",
-        line: "rounded-none border-transparent py-3.5 data-[selected=true]:border-primary data-[selected=true]:text-primary data-[orientation=horizontal]:border-b-2 data-[orientation=vertical]:rounded-lg data-[orientation=vertical]:border data-[orientation=vertical]:p-3 data-[orientation=vertical]:hover:bg-primary/10 data-[orientation=vertical]:hover:text-primary"
+          "group-data-[orientation=horizontal]/tabs:rounded-md group-data-[orientation=horizontal]/tabs:py-2 group-data-[orientation=horizontal]/tabs:hover:text-title group-data-[orientation=horizontal]/tabs:data-[selected]:bg-background group-data-[orientation=horizontal]/tabs:data-[selected]:text-title group-data-[orientation=horizontal]/tabs:data-[selected]:shadow-xs dark:group-data-[orientation=horizontal]/tabs:data-[selected]:bg-input/30 group-data-[orientation=vertical]/tabs:rounded-lg group-data-[orientation=vertical]/tabs:p-3 group-data-[orientation=vertical]/tabs:hover:bg-primary/10 group-data-[orientation=vertical]/tabs:hover:text-primary group-data-[orientation=vertical]/tabs:data-[selected]:bg-primary/10 group-data-[orientation=vertical]/tabs:data-[selected]:text-primary",
+        line: "border-transparent data-[selected]:border-primary data-[selected]:text-primary group-data-[orientation=horizontal]/tabs:border-b-2 group-data-[orientation=horizontal]/tabs:py-3.5 group-data-[orientation=horizontal]/tabs:hover:text-primary group-data-[orientation=vertical]/tabs:rounded-lg group-data-[orientation=vertical]/tabs:border group-data-[orientation=vertical]/tabs:p-3 group-data-[orientation=vertical]/tabs:hover:bg-primary/10 group-data-[orientation=vertical]/tabs:hover:text-primary"
       }
     },
     defaultVariants: {
@@ -109,12 +121,16 @@ function TabsContent({
   className,
   ...props
 }: ComponentProps<typeof TabPanelPrimitive>) {
+  const variant = useContext(TabsVariantContext) ?? "default";
+
   return (
     <TabPanelPrimitive
       data-slot="tabs-content"
       className={cn(
         "text-sm font-normal text-muted-foreground outline-none",
-        "data-[orientation=horizontal]:px-6 data-[orientation=horizontal]:py-6 data-[orientation=vertical]:py-6",
+        "group-data-[orientation=horizontal]/tabs:py-6",
+        variant === "default" &&
+          "group-data-[orientation=horizontal]/tabs:px-6",
         className
       )}
       {...props}
@@ -122,4 +138,4 @@ function TabsContent({
   );
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent };
+export { Tabs, TabsContent, TabsList, TabsTrigger };

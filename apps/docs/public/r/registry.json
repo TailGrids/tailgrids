@@ -273,7 +273,8 @@
       "description": "A context menu component with multiple variants.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "react-aria"
       ],
       "files": [
         {

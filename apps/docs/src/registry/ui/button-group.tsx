@@ -9,9 +9,9 @@ export const buttonGroupVariants = cva(
     variants: {
       orientation: {
         horizontal:
-          "**:data-slot:rounded-r-none [&_[data-slot]~[data-slot]]:rounded-l-none [&_[data-slot]~[data-slot]]:border-l-0 [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg!",
+          "**:data-slot:rounded-r-none [&_[data-slot]~[data-slot]]:rounded-l-none [&_[data-slot]~[data-slot]]:border-l-0 [&_[data-slot]:not([data-slot=button-group-separator])+[data-slot][data-appearance=outline]]:-ml-px [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg!",
         vertical:
-          "flex-col **:data-slot:rounded-b-none [&_[data-slot]~[data-slot]]:rounded-t-none [&_[data-slot]~[data-slot]]:border-t-0 [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg!"
+          "flex-col **:data-slot:rounded-b-none [&_[data-slot]~[data-slot]]:rounded-t-none [&_[data-slot]~[data-slot]]:border-t-0 [&_[data-slot]:not([data-slot=button-group-separator])+[data-slot][data-appearance=outline]]:-mt-px [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg!"
       }
     },
     defaultVariants: {

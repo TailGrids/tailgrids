@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
 const cardVariants = cva(
-  "group/card flex w-full flex-col gap-3 rounded-2xl bg-card text-card-foreground md:min-w-sm [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+  "group/card flex w-full flex-col gap-3 rounded-2xl border border-border bg-card text-card-foreground shadow-sm md:min-w-sm [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)]",
   {
     variants: {
       size: {

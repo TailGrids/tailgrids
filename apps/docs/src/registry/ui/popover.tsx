@@ -27,7 +27,7 @@ export interface PopoverProps
 export function Popover({
   className,
   placement = "bottom",
-  offset = 4,
+  offset = 8,
   crossOffset = 0,
   children,
   ...props

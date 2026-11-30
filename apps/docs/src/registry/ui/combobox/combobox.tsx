@@ -52,10 +52,15 @@ export type ComboboxProps<
 export function Combobox<
   T extends object = object,
   M extends SelectionMode = "single"
->({ className, ...props }: ComboboxProps<T, M>) {
+>({
+  className,
+  allowsEmptyCollection = true,
+  ...props
+}: ComboboxProps<T, M>) {
   return (
     <ComboBoxPrimitive
       data-slot="combobox"
+      allowsEmptyCollection={allowsEmptyCollection}
       className={cn("group flex w-full flex-col gap-2", className)}
       {...props}
     />
@@ -145,6 +150,7 @@ export function ComboboxContent({
       className={cn(
         "relative z-50 max-h-72 w-(--trigger-width) min-w-36 origin-(--trigger-anchor-point) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-md ring-1 ring-border duration-100",
         "data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95",
+        "[&:not(:has([data-slot=combobox-list],[data-slot=combobox-empty]))]:hidden",
         className
       )}
       {...props}
