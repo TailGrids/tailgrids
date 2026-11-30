@@ -36,7 +36,7 @@ Built with React and styled with Tailwind CSS, it includes sections like header,
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add card
+npx @tailgrids/cli@latest add card
 ```
 
 </Accordion>
@@ -249,11 +249,6 @@ The footer of the card.
 | `className` | `string` | -       | Additional CSS classes to apply to the footer |
 
 **NOTE:** The `CardTitle`, `CardDescription`, and `CardAction` components are designed to be used within the `CardHeader` component.
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. The Card parts are unchanged, so the codemod only replaces an unmodified copied `card.tsx` with this version. Card now spreads its props onto the root element and adds `data-slot` attributes plus the optional `size` prop (`"default" | "sm"`). Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Semantic structure:** Use `CardTitle` for headings and structure content clearly so users can understand what the card represents.

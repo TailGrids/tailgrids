@@ -36,7 +36,7 @@ It is built on **React Aria Components** and follows the shadcn React Aria `cale
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add calendar
+npx @tailgrids/cli@latest add calendar
 ```
 
 </Accordion>
@@ -226,13 +226,6 @@ Calendar
 - `Calendar` owns the whole layout, so an invalid or read-only state is expressed through props rather than composition.
 - Use `renderCell` to add indicators or custom content to a day cell.
 - Use `Field`/`Label` around `Calendar` when it is part of a form control.
-
-## Upgrading from v3
-
-`Calendar` used to be a compound component (`CalendarHeader`, `NavButton`, `CalendarHeading`, `CalendarGrid`, `CalendarGridHeader`, `CalendarGridBody`, `CalendarCell`, `CalendarYearPicker`). v3.1 renders all of it inside `Calendar`.
-
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `calendar.tsx` with this version, renames `disabled` → `isDisabled` and `readonly` → `isReadOnly`, and reports every removed sub-part so you can delete it. Replace `CalendarYearPicker` with `captionLayout="dropdown"`, `visibleDuration={{ months: n }}` with `numberOfMonths={n}`, and move any custom `CalendarCell` into `renderCell`. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard support:** Users can move between days with arrow keys and activate dates with `Enter` or `Space`.

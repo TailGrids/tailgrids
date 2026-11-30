@@ -33,7 +33,7 @@ This Avatar component is built with React and styled using Tailwind CSS, giving 
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add avatar
+npx @tailgrids/cli@latest add avatar
 ```
 
 </Accordion>
@@ -252,11 +252,6 @@ Displays an overflow indicator (e.g. `5+`) inside an `<AvatarGroup>`.
 | :------------- | :--------------------- | :----------------------------------- |
 | `data-slot`    | `'avatar-group-count'` | Identifies the group count indicator |
 | `data-size`    | `'xs' \| 'sm' \| 'default'` | Reflects the current `size` prop     |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `avatar.tsx` and renames `size="md"` to `size="default"` on `Avatar`, `AvatarBadge` and `AvatarGroupCount`.
-
 ## Accessibility
 
 - **Accessible name**: Pass `alt` to `<AvatarImage>` to give the avatar a label. The label is announced separately from the status badge.

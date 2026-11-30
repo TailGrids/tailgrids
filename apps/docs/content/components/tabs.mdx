@@ -31,7 +31,7 @@ This Tabs component is built with React and `react-aria-components`, and styled 
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add tabs
+npx @tailgrids/cli@latest add tabs
 ```
 
 </Accordion>
@@ -165,9 +165,9 @@ Render a `Badge` as a child of `TabsTrigger` to display a notification count or 
 
 Note: Badges use the Badge component with primary color.
 
-### Horizontal Orientation
+### Vertical Orientation
 
-Set the `orientation` prop to `horizontal` on `Tabs` to stack the tab list and content vertically, with tabs arranged horizontally.
+Set the `orientation` prop to `vertical` on `Tabs` to arrange the tab list vertically beside the content panel.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -177,7 +177,7 @@ Set the `orientation` prop to `horizontal` on `Tabs` to stack the tab list and c
   <TabsHorizontalPreview />
 </ComponentPreview>
 
-Note: Horizontal orientation is responsive and wraps on small screens. The tab list scrolls horizontally if tabs overflow.
+Note: Vertical orientation is responsive and wraps on small screens.
 
 ### Custom
 
@@ -203,7 +203,7 @@ The root container. Wraps React Aria `Tabs`.
 | `selectedKey`        | `string`                     | -            | Controlled selected tab                              |
 | `onSelectionChange`  | `(key: Key) => void`         | -            | Called when the selected tab changes                 |
 | `variant`            | `'default' \| 'line'`        | `'default'`  | Visual style, forwarded to `TabsList`/`TabsTrigger` |
-| `orientation`        | `'vertical' \| 'horizontal'` | `'vertical'` | Layout orientation                                   |
+| `orientation`        | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout orientation                                   |
 | `className`          | `string`                     | -            | Additional CSS classes                               |
 
 ### TabsList

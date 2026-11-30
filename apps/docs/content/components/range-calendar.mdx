@@ -37,7 +37,7 @@ It is built on **React Aria Components** and follows the shadcn React Aria `cale
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add range-calendar
+npx @tailgrids/cli@latest add range-calendar
 ```
 
 </Accordion>
@@ -220,13 +220,6 @@ The root component wraps React Aria's `RangeCalendar` and exposes the wrapper pr
 `RangeCalendar` exports `rangeCalendarVariants` and `rangeCalendarCellVariants` (the `cva` definitions) so other components can reuse the styles.
 
 Visit React Aria's [RangeCalendar](https://react-aria.adobe.com/RangeCalendar#api) documentation for more information.
-
-## Upgrading from v3
-
-`RangeCalendar` used to be a compound component (`RangeCalendarHeader`, `RangeNavButton`, `RangeCalendarHeading`, `RangeCalendarGrid`, `RangeCalendarGridHeader`, `RangeCalendarGridBody`, `RangeCalendarCell`, `RangeCalendarYearPicker`). v3.1 renders all of it inside `RangeCalendar`.
-
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `range-calendar.tsx` with this version, renames `disabled` → `isDisabled` and `readonly` → `isReadOnly`, and reports every removed sub-part so you can delete it. Replace `RangeCalendarYearPicker` with `captionLayout="dropdown"`, `visibleDuration={{ months: n }}` with `numberOfMonths={n}`, and move any custom `RangeCalendarCell` into `renderCell`. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard support:** Users can navigate between days using arrow keys. They can activate range selection with `Enter` or `Space`, and extend the selection by holding `Shift` while navigating.

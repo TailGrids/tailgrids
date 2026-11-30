@@ -32,7 +32,7 @@ This Dropdown component is built with React and styled using Tailwind CSS. It us
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add dropdown
+npx @tailgrids/cli@latest add dropdown
 ```
 
 </Accordion>
@@ -57,9 +57,10 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-`DropdownMenuTrigger` is the root (React Aria `MenuTrigger`): it holds the trigger element and the menu. `DropdownMenu` is the popover plus menu content.
+`DropdownMenuTrigger` is the root (React Aria `MenuTrigger`): it holds the trigger element and the menu. The trigger must be a React Aria `Button` (such as Tailgrids `Button` or `Button` from `react-aria-components`), not a plain HTML `<button>`. `DropdownMenu` is the popover plus menu content.
 
 ```tsx
+import { Button } from "@/components/tailgrids/core/button";
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -71,7 +72,7 @@ import {
 
 export const DropdownExample = () => (
   <DropdownMenuTrigger>
-    <button />
+    <Button />
     <DropdownMenu>
       <DropdownMenuGroup>
         <DropdownMenuLabel />
@@ -181,7 +182,7 @@ Style the dropdown menu and items to match your design.
 
 ### DropdownMenuTrigger
 
-The root. Wraps React Aria `MenuTrigger`: it holds the trigger element and the `DropdownMenu`. Extends `MenuTriggerProps`.
+The root. Wraps React Aria `MenuTrigger`: it holds the trigger element (a React Aria `Button`) and the `DropdownMenu`. Extends `MenuTriggerProps`.
 
 | Prop           | Type                      | Description                     |
 | -------------- | ------------------------- | ------------------------------- |

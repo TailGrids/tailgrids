@@ -34,7 +34,7 @@ Built with React Aria and styled using Tailwind CSS and the Tailgrids theme toke
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add sheet
+npx @tailgrids/cli@latest add sheet
 ```
 
 </Accordion>
@@ -219,14 +219,3 @@ A `Button` with `slot="close"` that closes the nearest sheet. Accepts every `But
 - **Focus management:** Focus is trapped inside the sheet when open and returns to the trigger when closed.
 - **Screen reader support:** `SheetTitle` and `SheetDescription` are announced to explain the panel's purpose.
 - **Outside interaction:** Clicking outside closes the sheet when `isDismissable` is enabled.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. For Sheet it:
-
-- replaces an unmodified copied `sheet.tsx` with this version and rewrites call sites.
-- removes the `SheetOverlay` wrapper and folds `SheetContent` into `Sheet`, so `side`, `showCloseButton` and `className` move from `SheetContent` to `Sheet`. The codemod reports these structural changes.
-- removes `SheetBody`; give the scrolling content a `flex-1 overflow-y-auto` class instead.
-- rewrites old token classes (`bg-background-100` → `bg-popover`, `border-base-100` → `border-border`, `text-title-50` → `text-title`, `text-text-100` → `text-muted-foreground`).
-
-The `overlay` module (`OverlayWrapper`, `Backdrop`) was removed in favour of React Aria's `DialogTrigger` / `ModalOverlay`, which these components now compose internally.

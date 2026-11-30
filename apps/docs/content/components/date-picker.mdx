@@ -43,7 +43,7 @@ The Date Picker relies on `@internationalized/date` for date manipulation.
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add date-picker
+npx @tailgrids/cli@latest add date-picker
 ```
 
 </Accordion>
@@ -311,11 +311,6 @@ DatePicker                                                  — Root container. 
 - Use `DatePickerTrigger` for the calendar icon button that opens the popover.
 - Use `DatePickerPopover` as the floating container for the calendar.
 - Use `Calendar` inside the popover to render the date selection grid.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `date-picker.tsx` with this version and renames `disabled` / `readOnly` / `required` / `invalid` to their React Aria names (`isDisabled`, `isReadOnly`, `isRequired`, `isInvalid`). The `Calendar` inside the popover is now a single component, so the old `CalendarHeader`, `NavButton`, `CalendarHeading`, `CalendarGrid`, `CalendarGridHeader`, `CalendarGridBody` and `CalendarCell` children are reported for you to delete. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - All buttons and calendar controls are keyboard accessible

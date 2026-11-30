@@ -38,7 +38,7 @@ Built with React and `react-aria-components`, and styled with Tailwind CSS and t
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add dialog
+npx @tailgrids/cli@latest add dialog
 ```
 
 </Accordion>
@@ -301,15 +301,3 @@ DialogTrigger                         — Root. Manages open/close state and com
 - **Screen reader support:** Screen readers announce the dialog as a modal, and background content stays hidden while it is open.
 - **ARIA labeling:** Use `DialogTitle` and `DialogDescription` to describe the dialog content clearly.
 - **Outside click:** Click outside to close the dialog when `isDismissable` is enabled (the default).
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. For Dialog it:
-
-- replaces an unmodified copied `dialog.tsx` with this version, and rewrites imports of `OverlayWrapper` / `Backdrop` from `overlay.tsx`.
-- wraps the trigger and content in `DialogTrigger` and removes the `Backdrop` wrapper.
-- removes `DialogBody`; put its children directly inside `Dialog`.
-- keeps `isOpen`, `defaultOpen`, `onOpenChange` and `showCloseButton` unchanged.
-- rewrites old token classes to the new semantic tokens (e.g. `bg-background-100` → `bg-popover`, `text-title-50` → `text-title`).
-
-The `Modal` component was removed: use `Dialog` (which now owns the overlay and panel) instead. Cases the codemod cannot resolve are listed in its report.

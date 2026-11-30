@@ -32,7 +32,7 @@ This Alert component is built with React and styled using Tailwind CSS, allowing
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add alert
+npx @tailgrids/cli@latest add alert
 ```
 
 </Accordion>
@@ -233,11 +233,6 @@ The alert body.
 | :------------- | :--------------------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'alert-description'`                                      | Identifies the alert description   |
 | `data-variant`  | `'default' \| 'success' \| 'warning' \| 'destructive' \| 'info'` | Reflects the current `variant` prop |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `alert.tsx` and rewrites call sites: `status` becomes `variant` and `status="error"` becomes `variant="destructive"`. Dynamic values and spread props are reported.
-
 ## Accessibility
 
 - **Live announcement**: The root renders with `role="alert"`, so assistive technologies announce it immediately when it appears in the DOM.

@@ -31,7 +31,7 @@ This Table component is built with React and styled using Tailwind CSS. It provi
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add table
+npx @tailgrids/cli@latest add table
 ```
 
 </Accordion>
@@ -231,11 +231,6 @@ A table data cell. Extends `td` element props.
 | Prop        | Type     | Description            |
 | ----------- | -------- | ---------------------- |
 | `className` | `string` | Additional CSS classes |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. It renames `TableRoot` to `Table`, adds `TableFooter` and `TableCaption`, and removes the `fullBleed` prop (use a container-level `className` instead; the codemod reports it). Unmodified copied `table.tsx` files are replaced with this version, which styles itself with `border`, `text-title` and `text-muted-foreground`. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - Uses native table elements (`table`, `thead`, `tbody`, `tr`, `th`, `td`)

@@ -33,7 +33,7 @@ Built on top of Embla Carousel and styled with Tailwind CSS. It supports smooth 
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add carousel
+npx @tailgrids/cli@latest add carousel
 ```
 </Accordion>
 
@@ -184,11 +184,6 @@ Navigation buttons for the carousel. They accept all props of the `Button` compo
 | `className`  | `string`                                                                       | -          | Additional CSS classes for the button. |
 
 See the [Embla Cacrousel Guides](https://www.embla-carousel.com/docs/v8/guides) for more information.
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. The parts and props are unchanged; the codemod replaces an unmodified copied `carousel.tsx` with this version. Prev/next buttons now use the v3.1 `Button` (`variant="ghost"`, `size="icon-sm"`) and React Aria's `onPress`. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard support:** Users can navigate between slides using `Arrow` keys.

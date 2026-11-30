@@ -31,7 +31,7 @@ This Spinner component is built with React and styled using Tailwind CSS. It sup
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add spinner
+npx @tailgrids/cli@latest add spinner
 ```
 </Accordion>
 
@@ -158,10 +158,23 @@ You can customize the spinner's behavior and appearance using Tailwind CSS utili
 - **xl**: 40px (2.5rem)
 - **xxl**: 48px (3rem)
 
-### Upgrading from v3
+### DefaultSpinner
 
-The `Spinner` API is unchanged. Its copy spans four files (`spinner/index.tsx`, `default.tsx`, `dotted.tsx`, `dotted-round.tsx`), so `migrate` does not replace it: re-add it with `npx @tailgrids/cli add spinner --overwrite`.
+Low-level circular arc SVG spinner used when `type="default"`. Accepts all standard `<svg>` props.
 
+| Prop         | Type     | Default | Description                               |
+| :----------- | :------- | :------ | :---------------------------------------- |
+| `size`       | `number` | `130`   | Intrinsic SVG width, height, and viewBox  |
+| `percentage` | `number` | `80`    | Arc length percentage (`0`–`100`)         |
+| `className`  | `string` | -       | Additional CSS classes                    |
+
+### DottedSpinner
+
+Low-level dotted ring SVG spinner used when `type="dotted"`. Accepts all standard `<svg>` props (such as `className`).
+
+### DottedRoundSpinner
+
+Low-level rounded-dot ring SVG spinner used when `type="dotted-round"`. Accepts all standard `<svg>` props (such as `className`).
 ## Accessibility
 
 - Renders with `role="status"` and an `aria-label` (default `Loading`)

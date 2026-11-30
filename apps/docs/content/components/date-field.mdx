@@ -36,7 +36,7 @@ The Date Field relies on the `react-aria-components` library.
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add date-field
+npx @tailgrids/cli@latest add date-field
 ```
 </Accordion>
 
@@ -247,11 +247,6 @@ DateField                                — Root container. Manages date state,
 - Use `DateSegment` inside `DateInput` to render each editable part of the date. It handles focus, typing, and arrow-key incrementing.
 - Use `Description` for helper text. It is automatically announced by screen readers.
 - Use `FieldError` for validation messages. It is linked via `aria-errormessage` when `isInvalid` is set.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `date-field.tsx` with this version, renames `invalid` / `required` / `disabled` / `readOnly` to their React Aria names (`isInvalid`, `isRequired`, `isDisabled`, `isReadOnly`), and reports `orientation` (moved to `Field`) and `state="error"` (use `isInvalid` on `DateField`) for you to resolve by hand. `state="success"` is kept. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard Support**: Users can navigate between date segments (day, month, year) using `Arrow` keys and edit values using the number keys.

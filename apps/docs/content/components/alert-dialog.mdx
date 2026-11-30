@@ -32,7 +32,7 @@ Built with React and `react-aria-components`, and styled with Tailwind CSS and t
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add alert-dialog
+npx @tailgrids/cli@latest add alert-dialog
 ```
 
 </Accordion>
@@ -155,6 +155,20 @@ The overlay, modal panel and the `alertdialog` role.
 
 Alias of `AlertDialog`. Use it when you prefer the shadcn part name.
 
+### AlertDialogOverlay
+
+Backdrop overlay wrapping the modal panel. Wraps React Aria `ModalOverlay`.
+
+| Prop                        | Type                        | Default | Description                                |
+| :-------------------------- | :-------------------------- | :------ | :----------------------------------------- |
+| `children`                  | `React.ReactNode`           | -       | Modal content rendered inside the overlay  |
+| `isOpen`                    | `boolean`                   | -       | Controlled open state                      |
+| `defaultOpen`               | `boolean`                   | -       | Uncontrolled default open state            |
+| `onOpenChange`              | `(isOpen: boolean) => void` | -       | Called when the open state changes         |
+| `isDismissable`             | `boolean`                   | -       | Whether clicking outside closes the dialog |
+| `isKeyboardDismissDisabled` | `boolean`                   | -       | Whether pressing Escape is disabled        |
+| `className`                 | `string`                    | -       | Additional CSS classes                     |
+
 ### AlertDialogHeader / AlertDialogFooter
 
 Layout containers for the header and the action bar. Accept `children` and `className`.
@@ -196,13 +210,3 @@ AlertDialogTrigger              — Root. Manages the open state and composes tr
 - **Focus management:** The alert dialog keeps focus while open and returns focus to the trigger when it closes.
 - **Outside click and keyboard:** Closing by clicking outside and the `Escape` key are disabled by default; enable them with `isDismissable` and `isKeyboardDismissDisabled`.
 - **Screen reader support:** Screen readers announce the dialog as an alertdialog, so users understand that immediate action is required.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. The v3 `AlertDialog` was a single wrapper reusing `DialogHeader`/`DialogFooter` from `dialog.tsx` inside an `OverlayWrapper`. The v2 codemod replaces unmodified copies with this file and reports the rest:
-
-- re-compose with `AlertDialogTrigger` (or controlled `isOpen`/`onOpenChange`); the `Backdrop`/`OverlayWrapper` wrapper is no longer needed.
-- replace `DialogHeader`/`DialogTitle`/`DialogDescription`/`DialogFooter` with the `AlertDialog*` equivalents.
-- replace `DialogClose` and plain `Button` children with `AlertDialogCancel` and `AlertDialogAction` so both close the dialog.
-
-The report lists every call site that needs this re-composition by hand.

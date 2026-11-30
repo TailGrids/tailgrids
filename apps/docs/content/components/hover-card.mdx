@@ -34,7 +34,7 @@ Built with React Aria Components and styled using Tailwind CSS and the Tailgrids
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add hover-card
+npx @tailgrids/cli@latest add hover-card
 ```
 
 </Accordion>
@@ -157,15 +157,3 @@ The container for the hover card contents.
 - **Screen reader support:** Use clear text or labels on the trigger so screen readers can describe what the hover card represents.
 - **Positioning and timing:** You can control open and close delays to make the interaction more usable and predictable.
 - **Controlled state:** You can control the open state manually to manage visibility in more complex or accessibility-focused use cases.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. Hover Card moved from Base UI's `PreviewCard` to React Aria Components:
-
-- `HoverCard` is now the **content** and `HoverCardTrigger` the **root**. Move the trigger element and the `HoverCard` inside one `HoverCardTrigger`.
-- `HoverCardContent` was removed in favour of `HoverCard`.
-- `side` and `align` are replaced by the single `placement` prop (e.g. `side="top" align="start"` → `placement="top start"`).
-- `sideOffset`/`alignOffset` are replaced by `offset`/`crossOffset`.
-- token classes are rewritten (`bg-background-50` → `bg-popover`, `border-base-50` → `border-border/50`, `text-text-50` → `text-foreground`).
-
-The restructuring cannot be done automatically, so the codemod reports each hover card call site for manual migration.

@@ -31,7 +31,7 @@ This Progress component is built with React and styled using Tailwind CSS. It di
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add progress
+npx @tailgrids/cli@latest add progress
 ```
 
 </Accordion>
@@ -136,11 +136,6 @@ The track (`bg-muted`) and the filled bar (`bg-primary`). Both accept `className
 ### ProgressLabel / ProgressValue
 
 `ProgressLabel` renders the bar's accessible label. `ProgressValue` renders the formatted value; pass a render function as `children` to customize it.
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `progress.tsx`. Call sites change shape and are reported, not rewritten: `progress={n}` becomes `value={n}` with a `ProgressTrack` / `ProgressIndicator` child, `withLabel` becomes a `ProgressValue` child, and `trackColor` / `barColor` become `className` on the track / indicator.
-
 ## Accessibility
 
 - Uses `role="progressbar`" for screen readers

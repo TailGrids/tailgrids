@@ -31,7 +31,7 @@ Built with React Aria Components and styled using Tailwind CSS and the Tailgrids
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add tooltip
+npx @tailgrids/cli@latest add tooltip
 ```
 
 </Accordion>
@@ -144,15 +144,3 @@ The popup containing the descriptive content.
 - Closes automatically when focus or pointer leaves
 - Fully keyboard accessible using the Tab key
 - Screen readers announce tooltip content when the trigger is focused
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. Tooltip moved from `@floating-ui/react` to React Aria Components and inverted its structure:
-
-- `Tooltip` is now the **content** and `TooltipTrigger` the **root**. Move the trigger element and the `Tooltip` inside one `TooltipTrigger`.
-- `TooltipContent` was removed in favour of `Tooltip`.
-- `asChild` is no longer needed: `TooltipTrigger` renders its first child directly (wrapped in `Focusable`).
-- `open` → `isOpen`, `initialOpen` → `defaultOpen`, `onOpenChange` unchanged, all moved to `TooltipTrigger`; `placement` moves to `Tooltip`.
-- token classes are rewritten (`bg-background-100` → `bg-popover`, `border-tooltip-border` → `border-border`, `text-tooltip-text` → `text-popover-foreground`).
-
-The restructuring cannot be done automatically, so the codemod reports each tooltip call site for manual migration.

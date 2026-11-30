@@ -34,7 +34,7 @@ It follows the shadcn React Aria chart API: a `ChartContainer` that takes a `con
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add chart
+npx @tailgrids/cli@latest add chart
 ```
 
 The CLI also writes the `--chart-1`…`--chart-5` variables into your main stylesheet. If it cannot find one, add them by hand with the block below.
@@ -197,6 +197,10 @@ The Chart components are thin wrappers around Recharts. For complete API details
 
 **Note:** `initialDimension` is required for the chart to render properly. If you don't provide it, you might get warning at the console.
 
+### ChartTooltip
+
+Re-export of Recharts `Tooltip` (`RechartsPrimitive.Tooltip`). Accepts all standard Recharts `Tooltip` props; pass `<ChartTooltipContent />` to `content` for Tailgrids styling.
+
 ### ChartTooltipContent
 
 Extends Recharts `TooltipContentProps`.
@@ -211,6 +215,10 @@ Extends Recharts `TooltipContentProps`.
 | `labelFormatter` | `(label, payload) => {}`        | -       | Custom formatter for the tooltip label.                                  |
 | `className`      | `string`                        | -       | Additional CSS classes for the tooltip container.                        |
 
+### ChartLegend
+
+Re-export of Recharts `Legend` (`RechartsPrimitive.Legend`). Accepts all standard Recharts `Legend` props; pass `<ChartLegendContent />` to `content` for Tailgrids styling.
+
 ### ChartLegendContent
 
 Extends Recharts `DefaultLegendContentProps`.
@@ -221,12 +229,16 @@ Extends Recharts `DefaultLegendContentProps`.
 | `hideIndicator` | `boolean`                     | `false` | Whether to hide the color indicator shape next to legend items. |
 | `className`     | `string`                      | -       | Additional CSS classes for the legend container.                |
 
-`ChartContainer` also exports `useChart` (read the config from a custom child) and `ChartStyle` (the component that injects the series CSS variables).
+### ChartStyle
 
-### Upgrading from v3
+Injects scoped CSS custom properties (`--color-<key>`) for each configured series in light mode and `.dark`. Rendered automatically by `ChartContainer`.
 
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `chart.tsx` with this version and writes the `--chart-1`…`--chart-5` variables into your stylesheet if they are missing. Call sites are **not** rewritten automatically because the chart API changed shape: `ChartTooltipContent indicator="square"` must become `indicator="dot"`, and series colors now come from `config` / `--chart-*` instead of hex values or `primary-*` classes. The migrate report flags each of these for review.
+| Prop     | Type          | Default | Description                                      |
+| :------- | :------------ | :------ | :----------------------------------------------- |
+| `id`     | `string`      | -       | **Required.** Unique chart id matching `data-chart`. |
+| `config` | `ChartConfig` | -       | **Required.** Series labels, icons, and colors.  |
 
+`ChartContainer` also exports `useChart` (read the config from a custom child).
 ## Accessibility
 
 - **Focus management:** The chart can receive focus and shows clear visual indicators when it is active.

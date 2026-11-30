@@ -34,7 +34,7 @@ Displays a list of options for the user to pick from, triggered by a button. Bui
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add select
+npx @tailgrids/cli@latest add select
 ```
 
 </Accordion>
@@ -239,6 +239,19 @@ The `Select` component supports the following state attributes on its container:
 | :---------- | :------- | :------ | :------------------------------------------------------ |
 | `className` | `string` | -       | Additional CSS classes to apply to the popover content. |
 
+### SelectPopover
+
+The underlying popover container used by `SelectContent`. Extends React Aria `Popover` props.
+
+| Prop          | Type              | Default | Description                                                     |
+| :------------ | :---------------- | :------ | :-------------------------------------------------------------- |
+| `placement`   | `Placement`       | -       | The placement of the popover relative to the trigger.           |
+| `offset`      | `number`          | -       | Distance between the trigger and the popover.                   |
+| `crossOffset` | `number`          | -       | Distance along the trigger's edge.                              |
+| `isNonModal`  | `boolean`         | `false` | Whether the popover allows interaction outside without closing. |
+| `children`    | `React.ReactNode` | -       | Content rendered inside the popover.                            |
+| `className`   | `string`          | -       | Additional CSS classes to apply to the popover.                 |
+
 ### SelectItem
 
 | Prop         | Type               | Default | Description                                                                                  |
@@ -259,11 +272,6 @@ The `Select` component supports the following state attributes on its container:
 Each accepts `className`. `SelectGroup` groups items, `SelectLabel` is the group heading, `SelectList` renders the list box, `SelectInput` adds a search field and `SelectEmpty` shows content when nothing matches.
 
 See [React Aria's Select](https://react-aria.adobe.com/Select) for more details.
-
-## Migrating from v3
-
-`label`, `description` and `errorMessage` props, `SelectLabel` (the field label), `SelectDescription` and `SelectErrorMessage` are replaced by `FieldLabel`, `FieldDescription` and `FieldError` from `field`. `SelectSection` is now `SelectGroup`, `SelectHeader` is now `SelectLabel`, and `SelectIndicator` is removed because the trigger renders its own chevron. `npx @tailgrids/cli migrate` reports these changes.
-
 ## Accessibility
 
 - **Keyboard Navigation**: Supports arrow keys to navigate options, Enter/Space to select, and Escape to close the menu.

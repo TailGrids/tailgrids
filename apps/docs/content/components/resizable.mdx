@@ -33,7 +33,7 @@ Built with `react-resizable-panels` and styled using Tailwind CSS, it supports h
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add resizable
+npx @tailgrids/cli@latest add resizable
 ```
 </Accordion>
 
@@ -149,11 +149,6 @@ The separator between panels that users can drag.
 | `withHandle` | `boolean` | `false` | Shows a visible handle icon. |
 | `disabled`   | `boolean` | `false` | Disables resizing.           |
 | `className`  | `string`  | -       | Additional CSS classes.      |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. The parts and props are unchanged; the codemod replaces an unmodified copied `resizable.tsx` with this version and rewrites old token classes inside it. The handle now uses `bg-border` and the brand focus ring (`bg-ring/50`, `ring-ring/20`). Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard support:** Users can resize panels using the `Arrow` keys. They can also use `Home` and `End` keys to quickly move to the minimum or maximum sizes.

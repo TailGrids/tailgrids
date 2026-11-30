@@ -32,7 +32,7 @@ This Badge component is built with React and styled using Tailwind CSS, giving d
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add badge
+npx @tailgrids/cli@latest add badge
 ```
 
 </Accordion>
@@ -121,11 +121,6 @@ Extends `span` element props.
 | `trailingIcon` | `React.ReactNode`                                                                                                                               | -           | Icon after the text    |
 | `className`  | `string`                                                                                                                                        | -           | Additional CSS classes |
 | `children`   | `React.ReactNode`                                                                                                                               | -           | Badge content          |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It rewrites `color` to `variant` (`gray` → `secondary`, `primary` → `default`, `error` → `destructive`) and `prefixIcon` / `suffixIcon` to `leadingIcon` / `trailingIcon`. The decorative colors (`cyan`, `sky`, `blue`, `violet`, `purple`, `pink`, `rose`, `orange`) were removed and are reported: use a semantic variant or Tailwind palette classes.
-
 ## Notes
 
 - Icons are automatically sized to `12px` (0.75rem) via the `[&>svg]:size-3` class

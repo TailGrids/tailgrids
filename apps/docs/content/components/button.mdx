@@ -34,7 +34,7 @@ This Button component is built on React Aria's `Button` and styled with Tailwind
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add button
+npx @tailgrids/cli@latest add button
 ```
 
 </Accordion>
@@ -168,6 +168,8 @@ export const LinkButtonExample = () => (
 
 ## API Reference
 
+### Button
+
 | Prop         | Type                                                                          | Default     | Description                                                                         |
 | :----------- | :---------------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
 | `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`   | `'default'` | Visual style variant                                                                |
@@ -179,10 +181,18 @@ export const LinkButtonExample = () => (
 
 `Button` also accepts every other React Aria `Button` prop. It exports `buttonVariants` (the `cva` definition) so other components can reuse the styles.
 
-### Upgrading from v3
+### LinkButton
 
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `button.tsx` with this version and rewrites call sites (`variant="primary"` → `default`, `danger` → `destructive`, `appearance="fill"` removed, `size="md"` → `default`, `iconOnly` → `icon*` sizes, `disabled` / `pending` → `isDisabled` / `isPending`, `buttonStyles` → `buttonVariants`). `readOnly` was removed. Use `--dry-run` to preview the diff.
+| Prop         | Type                                                                                 | Default     | Description                                                         |
+| :----------- | :----------------------------------------------------------------------------------- | :---------- | :------------------------------------------------------------------ |
+| `href`       | `string`                                                                             | -           | Destination URL for the link                                        |
+| `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`        | `'default'` | Visual style variant                                                |
+| `appearance` | `'default' \| 'outline'`                                                             | `'default'` | Solid, or a softer bordered version (ignored by `ghost` and `link`) |
+| `size`       | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Button size; `icon*` sizes are square, for icon-only buttons        |
+| `isDisabled` | `boolean`                                                                            | `false`     | Disable link interaction                                            |
+| `className`  | `string`                                                                             | -           | Additional CSS classes                                              |
 
+`LinkButton` also accepts every other React Aria `Link` prop.
 ## Accessibility
 
 - Built using React Aria `Button` which provides robust accessibility features across devices and input modalities

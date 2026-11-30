@@ -36,7 +36,7 @@ Built with React Aria Components' `RadioGroup` and `Radio` and styled with Tailw
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add radio-input
+npx @tailgrids/cli@latest add radio-input
 ```
 </Accordion>
 
@@ -192,11 +192,6 @@ Extends React Aria's `Radio` props.
 | `children`   | `ReactNode`    | -       | The option label                         |
 | `isDisabled` | `boolean`      | `false` | Disables this option                     |
 | `className`  | `string`       | -       | Additional CSS classes                   |
-
-## Migrating from v3
-
-`RadioInput` is now `RadioGroupItem`, and the options are wrapped in a `RadioGroup`. `name`, `checked`, `defaultChecked` and `onChange` move to the group as `name`, `value`, `defaultValue` and `onChange(value)`. `disabled` is `isDisabled`. `npx @tailgrids/cli migrate` reports these changes.
-
 ## Accessibility
 
 - **Group semantics:** `RadioGroup` renders `role="radiogroup"`; give it an accessible name with `aria-label` or a visible label.

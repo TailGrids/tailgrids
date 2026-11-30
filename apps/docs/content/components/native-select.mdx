@@ -33,7 +33,7 @@ Built with React and styled using Tailwind CSS and the Tailgrids theme tokens. I
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add native-select
+npx @tailgrids/cli@latest add native-select
 ```
 
 </Accordion>
@@ -150,11 +150,6 @@ Extends the native `select` element props.
 | Prop        | Type     | Default | Description            |
 | :---------- | :------- | :------ | :--------------------- |
 | `className` | `string` | -       | Additional CSS classes |
-
-## Migrating from v3
-
-`variant="error"` is now `isInvalid`, `variant="success"` is now `state="success"`, and `variant="default"` is removed. `npx @tailgrids/cli migrate` applies these changes.
-
 ## Accessibility
 
 - **Semantic structure:** Uses the native `<select>` element, so it follows standard form behavior by default.

@@ -31,7 +31,7 @@ This Button Group component is built with React and styled using Tailwind CSS, p
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add button-group
+npx @tailgrids/cli@latest add button-group
 ```
 
 </Accordion>
@@ -128,7 +128,3 @@ A `Separator` between grouped controls. Its `orientation` defaults to `'vertical
 ### ButtonGroupText
 
 A static, styled label (for example a currency symbol) rendered next to the grouped controls.
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `button-group.tsx`, and reports every `variant` and `size` on `ButtonGroup`: move them onto the child `Button`s. Plain `<button>` children are no longer styled as segments, so replace them with `Button`.

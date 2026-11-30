@@ -30,7 +30,7 @@ This Link component is built with React and styled using Tailwind CSS. It suppor
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add link
+npx @tailgrids/cli@latest add link
 ```
 
 </Accordion>
@@ -134,11 +134,6 @@ Extends `a` element props.
 | `children`  | `React.ReactNode`     | -        | Link content                 |
 | `target`    | `string`              | -        | Link target (e.g., `_blank`) |
 | `rel`       | `string`              | -        | Link relationship            |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `link.tsx` and rewrites call sites: `variant="dark"` becomes `variant="default"` and `linkStyles` becomes `linkVariants`. `Link` now wraps React Aria's `Link`, so `onPress` and router integration work.
-
 ## Accessibility
 
 - Uses semantic `<a>` elements for proper navigation

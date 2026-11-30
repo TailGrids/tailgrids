@@ -31,7 +31,7 @@ Built with [Base UI](https://base-ui.com/react/components/scroll-area) and style
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add scroll-area
+npx @tailgrids/cli@latest add scroll-area
 ```
 </Accordion>
 
@@ -116,11 +116,6 @@ The root component. It renders the Base UI viewport and scrollbars internally an
 | `orientation`           | `'vertical' \| 'horizontal' \| 'both'`                                                      | `'vertical'` | Which scrollbars to render.                                      |
 | `overflowEdgeThreshold` | `number \| { xStart?: number; xEnd?: number; yStart?: number; yEnd?: number } \| undefined` | `0`          | Threshold in pixels before overflow edge attributes are applied. |
 | `className`             | `string`                                                                                    | -            | Additional CSS classes for the root element.                     |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. `ScrollAreaViewport` and `ScrollBar` are now internal: render content directly inside `ScrollArea` and choose axes with the `orientation` prop (`"vertical" | "horizontal" | "both"`). The codemod reports call sites that still import or render the removed parts, and replaces an unmodified copied `scroll-area.tsx` with this version. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - **Keyboard support:** Users can scroll the content using keyboard keys when the scroll area is focused.

@@ -34,7 +34,7 @@ Built with React Aria and Framer Motion, and styled using Tailwind CSS and the T
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add drawer
+npx @tailgrids/cli@latest add drawer
 ```
 
 </Accordion>
@@ -248,14 +248,3 @@ A button with `slot="close"` that closes the nearest drawer.
 - **Screen reader support:** The drawer is announced as a modal, and background content is hidden while it is open.
 - **ARIA labeling:** Use `DrawerTitle` and `DrawerDescription` to provide clear context for screen readers.
 - **Gesture support:** Users can close the drawer with drag or swipe gestures, improving usability on touch devices.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. For Drawer it:
-
-- replaces an unmodified copied `drawer.tsx` with this version.
-- removes `DrawerBody`; make the body element `flex-1 overflow-y-auto` instead.
-- moves the drag handle: `showHandle` on `DrawerContent` became `showSwipeHandle` on `Drawer` (or render `DrawerSwipeHandle` directly). The codemod reports this prop change.
-- keeps `side` values unchanged and rewrites old token classes (`bg-background-100` → `bg-popover`, `border-base-100` → `border-border`, `text-title-50` → `text-title`, `text-text-100` → `text-muted-foreground`, `bg-foreground-soft-50` → `bg-muted-foreground`).
-
-New parts `DrawerPortal`, `DrawerOverlay` and `DrawerSwipeHandle` are available for custom compositions.

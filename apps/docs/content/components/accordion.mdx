@@ -33,7 +33,7 @@ This Accordion component is built on React Aria's `DisclosureGroup` and styled w
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add accordion
+npx @tailgrids/cli@latest add accordion
 ```
 </Accordion>
 
@@ -207,11 +207,6 @@ Holds the collapsible content for an accordion item. Maps to React Aria's `Discl
 | Data Attribute | Values    | Description                                          |
 | :------------- | :-------- | :--------------------------------------------------- |
 | `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. It renames `AccordionRoot` to `Accordion`, renames `AccordionItem`'s `value` prop to `id`, and replaces an unmodified copied `accordion.tsx` with this version. The five Tailgrids styles are kept as a Tailgrids-only `variant` (`style_one` … `style_five`). The old `type` / `collapsible` root props are replaced by React Aria's `allowsMultipleExpanded` and `defaultExpandedKeys`; the codemod reports them for manual review. Use `--dry-run` to preview the diff.
-
 ## Accessibility
 
 - Built on React Aria's `DisclosureGroup`, `Disclosure` and `DisclosurePanel`, which manage `aria-expanded`, `aria-controls` and `aria-labelledby`

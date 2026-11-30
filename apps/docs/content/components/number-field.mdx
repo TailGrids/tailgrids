@@ -36,7 +36,7 @@ The Number Field relies on the `react-aria-components` library.
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add number-field
+npx @tailgrids/cli@latest add number-field
 ```
 </Accordion>
 
@@ -254,6 +254,24 @@ The numeric input component with stepper buttons. Wraps React Aria's `NumberFiel
 | `className`          | `string`                                                                                                                                    | -          | Additional CSS classes to apply to the container.              |
 
 See the [React Aria NumberField documentation](https://react-aria.adobe.com/NumberField#numberfield) for more details.
+
+### NumberFieldGroup
+
+Groups the input and stepper buttons into a single layout. Extends React Aria `Group` props.
+
+| Prop        | Type              | Default | Description                           |
+| :---------- | :---------------- | :------ | :------------------------------------ |
+| `children`  | `React.ReactNode` | -       | The input and `NumberFieldAction`s    |
+| `className` | `string`          | -       | Additional CSS classes for the group  |
+
+### NumberFieldAction
+
+Stepper button for incrementing or decrementing the value. Extends React Aria `Button` props (except `slot`).
+
+| Prop        | Type                         | Default | Description                                       |
+| :---------- | :--------------------------- | :------ | :------------------------------------------------ |
+| `slot`      | `'decrement' \| 'increment'` | -       | **Required.** Controls whether the button steps down or up |
+| `className` | `string`                     | -       | Additional CSS classes for the stepper button     |
 
 ## Composition
 

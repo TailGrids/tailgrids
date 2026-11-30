@@ -31,7 +31,7 @@ This Toast component supports multiple variants, optional titles, action buttons
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add toast
+npx @tailgrids/cli@latest add toast
 ```
 
 </Accordion>
@@ -209,11 +209,3 @@ Accepts every [Sonner `Toaster` prop](https://sonner.emilkowal.ski/toaster). The
 
 **Note:**
 The standalone `Toast` component renders the visual notification. To manage a stack of notifications, mount `Toaster` and call Sonner's `toast()` helpers.
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. For Toast it:
-
-- replaces an unmodified copied `toast.tsx` with this version; the parts (`Toast`, `AvatarToast`) and their props are unchanged, and `Toaster` is new.
-- rewrites the status token classes to semantic tints: `bg-success-500/10` → `bg-success/10`, `text-success-500` → `text-success`, `bg-error-500/10` → `bg-destructive/10`, `text-error-500` → `text-destructive`, `bg-info-500/10` → `bg-info/10`, `bg-warning-500/10` → `bg-warning/10`, and the surface/border classes (`bg-background-100` → `bg-popover`, `border-base-200` → `border-border`, `text-title-50` → `text-title`, `text-text-100` → `text-muted-foreground`).
-- adds `sonner` as a dependency. Install it with `npm i sonner` to use `Toaster`.

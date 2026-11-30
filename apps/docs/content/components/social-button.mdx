@@ -30,7 +30,7 @@ This component focuses only on **visual presentation**. It does not handle authe
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add social-button
+npx @tailgrids/cli@latest add social-button
 ```
 
 </Accordion>
@@ -129,11 +129,6 @@ Extends `button` element props and inherits all Button component props.
 | `size`      | Button `size`     | -       | Inherited from `Button`        |
 | `isDisabled` | `boolean`        | `false` | Disable button interaction     |
 | `onPress`   | `(e: PressEvent) => void` | - | Press handler            |
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project (add `--dry-run` to preview the diff). It replaces an unmodified copied `social-button.tsx` and applies the Button rules to call sites (`variant="primary"` → `default`, `danger` → `destructive`, `appearance="fill"` → `appearance="default"`, `size="md"` → `default`, `iconOnly` → `icon*` sizes, `disabled` / `pending` → `isDisabled` / `isPending`).
-
 ## Accessibility
 
 - Built on top of the [Button](./button) component with all its accessibility features

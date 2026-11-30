@@ -32,7 +32,7 @@ The sidebar is themed with its own `--sidebar-*` CSS variables (light and `.dark
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add sidebar
+npx @tailgrids/cli@latest add sidebar
 ```
 
 The CLI also writes the `--sidebar-*` variables into your main stylesheet. If it cannot find one, add them by hand with the block below.
@@ -227,6 +227,14 @@ A React Aria `Button` that toggles the sidebar's open/collapsed state.
 
 Layout parts that accept `className` and spread the rest onto their element. Each sets a `data-sidebar` attribute (`"header"`, `"footer"`, `"content"`, `"group"`, `"group-content"`, `"group-label"`, `"separator"`, `"input"`). `SidebarGroupLabel` accepts an `elementType` to change its tag.
 
+### SidebarGroupAction
+
+Trailing action button inside a `SidebarGroup` (hidden when collapsed to icons). Accepts `className` and all standard `<button>` props, and sets `data-sidebar="group-action"`.
+
+### SidebarRail
+
+Interactive edge rail (`<button>`) rendered inside `Sidebar` to toggle the sidebar open/collapsed state. Accepts `className` and all standard `<button>` props, and sets `data-sidebar="rail"`.
+
 ### SidebarMenu / SidebarMenuItem
 
 The list (`ul`) and item (`li`) primitives for navigation.
@@ -266,7 +274,3 @@ The nested list (`ul`), item (`li`) and link/button primitives for secondary nav
 - **Screen reader support:** Active items, expanded groups, and navigation hierarchy are announced clearly.
 - **Collapsed state:** When collapsed to icons, provide tooltips or labels so users can still understand each navigation item.
 - **Mobile behavior:** On smaller screens, the sidebar behaves like an off-canvas panel built on a React Aria `Dialog`, with focus trapped within and background interactions disabled.
-
-### Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. It replaces an unmodified copied `sidebar.tsx` with this version and writes the `--sidebar-*` variables into your stylesheet if they are missing. Call sites keep working: the exported parts, `variant`, `size`, `isActive` and `tooltip` props are unchanged. New parts (`SidebarInset`, `SidebarRail`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuSkeleton`, `SidebarSeparator`, `SidebarInput`, `SidebarGroupAction`, `useSidebar`) are additions. The v3 `SidebarTrigger` used `onClick`; it now uses React Aria's `onPress`. Customised copies are reported for review.

@@ -34,7 +34,7 @@ This Popover component is built with React and styled using Tailwind CSS and the
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add popover
+npx @tailgrids/cli@latest add popover
 ```
 
 </Accordion>
@@ -196,13 +196,3 @@ Supporting text (`Text`), rendered in `text-muted-foreground`.
 - Focus is managed automatically when the popover opens and closes
 - Works with screen readers and assistive technologies
 - Supports modal focus trapping when enabled
-
-## Upgrading from v3
-
-Run `npx @tailgrids/cli migrate` in your project. For Popover it:
-
-- replaces an unmodified copied `popover.tsx` with this version.
-- removes `PopoverArrow` from the public API; the arrow is now internal to `Popover`, so delete the `<PopoverArrow />` element (the codemod reports it).
-- adds `PopoverTrigger`: compose it with a `Button` trigger, or keep controlling the popover with `isOpen`/`onOpenChange` and `triggerRef`.
-- keeps `placement` and `offset`; the default offset is now `4`.
-- rewrites old token classes (`bg-background-100` → `bg-popover`, `border-popover-border` → `border-border`).

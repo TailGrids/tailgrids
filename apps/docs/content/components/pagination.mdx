@@ -35,7 +35,7 @@ This Pagination component is built with React and styled using Tailwind CSS. It 
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add pagination
+npx @tailgrids/cli@latest add pagination
 ```
 
 </Accordion>
@@ -200,11 +200,21 @@ The pagination component is fully responsive, seamlessly adapting its layout and
 | `PaginationContent`  | The `ul` that holds the items.                                           |
 | `PaginationItem`     | An `li` wrapping one link or ellipsis.                                   |
 | `PaginationLink`     | A page link (React Aria `Link`). Set `isActive` for the current page.    |
+| `PaginationPage`     | A page button used by convenience mode (sets `aria-current="page"`).     |
 | `PaginationPrevious` | Link to the previous page.                                               |
 | `PaginationNext`     | Link to the next page.                                                   |
 | `PaginationEllipsis` | Marks skipped pages.                                                     |
 
 `currentPage`, `totalPages`, `onPageChange`, `variant` and `sideLayout` are Tailgrids-only conveniences on `Pagination`; they are ignored when you compose the parts yourself.
+
+### PaginationPage
+
+| Prop           | Type                     | Default     | Description                                       |
+| :------------- | :----------------------- | :---------- | :------------------------------------------------ |
+| `page`         | `number`                 | -           | **Required.** Page number displayed on the button |
+| `isActive`     | `boolean`                | -           | **Required.** Marks the page as currently active  |
+| `onPageChange` | `(page: number) => void` | -           | Handler called with `page` when clicked           |
+| `variant`      | `'default' \| 'compact'` | `'default'` | Visual button style                               |
 
 ## Accessibility
 
