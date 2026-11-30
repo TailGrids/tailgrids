@@ -6,7 +6,7 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
+} from "@/registry/ui/alert";
 import { Xmark2x } from "@tailgrids/icons";
 
 export default function AlertBasicPreview() {

@@ -3,7 +3,7 @@ import {
   AccordionItem,
   Accordion,
   AccordionTrigger
-} from "@/registry/core/accordion";
+} from "@/registry/ui/accordion";
 
 export function AccordionStyleOne() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeCalendar } from "@/registry/core/range-calendar";
+import { RangeCalendar } from "@/registry/ui/range-calendar";
 
 export default function RangeCalendarMultipleMonthsPreview() {
   return (

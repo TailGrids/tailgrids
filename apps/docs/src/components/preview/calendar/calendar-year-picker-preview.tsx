@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar } from "@/registry/core/calendar";
+import { Calendar } from "@/registry/ui/calendar";
 
 export default function CalendarYearPickerPreview() {
   return (

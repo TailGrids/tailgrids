@@ -1,7 +1,7 @@
 "use client";
 
-import { FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
+import { FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
 import { useId } from "react";
 
 export default function InputCustomPreview() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@/registry/core/switch";
+import { Switch } from "@/registry/ui/switch";
 
 export default function SwitchVariantsPreview() {
   return (

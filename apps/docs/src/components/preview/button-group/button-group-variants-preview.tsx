@@ -1,9 +1,9 @@
-import { Button, LinkButton } from "@/registry/core/button";
+import { Button, LinkButton } from "@/registry/ui/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText
-} from "@/registry/core/button-group";
+} from "@/registry/ui/button-group";
 
 export default function ButtonGroupVariantsPreview() {
   return (
@@ -19,7 +19,7 @@ export default function ButtonGroupVariantsPreview() {
         <ButtonGroupSeparator />
         <Button variant="secondary">Secondary</Button>
         <ButtonGroupSeparator />
-        <LinkButton variant="ghost" href="#">
+        <LinkButton variant="secondary" href="#">
           Link
         </LinkButton>
       </ButtonGroup>

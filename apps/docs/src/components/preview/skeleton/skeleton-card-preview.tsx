@@ -1,4 +1,4 @@
-import { Skeleton } from "@/registry/core/skeleton";
+import { Skeleton } from "@/registry/ui/skeleton";
 
 export default function SkeletonCardPreview() {
   return (

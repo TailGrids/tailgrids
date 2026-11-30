@@ -6,7 +6,7 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
+} from "@/registry/ui/alert";
 
 export default function AlertVariantsPreview() {
   return (

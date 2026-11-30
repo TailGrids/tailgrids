@@ -6,8 +6,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle
-} from "@/registry/core/alert-dialog";
-import { Button } from "@/registry/core/button";
+} from "@/registry/ui/alert-dialog";
+import { Button } from "@/registry/ui/button";
 import { useState } from "react";
 
 export default function AlertDialogControlledPreview() {

@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
 
 export default function SelectCustomValuesPreview() {
   return (

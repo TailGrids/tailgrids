@@ -1,4 +1,4 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import { RefreshCircle1Clockwise } from "@tailgrids/icons";
 
 export default function ButtonDisabledPreview() {

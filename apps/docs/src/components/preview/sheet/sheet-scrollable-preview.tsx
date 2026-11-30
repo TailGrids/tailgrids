@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Sheet,
   SheetDescription,
@@ -8,7 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/core/sheet";
+} from "@/registry/ui/sheet";
 
 export default function SheetScrollablePreview() {
   const SKELETON_ITEMS = Array.from({ length: 20 });

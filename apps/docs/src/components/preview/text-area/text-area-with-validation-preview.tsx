@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   FieldDescription,
   FieldError,
   FieldLabel
-} from "@/registry/core/field";
-import { Textarea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 import { useState, type FormEvent } from "react";
 import { Form } from "react-aria-components";
 

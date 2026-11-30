@@ -1,12 +1,12 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   ChartContainer,
   type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/core/chart";
+} from "@/registry/ui/chart";
 import { useState } from "react";
 import {
   Area,

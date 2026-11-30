@@ -9,7 +9,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger
-} from "@/registry/core/context-menu";
+} from "@/registry/ui/context-menu";
 
 export function ContextMenuTextSelection() {
   return (

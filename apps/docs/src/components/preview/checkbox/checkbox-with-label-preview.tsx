@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox } from "@/registry/core/checkbox";
+import { Checkbox } from "@/registry/ui/checkbox";
 
 export default function CheckboxWithLabelPreview() {
   return (

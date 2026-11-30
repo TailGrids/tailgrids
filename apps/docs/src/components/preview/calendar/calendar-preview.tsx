@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, type DateValue } from "@/registry/core/calendar";
+import { Calendar, type DateValue } from "@/registry/ui/calendar";
 import { isWeekend } from "@internationalized/date";
 import { useLocale } from "react-aria-components";
 

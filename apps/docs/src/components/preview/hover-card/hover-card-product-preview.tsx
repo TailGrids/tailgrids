@@ -1,6 +1,6 @@
 "use client";
 
-import { HoverCard, HoverCardTrigger } from "@/registry/core/hover-card";
+import { HoverCard, HoverCardTrigger } from "@/registry/ui/hover-card";
 import Image from "next/image";
 
 export default function HoverCardProductPreview() {

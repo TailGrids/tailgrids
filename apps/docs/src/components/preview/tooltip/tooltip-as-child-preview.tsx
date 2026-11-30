@@ -1,6 +1,6 @@
 "use client";
 
-import { Tooltip, TooltipTrigger } from "@/registry/core/tooltip";
+import { Tooltip, TooltipTrigger } from "@/registry/ui/tooltip";
 
 export default function TooltipAsChildPreview() {
   return (

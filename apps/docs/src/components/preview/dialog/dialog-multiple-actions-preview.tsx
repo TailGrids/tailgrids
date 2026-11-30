@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonVariants } from "@/registry/core/button";
+import { Button, buttonVariants } from "@/registry/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/core/dialog";
+} from "@/registry/ui/dialog";
 import {
   Envelope1,
   FileTextMultiple,

@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Dialog,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/registry/core/dialog";
+} from "@/registry/ui/dialog";
 import { useState } from "react";
 
 export default function DialogControlledPreview() {

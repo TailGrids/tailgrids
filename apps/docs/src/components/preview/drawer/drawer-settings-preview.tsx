@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   Drawer,
   DrawerContent,
@@ -8,10 +8,10 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/core/drawer";
-import { Label } from "@/registry/core/label";
+} from "@/registry/ui/drawer";
+import { Label } from "@/registry/ui/label";
 import { Gear1 } from "@tailgrids/icons";
-import { Switch } from "@/registry/core/switch";
+import { Switch } from "@/registry/ui/switch";
 
 
 function SettingsRow({

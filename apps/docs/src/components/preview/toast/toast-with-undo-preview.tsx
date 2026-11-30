@@ -1,5 +1,5 @@
 "use client";
-import { Toast } from "@/registry/core/toast";
+import { Toast } from "@/registry/ui/toast";
 import { useEffect, useState } from "react";
 
 export default function ToastWithUndoPreview() {

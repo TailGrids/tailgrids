@@ -1,6 +1,6 @@
 "use client";
 
-import { Slider } from "@/registry/core/slider";
+import { Slider } from "@/registry/ui/slider";
 import { cn } from "@/utils/cn";
 import { useState } from "react";
 

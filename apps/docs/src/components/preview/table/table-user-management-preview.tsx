@@ -1,9 +1,9 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/core/avatar";
-import { Badge } from "@/registry/core/badge";
-import { Checkbox } from "@/registry/core/checkbox";
-import { Pagination } from "@/registry/core/pagination";
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar";
+import { Badge } from "@/registry/ui/badge";
+import { Checkbox } from "@/registry/ui/checkbox";
+import { Pagination } from "@/registry/ui/pagination";
 import {
   TableBody,
   TableCell,
@@ -11,7 +11,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { cn } from "@/utils/cn";
 import { useState } from "react";
 

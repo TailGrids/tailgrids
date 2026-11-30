@@ -6,7 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger
-} from "@/registry/core/navigation-menu";
+} from "@/registry/ui/navigation-menu";
 import {
   ArrowRight,
   Bolt1,

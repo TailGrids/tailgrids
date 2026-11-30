@@ -1,5 +1,5 @@
-import { Button } from "@/registry/core/button";
-import { ButtonGroup } from "@/registry/core/button-group";
+import { Button } from "@/registry/ui/button";
+import { ButtonGroup } from "@/registry/ui/button-group";
 
 export default function ButtonGroupSizesPreview() {
   return (

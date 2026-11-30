@@ -2,7 +2,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { Locked3 } from "@tailgrids/icons";
 
 export default function CollapsibleDisabledPreview() {

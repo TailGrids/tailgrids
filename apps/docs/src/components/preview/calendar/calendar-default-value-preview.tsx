@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar } from "@/registry/core/calendar";
+import { Calendar } from "@/registry/ui/calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
 
 export default function CalendarDefaultValuePreview() {

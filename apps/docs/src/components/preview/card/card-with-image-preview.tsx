@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/core/badge";
-import { Card } from "@/registry/core/card";
+import { Badge } from "@/registry/ui/badge";
+import { Card } from "@/registry/ui/card";
 import Image from "next/image";
 
 export default function CardArticlePreview() {

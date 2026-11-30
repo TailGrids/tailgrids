@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -9,11 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/core/dialog";
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
-import { Textarea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/dialog";
+import { Input } from "@/registry/ui/input";
+import { Label } from "@/registry/ui/label";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function DialogCollectInputPreview() {
   return (

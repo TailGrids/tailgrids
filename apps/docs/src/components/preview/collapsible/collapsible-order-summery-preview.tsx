@@ -1,9 +1,9 @@
-import { Badge } from "@/registry/core/badge";
+import { Badge } from "@/registry/ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 
 export default function CollapsibleOrderSummeryPreview() {
   return (

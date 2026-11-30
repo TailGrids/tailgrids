@@ -8,8 +8,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
-import { FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/combobox";
+import { FieldLabel } from "@/registry/ui/field";
 import {
   Briefcase4,
   Buildings11,

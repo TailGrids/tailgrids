@@ -1,4 +1,4 @@
-import { Progress, ProgressIndicator, ProgressTrack } from "@/registry/core/progress";
+import { Progress, ProgressIndicator, ProgressTrack } from "@/registry/ui/progress";
 
 export default function ProgressCustomPreview() {
   return (

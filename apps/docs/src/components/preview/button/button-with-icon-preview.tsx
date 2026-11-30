@@ -1,4 +1,4 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import { Download1, Plus } from "@tailgrids/icons";
 
 export default function ButtonWithIconPreview() {

@@ -1,6 +1,6 @@
-import { Checkbox } from "@/registry/core/checkbox";
-import { List } from "@/registry/core/list";
-import { RadioGroup, RadioGroupItem } from "@/registry/core/radio-input";
+import { Checkbox } from "@/registry/ui/checkbox";
+import { List } from "@/registry/ui/list";
+import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-input";
 
 export default function ListWithInputsPreview() {
   const features = [

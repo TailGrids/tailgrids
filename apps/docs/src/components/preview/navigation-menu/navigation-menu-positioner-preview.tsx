@@ -10,7 +10,7 @@ import {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger
-} from "@/registry/core/navigation-menu";
+} from "@/registry/ui/navigation-menu";
 import Image from "next/image";
 import { useRef } from "react";
 

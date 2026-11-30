@@ -13,7 +13,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger
-} from "@/registry/core/sidebar";
+} from "@/registry/ui/sidebar";
 import {
   AngleDoubleLeft,
   Calendar,

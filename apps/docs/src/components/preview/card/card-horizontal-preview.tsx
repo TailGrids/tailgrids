@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { Card } from "@/registry/core/card";
+import { Button } from "@/registry/ui/button";
+import { Card } from "@/registry/ui/card";
 import { ChevronRight } from "@tailgrids/icons";
 import Image from "next/image";
 
@@ -10,7 +10,7 @@ export default function CardHorizontalPreview() {
     <div className="w-full max-w-200 flex flex-col items-center gap-8 mx-auto">
       {/* Horizontal Card Section */}
       <div className="flex flex-col gap-3 w-full">
-        <Card className="flex-col md:flex-row overflow-hidden border-none shadow-none md:min-w-0 bg-card">
+        <Card className="flex-col md:flex-row overflow-hidden md:min-w-0">
           <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
             <h3 className="text-xl md:text-2xl font-bold text-title mb-2 leading-tight">
               Barry Geraghty’s blog Vango runs unchained up in trip.
@@ -42,11 +42,11 @@ export default function CardHorizontalPreview() {
       </div>
 
       {/* Separator */}
-      <div className="w-full h-px bg-(--border-border)" />
+      <div className="w-full h-px bg-border" />
 
       {/* Vertical Card Section */}
       <div className="flex flex-col gap-3 w-full max-w-92.5">
-        <Card className="w-full flex flex-col overflow-hidden border-none shadow-none">
+        <Card className="w-full flex flex-col overflow-hidden">
           <div className="relative w-full h-60">
             <Image
               src="/docs/images/demo/building-2.webp"

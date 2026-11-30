@@ -1,4 +1,4 @@
-import { List } from "@/registry/core/list";
+import { List } from "@/registry/ui/list";
 import { CheckCircle1 } from "@tailgrids/icons";
 
 export default function ListWithIconsPreview() {

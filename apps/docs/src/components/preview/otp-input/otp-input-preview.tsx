@@ -1,11 +1,11 @@
 "use client";
 
-import { Field, FieldLabel } from "@/registry/core/field";
+import { Field, FieldLabel } from "@/registry/ui/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
-} from "@/registry/core/otp-input";
+} from "@/registry/ui/otp-input";
 
 export default function OtpInputPreview() {
   return (

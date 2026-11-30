@@ -6,8 +6,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/select";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
 
 export default function SelectWithLabelPreview() {
   return (

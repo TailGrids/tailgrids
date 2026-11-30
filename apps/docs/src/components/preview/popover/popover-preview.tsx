@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Popover,
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger
-} from "@/registry/core/popover";
+} from "@/registry/ui/popover";
 
 export default function PopoverPreview() {
   return (

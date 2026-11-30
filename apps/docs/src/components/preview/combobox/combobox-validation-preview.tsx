@@ -7,8 +7,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
-import { FieldError, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/combobox";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
 
 export default function ComboboxValidationPreview() {
   return (

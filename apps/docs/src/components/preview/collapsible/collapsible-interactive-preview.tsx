@@ -4,7 +4,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { Check, Copy1, Eye, EyeDisabled } from "@tailgrids/icons";
 import { useState } from "react";
 

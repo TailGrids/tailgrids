@@ -3,7 +3,7 @@ import {
   ProgressIndicator,
   ProgressTrack,
   ProgressValue
-} from "@/registry/core/progress";
+} from "@/registry/ui/progress";
 
 export default function ProgressWithLabelPreview() {
   return (

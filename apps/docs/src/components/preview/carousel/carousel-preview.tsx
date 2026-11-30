@@ -4,7 +4,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 
 export default function CarouselPreview() {
   return (
@@ -19,8 +19,16 @@ export default function CarouselPreview() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="left-4" />
-        <CarouselNext className="right-4" />
+        <CarouselPrevious
+          variant="default"
+          appearance="outline"
+          className="left-4"
+        />
+        <CarouselNext
+          variant="default"
+          appearance="outline"
+          className="right-4"
+        />
       </Carousel>
     </div>
   );

@@ -4,7 +4,7 @@ import {
   RangeCalendar,
   type DateValue,
   type RangeValue
-} from "@/registry/core/range-calendar";
+} from "@/registry/ui/range-calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { Check, InfoTriangle } from "@tailgrids/icons";
 import { useState } from "react";

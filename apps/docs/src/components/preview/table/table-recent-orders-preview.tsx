@@ -1,15 +1,15 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
-import { Input } from "@/registry/core/input";
+import { Badge } from "@/registry/ui/badge";
+import { Input } from "@/registry/ui/input";
 
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 
-import { buttonVariants } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   TableBody,
   TableCell,
@@ -17,7 +17,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { Search1, SlidersDoubleHorizontal } from "@tailgrids/icons";
 import Image from "next/image";
 
@@ -89,17 +89,15 @@ export default function TableRecentOrdersPreview() {
           </div>
 
           <DropdownMenuTrigger>
-            <button
-              className={buttonVariants({
-                appearance: "outline",
-                size: "xs",
-                className: "pl-3.25 py-1 font-semibold gap-2"
-              })}
+            <Button
+              appearance="outline"
+              size="xs"
+              className="pl-3.25 py-1 font-semibold gap-2"
             >
               <SlidersDoubleHorizontal />
 
               <span>Filter</span>
-            </button>
+            </Button>
 
             <DropdownMenu placement="bottom end" className="p-2">
               <DropdownMenuItem>All Orders</DropdownMenuItem>

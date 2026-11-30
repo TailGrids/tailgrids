@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 import { Gear1, PieChart1, UserMultiple1 } from "@tailgrids/icons";
 
 export default function TabsHorizontalPreview() {
@@ -6,7 +6,7 @@ export default function TabsHorizontalPreview() {
     <div className="mx-auto w-full max-w-lg">
       <Tabs
         defaultSelectedKey="team"
-        orientation="horizontal"
+        orientation="vertical"
         variant="default"
       >
         <TabsList>

@@ -5,11 +5,9 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupAction,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -18,9 +16,8 @@ import {
   SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
-  SidebarSeparator,
   SidebarTrigger
-} from "@/registry/core/sidebar";
+} from "@/registry/ui/sidebar";
 import {
   BotUser1,
   ChevronRight,
@@ -28,10 +25,10 @@ import {
   Gear1,
   MenuHamburger1,
   OpenBook,
-  Plus,
   User2
 } from "@tailgrids/icons";
 import * as React from "react";
+import { Disclosure, DisclosurePanel } from "react-aria-components";
 
 const data = {
   user: {
@@ -95,13 +92,17 @@ export default function SidebarDemo() {
   const [activeTeam] = React.useState(data.teams[0]!);
 
   return (
-    <div className="flex h-150 w-full rounded-xl border border-border overflow-hidden bg-background shadow-sm">
+    <div className="flex h-150 w-full rounded-xl border border-border overflow-hidden bg-background shadow-sm [--sidebar-border:var(--border)]">
       <SidebarProvider className="h-full">
         <Sidebar collapsible="icon" showSheetCloseButton={false} className="h-full">
-          <SidebarHeader>
+          <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-4 py-0 group-data-[collapsible=icon]:px-0">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" tooltip={activeTeam.name}>
+                <SidebarMenuButton
+                  size="lg"
+                  tooltip={activeTeam.name}
+                  className="group-data-[collapsible=icon]:mx-auto"
+                >
                   <span className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                     <Code1Square className="size-4!" />
                   </span>
@@ -118,42 +119,46 @@ export default function SidebarDemo() {
             </SidebarMenu>
           </SidebarHeader>
 
-          <SidebarSeparator />
-
           <SidebarContent className="px-4 group-data-[collapsible=icon]:px-2">
             <SidebarGroup>
               <SidebarGroupLabel>Platform</SidebarGroupLabel>
-              <SidebarGroupAction aria-label="Add project" title="Add project">
-                <Plus />
-              </SidebarGroupAction>
-
               <SidebarMenu>
                 {data.navMain.map(item => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      tooltip={item.title}
-                      isActive={item.isActive}
+                    <Disclosure
+                      defaultExpanded={item.isActive}
+                      className="group/collapsible"
                     >
-                      <item.icon />
-                      <span>{item.title}</span>
-                      <ChevronRight className="ml-auto size-4! transition-transform duration-200 group-data-expanded/menu-item:rotate-90" />
-                    </SidebarMenuButton>
-                    {item.badge ? <SidebarMenuBadge>{item.badge}</SidebarMenuBadge> : null}
-                    <SidebarMenuAction showOnHover aria-label={`More ${item.title}`}>
-                      <Plus />
-                    </SidebarMenuAction>
+                      <SidebarMenuButton
+                        slot="trigger"
+                        tooltip={item.title}
+                        isActive={item.isActive}
+                        className={item.badge ? "pr-11" : undefined}
+                      >
+                        <item.icon />
+                        <span className="group-data-[collapsible=icon]:hidden">
+                          {item.title}
+                        </span>
+                        <ChevronRight className="ml-auto size-4! group-data-[collapsible=icon]:hidden transition-transform duration-200 group-data-expanded/collapsible:rotate-90" />
+                      </SidebarMenuButton>
+                      {item.badge ? (
+                        <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
+                      ) : null}
 
-                    {item.items?.length ? (
-                      <SidebarMenuSub>
-                        {item.items.map(subItem => (
-                          <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton href={subItem.url}>
-                              <span>{subItem.title}</span>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    ) : null}
+                      {item.items?.length ? (
+                        <DisclosurePanel>
+                          <SidebarMenuSub>
+                            {item.items.map(subItem => (
+                              <SidebarMenuSubItem key={subItem.title}>
+                                <SidebarMenuSubButton href={subItem.url}>
+                                  <span>{subItem.title}</span>
+                                </SidebarMenuSubButton>
+                              </SidebarMenuSubItem>
+                            ))}
+                          </SidebarMenuSub>
+                        </DisclosurePanel>
+                      ) : null}
+                    </Disclosure>
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>

@@ -6,8 +6,8 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
-import { Button } from "@/registry/core/button";
+} from "@/registry/ui/alert";
+import { Button } from "@/registry/ui/button";
 import { RefreshCircle3Clockwise, Xmark2x } from "@tailgrids/icons";
 
 export default function AlertFlexibilityPreview() {

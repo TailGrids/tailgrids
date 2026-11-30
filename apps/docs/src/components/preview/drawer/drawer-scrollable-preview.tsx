@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   Drawer,
   DrawerClose,
@@ -10,7 +10,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/core/drawer";
+} from "@/registry/ui/drawer";
 
 export default function DrawerScrollablePreview() {
   return (

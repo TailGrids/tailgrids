@@ -5,9 +5,9 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from "@/registry/core/input-group";
-import { FieldLabel } from "@/registry/core/field";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/input-group";
+import { FieldLabel } from "@/registry/ui/field";
+import { TextField } from "@/registry/ui/text-field";
 import { Eye, EyeDisabled, Send4, Xmark } from "@tailgrids/icons";
 import { useState } from "react";
 

@@ -1,4 +1,4 @@
-import { SocialButton } from "@/registry/core/social-button";
+import { SocialButton } from "@/registry/ui/social-button";
 
 const SocialButtonCustomPreview = () => {
   return (

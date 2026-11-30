@@ -7,7 +7,7 @@ import {
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuTrigger
-} from "@/registry/core/context-menu";
+} from "@/registry/ui/context-menu";
 import * as React from "react";
 
 function toSet(keys: "all" | Iterable<React.Key>) {
@@ -17,12 +17,14 @@ function toSet(keys: "all" | Iterable<React.Key>) {
 }
 
 export function ContextMenuRadioCheckbox() {
-  const [bookmarks, setBookmarks] = React.useState<Set<string>>(new Set(["bookmarks"]));
+  const [bookmarks, setBookmarks] = React.useState<Set<string>>(
+    new Set(["bookmarks"])
+  );
   const [theme, setTheme] = React.useState<Set<string>>(new Set(["system"]));
 
   return (
-    <div className="flex flex-col gap-6 sm:flex-row">
-      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
+    <div className="flex flex-col gap-6 sm:flex-row w-full">
+      <ContextMenuTrigger className="flex h-37.5 w-1/2 max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
         Right click for checkboxes
         <ContextMenu
           className="w-64"

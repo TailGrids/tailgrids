@@ -1,7 +1,7 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
-import { Switch } from "@/registry/core/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
+import { Switch } from "@/registry/ui/switch";
 import { cn } from "@/utils/cn";
 import {
   BarChartSquare,

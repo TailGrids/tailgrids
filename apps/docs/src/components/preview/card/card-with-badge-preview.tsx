@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardAction, CardHeader } from "@/registry/core/card";
+import { Card, CardAction, CardHeader } from "@/registry/ui/card";
 import Image from "next/image";
 
 export default function CardWithBadgePreview() {

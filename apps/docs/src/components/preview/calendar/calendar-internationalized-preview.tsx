@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar } from "@/registry/core/calendar";
+import { Calendar } from "@/registry/ui/calendar";
 import { I18nProvider } from "react-aria-components";
 
 export default function CalendarInternationalizedPreview() {

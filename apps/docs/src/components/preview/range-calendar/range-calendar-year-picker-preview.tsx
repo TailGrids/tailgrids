@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeCalendar } from "@/registry/core/range-calendar";
+import { RangeCalendar } from "@/registry/ui/range-calendar";
 import { CalendarDate } from "@internationalized/date";
 
 export default function RangeCalendarYearPickerPreview() {

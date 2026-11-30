@@ -5,7 +5,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupTextarea
-} from "@/registry/core/input-group";
+} from "@/registry/ui/input-group";
 import { Microphone1, Paperclip2, Send4 } from "@tailgrids/icons";
 import { useState } from "react";
 

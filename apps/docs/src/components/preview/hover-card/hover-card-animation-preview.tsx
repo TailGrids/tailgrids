@@ -1,6 +1,6 @@
 "use client";
 
-import { HoverCard, HoverCardTrigger } from "@/registry/core/hover-card";
+import { HoverCard, HoverCardTrigger } from "@/registry/ui/hover-card";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 

@@ -1,16 +1,16 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle
-} from "@/registry/core/card";
+} from "@/registry/ui/card";
 import { Phone } from "@tailgrids/icons";
 
 export default function CardResponsivenessPreview() {
   return (
-    <Card className="w-full max-w-full md:max-w-md bg-background gap-y-9">
+    <Card className="w-full max-w-full md:max-w-md gap-y-9">
       <CardHeader className="px-7 pt-8 text-center">
         <span className="size-16 mx-auto flex items-center justify-center rounded-full bg-primary/10 dark:bg-primary/15">
           <Phone className="text-xl text-primary" />

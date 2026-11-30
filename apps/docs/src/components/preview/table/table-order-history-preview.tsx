@@ -1,12 +1,12 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
-import { Pagination } from "@/registry/core/pagination";
+import { Badge } from "@/registry/ui/badge";
+import { Pagination } from "@/registry/ui/pagination";
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import {
   TableBody,
   TableCell,
@@ -14,9 +14,10 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { ArrowBothDirectionHorizontal2, MenuKebab1 } from "@tailgrids/icons";
 import { useState } from "react";
+import { Button } from "react-aria-components";
 
 const DATA = [
   {
@@ -72,9 +73,9 @@ export default function TableOrderHistoryPreview() {
           </p>
         </div>
         <DropdownMenuTrigger>
-          <button className="p-2 hover:bg-muted rounded-full cursor-pointer outline-none">
+          <Button className="p-2 hover:bg-muted rounded-full cursor-pointer outline-none">
             <MenuKebab1 className="h-5 w-5 text-muted-foreground" />
-          </button>
+          </Button>
           <DropdownMenu placement="bottom end" className="p-2">
             <DropdownMenuItem>Export as CSV</DropdownMenuItem>
             <DropdownMenuItem>Print Report</DropdownMenuItem>

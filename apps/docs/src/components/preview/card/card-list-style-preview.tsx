@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle
-} from "@/registry/core/card";
+} from "@/registry/ui/card";
 import { CheckCircle1, StarFatFalling } from "@tailgrids/icons";
 
 export default function CardListStylePreview() {

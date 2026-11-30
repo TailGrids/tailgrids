@@ -1,8 +1,8 @@
 "use client";
 
-import { FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
-import { TextField } from "@/registry/core/text-field";
+import { FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { TextField } from "@/registry/ui/text-field";
 import { useState } from "react";
 
 export default function TextFieldControlled() {

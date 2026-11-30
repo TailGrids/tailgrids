@@ -1,5 +1,5 @@
 "use client";
-import { AvatarToast } from "@/registry/core/toast";
+import { AvatarToast } from "@/registry/ui/toast";
 import { useEffect, useState } from "react";
 
 export default function ToastAvatarPreview() {

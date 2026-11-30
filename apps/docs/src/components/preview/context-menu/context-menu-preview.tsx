@@ -8,7 +8,7 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger
-} from "@/registry/core/context-menu";
+} from "@/registry/ui/context-menu";
 
 export function ContextMenuPreview() {
   return (

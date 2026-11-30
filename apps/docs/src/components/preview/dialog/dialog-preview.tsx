@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/core/dialog";
+} from "@/registry/ui/dialog";
 
 export default function DialogPreview() {
   return (

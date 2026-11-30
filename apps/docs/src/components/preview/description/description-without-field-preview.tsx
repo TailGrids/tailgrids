@@ -1,8 +1,8 @@
 "use client";
 
-import { Description } from "@/registry/core/description";
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
+import { Description } from "@/registry/ui/description";
+import { Input } from "@/registry/ui/input";
+import { Label } from "@/registry/ui/label";
 
 export default function DescriptionWithoutFieldPreview() {
   return (

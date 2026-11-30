@@ -2,7 +2,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 
 export default function CollapsibleDefaultOpenPreview() {
   return (

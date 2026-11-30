@@ -1,7 +1,7 @@
 import {
   NativeSelect,
   NativeSelectOption
-} from "@/registry/core/native-select";
+} from "@/registry/ui/native-select";
 
 export default function NativeSelectDisabledPreview() {
   return (

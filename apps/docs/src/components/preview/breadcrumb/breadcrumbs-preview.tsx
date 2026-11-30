@@ -4,7 +4,7 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage
-} from "@/registry/core/breadcrumbs";
+} from "@/registry/ui/breadcrumbs";
 
 export default function BreadcrumbsPreview() {
   return (

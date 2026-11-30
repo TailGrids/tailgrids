@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/core/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar";
 import { teamMembersWithSize } from "./data";
 
 export default function AvatarSizesPreview() {

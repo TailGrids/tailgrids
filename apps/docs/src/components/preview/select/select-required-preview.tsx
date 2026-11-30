@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { FieldError, FieldLabel } from "@/registry/core/field";
+import { Button } from "@/registry/ui/button";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
 
 export default function SelectRequiredPreview() {
   return (

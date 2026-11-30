@@ -8,8 +8,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/combobox";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
 
 export default function ComboboxLabelDescriptionPreview() {
   return (

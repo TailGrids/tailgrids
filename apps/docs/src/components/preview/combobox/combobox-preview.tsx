@@ -8,7 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
+} from "@/registry/ui/combobox";
 
 export default function ComboboxPreview() {
   return (

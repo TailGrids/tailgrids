@@ -9,7 +9,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut
-} from "@/registry/core/command";
+} from "@/registry/ui/command";
 import {
   Calendar,
   CreditCard,

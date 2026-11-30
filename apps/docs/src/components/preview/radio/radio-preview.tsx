@@ -1,6 +1,6 @@
 "use client";
 
-import { RadioGroup, RadioGroupItem } from "@/registry/core/radio-input";
+import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-input";
 
 export default function RadioPreview() {
   return (

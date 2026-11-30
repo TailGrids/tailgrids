@@ -1,4 +1,4 @@
-import { Separator } from "@/registry/core/separator";
+import { Separator } from "@/registry/ui/separator";
 
 export default function SeparatorDecorativePreview() {
   return (

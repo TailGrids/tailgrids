@@ -1,10 +1,10 @@
 "use client";
 
-import { Label } from "@/registry/core/label";
+import { Label } from "@/registry/ui/label";
 import {
   NativeSelect,
   NativeSelectOption
-} from "@/registry/core/native-select";
+} from "@/registry/ui/native-select";
 
 export default function LabelSelectPreview() {
   return (

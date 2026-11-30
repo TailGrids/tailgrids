@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader } from "@/registry/core/card";
+import { Card, CardContent, CardHeader } from "@/registry/ui/card";
 import Image from "next/image";
 
 export default function CardWithAvatarPreview() {

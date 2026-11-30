@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
 export default function CarouselPluginPreview() {
@@ -34,8 +34,16 @@ export default function CarouselPluginPreview() {
           ))}
         </CarouselContent>
         <div className="flex justify-end gap-2 mt-4">
-          <CarouselPrevious className="static translate-y-0" />
-          <CarouselNext className="static translate-y-0" />
+          <CarouselPrevious
+            variant="default"
+            appearance="outline"
+            className="static translate-y-0"
+          />
+          <CarouselNext
+            variant="default"
+            appearance="outline"
+            className="static translate-y-0"
+          />
         </div>
       </Carousel>
     </div>

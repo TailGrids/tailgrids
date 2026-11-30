@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/core/badge";
+import { Badge } from "@/registry/ui/badge";
 import {
   TableBody,
   TableCell,
@@ -6,7 +6,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 
 const DATA = [
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Pagination } from "@/registry/core/pagination";
+import { Pagination } from "@/registry/ui/pagination";
 import { useState } from "react";
 
 export default function PaginationLabelSidePreview() {

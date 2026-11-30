@@ -1,13 +1,13 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
-import { Input } from "@/registry/core/input";
+import { Badge } from "@/registry/ui/badge";
+import { Input } from "@/registry/ui/input";
 
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import {
   TableBody,
   TableCell,
@@ -15,8 +15,9 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { MenuMeatballs1, Search1 } from "@tailgrids/icons";
+import { Button } from "react-aria-components";
 
 const DATA = [
   {
@@ -159,9 +160,9 @@ export default function TableTransactionsPreview() {
 
               <TableCell>
                 <DropdownMenuTrigger>
-                  <button className="text-muted-foreground hover:text-muted-foreground outline-none cursor-pointer">
+                  <Button className="text-muted-foreground hover:text-muted-foreground outline-none cursor-pointer">
                     <MenuMeatballs1 className="h-5 w-5" />
-                  </button>
+                  </Button>
                   <DropdownMenu placement="bottom end" className="p-2">
                     <DropdownMenuItem>View Details</DropdownMenuItem>
                     <DropdownMenuItem>Download Receipt</DropdownMenuItem>

@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarImage
-} from "@/registry/core/avatar";
+} from "@/registry/ui/avatar";
 import { teamMembersGroup } from "./data";
 
 export default function AvatarGroupPreview() {

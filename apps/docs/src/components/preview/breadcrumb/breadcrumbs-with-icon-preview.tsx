@@ -4,7 +4,7 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage
-} from "@/registry/core/breadcrumbs";
+} from "@/registry/ui/breadcrumbs";
 import { Home, ThreeDCube1 } from "@tailgrids/icons";
 
 export default function BreadcrumbsWithIconPreview() {

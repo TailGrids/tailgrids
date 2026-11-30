@@ -10,7 +10,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger
-} from "@/registry/core/menubar";
+} from "@/registry/ui/menubar";
 
 export default function MenubarWithSubmenus() {
   return (

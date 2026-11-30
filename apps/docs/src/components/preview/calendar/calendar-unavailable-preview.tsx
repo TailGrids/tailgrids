@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, type DateValue } from "@/registry/core/calendar";
+import { Calendar, type DateValue } from "@/registry/ui/calendar";
 import { getLocalTimeZone } from "@internationalized/date";
 
 export default function CalendarMinMaxUnavailablePreview() {

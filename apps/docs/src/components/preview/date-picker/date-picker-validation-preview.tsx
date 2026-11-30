@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { Calendar } from "@/registry/core/calendar";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { Button } from "@/registry/ui/button";
+import { Calendar } from "@/registry/ui/calendar";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { FieldError, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/date-picker";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
 import {
   CalendarDate,
   getLocalTimeZone,

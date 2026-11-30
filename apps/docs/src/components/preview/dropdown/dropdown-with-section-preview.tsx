@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -8,14 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 
 export default function DropdownWithSectionPreview() {
   return (
     <DropdownMenuTrigger>
-      <button className={buttonVariants({ variant: "default", size: "sm" })}>
+      <Button variant="default" size="sm">
         With Section
-      </button>
+      </Button>
       <DropdownMenu className="p-1.5">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Actions</DropdownMenuLabel>

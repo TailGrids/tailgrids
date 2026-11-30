@@ -6,8 +6,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
-import { FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/select";
+import { FieldLabel } from "@/registry/ui/field";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 

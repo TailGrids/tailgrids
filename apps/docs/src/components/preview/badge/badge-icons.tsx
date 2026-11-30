@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/core/badge";
+import { Badge } from "@/registry/ui/badge";
 import { Check, CheckCircle1, InfoCircle, Xmark2x } from "@tailgrids/icons";
 
 export default function BadgeIcons() {

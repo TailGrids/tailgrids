@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup
-} from "@/registry/core/resizable";
+} from "@/registry/ui/resizable";
 
 export default function ResizableNested() {
   return (

@@ -1,19 +1,19 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 
 export default function DropdownWithSeparatorPreview() {
   return (
     <DropdownMenuTrigger>
-      <button className={buttonVariants({ variant: "default", size: "sm" })}>
+      <Button variant="default" size="sm">
         Actions
-      </button>
+      </Button>
       <DropdownMenu className="p-1.5">
         <DropdownMenuItem>Edit</DropdownMenuItem>
         <DropdownMenuItem>Duplicate</DropdownMenuItem>

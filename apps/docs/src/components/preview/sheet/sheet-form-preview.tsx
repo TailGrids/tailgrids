@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
+import { Button } from "@/registry/ui/button";
+import { Input } from "@/registry/ui/input";
+import { Label } from "@/registry/ui/label";
 import {
   Sheet,
   SheetClose,
@@ -11,7 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/core/sheet";
+} from "@/registry/ui/sheet";
 import { useState } from "react";
 
 export default function SheetFormPreview() {

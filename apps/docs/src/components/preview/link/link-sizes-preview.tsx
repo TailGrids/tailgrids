@@ -1,4 +1,4 @@
-import { Link } from "@/registry/core/link";
+import { Link } from "@/registry/ui/link";
 
 export default function LinkSizesPreview() {
   return (

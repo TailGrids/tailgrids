@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { Popover, PopoverDescription } from "@/registry/core/popover";
+import { Button } from "@/registry/ui/button";
+import { Popover, PopoverDescription } from "@/registry/ui/popover";
 import { cn } from "@/utils/cn";
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useRef, useState, type ComponentProps } from "react";
 
 type Placement = NonNullable<ComponentProps<typeof Popover>["placement"]>;
 
@@ -12,13 +12,6 @@ export default function PopoverPlacementPreview() {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
   const active = cells.find(c => c.id === placement)!;
-
-  useEffect(() => {
-    if (!isOpen) {
-      const timer = setTimeout(() => setIsOpen(true), 400);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen]);
 
   return (
     <div className="flex w-full flex-col items-center gap-6 sm:flex-row sm:justify-evenly sm:gap-16">

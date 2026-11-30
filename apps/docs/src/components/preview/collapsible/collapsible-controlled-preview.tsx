@@ -1,11 +1,11 @@
 "use client";
 
-import { buttonVariants } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { InfoCircle } from "@tailgrids/icons";
 import { useState } from "react";
 
@@ -29,22 +29,20 @@ export default function CollapsibleControlledPreview() {
             <InfoCircle />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-destructive">
-              TypeError
-            </p>
+            <p className="text-sm font-semibold text-destructive">TypeError</p>
             <p className="mt-0.5 text-sm text-destructive/70">
               Cannot read properties of undefined (reading &apos;map&apos;) in
               ProductList.tsx:24
             </p>
           </div>
           {/* External button that drives the controlled collapsible */}
-          <button
-            type="button"
-            onClick={() => setOpen(v => !v)}
-            className={buttonVariants({ appearance: "outline", size: "sm" })}
+          <Button
+            variant="destructive"
+            size="sm"
+            onPress={() => setOpen(v => !v)}
           >
             {open ? "Hide trace" : "View trace"}
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { Label } from "@/registry/core/label";
-import { TimeField } from "@/registry/core/time-field";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { Label } from "@/registry/ui/label";
+import { TimeField } from "@/registry/ui/time-field";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import { Time } from "@internationalized/date";
 import { useState } from "react";
 

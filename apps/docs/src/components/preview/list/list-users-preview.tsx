@@ -4,8 +4,8 @@ import {
   AvatarFallback,
   AvatarImage,
   AvatarStatus
-} from "@/registry/core/avatar";
-import { List } from "@/registry/core/list";
+} from "@/registry/ui/avatar";
+import { List } from "@/registry/ui/list";
 
 const users = [
   {

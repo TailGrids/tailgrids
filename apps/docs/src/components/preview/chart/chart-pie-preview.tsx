@@ -5,7 +5,7 @@ import {
   type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/core/chart";
+} from "@/registry/ui/chart";
 import { Cell, Pie, PieChart } from "recharts";
 
 const chartConfig = {
@@ -37,7 +37,8 @@ export default function ChartPiePreview() {
             cy="50%"
             innerRadius={40}
             outerRadius={80}
-            paddingAngle={5}
+            stroke="var(--background)"
+            strokeWidth={4}
             dataKey="value"
           >
             {data.map(entry => (

@@ -1,8 +1,8 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
-import { SearchField } from "@/registry/core/search-field";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { SearchField } from "@/registry/ui/search-field";
 
 export default function FieldWithSearchFieldPreview() {
   return (

@@ -11,7 +11,7 @@ import {
   ComboboxList,
   ComboboxSeparator,
   ComboboxTrigger
-} from "@/registry/core/combobox";
+} from "@/registry/ui/combobox";
 
 export default function ComboboxSectionsPreview() {
   return (

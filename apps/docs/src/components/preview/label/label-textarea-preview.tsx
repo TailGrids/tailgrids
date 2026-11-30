@@ -1,8 +1,8 @@
 "use client";
 
-import { FieldLabel } from "@/registry/core/field";
-import { Textarea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+import { FieldLabel } from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function LabelTextAreaPreview() {
   return (

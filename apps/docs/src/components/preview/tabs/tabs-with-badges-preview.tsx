@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/core/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
+import { Badge } from "@/registry/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 import { Envelope1, PenToSquare, Send4 } from "@tailgrids/icons";
 
 export default function TabsWithBadgesPreview() {

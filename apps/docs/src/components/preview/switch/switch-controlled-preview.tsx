@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@/registry/core/switch";
+import { Switch } from "@/registry/ui/switch";
 import { useState } from "react";
 
 export default function SwitchControlledPreview() {

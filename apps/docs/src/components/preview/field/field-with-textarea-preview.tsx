@@ -4,9 +4,9 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel
-} from "@/registry/core/field";
-import { Textarea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function FieldWithTextareaPreview() {
   return (

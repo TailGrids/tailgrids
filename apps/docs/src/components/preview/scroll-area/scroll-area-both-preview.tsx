@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/registry/core/scroll-area";
+import { ScrollArea } from "@/registry/ui/scroll-area";
 
 export function ScrollAreaBothPreview() {
   return (

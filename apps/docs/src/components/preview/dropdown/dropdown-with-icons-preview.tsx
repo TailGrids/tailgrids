@@ -5,15 +5,16 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import { Copy4, MenuMeatballs1, Pencil1, Trash1 } from "@tailgrids/icons";
+import { Button } from "react-aria-components";
 
 export default function DropdownWithIconsPreview() {
   return (
     <DropdownMenuTrigger>
-      <button className="rounded-full border p-3 text-title hover:bg-accent">
+      <Button className="rounded-full border p-3 text-title hover:bg-accent outline-none">
         <MenuMeatballs1 />
-      </button>
+      </Button>
       <DropdownMenu className="border p-1.5">
         <DropdownMenuItem>
           <Pencil1 className="size-4" />

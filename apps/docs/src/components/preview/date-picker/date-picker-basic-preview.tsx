@@ -1,14 +1,14 @@
 "use client";
 
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { Calendar } from "@/registry/core/calendar";
-import { FieldDescription } from "@/registry/core/field";
+} from "@/registry/ui/date-picker";
+import { Calendar } from "@/registry/ui/calendar";
+import { FieldDescription } from "@/registry/ui/field";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
 import { useState } from "react";
 import { useDateFormatter } from "react-aria";

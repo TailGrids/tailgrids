@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -13,7 +13,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger
-} from "@/registry/core/sidebar";
+} from "@/registry/ui/sidebar";
 import {
   AngleDoubleLeft,
   BarChart2,

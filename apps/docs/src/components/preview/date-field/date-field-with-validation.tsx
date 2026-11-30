@@ -1,9 +1,9 @@
 "use client";
 
-import { DateField, DateInput, DateSegment } from "@/registry/core/date-field";
-import { Description } from "@/registry/core/description";
-import { FieldError } from "@/registry/core/field";
-import { Label } from "@/registry/core/label";
+import { DateField, DateInput, DateSegment } from "@/registry/ui/date-field";
+import { Description } from "@/registry/ui/description";
+import { FieldError } from "@/registry/ui/field";
+import { Label } from "@/registry/ui/label";
 import { CalendarDate } from "@internationalized/date";
 import { useState } from "react";
 

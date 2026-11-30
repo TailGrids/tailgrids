@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "@/registry/core/spinner";
+import { Spinner } from "@/registry/ui/spinner";
 
 export default function SpinnerCustomPreview() {
   return (

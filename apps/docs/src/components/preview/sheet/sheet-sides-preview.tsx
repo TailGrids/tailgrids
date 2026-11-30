@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/core/sheet";
+} from "@/registry/ui/sheet";
 
 const SIDES = ["top", "right", "bottom", "left"] as const;
 

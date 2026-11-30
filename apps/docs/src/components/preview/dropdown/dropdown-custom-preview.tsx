@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import {
   ChevronDown,
   CreditCard,
@@ -15,17 +15,18 @@ import {
   Gear1,
   UserCircle1
 } from "@tailgrids/icons";
+import { Button } from "react-aria-components";
 
 export default function DropdownCustomPreview() {
   return (
     <DropdownMenuTrigger>
-      <button className="group flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-title shadow-sm transition-all hover:bg-accent focus-visible:bg-accent">
+      <Button className="group flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-title shadow-sm transition-all outline-none hover:bg-accent focus-visible:bg-accent">
         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-linear-to-tr from-white to-primary text-[10px] lowercase text-white">
           jd
         </div>
         John Doe
-        <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
-      </button>
+        <ChevronDown className="size-4 text-muted-foreground transition-transform group-aria-expanded:rotate-180" />
+      </Button>
       <DropdownMenu className="min-h-30 min-w-56 p-1.5">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Account</DropdownMenuLabel>

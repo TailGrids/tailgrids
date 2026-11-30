@@ -4,7 +4,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 
 const testimonials = [
   {
@@ -48,8 +48,16 @@ export default function CarouselTestimonialsPreview() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="-left-12" />
-        <CarouselNext className="-right-12" />
+        <CarouselPrevious
+          variant="default"
+          appearance="outline"
+          className="-left-12"
+        />
+        <CarouselNext
+          variant="default"
+          appearance="outline"
+          className="-right-12"
+        />
       </Carousel>
     </div>
   );

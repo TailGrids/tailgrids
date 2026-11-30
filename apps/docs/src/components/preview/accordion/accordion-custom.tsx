@@ -1,9 +1,9 @@
 import {
+  Accordion,
   AccordionContent,
   AccordionItem,
-  Accordion,
   AccordionTrigger
-} from "@/registry/core/accordion";
+} from "@/registry/ui/accordion";
 
 const items = [
   {

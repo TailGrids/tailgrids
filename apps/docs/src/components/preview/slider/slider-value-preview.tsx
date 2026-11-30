@@ -1,4 +1,4 @@
-import { Slider } from "@/registry/core/slider";
+import { Slider } from "@/registry/ui/slider";
 
 export default function SliderValuePreview() {
   return (

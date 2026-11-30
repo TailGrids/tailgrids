@@ -2,7 +2,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { CheckCircle1 } from "@tailgrids/icons";
 
 const logs: { text: string; ok: boolean }[] = [

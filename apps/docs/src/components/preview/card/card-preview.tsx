@@ -1,11 +1,11 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle
-} from "@/registry/core/card";
+} from "@/registry/ui/card";
 
 export default function CardPreview() {
   return (

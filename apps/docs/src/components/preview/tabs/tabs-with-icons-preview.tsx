@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/core/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 import { FileText, Gear1, Home, PieChart1 } from "@tailgrids/icons";
 
 export default function TabsWithIconsPreview() {

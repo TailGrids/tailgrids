@@ -6,7 +6,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList
-} from "@/registry/core/combobox/combobox";
+} from "@/registry/ui/combobox/combobox";
 import { FileText, Gear1, Message1, Search1, User2 } from "@tailgrids/icons";
 
 const commands = [

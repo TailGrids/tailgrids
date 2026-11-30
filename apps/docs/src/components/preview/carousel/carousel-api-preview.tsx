@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselApi
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 import * as React from "react";
 
 export default function CarouselApiPreview() {
@@ -42,8 +42,8 @@ export default function CarouselApiPreview() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselPrevious variant="default" appearance="outline" />
+        <CarouselNext variant="default" appearance="outline" />
       </Carousel>
       <div className="py-2 text-center text-sm text-muted-foreground mt-4 tabular-nums">
         Slide {current} of {count}
