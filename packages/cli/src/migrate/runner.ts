@@ -362,7 +362,7 @@ function renderSummary(
     line(
       out,
       `${chalk.bold("Needs attention")}  ${chalk.dim(
-        `${report.unresolved.length} to fix · ${report.review.length} to review · ${plural(byFile.size, "file")}`
+        `${report.unresolved.length} fix · ${report.review.length} decide · ${plural(byFile.size, "file")}`
       )}`
     );
     if (options.verbose || items.length <= MAX_ITEMS) {
@@ -442,7 +442,7 @@ function renderSummary(
   const steps: string[] = [];
   if (items.length > 0) {
     steps.push(
-      `Fix ${report.unresolved.length} and review ${report.review.length} items ${chalk.dim(`(listed in ${REPORT_FILE})`)}`
+      `Resolve ${report.unresolved.length} fix and ${report.review.length} decide items ${chalk.dim(`(listed in ${REPORT_FILE})`)}`
     );
   }
   if (!answers.css || css.skipped) {
