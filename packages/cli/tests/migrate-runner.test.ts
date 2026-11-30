@@ -11,6 +11,7 @@ import {
   type MigrateRunnerHooks,
   type Prompter
 } from "../src/migrate/runner.ts";
+import type { MigrateResult } from "../src/migrate/index.ts";
 
 // The `migrate` command runner, driven with a scripted prompter and a fake
 // output stream against a real project on disk.
@@ -395,6 +396,68 @@ describe("migrate command runner", () => {
     });
 
     expect(order).toEqual(["Migrate", "Replace", "Add", "Hand", "asked:true", "Apply", "after"]);
+  });
+
+  describe("fix / decide labels", () => {
+    async function labelled(cwd: string, flags: MigrateFlags) {
+      let result: MigrateResult | undefined;
+      const { text } = await run(cwd, {
+        flags,
+        isTTY: false,
+        hooks: {
+          async afterSummary(context) {
+            result = context.result;
+          }
+        }
+      });
+      return { text, result };
+    }
+
+    it("gives every report item exactly one label as data: unresolved are fix, review are decide", async () => {
+      const { result } = await labelled(tempProject(), { yes: true });
+      const { unresolved, review } = result!.report;
+
+      expect(unresolved.length).toBeGreaterThan(0);
+      for (const item of unresolved) expect(item.label).toBe("fix");
+      for (const item of review) expect(item.label).toBe("decide");
+      // a customised copy and a removed component are must-change items
+      const messages = unresolved.map((i) => `${i.file} ${i.message}`).join("\n");
+      expect(messages).toMatch(/badge\.tsx[^\n]*customized copy/);
+      expect(messages).toMatch(/modal\.tsx[^\n]*removed in v3\.1/);
+      // project tokens are decisions too
+      expect(result!.plan.projectTokens.length).toBeGreaterThan(0);
+      for (const token of result!.plan.projectTokens) expect(token.label).toBe("decide");
+    });
+
+    it("the dry run prints the fix and decide counts, matching the report", async () => {
+      const cwd = tempProject();
+      const dry = await labelled(cwd, { dryRun: true, yes: true });
+      const real = await labelled(tempProject(), { yes: true });
+      const { unresolved, review } = real.result!.report;
+      const decide = review.length + real.result!.plan.projectTokens.length;
+
+      expect(dry.text).toContain(`${unresolved.length} fix · ${decide} decide`);
+      expect(real.text).toContain(`${unresolved.length} fix · ${decide} decide`);
+    });
+
+    it("lists the label on every item and in the report file", async () => {
+      const cwd = tempProject();
+      const { text } = await labelled(cwd, { yes: true, verbose: true });
+      expect(text).toMatch(/fix\s+customized copy of badge/);
+      const report = fs.readFileSync(path.join(cwd, "tailgrids-migrate-report.md"), "utf8");
+      expect(report).toMatch(/- \*\*fix\*\* `src\/components\/tailgrids\/badge\.tsx:1`/);
+      expect(report).toMatch(/^- Items: \d+ fix · \d+ decide$/m);
+    });
+
+    it("a dry run after the items are fixed shows 0 fix", async () => {
+      const cwd = tempProject();
+      for (const name of ["badge.tsx", "modal.tsx", "toggle.tsx"]) {
+        fs.rmSync(path.join(cwd, "src/components/tailgrids/core", name));
+      }
+      const { text, result } = await labelled(cwd, { dryRun: true, yes: true });
+      expect(result).toBeUndefined(); // hooks never run on a dry run
+      expect(text).toContain("0 fix · 1 decide");
+    });
   });
 
   it("names the failing step and exits non-zero", async () => {

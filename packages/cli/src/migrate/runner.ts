@@ -3,7 +3,7 @@ import path from "node:path";
 import chalk from "chalk";
 import ora from "ora";
 import { AGENT_PROMPT_URL, GUIDE_URL, renderAgentPrompt } from "./docs.ts";
-import { isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult } from "./index.ts";
+import { countLabels, isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult, type ReportItem } from "./index.ts";
 import { getRemovedHint } from "./mapping.ts";
 import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
 
@@ -291,6 +291,11 @@ function renderSteps(out: Output, result: MigrateResult, answers: CssAnswers): v
 
 type Tagged = Item & { kind: "unresolved" | "review" };
 
+function labelCounts(result: MigrateResult): string {
+  const { fix, decide } = countLabels(result);
+  return `${fix} fix · ${decide} decide`;
+}
+
 function renderSummary(
   out: Output,
   result: MigrateResult,
@@ -363,7 +368,7 @@ function renderSummary(
       for (const [file, list] of files) {
         line(out, `  ${chalk.cyan(file)}`);
         for (const item of list.sort((a, b) => a.line - b.line)) {
-          const tag = item.kind === "review" ? chalk.yellow("review") : chalk.red("fix   ");
+          const tag = item.kind === "review" ? chalk.yellow("decide") : chalk.red("fix   ");
           line(out, `    ${chalk.dim(String(item.line).padStart(width))}  ${tag}  ${item.message}`);
         }
       }
@@ -382,7 +387,7 @@ function renderSummary(
       for (const c of top) {
         const fix = c.fix > 0 ? chalk.red(`${String(c.fix).padStart(fixWidth)} fix`) : " ".repeat(fixWidth + 4);
         const review =
-          c.review > 0 ? chalk.yellow(`${String(c.review).padStart(reviewWidth)} review`) : " ".repeat(reviewWidth + 7);
+          c.review > 0 ? chalk.yellow(`${String(c.review).padStart(reviewWidth)} decide`) : " ".repeat(reviewWidth + 7);
         line(out, `  ${fix}  ${review}  ${chalk.cyan(c.file)}`);
       }
       if (counted.length > top.length) {
@@ -398,6 +403,9 @@ function renderSummary(
       );
     }
   }
+
+  line(out);
+  line(out, row("Labels", labelCounts(result)));
 
   if (plan.projectTokens.length > 0) {
     line(out);
@@ -464,8 +472,8 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
     else for (const entry of entries) L.push(`- ${entry}`);
     L.push("");
   };
-  const items = (entries: Item[]) =>
-    entries.map((item) => `\`${item.file}:${item.line}\` ${item.message}`);
+  const items = (entries: ReportItem[]) =>
+    entries.map((item) => `**${item.label}** \`${item.file}:${item.line}\` ${item.message}`);
   const group = (entries: { component: string; file: string }[]) =>
     entries.map((c) => c.component).join(", ") || "none";
 
@@ -481,7 +489,8 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
   );
   L.push(`- Removed (report only): ${group(plan.components.removed)}`);
   L.push(`- Main stylesheet: ${plan.mainStylesheet ?? "none found"}`);
-  L.push(`- Project tokens: ${plan.projectTokens.length}`, "");
+  L.push(`- Project tokens: ${plan.projectTokens.length}`);
+  L.push(`- Items: ${labelCounts(result)}`, "");
   L.push("## Answers", "");
   L.push(`- Replace theme: ${yesNo(answers.css)}`);
   L.push(`- Compatibility stylesheet: ${yesNo(answers.compat)}`);

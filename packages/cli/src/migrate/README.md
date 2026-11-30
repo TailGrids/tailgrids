@@ -22,8 +22,8 @@ const result = await migrate({ cwd, dryRun, answers: { css, compat } });
 | `diff` | unified diff (`a/` + `b/` paths) of all changes, always computed |
 | `report.replaced` | relative paths of pristine component copies replaced wholesale |
 | `report.renamed` | `{ from, to }[]` renamed components (Toggle → Switch): the old copy and the v3.1 file call sites now import |
-| `report.review` | `{ file, line, message }[]` needing a visual check |
-| `report.unresolved` | `{ file, line, message }[]` the codemod could not resolve |
+| `report.review` | `{ file, line, message, label }[]` needing a visual check; `label` is `decide` |
+| `report.unresolved` | `{ file, line, message, label }[]` the codemod could not resolve; `label` is `fix` |
 | `css` | `CssOutcome` of theme replacement / Compatibility stylesheet (below) |
 | `output` | human-readable report (`Changed files`, `Replaced with v3.1 source`, `Needs visual review`, `Unresolved cases (N)`, agent-prompt line) |
 
