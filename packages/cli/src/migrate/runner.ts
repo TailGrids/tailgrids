@@ -4,7 +4,8 @@ import chalk from "chalk";
 import ora from "ora";
 import { GUIDE_URL } from "./docs.ts";
 import { loadWave1Copies } from "./wave1.ts";
-import { HANDOFF_AGENT_FILE,HANDOFF_DIR, HANDOFF_PROMPT, needsHandoff, writeHandoff } from "./handoff.ts";
+import { HANDOFF_AGENT_FILE, HANDOFF_DIR, HANDOFF_PROMPT } from "./handoff-paths.ts";
+import { needsHandoff, writeHandoff } from "./handoff.ts";
 import { countLabels, isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult, type ReportItem } from "./index.ts";
 import { getRemovedHint } from "./mapping.ts";
 import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
@@ -96,7 +97,7 @@ export interface AfterSummaryContext {
   isTTY: boolean;
 }
 
-/** Extension points for the agent hand-off (ticket 08). */
+/** Extension points for the agent hand-off. */
 export interface MigrateRunnerHooks {
   /** Extra questions, asked after the theme questions and before the final confirm. Nothing is written yet; cancelling here is a clean exit. */
   ask?(context: QuestionContext): Promise<void | { agent: string | null }>;
@@ -293,6 +294,7 @@ function renderSteps(out: Output, result: MigrateResult, answers: CssAnswers): v
 
 type Tagged = Item & { kind: "unresolved" | "review" };
 
+/** The one place label totals are formatted; project tokens count as `decide` (see `countLabels`). */
 function labelCounts(result: MigrateResult): string {
   const { fix, decide } = countLabels(result);
   return `${fix} fix · ${decide} decide`;
@@ -362,7 +364,7 @@ function renderSummary(
     line(
       out,
       `${chalk.bold("Needs attention")}  ${chalk.dim(
-        `${report.unresolved.length} fix · ${report.review.length} decide · ${plural(byFile.size, "file")}`
+        `${labelCounts(result)} · ${plural(byFile.size, "file")}`
       )}`
     );
     if (options.verbose || items.length <= MAX_ITEMS) {
@@ -440,9 +442,10 @@ function renderSummary(
   }
 
   const steps: string[] = [];
-  if (items.length > 0) {
+  const counts = countLabels(result);
+  if (counts.fix + counts.decide > 0) {
     steps.push(
-      `Resolve ${report.unresolved.length} fix and ${report.review.length} decide items ${chalk.dim(`(listed in ${REPORT_FILE})`)}`
+      `Resolve ${counts.fix} fix and ${counts.decide} decide items ${chalk.dim(`(listed in ${REPORT_FILE})`)}`
     );
   }
   if (!answers.css || css.skipped) {
@@ -454,7 +457,7 @@ function renderSummary(
     );
   }
   if (options.agent) {
-    steps.push(`Starting ${options.agent} to finish it ${chalk.dim(`(with ${REPORT_FILE})`)}`);
+    steps.push(`Starting ${options.agent} to finish it ${chalk.dim(`(it follows ${HANDOFF_AGENT_FILE})`)}`);
   } else if (plan.hasFollowUp) {
     steps.push(`Or let your coding agent finish it: ${chalk.cyan(HANDOFF_PROMPT)}`);
   }
@@ -515,7 +518,7 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
   if (plan.projectTokens.length === 0) L.push("_None._");
   else {
     L.push(
-      "Defined by this project, not by Tailgrids. Left unchanged; map them onto v3.1 tokens if you want.",
+      "Defined by this project, not by Tailgrids. Left unchanged; map them onto v3.1 tokens if you want. Each counts as a `decide` item in the totals.",
       "",
       "| Token | Uses |",
       "|---|---|"
@@ -533,7 +536,7 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
 /**
  * The theme and compatibility answers, shared by the dry run and the real run.
  * `ask` answers a question (the flag, then the default, then the prompt). The
- * compatibility stylesheet imports on top of the v3.1 theme, so it is only
+ * Compatibility stylesheet imports on top of the v3.1 theme, so it is only
  * asked, and only defaults to yes, when the theme is replaced.
  */
 async function resolveAnswers(
@@ -543,14 +546,14 @@ async function resolveAnswers(
 ): Promise<CssAnswers> {
   if (plan.mainStylesheet === null) return { css: false, compat: false };
   const css = await ask({
-    message: `Replace the Tailgrids theme in ${plan.mainStylesheet} with the v3.1 theme stylesheet?`,
+    message: `Replace the Tailgrids theme in ${plan.mainStylesheet} with the v3.1 Theme stylesheet?`,
     flag: "--css/--no-css",
     value: flags.css,
     default: true
   });
   if (!css) return { css, compat: false };
   const compat = await ask({
-    message: `Add the compatibility stylesheet (${COMPAT_STYLESHEET}) so unmigrated code keeps rendering?`,
+    message: `Add the Compatibility stylesheet (${COMPAT_STYLESHEET}) so unmigrated code keeps rendering?`,
     flag: "--compat/--no-compat",
     value: flags.compat,
     default: plan.recommendCompat
@@ -596,7 +599,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
   try {
     if (flags.compat === true && flags.css === false) {
       throw new InvalidFlags(
-        "--compat needs the v3.1 theme: the compatibility stylesheet is imported after it. Drop --no-css, or drop --compat."
+        "--compat needs the v3.1 theme: the Compatibility stylesheet is imported after it. Drop --no-css, or drop --compat."
       );
     }
     if (await isAlreadyMigrated(cwd)) {

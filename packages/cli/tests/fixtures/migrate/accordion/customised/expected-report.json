@@ -61,7 +61,7 @@
     {
       "file": "src/components/tailgrids/accordion.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of accordion: could not replace with the v3.1 source; re-add with `tailgrids add accordion --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of accordion: could not replace with the v3.1 source; re-add with `tailgrids add accordion --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     }
   ]
 }

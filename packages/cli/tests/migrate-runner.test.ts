@@ -105,7 +105,7 @@ function scripted(
 
 const START = /^Migrate this project from v3\.0 to v3\.1\?/;
 const CSS = /^Replace the Tailgrids theme/;
-const COMPAT = /^Add the compatibility stylesheet/;
+const COMPAT = /^Add the Compatibility stylesheet/;
 const FINAL = /^Apply these changes\?/;
 const ALL_YES: [RegExp, boolean][] = [
   [START, true],

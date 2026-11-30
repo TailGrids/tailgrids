@@ -10,7 +10,7 @@
     {
       "file": "src/components/tailgrids/number-field.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of number-field: could not replace with the v3.1 source; re-add with `tailgrids add number-field --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of number-field: could not replace with the v3.1 source; re-add with `tailgrids add number-field --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     }
   ]
 }

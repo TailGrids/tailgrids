@@ -35,6 +35,7 @@ import {
   TokenRewriter,
   type TokenIssue
 } from "./tokens.ts";
+import { HANDOFF_AGENT_FILE } from "./handoff-paths.ts";
 import { findProjectTokens, type ProjectToken } from "./project-tokens.ts";
 import { applyCssPlan, planCss, type CssAnswers, type CssOutcome } from "./theme.ts";
 import {
@@ -528,7 +529,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
       unresolved.push({
         file: relative,
         line: 1,
-        message: `customized copy of ${multi.set.component} (${multi.owned.length} files): kept in place; re-add with \`tailgrids add ${multi.set.component} --overwrite\` and port your changes, or use the agent prompt`
+        message: `customized copy of ${multi.set.component} (${multi.owned.length} files): kept in place; re-add with \`tailgrids add ${multi.set.component} --overwrite\` and port your changes, or follow \`${HANDOFF_AGENT_FILE}\``
       });
     }
 
@@ -595,7 +596,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
         unresolved.push({
           file: relative,
           line: 1,
-          message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or use the agent prompt`
+          message: `customized copy of ${copy.name}: could not replace with the v3.1 source; re-add with \`tailgrids add ${copy.name} --overwrite\` and port your changes, or follow \`${HANDOFF_AGENT_FILE}\``
         });
       }
     }

@@ -16,7 +16,7 @@
     {
       "file": "src/components/tailgrids/resizable.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of resizable: could not replace with the v3.1 source; re-add with `tailgrids add resizable --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of resizable: could not replace with the v3.1 source; re-add with `tailgrids add resizable --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     },
     {
       "file": "src/components/tailgrids/resizable.tsx",

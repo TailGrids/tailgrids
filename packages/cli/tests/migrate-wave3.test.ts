@@ -147,7 +147,7 @@ describe("complete AGENT.md", () => {
     const cwd = projectWithCopies();
     await run(cwd);
     const agent = read(cwd, `${FOLDER}/AGENT.md`);
-    expect(agent).toContain("Theme replaced: yes");
+    expect(agent).toContain("Theme stylesheet replaced: yes");
     expect(agent).toContain("Compatibility stylesheet: yes");
     expect(agent).toContain("styles/main.css");
     expect(agent).toContain("badge");
@@ -169,7 +169,7 @@ describe("complete AGENT.md", () => {
     expect(agent).toMatch(/subagent/i);
     expect(agent).toMatch(/dev server/i);
     expect(agent).toMatch(/light and dark/i);
-    expect(agent).toContain("npm run build");
+    expect(agent).not.toContain("@latest");
     expect(agent).toMatch(/no `fix`/);
     expect(agent).toMatch(/`decide`/);
   });
@@ -202,5 +202,92 @@ describe("summary wording", () => {
     const { text } = await run(projectWithCopies());
     expect(text).toMatch(/Needs attention\s+\d+ fix · \d+ decide/);
     expect(text).not.toMatch(/to fix|to review/);
+  });
+});
+
+describe("project facts in the hand-off folder", () => {
+  const withProject = (cwd: string, lockfile: string, pkg: object) => {
+    fs.writeFileSync(path.join(cwd, lockfile), "");
+    fs.writeFileSync(path.join(cwd, "package.json"), JSON.stringify(pkg));
+  };
+  afterEach(() => void vi.unstubAllEnvs());
+
+  it("uses the lockfile's package manager, the project's build script and the framework", async () => {
+    vi.stubEnv("npm_config_user_agent", "");
+    const cwd = projectWithCopies();
+    withProject(cwd, "bun.lock", { dependencies: { next: "15.0.0" }, scripts: { build: "next build" } });
+    await run(cwd);
+    const agent = read(cwd, `${FOLDER}/AGENT.md`);
+    expect(agent).toContain("Framework: Next.js");
+    expect(agent).toContain("Package manager: bun");
+    expect(agent).toContain("Component folder: src/components/tailgrids");
+    expect(agent).toContain("`bun run build`");
+    expect(agent).toContain("`bunx @tailgrids/cli migrate --dry-run`");
+    expect(agent).not.toContain("npm run build");
+    expect(agent).not.toContain("@latest");
+    const wrapUp = read(cwd, `${FOLDER}/tickets/wave-3-wrap-up.md`);
+    expect(wrapUp).toContain("`bun run build`");
+    expect(wrapUp).toContain("`bunx @tailgrids/cli migrate --dry-run`");
+    expect(wrapUp).not.toContain("@latest");
+  });
+
+  it("follows the package manager that ran migrate, and skips the build without a build script", async () => {
+    vi.stubEnv("npm_config_user_agent", "pnpm/9.0.0 npm/? node/v22.0.0 darwin arm64");
+    const cwd = projectWithCopies();
+    withProject(cwd, "package-lock.json", { devDependencies: { vite: "6.0.0" } });
+    await run(cwd);
+    const agent = read(cwd, `${FOLDER}/AGENT.md`);
+    expect(agent).toContain("Framework: Vite");
+    expect(agent).toContain("Package manager: npm");
+    expect(agent).toContain("`pnpm dlx @tailgrids/cli migrate --dry-run`");
+    expect(agent).toContain("no `build` script");
+  });
+
+  it("names the ticket files exactly as they are written, and says references end in .txt", async () => {
+    const cwd = projectWithCopies();
+    fs.mkdirSync(path.join(cwd, "src/app/dash"), { recursive: true });
+    fs.writeFileSync(
+      path.join(cwd, "src/app/dash/page.tsx"),
+      `import { Badge } from "@/components/tailgrids/core/badge";\nexport default function P() { return <Badge color="gray">x</Badge>; }\n`
+    );
+    await run(cwd);
+    const agent = read(cwd, `${FOLDER}/AGENT.md`);
+    const tickets = fs.readdirSync(path.join(cwd, FOLDER, "tickets"));
+    for (const prefix of ["wave1-", "wave-2-", "wave-3-wrap-up"]) {
+      expect(agent).toContain(prefix);
+      expect(tickets.some((name) => name.startsWith(prefix))).toBe(true);
+    }
+    expect(agent).toMatch(/end in `\.txt` on purpose/);
+  });
+});
+
+describe("label counts", () => {
+  it("are the same in the summary, the next steps, the report and the dry run, project tokens included", async () => {
+    const cwd = projectWithCopies();
+    fs.appendFileSync(path.join(cwd, "styles/main.css"), ":root { --my-brand: red; }\n.x { color: var(--my-brand); }\n");
+    const { text } = await run(cwd);
+    const report = read(cwd, "tailgrids-migrate-report.md");
+    const found = [
+      ...text.matchAll(/(\d+) fix · (\d+) decide/g),
+      ...text.matchAll(/Resolve (\d+) fix and (\d+) decide/g),
+      ...report.matchAll(/Items: (\d+) fix · (\d+) decide/g)
+    ].map((m) => `${m[1]} fix ${m[2]} decide`);
+    expect(found.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(found).size).toBe(1);
+    const decide = Number(/(\d+) decide/.exec(found[0]!)![1]);
+    const reviewLines = report.match(/\*\*decide\*\*/g)?.length ?? 0;
+    expect(decide).toBeGreaterThan(reviewLines);
+    const dry = await run(projectWithCopies(), { flags: { dryRun: true, yes: true } });
+    expect(dry.text).toMatch(/Needs attention\s+\d+ fix · \d+ decide/);
+  });
+
+  it("no longer point at an embedded agent prompt, and the launch refers to AGENT.md", async () => {
+    const cwd = projectWithCopies();
+    const { text } = await run(cwd, { flags: { yes: true, agent: "claude" } });
+    const tickets = fs.readdirSync(path.join(cwd, FOLDER, "tickets")).map((f) => read(cwd, `${FOLDER}/tickets/${f}`));
+    const everything = [text, read(cwd, "tailgrids-migrate-report.md"), ...tickets].join("\n");
+    expect(everything).not.toMatch(/use the agent prompt/);
+    expect(everything).toContain("or follow `tailgrids-migrate/AGENT.md`");
+    expect(text).toMatch(/Starting claude to finish it[^\n]*tailgrids-migrate\/AGENT\.md/);
   });
 });

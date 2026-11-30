@@ -16,7 +16,7 @@
     {
       "file": "src/components/tailgrids/native-select.tsx",
       "line": 1,
-      "messageSubstring": "customized copy of native-select: could not replace with the v3.1 source; re-add with `tailgrids add native-select --overwrite` and port your changes, or use the agent prompt"
+      "messageSubstring": "customized copy of native-select: could not replace with the v3.1 source; re-add with `tailgrids add native-select --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
     },
     {
       "file": "src/components/tailgrids/native-select.tsx",
