@@ -13,9 +13,14 @@ import { addFiles, getFileTargets } from "./helpers.ts";
 
 type HandleAddCommandParams = {
   components: string[];
+  /** Replace existing files without asking. */
+  overwrite?: boolean | undefined;
 };
 
-export async function handleAddCommand({ components }: HandleAddCommandParams) {
+export async function handleAddCommand({
+  components,
+  overwrite = false
+}: HandleAddCommandParams) {
   try {
     const { registryVersion: version } = await readProjectConfig(process.cwd());
     const registries = getRegistries(version);
@@ -50,6 +55,7 @@ export async function handleAddCommand({ components }: HandleAddCommandParams) {
         registries,
         version,
         componentId,
+        overwrite,
         processedComponentIds,
         allDependencies,
         allDevDependencies
@@ -84,6 +90,7 @@ export async function handleAddCommand({ components }: HandleAddCommandParams) {
 
 type HandleComponentRegistryParams = {
   componentId: string;
+  overwrite: boolean;
   registries: Registry[];
   version: RegistryVersion;
   processedComponentIds: Set<string>;
@@ -97,6 +104,7 @@ async function handleComponentRegistry({
   registries,
   version,
   componentId,
+  overwrite,
   processedComponentIds,
   allDependencies,
   allDevDependencies
@@ -120,7 +128,7 @@ async function handleComponentRegistry({
   });
   const existingFiles = fileTargets.filter(file => file.exists);
 
-  if (existingFiles.length > 0) {
+  if (existingFiles.length > 0 && !overwrite) {
     const shouldOverwrite = await confirm({
       message: `Component "${componentRegistry.name}" already has file(s):\n${existingFiles
         .map(file => `  - ${file.relativePath}`)
@@ -154,6 +162,7 @@ async function handleComponentRegistry({
         registries,
         version,
         componentId: requiredId,
+        overwrite,
         processedComponentIds,
         allDependencies,
         allDevDependencies
