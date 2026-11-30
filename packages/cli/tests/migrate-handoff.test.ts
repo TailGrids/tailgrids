@@ -198,7 +198,7 @@ describe("wave-1 tickets and references", () => {
     const cwd = projectWithCopies();
     await run(cwd);
 
-    const tickets = fs.readdirSync(path.join(cwd, FOLDER, "tickets")).sort();
+    const tickets = fs.readdirSync(path.join(cwd, FOLDER, "tickets")).filter((f) => f.startsWith("wave1-")).sort();
     expect(tickets).toEqual(["wave1-accordion.md", "wave1-badge.md", "wave1-toggle.md"]);
 
     expect(read(cwd, `${FOLDER}/reference/badge/v3.0.tsx.txt`)).toBe(v30("badge.tsx"));
@@ -215,7 +215,7 @@ describe("wave-1 tickets and references", () => {
     await run(cwd);
     const files = fs.readdirSync(path.join(cwd, FOLDER, "reference"));
     expect(files.sort()).toEqual(["accordion", "badge", "toggle"]);
-    expect(fs.readdirSync(path.join(cwd, FOLDER, "tickets")).join()).not.toMatch(/button|modal/);
+    expect(fs.readdirSync(path.join(cwd, FOLDER, "tickets")).filter((f) => f.startsWith("wave1-")).join()).not.toMatch(/button|modal/);
   });
 
   it("each ticket names its owned file, its own rows, the check and the references", async () => {

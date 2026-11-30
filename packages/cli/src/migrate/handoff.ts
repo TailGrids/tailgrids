@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { CssAnswers, MigrateResult } from "./index.ts";
 import { buildWave1Files, wave1ProgressLines, type Wave1Copy } from "./wave1.ts";
+import { buildWave2Files } from "./wave2.ts";
 
 /**
  * The hand-off folder: `tailgrids-migrate/` in the project root, a small work
@@ -81,7 +82,8 @@ export function buildHandoffFiles(context: HandoffContext): Record<string, strin
   return {
     [HANDOFF_AGENT_FILE]: renderAgentMd(context),
     [HANDOFF_PROGRESS_FILE]: renderProgressMd(context),
-    ...buildWave1Files(context.result, context.wave1 ?? [])
+    ...buildWave1Files(context.result, context.wave1 ?? []),
+    ...buildWave2Files(context)
   };
 }
 
