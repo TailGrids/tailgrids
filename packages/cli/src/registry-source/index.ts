@@ -8,6 +8,8 @@ import {
 export type { RegistryVersion };
 
 export const REGISTRY_OVERRIDE_ENV = "TAILGRIDS_REGISTRY_V3_1";
+/** Same override for the v3.0 source (used by `migrate` for the pristine reference copies). */
+export const REGISTRY_OVERRIDE_ENV_V3_0 = "TAILGRIDS_REGISTRY_V3_0";
 
 const joinUrl = (base: string, rel: string) =>
   `${base.replace(/\/+$/, "")}/${rel.replace(/^\/+/, "")}`;
@@ -28,7 +30,9 @@ export async function readRegistryFile(
   relativePath: string
 ): Promise<string> {
   const override =
-    version === "3.1" ? process.env[REGISTRY_OVERRIDE_ENV] : undefined;
+    version === "3.1"
+      ? process.env[REGISTRY_OVERRIDE_ENV]
+      : process.env[REGISTRY_OVERRIDE_ENV_V3_0];
 
   if (!override) {
     return download(joinUrl(REGISTRY_RAW_BASE_URLS[version], relativePath));

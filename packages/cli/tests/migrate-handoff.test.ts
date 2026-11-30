@@ -180,3 +180,68 @@ describe("agent launch", () => {
     });
   }
 });
+
+const REGISTRY = path.resolve(__dirname, "../../../apps/docs/src/registry");
+const v30 = (file: string) => fs.readFileSync(path.join(REGISTRY, "core", file), "utf8");
+const v31 = (file: string) => fs.readFileSync(path.join(REGISTRY, "ui", file), "utf8");
+
+/** Customised badge, Toggle and accordion; pristine button; removed Modal. */
+function projectWithCopies(): string {
+  const project = tempProject();
+  copyDir(path.join(FIXTURES, "migrate/accordion/customised/before"), project);
+  copyDir(path.join(FIXTURES, "migrate/toggle/customised/before"), project);
+  return project;
+}
+
+describe("wave-1 tickets and references", () => {
+  it("writes one ticket and a reference with both sources per customised copy", async () => {
+    const cwd = projectWithCopies();
+    await run(cwd);
+
+    const tickets = fs.readdirSync(path.join(cwd, FOLDER, "tickets")).sort();
+    expect(tickets).toEqual(["wave1-accordion.md", "wave1-badge.md", "wave1-toggle.md"]);
+
+    expect(read(cwd, `${FOLDER}/reference/badge/v3.0.tsx.txt`)).toBe(v30("badge.tsx"));
+    expect(read(cwd, `${FOLDER}/reference/badge/v3.1.tsx.txt`)).toBe(v31("badge.tsx"));
+    expect(read(cwd, `${FOLDER}/reference/accordion/v3.0.tsx.txt`)).toBe(v30("accordion.tsx"));
+    expect(read(cwd, `${FOLDER}/reference/accordion/v3.1.tsx.txt`)).toBe(v31("accordion.tsx"));
+    // Toggle continues as Switch in v3.1
+    expect(read(cwd, `${FOLDER}/reference/toggle/v3.0.tsx.txt`)).toBe(v30("toggle.tsx"));
+    expect(read(cwd, `${FOLDER}/reference/toggle/v3.1.tsx.txt`)).toBe(v31("switch.tsx"));
+  });
+
+  it("produces no ticket or reference for pristine or removed copies", async () => {
+    const cwd = projectWithCopies();
+    await run(cwd);
+    const files = fs.readdirSync(path.join(cwd, FOLDER, "reference"));
+    expect(files.sort()).toEqual(["accordion", "badge", "toggle"]);
+    expect(fs.readdirSync(path.join(cwd, FOLDER, "tickets")).join()).not.toMatch(/button|modal/);
+  });
+
+  it("each ticket names its owned file, its own rows, the check and the references", async () => {
+    const cwd = projectWithCopies();
+    await run(cwd);
+    const badge = read(cwd, `${FOLDER}/tickets/wave1-badge.md`);
+    expect(badge).toContain("src/components/tailgrids/badge.tsx");
+    expect(badge).toContain("reference/badge/v3.0.tsx.txt");
+    expect(badge).toContain("reference/badge/v3.1.tsx.txt");
+    expect(badge).toContain("npx tsc --noEmit");
+    // API note for badge, but not another component's
+    expect(badge).toContain("prefixIcon / suffixIcon");
+    expect(badge).not.toContain("accordion");
+    expect(badge).toMatch(/customized copy of badge/);
+    const accordion = read(cwd, `${FOLDER}/tickets/wave1-accordion.md`);
+    expect(accordion).not.toContain("prefixIcon");
+    expect(Buffer.byteLength(badge)).toBeLessThan(Buffer.byteLength(read(cwd, "tailgrids-migrate-report.md")));
+  });
+
+  it("lists the tickets in progress.md", async () => {
+    const cwd = projectWithCopies();
+    await run(cwd);
+    const progress = read(cwd, `${FOLDER}/progress.md`);
+    for (const name of ["accordion", "badge", "toggle"]) {
+      expect(progress).toContain(`- [ ] [Wave 1: ${name}](tickets/wave1-${name}.md)`);
+    }
+    expect(progress).not.toContain("wave1-button");
+  });
+});
