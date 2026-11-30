@@ -54,9 +54,9 @@ function scaffold(cssPath: string) {
   fs.writeFileSync(cssPath, THEME);
 }
 
-async function runAdd(components: string[]) {
+async function runAdd(components: string[], overwrite?: boolean) {
   const { handleAddCommand } = await import("../src/actions/add/index.ts");
-  await handleAddCommand({ components });
+  await handleAddCommand({ components, overwrite });
 }
 
 function count(haystack: string, needle: string): number {
@@ -119,5 +119,63 @@ describe("tailgrids add — component CSS variables", () => {
     scaffold("src/index.css");
     await runAdd(["button"]);
     expect(fs.readFileSync("src/index.css", "utf-8")).toBe(THEME);
+  });
+});
+
+describe("tailgrids add --overwrite", () => {
+  const SENTINEL = "// developer edit";
+
+  function filesUnder(dir: string): string[] {
+    return fs
+      .readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter(e => e.isFile())
+      .map(e => path.join(e.parentPath, e.name));
+  }
+
+  async function installThenEdit(id: string): Promise<string[]> {
+    scaffold("src/index.css");
+    await runAdd([id]);
+    const files = filesUnder("src/components/tailgrids");
+    for (const f of files) fs.appendFileSync(f, `\n${SENTINEL}\n`);
+    prompts.confirm.mockClear();
+    return files;
+  }
+
+  it("replaces existing files without asking", async () => {
+    const files = await installThenEdit("button");
+    await runAdd(["button"], true);
+
+    expect(prompts.confirm).not.toHaveBeenCalled();
+    for (const f of files)
+      expect(fs.readFileSync(f, "utf-8")).not.toContain(SENTINEL);
+  });
+
+  it("replaces every file of multi-file components", async () => {
+    for (const id of ["spinner", "combobox"]) {
+      fs.rmSync("src", { recursive: true, force: true });
+      const files = await installThenEdit(id);
+      expect(files.length).toBeGreaterThan(1);
+      await runAdd([id], true);
+
+      expect(prompts.confirm).not.toHaveBeenCalled();
+      for (const f of files) {
+        expect(fs.readFileSync(f, "utf-8")).not.toContain(SENTINEL);
+      }
+    }
+  });
+
+  it("still prompts without the flag, and a refusal keeps the file", async () => {
+    const files = await installThenEdit("button");
+    prompts.confirm.mockResolvedValue(false);
+    await runAdd(["button"]);
+
+    expect(prompts.confirm).toHaveBeenCalledTimes(1);
+    for (const f of files)
+      expect(fs.readFileSync(f, "utf-8")).toContain(SENTINEL);
+  });
+
+  it("lists the flag in --help", async () => {
+    const { addCommand } = await import("../src/commands/add.ts");
+    expect(addCommand.helpInformation()).toContain("--overwrite");
   });
 });
