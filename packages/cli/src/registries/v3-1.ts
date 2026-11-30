@@ -273,7 +273,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/context-menu.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["react-aria-components", "react-aria"]
   },
   {
     id: "combobox",

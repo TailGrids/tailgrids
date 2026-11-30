@@ -6,8 +6,7 @@ import { migrate } from "../src/migrate/index.ts";
 import { getMapping } from "../src/migrate/mapping.ts";
 import {
   AGENT_PROMPT_URL,
-  renderAgentPrompt,
-  renderMigrationGuide
+  renderAgentPrompt
 } from "../src/migrate/docs.ts";
 
 const REPO_ROOT = path.resolve(__dirname, "../../..");
@@ -70,64 +69,13 @@ describe("agent prompt", () => {
   });
 });
 
-describe("migration guide", () => {
-  const guide = renderMigrationGuide();
-
-  it("covers the upgrade paths", () => {
-    expect(guide).toContain("npx @tailgrids/cli@latest migrate --dry-run");
-    expect(guide).toContain("tailgrids-v3.0-compat.css");
-    expect(guide).toContain("--overwrite");
-    expect(guide).toMatch(/`v3` branch/);
-    expect(guide).toMatch(/text-title/);
-    expect(guide).toContain(AGENT_PROMPT_URL);
-  });
-
-  it("documents the guided flow and its flags", () => {
-    for (const needle of [
-      "--yes",
-      "--css",
-      "--no-css",
-      "--compat",
-      "--no-compat",
-      "--agent",
-      "--no-agent",
-      "--verbose",
-      "--dry-run",
-      "tailgrids-migrate-report.md",
-      ".bak",
-      "Project tokens left unchanged"
-    ]) {
-      expect(guide).toContain(needle);
-    }
-    expect(guide).toMatch(/Toggle.{0,40}Switch/);
-    expect(guide).toMatch(/Modal.{0,80}Dialog/);
-    expect(guide).toMatch(/temporary/);
-  });
-
-  it("no longer tells the reader to edit CSS by hand or uses 'UI primitive'", () => {
-    expect(guide).not.toMatch(/UI primitive/i);
-    expect(guide).not.toMatch(/stylesheets? by hand|copy `tailgrids\.css`/i);
-    expect(guide).toMatch(/Core components?/);
-  });
-
-  it("lists every old token and every component", () => {
-    for (const row of mapping.tokens) expect(guide).toContain(`\`${row.old}\``);
-    for (const c of mapping.components) expect(guide).toContain(`\`${c.name}\``);
-  });
-});
-
 describe("generated files are not hand-maintained", () => {
-  it("committed prompt and guide equal the generator output", () => {
+  it("committed prompt equals the generator output", () => {
     const prompt = fs.readFileSync(
       path.join(REPO_ROOT, "apps/docs/public/migrate/agent-prompt.md"),
       "utf8"
     );
-    const guide = fs.readFileSync(
-      path.join(REPO_ROOT, "apps/docs/content/get-started/migration-guide.mdx"),
-      "utf8"
-    );
     expect(prompt).toBe(renderAgentPrompt());
-    expect(guide).toBe(renderMigrationGuide());
   });
 });
 

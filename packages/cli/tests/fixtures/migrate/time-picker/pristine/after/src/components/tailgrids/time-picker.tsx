@@ -2,14 +2,18 @@
 
 import { cn } from "@/utils/cn";
 import { cva } from "class-variance-authority";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import {
-  Button,
-  MenuTrigger,
-  Popover,
-  type ButtonProps
+  Button as AriaButton,
+  ListBox as AriaListBox,
+  ListBoxItem as AriaListBoxItem,
+  MenuTrigger as AriaMenuTrigger,
+  Popover as AriaPopover,
+  type ButtonProps as AriaButtonProps,
+  type ListBoxProps as AriaListBoxProps,
+  type MenuTriggerProps as AriaMenuTriggerProps,
+  type PopoverProps as AriaPopoverProps
 } from "react-aria-components";
-import { useMenuTriggerState } from "react-stately";
 
 export const timePickerVariants = cva(
   "grid max-w-fit min-w-40 grid-cols-3 gap-1.5 divide-x divide-border"
@@ -20,122 +24,163 @@ const range = (start: number, end: number) =>
     String(start + i).padStart(2, "0")
   );
 
-export interface TimePickerProps {
-  children: ReactNode;
-  onSelect?: (data: Date) => void;
+export interface TimePickerProps extends AriaMenuTriggerProps {
+  onSelect?: (date: Date) => void;
 }
 
-export function TimePicker({ children, onSelect }: TimePickerProps) {
-  const triggerState = useMenuTriggerState({});
-
+export function TimePicker({ children, onSelect, ...props }: TimePickerProps) {
   const [hour, setHour] = useState<string>("01");
   const [minute, setMinute] = useState<string>("00");
   const [period, setPeriod] = useState<string>("AM");
 
   const handleChange = (type: "hour" | "minute" | "period", value: string) => {
-    if (type === "hour") setHour(value);
-    if (type === "minute") setMinute(value);
-    if (type === "period") setPeriod(value);
-
-    const final = {
+    const next = {
       hour: type === "hour" ? value : hour,
       minute: type === "minute" ? value : minute,
       period: type === "period" ? value : period
     };
 
-    const date = toDate({
-      hour: final.hour,
-      minute: final.minute,
-      period: final.period
-    });
+    if (type === "hour") setHour(value);
+    if (type === "minute") setMinute(value);
+    if (type === "period") setPeriod(value);
 
-    onSelect?.(date);
-    triggerState.close();
+    onSelect?.(toDate(next));
   };
 
   return (
-    <MenuTrigger>
+    <AriaMenuTrigger {...props}>
       {children}
-      <Popover
-        data-slot="time-picker-popover"
-        className="rounded-xl border border-border bg-popover p-2 shadow-lg outline-none"
-      >
+      <TimePickerPopover>
         <div data-slot="time-picker" className={timePickerVariants()}>
-          <TimeColumn
+          <TimePickerColumn
+            aria-label="Hour"
             values={range(1, 12)}
-            onChange={v => handleChange("hour", v)}
+            selectedKey={hour}
+            autoFocus
+            onChange={value => handleChange("hour", value)}
           />
-          <TimeColumn
+          <TimePickerColumn
+            aria-label="Minute"
             values={range(0, 59)}
-            onChange={v => handleChange("minute", v)}
+            selectedKey={minute}
+            onChange={value => handleChange("minute", value)}
           />
-          <TimeColumn
+          <TimePickerColumn
+            aria-label="Period"
             values={["AM", "PM"]}
-            onChange={v => handleChange("period", v)}
+            selectedKey={period}
+            onChange={value => handleChange("period", value)}
           />
         </div>
-      </Popover>
-    </MenuTrigger>
+      </TimePickerPopover>
+    </AriaMenuTrigger>
   );
 }
 
-export const timeColumnVariants = cva(
-  "flex max-h-73 flex-col gap-1 overflow-y-auto pr-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-);
+export interface TimePickerTriggerProps extends AriaButtonProps {}
 
-export const timeColumnItemVariants = cva(
-  "grid size-11.5 shrink-0 place-items-center rounded-lg text-sm text-title transition hover:bg-accent",
-  {
-    variants: {
-      isSelected: {
-        true: "bg-primary text-primary-foreground hover:bg-primary"
-      }
-    },
-    defaultVariants: {
-      isSelected: false
-    }
-  }
-);
-
-function TimeColumn({
-  values,
-  onChange
-}: {
-  values: string[];
-  onChange?: (value: string) => void;
-}) {
-  const [selected, setSelected] = useState(values[0]);
-
+export function TimePickerTrigger({
+  className,
+  ...props
+}: TimePickerTriggerProps) {
   return (
-    <div data-slot="time-picker-column" className={timeColumnVariants()}>
-      {values.map(value => (
-        <button
-          key={value}
-          type="button"
-          data-slot="time-picker-item"
-          data-selected={selected === value || undefined}
-          onClick={() => {
-            setSelected(value);
-            onChange?.(value);
-          }}
-          className={cn(
-            timeColumnItemVariants({ isSelected: selected === value })
-          )}
-        >
-          {value}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function TimePickerTrigger({ className, ...props }: ButtonProps) {
-  return (
-    <Button
+    <AriaButton
       data-slot="time-picker-trigger"
       className={cn("outline-none", className)}
       {...props}
     />
+  );
+}
+
+export interface TimePickerPopoverProps extends AriaPopoverProps {}
+
+export function TimePickerPopover({
+  className,
+  ...props
+}: TimePickerPopoverProps) {
+  return (
+    <AriaPopover
+      data-slot="time-picker-popover"
+      className={cn(
+        "rounded-xl bg-popover p-2 shadow-lg outline-none",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export const timeColumnVariants = cva(
+  "flex max-h-73 flex-col gap-1 overflow-y-auto pr-1.5 outline-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+);
+
+export const timeColumnItemVariants = cva(
+  "grid size-11.5 shrink-0 place-items-center rounded-lg text-sm text-title outline-hidden transition hover:bg-accent",
+  {
+    variants: {
+      isSelected: {
+        true: "bg-primary text-primary-foreground hover:bg-primary"
+      },
+      isFocused: {
+        true: "bg-accent text-accent-foreground"
+      }
+    },
+    compoundVariants: [
+      {
+        isSelected: true,
+        isFocused: true,
+        class: "bg-primary text-primary-foreground"
+      }
+    ],
+    defaultVariants: {
+      isSelected: false,
+      isFocused: false
+    }
+  }
+);
+
+export interface TimePickerColumnProps extends AriaListBoxProps<string> {
+  values: string[];
+  selectedKey?: string;
+  onChange?: (value: string) => void;
+}
+
+export function TimePickerColumn({
+  values,
+  selectedKey,
+  onChange,
+  className,
+  ...props
+}: TimePickerColumnProps) {
+  return (
+    <AriaListBox
+      data-slot="time-picker-column"
+      selectionMode="single"
+      disallowEmptySelection
+      shouldFocusWrap
+      selectedKeys={selectedKey != null ? [selectedKey] : []}
+      onSelectionChange={keys => {
+        if (keys === "all") return;
+        const value = [...keys][0];
+        if (typeof value === "string") onChange?.(value);
+      }}
+      className={cn(timeColumnVariants(), className)}
+      {...props}
+    >
+      {values.map(value => (
+        <AriaListBoxItem
+          key={value}
+          id={value}
+          textValue={value}
+          data-slot="time-picker-item"
+          className={({ isSelected, isFocused }) =>
+            cn(timeColumnItemVariants({ isSelected, isFocused }))
+          }
+        >
+          {value}
+        </AriaListBoxItem>
+      ))}
+    </AriaListBox>
   );
 }
 

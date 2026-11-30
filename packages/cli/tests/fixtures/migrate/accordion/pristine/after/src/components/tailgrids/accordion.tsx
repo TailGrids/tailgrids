@@ -182,6 +182,7 @@ type AccordionContentProps = DisclosurePanelProps & {
 };
 
 function AccordionContent({
+  children,
   className,
   variant,
   ...props
@@ -190,11 +191,13 @@ function AccordionContent({
   const resolved = variant ?? contextVariant ?? "style_one";
 
   return (
-    <AccordionContentPrimitive
-      data-slot="accordion-content"
-      className={cn(accordionContentVariants({ variant: resolved }), className)}
-      {...props}
-    />
+    <AccordionContentPrimitive data-slot="accordion-content" {...props}>
+      <div
+        className={cn(accordionContentVariants({ variant: resolved }), className)}
+      >
+        {children}
+      </div>
+    </AccordionContentPrimitive>
   );
 }
 

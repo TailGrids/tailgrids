@@ -2,10 +2,7 @@ import { getMapping, getRemovedComponents, getRenamedComponents } from "./mappin
 import type { ComponentRow } from "./mapping.ts";
 
 /**
- * Generators for the agent prompt and the migration guide. Both are pure
- * functions of `docs/specs/v3.1-mapping/mapping.json`; nothing here is
- * hand-maintained. `scripts/build-migration-docs.ts` writes the output into
- * the docs app (and `tests/migration-docs.test.ts` fails if it is stale).
+ * Generator for the agent prompt (`docs/specs/v3.1-mapping/mapping.json`).
  */
 
 export const AGENT_PROMPT_URL =
@@ -14,15 +11,6 @@ export const GUIDE_URL = "https://tailgrids.com/docs/get-started/migration-guide
 
 const cell = (value: unknown): string =>
   String(value ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
-
-/** Escape characters MDX would parse (`{`, `<`) outside inline code. */
-const mdx = (value: unknown): string =>
-  cell(value)
-    .split("`")
-    .map((part, i) =>
-      i % 2 === 1 ? part : part.replace(/[{}<>]/g, (c) => `\\${c}`)
-    )
-    .join("`");
 
 type Esc = (value: unknown) => string;
 
@@ -222,123 +210,6 @@ export function renderAgentPrompt(): string {
 
   L.push("## Not rewritten by `migrate`", "", ...caveats(e, "###"));
   L.push("## Maintainer decisions", "", ...decisions(e), "");
-
-  return `${L.join("\n").trimEnd()}\n`;
-}
-
-export function renderMigrationGuide(): string {
-  const m = getMapping();
-  const L: string[] = [];
-  const e = mdx;
-
-  L.push(
-    "---",
-    "title: Migrating to v3.1",
-    "description: Upgrade a Tailgrids v3 project to the v3.1 token contract and component APIs with the migrate command, the compatibility stylesheet or an agent.",
-    "---",
-    "",
-    "{/* Generated from docs/specs/v3.1-mapping/mapping.json by packages/cli/scripts/build-migration-docs.ts. Do not edit by hand. */}",
-    "",
-    "# Migrating to v3.1",
-    "",
-    "v3.1 replaces the component-specific color tokens with a short shadcn-style set of semantic tokens (the token contract) and reworks every core component to the shadcn React Aria structure. This page lists every token and component change. Pick one of the upgrade paths, or stay on v3.",
-    "",
-    "## 1. Run `migrate`",
-    "",
-    "Commit your work, then preview what it would do. `--dry-run` shows the plan and writes nothing:",
-    "",
-    "```bash",
-    "npx @tailgrids/cli@latest migrate --dry-run",
-    "```",
-    "",
-    "Run it without the flag from the project root to apply the changes:",
-    "",
-    "```bash",
-    "npx @tailgrids/cli@latest migrate",
-    "```",
-    "",
-    "`migrate` is a guided flow. It asks to start, scans the project and shows a plan (which Core components are replaced, kept, renamed or removed, the main stylesheet, and your project tokens). It then asks the questions it needs, asks for a final confirmation, and only then writes anything. Each step is listed as it finishes, followed by a summary and a report file, `tailgrids-migrate-report.md`, in the project root.",
-    "",
-    "The questions are:",
-    "",
-    "- **Theme**: replace the v3 Tailgrids theme in your main stylesheet with the v3.1 `tailgrids.css`. Your own styles are kept.",
-    "- **Compatibility stylesheet**: add `tailgrids-v3.0-compat.css`. It is recommended when a customised, renamed or removed component remains, or anything is unresolved.",
-    "- **Coding agent**: only when one is installed and something needs follow-up (see below).",
-    "",
-    "Theme and compatibility are handled by `migrate` itself; there is nothing to copy or paste. Every stylesheet it changes is first copied to `<name>.bak` (then `<name>.1.bak`, …).",
-    "",
-    "### Flags",
-    "",
-    "| Flag | Effect |",
-    "|---|---|",
-    "| `--dry-run` | Show the plan and the answers it would use. Asks nothing and writes nothing, not even the report. |",
-    "| `--yes` | Accept both confirmations and the recommended answer to every question. |",
-    "| `--css` / `--no-css` | Answer the theme question: replace the theme, or leave the main stylesheet alone. |",
-    "| `--compat` / `--no-compat` | Answer the compatibility stylesheet question. |",
-    "| `--agent <name>` / `--no-agent` | Hand off to `claude`, `codex`, `gemini` or `cursor-agent` afterwards, or skip the offer. |",
-    "| `--verbose` | List every item that needs attention and print the full diff. |",
-    "",
-    "Without a terminal (CI) every question needs its flag or `--yes`; a missing answer stops the run with an error naming the flag, before anything is written. Cancelling or answering No exits without changes.",
-    "",
-    "### What `migrate` changes",
-    "",
-    "- Unedited Core component copies are replaced with the v3.1 source. Edited copies are kept, token-rewritten and listed as unresolved so you can port your edits. Their call sites are left at the v3.0 API (the copy still has it) and listed as unresolved too.",
-    ...getRenamedComponents().map(
-      (r) => `- ${r.from} is renamed ${r.to}: the file and every import and call site are updated.`
-    ),
-    `- ${removedSentence(". They are reported, not rewritten; use {replace}.")}`,
-    "- Old token classes and changed props at call sites are rewritten, and files move out of `components/tailgrids/core/`.",
-    "- Project tokens, the custom properties you defined yourself, are left unchanged. The summary and the report list them under **Project tokens left unchanged**, with how often each is used.",
-    "",
-    "The summary ends with **Needs attention** and **Next steps**; the report holds the full lists:",
-    "",
-    "- **Needs visual review**: values the codemod derived, not 1:1 tokens. Check them in light and dark mode.",
-    "- **Unresolved cases**: things it could not decide. Resolve them with the tables below, or hand them to an agent.",
-    "",
-    "### Hand the rest to an agent",
-    "",
-    `Give your coding agent the [agent prompt](${AGENT_PROMPT_URL}) together with \`tailgrids-migrate-report.md\`. It contains the full mapping and a rule for every case \`migrate\` leaves unresolved. If a supported agent is on your \`PATH\`, \`migrate\` offers to start it for you after the summary.`,
-    "",
-    "## 2. The compatibility stylesheet",
-    "",
-    "`tailgrids-v3.0-compat.css` maps the v3 token names onto the new tokens, so components you have not migrated yet keep rendering. `migrate` writes it next to your main stylesheet and imports it after the new `tailgrids.css` when you answer yes. It is temporary and is removed in the next minor release: delete the file and its import once nothing references the old tokens. See [Global CSS Variables](/get-started/global-variables) for both files.",
-    "",
-    "## 3. Re-add unedited components with `--overwrite`",
-    "",
-    "If you never edited a copy, skip the codemod for it and install the v3.1 source over it:",
-    "",
-    "```bash",
-    "npx @tailgrids/cli@latest add button --overwrite",
-    "```",
-    "",
-    "Components that need extra stylesheet variables (`sidebar`, `chart`) get them written into your stylesheet by `add`. Edited copies: re-add, then port your edits onto the new source.",
-    "",
-    "## 4. Not upgrading? Stay on v3",
-    "",
-    "The `v3` branch is preserved. Existing 1.x versions of the CLI keep installing v3 components, and the docs and code for v3 stay available on the `v3` branch of the repository. Pin the CLI (`@tailgrids/cli@1`) if you want to be explicit.",
-    "",
-    "## 5. Foreground and title",
-    "",
-    "Tailgrids has two text tokens: `foreground` for body text and `title` for headings and other strong text. shadcn has only `foreground`, so components copied from the shadcn ecosystem render headings in `text-foreground`. Switch them to `text-title` where they are titles to match Tailgrids. `-foreground` tokens (`primary-foreground`, …) are always text on a solid fill of that color.",
-    "",
-    "## 6. What `migrate` reports but does not rewrite",
-    "",
-    ...caveats(e, "###"),
-    "## 7. Token changes",
-    "",
-    "Old class → new class. Variants (`hover:`, `dark:`, `data-[…]:`) are carried over to the new classes. `manual` rows need a decision from context.",
-    "",
-    ...tokenTable(e),
-    "",
-    "### CSS variables and other theme dependencies",
-    "",
-    ...variableTable(e),
-    "",
-    "## 8. Component and prop changes",
-    ""
-  );
-  for (const comp of m.components) L.push(...componentSection(comp, e, "###"));
-  L.push("## Decisions", "", ...decisions(e), "");
 
   return `${L.join("\n").trimEnd()}\n`;
 }

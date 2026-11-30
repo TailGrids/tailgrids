@@ -5,6 +5,7 @@ import { Check, ChevronRight } from "@tailgrids/icons";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 import type { ComponentProps } from "react";
+import { useContextMenu } from "react-aria/useContextMenu";
 import {
   composeRenderProps,
   Header as HeaderPrimitive,
@@ -19,29 +20,72 @@ import {
   type MenuSectionProps as MenuSectionPrimitiveProps
 } from "react-aria-components";
 
+const ContextMenuAnchorContext =
+  React.createContext<React.RefObject<HTMLElement | null> | null>(null);
+
 export function ContextMenuTrigger({
   className,
   children,
+  isOpen: isOpenProp,
+  onOpenChange,
   ...props
 }: Omit<ComponentProps<typeof MenuTriggerPrimitive>, "trigger"> & {
   className?: string;
 }) {
-  const [isOpen, setOpen] = React.useState(false);
+  const [internalOpen, setInternalOpen] = React.useState(false);
+  const [position, setPosition] = React.useState<{ x: number; y: number } | null>(
+    null
+  );
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const anchorRef = React.useRef<HTMLSpanElement>(null);
+
+  const isOpen = isOpenProp ?? internalOpen;
+  const handleOpenChange = React.useCallback(
+    (open: boolean) => {
+      if (isOpenProp === undefined) {
+        setInternalOpen(open);
+      }
+      onOpenChange?.(open);
+    },
+    [isOpenProp, onOpenChange]
+  );
+
+  const { contextMenuProps } = useContextMenu({
+    onContextMenu: event => {
+      setPosition({ x: event.x, y: event.y });
+      handleOpenChange(true);
+    }
+  });
+
   const [trigger, ...menu] = React.Children.toArray(children);
 
   return (
-    <MenuTriggerPrimitive isOpen={isOpen} onOpenChange={setOpen} {...props}>
+    <MenuTriggerPrimitive
+      isOpen={isOpen}
+      onOpenChange={handleOpenChange}
+      {...props}
+    >
       <div
+        {...contextMenuProps}
+        ref={containerRef}
         data-slot="context-menu-trigger"
-        className={cn("select-none text-title", className)}
-        onContextMenu={event => {
-          event.preventDefault();
-          setOpen(true);
-        }}
+        className={cn("relative select-none text-title", className)}
       >
         {trigger}
+        {position ? (
+          <span
+            ref={anchorRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute size-0"
+            style={{ left: position.x, top: position.y }}
+          />
+        ) : null}
       </div>
-      {menu}
+      <ContextMenuAnchorContext.Provider
+        value={position ? anchorRef : containerRef}
+      >
+        {menu}
+      </ContextMenuAnchorContext.Provider>
     </MenuTriggerPrimitive>
   );
 }
@@ -68,9 +112,12 @@ export function ContextMenu({
   children,
   ...props
 }: ContextMenuProps) {
+  const anchorRef = React.useContext(ContextMenuAnchorContext);
+
   return (
     <PopoverPrimitive
       data-slot={dataSlot}
+      triggerRef={anchorRef ?? undefined}
       placement={placement}
       offset={offset}
       crossOffset={crossOffset}
@@ -180,7 +227,11 @@ export function ContextMenuItem({
 export function ContextMenuSub(
   props: ComponentProps<typeof SubmenuTriggerPrimitive>
 ) {
-  return <SubmenuTriggerPrimitive data-slot="context-menu-sub" {...props} />;
+  return (
+    <ContextMenuAnchorContext.Provider value={null}>
+      <SubmenuTriggerPrimitive data-slot="context-menu-sub" {...props} />
+    </ContextMenuAnchorContext.Provider>
+  );
 }
 
 export function ContextMenuSubTrigger({
