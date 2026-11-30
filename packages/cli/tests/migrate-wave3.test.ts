@@ -175,11 +175,14 @@ describe("complete AGENT.md", () => {
   });
 
   it("uses the semantic token rule of the public guide", async () => {
-    const { renderAgentPrompt } = await import("../src/migrate/docs.ts");
+    const prompt = fs.readFileSync(
+      path.resolve(__dirname, "../../../apps/docs/public/migrate/agent-prompt.md"),
+      "utf8"
+    );
     const cwd = projectWithCopies();
     await run(cwd);
     const agent = read(cwd, `${FOLDER}/AGENT.md`);
-    const rule = renderAgentPrompt().split("\n").find((l) => l.startsWith("- Never invent tokens."))!;
+    const rule = prompt.split("\n").find((l) => l.startsWith("- Never invent tokens."))!;
     expect(agent).toContain(rule);
   });
 

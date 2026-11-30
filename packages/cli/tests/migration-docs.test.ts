@@ -4,42 +4,46 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { migrate } from "../src/migrate/index.ts";
 import { getMapping } from "../src/migrate/mapping.ts";
-import {
-  AGENT_PROMPT_URL,
-  renderAgentPrompt
-} from "../src/migrate/docs.ts";
+import { AGENT_PROMPT_URL } from "../src/migrate/docs.ts";
 
 const REPO_ROOT = path.resolve(__dirname, "../../..");
 const mapping = getMapping() as any;
 
 describe("agent prompt", () => {
-  const prompt = renderAgentPrompt();
+  // The prompt is maintained by hand; these tests keep it in step with the mapping.
+  const norm = (text: string) => text.replace(/\s*\\?\|\s*/g, "|");
+  const prompt = norm(
+    fs.readFileSync(
+      path.join(REPO_ROOT, "apps/docs/public/migrate/agent-prompt.md"),
+      "utf8"
+    )
+  );
 
   it("contains the full token mapping", () => {
     for (const row of mapping.tokens) {
-      expect(prompt).toContain(`\`${row.old}\``);
+      expect(prompt).toContain(norm(`\`${row.old}\``));
     }
     expect(prompt).toContain("{p}-destructive/10 dark:{p}-destructive/15");
   });
 
   it("handles every manual token row, manual prop row and CSS variable reference", () => {
     for (const row of mapping.tokens.filter((t: any) => t.automation === "manual")) {
-      expect(prompt).toContain(`\`${row.old}\``);
-      expect(prompt).toContain(row.reason);
+      expect(prompt).toContain(norm(`\`${row.old}\``));
+      expect(prompt).toContain(norm(row.reason));
     }
     for (const c of mapping.components) {
       for (const p of c.props.filter((x: any) => x.automation === "manual")) {
-        expect(prompt).toContain(`\`${p.old}\``);
+        expect(prompt).toContain(norm(`\`${p.old}\``));
       }
     }
-    for (const ref of mapping.cssVariableRefs) expect(prompt).toContain(ref.ref);
+    for (const ref of mapping.cssVariableRefs) expect(prompt).toContain(norm(ref.ref));
   });
 
   it("includes every caveat that migrate reports but does not rewrite", () => {
     expect(mapping.migrationCaveats.length).toBeGreaterThan(8);
     for (const caveat of mapping.migrationCaveats) {
-      expect(prompt).toContain(caveat.title);
-      expect(prompt).toContain(caveat.text);
+      expect(prompt).toContain(norm(caveat.title));
+      expect(prompt).toContain(norm(caveat.text));
     }
     for (const needle of [
       "tailgrids add spinner --overwrite",
@@ -66,16 +70,6 @@ describe("agent prompt", () => {
     expect(prompt).toContain("Switch");
     expect(prompt).not.toMatch(/copy `tailgrids\.css`/);
     expect(prompt).not.toMatch(/UI primitive/i);
-  });
-});
-
-describe("generated files are not hand-maintained", () => {
-  it("committed prompt equals the generator output", () => {
-    const prompt = fs.readFileSync(
-      path.join(REPO_ROOT, "apps/docs/public/migrate/agent-prompt.md"),
-      "utf8"
-    );
-    expect(prompt).toBe(renderAgentPrompt());
   });
 });
 

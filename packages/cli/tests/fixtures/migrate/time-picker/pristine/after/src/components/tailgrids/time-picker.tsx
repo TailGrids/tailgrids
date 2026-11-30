@@ -16,7 +16,7 @@ import {
 } from "react-aria-components";
 
 export const timePickerVariants = cva(
-  "grid max-w-fit min-w-40 grid-cols-3 gap-1.5 divide-x divide-border"
+  "grid max-w-fit min-w-40 grid-cols-3 gap-1.5"
 );
 
 const range = (start: number, end: number) =>
@@ -58,12 +58,14 @@ export function TimePicker({ children, onSelect, ...props }: TimePickerProps) {
             selectedKey={hour}
             autoFocus
             onChange={value => handleChange("hour", value)}
+            className="border-r border-border"
           />
           <TimePickerColumn
             aria-label="Minute"
             values={range(0, 59)}
             selectedKey={minute}
             onChange={value => handleChange("minute", value)}
+            className="border-r border-border"
           />
           <TimePickerColumn
             aria-label="Period"

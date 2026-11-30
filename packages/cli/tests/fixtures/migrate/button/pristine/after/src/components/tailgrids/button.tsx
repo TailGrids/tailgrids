@@ -31,10 +31,11 @@ export const buttonVariants = cva(
         outline: "inset-ring-1"
       },
       size: {
-        xs: "px-3.5 py-2.5 text-xs [&_svg:not([class*='size-'])]:size-5",
-        sm: "px-3.5 py-2.5 text-sm [&_svg:not([class*='size-'])]:size-5",
-        default: "px-4 py-2.5 text-base [&_svg:not([class*='size-'])]:size-6",
-        lg: "px-5 py-3 text-base [&_svg:not([class*='size-'])]:size-6",
+        xs: "px-3.5 py-2.5 text-xs has-[>svg:first-child]:ps-2.5 has-[>svg:last-child]:pe-2.5 [&_svg:not([class*='size-'])]:size-5",
+        sm: "px-3.5 py-2.5 text-sm has-[>svg:first-child]:ps-2.5 has-[>svg:last-child]:pe-2.5 [&_svg:not([class*='size-'])]:size-5",
+        default:
+          "px-4 py-2.5 text-base has-[>svg:first-child]:ps-3 has-[>svg:last-child]:pe-3 [&_svg:not([class*='size-'])]:size-6",
+        lg: "px-5 py-3 text-base has-[>svg:first-child]:ps-4 has-[>svg:last-child]:pe-4 [&_svg:not([class*='size-'])]:size-6",
         icon: "size-11 text-base [&_svg:not([class*='size-'])]:size-6",
         "icon-xs": "size-8 text-xs [&_svg:not([class*='size-'])]:size-5",
         "icon-sm": "size-10 text-sm [&_svg:not([class*='size-'])]:size-5",
@@ -43,7 +44,6 @@ export const buttonVariants = cva(
     },
     compoundVariants: [
       {
-        // Neutral outline: white surface, border, title text.
         variant: "default",
         appearance: "outline",
         className:
@@ -56,7 +56,6 @@ export const buttonVariants = cva(
           "bg-transparent text-secondary-foreground inset-ring-border hover:bg-secondary"
       },
       {
-        // Tinted outline: the semantic color at fixed opacities.
         variant: "success",
         appearance: "outline",
         className:
@@ -69,10 +68,9 @@ export const buttonVariants = cva(
           "bg-destructive/10 text-destructive/70 inset-ring-destructive hover:bg-destructive/30 hover:inset-ring-destructive/70 dark:bg-destructive/15"
       },
       {
-        // Link-style buttons have no box: drop the size's padding and height.
         variant: "link",
         size: ["xs", "sm", "default", "lg"],
-        className: "p-0"
+        className: "p-0 has-[>svg:first-child]:ps-0 has-[>svg:last-child]:pe-0"
       }
     ],
     defaultVariants: {
