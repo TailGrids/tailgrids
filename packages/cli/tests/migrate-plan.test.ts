@@ -84,12 +84,12 @@ describe("migrate: plan", () => {
 
     expect(result.plan.mainStylesheet).toBe("src/app/globals.css");
     expect(result.plan.projectTokens).toEqual([
-      { name: "text-primary", uses: 3 },
-      { name: "card-border", uses: 2 },
-      { name: "brand-500", uses: 1 },
-      { name: "icon-tertiary", uses: 1 },
-      { name: "shadow-card", uses: 1 },
-      { name: "unused-gap", uses: 0 }
+      { name: "text-primary", uses: 3, label: "decide" },
+      { name: "card-border", uses: 2, label: "decide" },
+      { name: "brand-500", uses: 1, label: "decide" },
+      { name: "icon-tertiary", uses: 1, label: "decide" },
+      { name: "shadow-card", uses: 1, label: "decide" },
+      { name: "unused-gap", uses: 0, label: "decide" }
     ]);
     expect(result.plan.components).toEqual({
       pristine: [],

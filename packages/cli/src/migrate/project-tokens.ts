@@ -11,6 +11,8 @@ export interface ProjectToken {
   name: string;
   /** class uses (`text-text-primary`, `@apply …`) plus `var()` references */
   uses: number;
+  /** a project token is left as it is unless the developer decides otherwise */
+  label: "decide";
 }
 
 /**
@@ -150,7 +152,7 @@ export function findProjectTokens(
         if (!own) uses++;
       }
     }
-    tokens.push({ name: key, uses });
+    tokens.push({ name: key, uses, label: "decide" });
   }
 
   return tokens.sort((a, b) => b.uses - a.uses || a.name.localeCompare(b.name));

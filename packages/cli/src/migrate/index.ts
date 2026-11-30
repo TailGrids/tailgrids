@@ -59,6 +59,16 @@ export interface Item {
   message: string;
 }
 
+/**
+ * Every item left in the report is `fix` (must change: the migration is not
+ * done while one remains) or `decide` (may be kept, with a one-line note).
+ */
+export type Label = "fix" | "decide";
+
+export interface ReportItem extends Item {
+  label: Label;
+}
+
 export interface Rename {
   /** the old copy, where it was found */
   from: string;
@@ -67,8 +77,10 @@ export interface Rename {
 }
 
 export interface MigrateReport {
-  review: Item[];
-  unresolved: Item[];
+  /** Derived values to check by eye: every one is `decide`. */
+  review: ReportItem[];
+  /** Cases the codemod could not resolve (customised copies, call sites, removed components): every one is `fix`. */
+  unresolved: ReportItem[];
   replaced: string[];
   /** Renamed components (Toggle → Switch), pristine or customised. */
   renamed: Rename[];
@@ -90,6 +102,19 @@ export interface PlannedRename extends PlannedComponent {
 
 /** A custom property the project defined itself (neither v3.0 nor v3.1 Tailgrids). */
 export type { ProjectToken } from "./project-tokens.ts";
+
+/** The `fix` and `decide` totals over the report items and the project tokens. */
+export function countLabels(result: Pick<MigrateResult, "report" | "plan">): Record<Label, number> {
+  const all: { label: Label }[] = [
+    ...result.report.unresolved,
+    ...result.report.review,
+    ...result.plan.projectTokens
+  ];
+  return {
+    fix: all.filter((item) => item.label === "fix").length,
+    decide: all.filter((item) => item.label === "decide").length
+  };
+}
 
 /** What `migrate` found, before any change. Identical for dry and non-dry runs. */
 export interface MigratePlan {
@@ -664,7 +689,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     if (!diff.endsWith("\n")) diff += "\n";
   }
 
-  const sortedReview = sortItems(review);
+  const sortedReview = sortItems(review).map((item) => ({ ...item, label: "decide" as const }));
   const byFile = (a: PlannedComponent, b: PlannedComponent) => a.file.localeCompare(b.file);
   for (const group of Object.values(planned)) group.sort(byFile);
   const recommendCompat =
@@ -680,7 +705,7 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     recommendCompat,
     hasFollowUp: recommendCompat || review.length > 0 || projectTokens.length > 0
   };
-  const sortedUnresolved = sortItems(unresolved);
+  const sortedUnresolved = sortItems(unresolved).map((item) => ({ ...item, label: "fix" as const }));
   const sortedReplaced = [...replaced].sort();
   const sortedRenamed = [...renamed].sort((a, b) => a.from.localeCompare(b.from));
 
