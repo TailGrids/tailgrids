@@ -18,6 +18,7 @@ import {
 } from "./mapping.ts";
 import { AGENT_PROMPT_URL, GUIDE_URL } from "./docs.ts";
 import { hashNormalised } from "./normalise.ts";
+import { MULTI_FILE_SETS, type MultiFileSet } from "./multi-file.ts";
 import { readRegistryFile } from "../registry-source/index.ts";
 import { readProjectConfig, setRegistryVersion } from "../utils/project-config.ts";
 import { applyMoves, planMoves, rewriteImports } from "./move.ts";
@@ -91,6 +92,10 @@ export interface PlannedComponent {
   component: string;
   /** relative path where the copy was found */
   file: string;
+  /** multi-file copies (spinner set, `combobox/`): every file the copy owns, including `file` */
+  files?: string[];
+  /** multi-file copies: the owned files, by name inside the folder, that differ from v3.0 */
+  differs?: string[];
 }
 
 export interface PlannedRename extends PlannedComponent {
@@ -444,6 +449,29 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     }
   }
 
+  /** the anchor file of each multi-file copy found (absolute path) */
+  const multiCopies = new Map<string, { set: MultiFileSet; owned: string[]; differs: string[] }>();
+  /** every file a multi-file copy owns -> its component */
+  const multiOwner = new Map<string, string>();
+  for (const set of MULTI_FILE_SETS) {
+    for (const anchor of files) {
+      if (path.basename(anchor) !== set.anchor) continue;
+      const directory = path.dirname(anchor);
+      if (path.basename(directory) !== set.folder) continue;
+      const exports = exportedNames(project.getSourceFileOrThrow(anchor));
+      if (!set.anchorExports.every((name) => exports.has(name))) continue;
+      const present = set.files.filter((name) => contents.has(path.join(directory, name)));
+      const hash = (name: string) => hashNormalised(contents.get(path.join(directory, name)) ?? "");
+      const differs = present.filter((name) => hash(name) !== set.v30[name]);
+      // Without a ready codemod a set made only of released sources is not ours to flag.
+      const alreadyMigrated = present.every((name) => hash(name) === set.v31[name]);
+      if (!fileCopies.has(anchor) && (differs.length === 0 || alreadyMigrated)) continue;
+      const owned = present.map((name) => path.join(directory, name));
+      multiCopies.set(anchor, { set, owned, differs });
+      for (const file of owned) multiOwner.set(file, set.component);
+    }
+  }
+
   const unresolved: Item[] = [];
   for (const { file, target } of plan.collisions) {
     unresolved.push({
@@ -487,9 +515,25 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const relative = relativeFile(cwd, finalPath(file));
     const original = contents.get(file) ?? "";
     const copy = fileCopies.get(file);
+    const multi = multiCopies.get(file);
+    const multiFields = multi
+      ? {
+          files: multi.owned.map((owned) => relativeFile(cwd, owned)),
+          differs: multi.differs
+        }
+      : {};
+
+    if (multi && !copy) {
+      planned.customised.push({ component: multi.set.component, file: relativeFile(cwd, file), ...multiFields });
+      unresolved.push({
+        file: relative,
+        line: 1,
+        message: `customized copy of ${multi.set.component} (${multi.owned.length} files): kept in place; re-add with \`tailgrids add ${multi.set.component} --overwrite\` and port your changes, or use the agent prompt`
+      });
+    }
 
     if (copy) {
-      const found = { component: copy.name, file: relativeFile(cwd, file) };
+      const found = { component: copy.name, file: relativeFile(cwd, file), ...multiFields };
       if (copy.codemod.removed) {
         planned.removed.push(found);
         const { replaceWith, message } = copy.codemod.removed;
@@ -560,7 +604,11 @@ export async function migrate(options: MigrateOptions): Promise<MigrateResult> {
     const rewriter = new TokenRewriter(tokenRows, {
       rows: tokenRows,
       readyComponents: readyNames,
-      copyOf: copy ? new Set([copy.name]) : new Set(),
+      copyOf: copy
+        ? new Set([copy.name])
+        : multiOwner.has(file)
+          ? new Set([multiOwner.get(file)!])
+          : new Set(),
       basename: withoutExtension(path.basename(file))
     });
 

@@ -25,6 +25,13 @@ describe("getRegistries", () => {
     expect(ids30).not.toContain("switch");
   });
 
+  it("v3.1 installs flat: no file targets a core/ folder", () => {
+    const core = getRegistries("3.1").flatMap((r) =>
+      r.files.filter((f) => f.targetPath?.startsWith("/core/")).map((f) => f.targetPath)
+    );
+    expect(core).toEqual([]);
+  });
+
   it("REGISTRIES is the v3.1 list", () => {
     expect(REGISTRIES).toBe(getRegistries("3.1"));
   });
