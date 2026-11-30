@@ -1,5 +1,12 @@
 # @tailgrids/cli
 
+## 1.5.0
+
+### Minor Changes
+
+- eb08ced: Added support for both legacy `core` and new `ui` component distribution along with migration support.
+- c0904f0: `init` no longer asks for a light/dark theme. It installs one theme stylesheet (light values in `:root`, dark values in `.dark`), sourced from the canonical theme at build time. `@tailwindcss/forms` is no longer installed.
+
 ## 1.4.3
 
 ### Patch Changes
