@@ -2,35 +2,40 @@
 
 import {
   Menubar,
-  MenubarCheckboxItem,
   MenubarContent,
-  MenubarGroup,
   MenubarItem,
   MenubarLabel,
   MenubarMenu,
-  MenubarRadioGroup,
-  MenubarRadioItem,
   MenubarSeparator,
   MenubarTrigger
-} from "@/registry/core/menubar";
+} from "@/registry/ui/menubar";
 import * as React from "react";
 
+function toSet(keys: "all" | Iterable<React.Key>) {
+  return new Set<string>(
+    keys === "all" ? [] : [...keys].map(key => String(key))
+  );
+}
+
 export default function MenubarWithCheckboxRadio() {
-  const [showBookmarks, setShowBookmarks] = React.useState(true);
-  const [layout, setLayout] = React.useState("vertical");
+  const [preferences, setPreferences] = React.useState<Set<string>>(
+    new Set(["bookmarks"])
+  );
+  const [layout, setLayout] = React.useState<Set<string>>(new Set(["vertical"]));
 
   return (
     <Menubar>
       <MenubarMenu>
         <MenubarTrigger>View</MenubarTrigger>
 
-        <MenubarContent>
-          <MenubarCheckboxItem
-            checked={showBookmarks}
-            onCheckedChange={setShowBookmarks}
-          >
+        <MenubarContent
+          selectionMode="multiple"
+          selectedKeys={preferences}
+          onSelectionChange={keys => setPreferences(toSet(keys))}
+        >
+          <MenubarItem id="bookmarks">
             Always Show Bookmarks Bar
-          </MenubarCheckboxItem>
+          </MenubarItem>
           <MenubarSeparator />
           <MenubarItem>Reload</MenubarItem>
         </MenubarContent>
@@ -39,14 +44,14 @@ export default function MenubarWithCheckboxRadio() {
       <MenubarMenu>
         <MenubarTrigger>Profiles</MenubarTrigger>
 
-        <MenubarContent>
-          <MenubarGroup>
-            <MenubarLabel>Layout</MenubarLabel>
-            <MenubarRadioGroup value={layout} onValueChange={setLayout}>
-              <MenubarRadioItem value="vertical">Vertical</MenubarRadioItem>
-              <MenubarRadioItem value="horizontal">Horizontal</MenubarRadioItem>
-            </MenubarRadioGroup>
-          </MenubarGroup>
+        <MenubarContent
+          selectionMode="single"
+          selectedKeys={layout}
+          onSelectionChange={keys => setLayout(toSet(keys))}
+        >
+          <MenubarLabel>Layout</MenubarLabel>
+          <MenubarItem id="vertical">Vertical</MenubarItem>
+          <MenubarItem id="horizontal">Horizontal</MenubarItem>
           <MenubarSeparator />
           <MenubarItem>Edit Profiles...</MenubarItem>
         </MenubarContent>

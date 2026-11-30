@@ -24,12 +24,20 @@ export function ComponentsList() {
             >
               <div className="relative w-full  dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
                 {image ? (
-                  <Image
-                    src={image}
-                    alt={component.name}
-                    className="object-cover m-0!"
-                    placeholder="blur"
-                  />
+                  <>
+                    <Image
+                      src={image.light}
+                      alt={component.name}
+                      className="object-cover m-0! block dark:hidden"
+                      placeholder="blur"
+                    />
+                    <Image
+                      src={image.dark}
+                      alt={component.name}
+                      className="object-cover m-0! hidden dark:block"
+                      placeholder="blur"
+                    />
+                  </>
                 ) : (
                   <div className="flex items-center justify-center w-full h-full text-gray-400">
                     <span className="text-sm">No Preview</span>

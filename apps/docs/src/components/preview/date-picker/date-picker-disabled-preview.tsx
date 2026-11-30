@@ -1,55 +1,31 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { Calendar } from "@/registry/ui/calendar";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/date-picker";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
 import { CalendarDate } from "@internationalized/date";
 
 export default function DatePickerDisabledPreview() {
   return (
-    <div className="flex flex-col items-center gap-6 w-full p-4">
-      <div className="max-w-xs w-full">
-        <DatePicker defaultValue={new CalendarDate(2026, 6, 15)} disabled>
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="w-full max-w-xs">
+        <DatePicker defaultValue={new CalendarDate(2026, 6, 15)} isDisabled>
           <FieldLabel>Appointment Date</FieldLabel>
           <DatePickerGroup>
             <DateInput>
               {segment => <DateSegment segment={segment} />}
             </DateInput>
-            <DatePickerTrigger>
-              <CalendarIcon className="size-5" />
-            </DatePickerTrigger>
+            <DatePickerTrigger />
           </DatePickerGroup>
           <FieldDescription>This field is currently disabled.</FieldDescription>
           <DatePickerPopover>
-            <Calendar>
-              <CalendarHeader>
-                <NavButton slot="previous" />
-                <CalendarHeading />
-                <NavButton slot="next" />
-              </CalendarHeader>
-              <CalendarGrid>
-                <CalendarGridHeader />
-                <CalendarGridBody>
-                  {date => <CalendarCell date={date} />}
-                </CalendarGridBody>
-              </CalendarGrid>
-            </Calendar>
+            <Calendar aria-label="Appointment date" />
           </DatePickerPopover>
         </DatePicker>
       </div>

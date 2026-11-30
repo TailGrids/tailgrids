@@ -5,9 +5,9 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupTextarea
-} from "@/registry/core/input-group";
-import { Label } from "@/registry/core/label";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/input-group";
+import { FieldLabel } from "@/registry/ui/field";
+import { TextField } from "@/registry/ui/text-field";
 import { useState } from "react";
 
 export default function InputGroupAlignPreview() {
@@ -18,21 +18,21 @@ export default function InputGroupAlignPreview() {
     <div className="flex w-full max-w-sm flex-col gap-10 p-4">
       {/* Block Start */}
       <TextField>
-        <Label>Header Addon</Label>
+        <FieldLabel>Header Addon</FieldLabel>
 
-        <InputGroup className="flex-col overflow-hidden items-stretch">
+        <InputGroup className="flex-col items-stretch overflow-hidden">
           <InputGroupAddon
             align="block-start"
-            className="w-full bg-base-200 justify-start py-2 border-b border-base-300 rounded-t-lg"
+            className="w-full justify-start rounded-t-lg border-b border-border bg-muted py-2"
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-base-500">
+            <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
               Support Message
             </span>
           </InputGroupAddon>
 
           <InputGroupTextarea
             placeholder="Type your message here..."
-            className="py-3 px-3"
+            className="px-3 py-3"
             value={headerValue}
             onChange={e => setHeaderValue(e.target.value)}
           />
@@ -40,37 +40,38 @@ export default function InputGroupAlignPreview() {
       </TextField>
 
       {/* Block End */}
-      <TextField className="flex flex-col gap-2">
-        <Label>Footer Actions</Label>
+      <TextField>
+        <FieldLabel>Footer Actions</FieldLabel>
 
-        <InputGroup className="flex-col overflow-hidden items-stretch">
+        <InputGroup className="flex-col items-stretch overflow-hidden">
           <InputGroupTextarea
             placeholder="Add a comment..."
-            className="py-3 px-3"
+            className="px-3 py-3"
             value={commentValue}
             onChange={e => setCommentValue(e.target.value)}
           />
 
           <InputGroupAddon
             align="block-end"
-            className="w-full bg-base-200 justify-end py-1.5 px-3 border-t border-base-300 rounded-b-lg gap-3"
+            className="w-full justify-end gap-3 rounded-b-lg border-t border-border bg-muted px-3 py-1.5"
           >
-            <span className="text-xs text-base-500 mr-auto">
+            <span className="mr-auto text-xs text-muted-foreground">
               Supports Markdown
             </span>
 
             <InputGroupButton
               size="xs"
-              className="p-0 hover:bg-transparent opacity-75"
-              onClick={() => setCommentValue("")}
+              className="p-0 opacity-75 hover:bg-transparent"
+              onPress={() => setCommentValue("")}
             >
               Cancel
             </InputGroupButton>
             <InputGroupButton
               size="xs"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 px-0"
-              disabled={!commentValue.trim()}
-              onClick={() => {
+              variant="default"
+              className="px-0"
+              isDisabled={!commentValue.trim()}
+              onPress={() => {
                 if (commentValue.trim()) {
                   setCommentValue("");
                 }

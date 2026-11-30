@@ -1,16 +1,19 @@
 "use client";
 
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
-import { useId } from "react";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function InputPreview() {
-  const id = useId();
-
   return (
-    <div className="max-w-sm w-full mx-auto grid gap-2">
-      <Label htmlFor={id}>Email</Label>
-      <Input id={id} placeholder="Enter your email" />
+    <div className="mx-auto grid w-full max-w-sm gap-2">
+      <TextField>
+        <FieldLabel>Email</FieldLabel>
+        <Input type="email" placeholder="Enter your email" />
+        <FieldDescription>
+          We&apos;ll never share your email with anyone else.
+        </FieldDescription>
+      </TextField>
     </div>
   );
 }

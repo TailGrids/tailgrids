@@ -1,41 +1,41 @@
-import { TabContent, TabList, TabRoot, TabTrigger } from "@/registry/core/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 
 export default function TabsPreview() {
   return (
-    <div className="w-full max-w-lg mx-auto">
-      <TabRoot defaultValue="overview" variant="default">
-        <TabList>
-          <TabTrigger value="overview">Overview</TabTrigger>
-          <TabTrigger value="analytics">Analytics</TabTrigger>
-          <TabTrigger value="reports">Reports</TabTrigger>
-          <TabTrigger value="settings">Settings</TabTrigger>
-        </TabList>
-        <TabContent value="overview">
-          <h4 className="font-semibold text-title-50 mb-2">Overview</h4>
-          <p className="text-text-100">
+    <div className="mx-auto w-full max-w-lg">
+      <Tabs defaultSelectedKey="overview" variant="default">
+        <TabsList>
+          <TabsTrigger id="overview">Overview</TabsTrigger>
+          <TabsTrigger id="analytics">Analytics</TabsTrigger>
+          <TabsTrigger id="reports">Reports</TabsTrigger>
+          <TabsTrigger id="settings">Settings</TabsTrigger>
+        </TabsList>
+        <TabsContent id="overview">
+          <h4 className="mb-2 font-semibold text-title">Overview</h4>
+          <p className="text-muted-foreground">
             Get a high-level view of your dashboard metrics and key performance
             indicators.
           </p>
-        </TabContent>
-        <TabContent value="analytics">
-          <h4 className="font-semibold text-title-50 mb-2">Analytics</h4>
-          <p className="text-text-100">
+        </TabsContent>
+        <TabsContent id="analytics">
+          <h4 className="mb-2 font-semibold text-title">Analytics</h4>
+          <p className="text-muted-foreground">
             Deep dive into your data with detailed analytics and insights.
           </p>
-        </TabContent>
-        <TabContent value="reports">
-          <h4 className="font-semibold text-title-50 mb-2">Reports</h4>
-          <p className="text-text-100">
+        </TabsContent>
+        <TabsContent id="reports">
+          <h4 className="mb-2 font-semibold text-title">Reports</h4>
+          <p className="text-muted-foreground">
             Generate and view comprehensive reports for your business.
           </p>
-        </TabContent>
-        <TabContent value="settings">
-          <h4 className="font-semibold text-title-50 mb-2">Settings</h4>
-          <p className="text-text-100">
+        </TabsContent>
+        <TabsContent id="settings">
+          <h4 className="mb-2 font-semibold text-title">Settings</h4>
+          <p className="text-muted-foreground">
             Configure your preferences and account settings.
           </p>
-        </TabContent>
-      </TabRoot>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

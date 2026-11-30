@@ -2,14 +2,14 @@ import chalk from "chalk";
 import fs, { writeFile } from "node:fs/promises";
 import ora from "ora";
 import path from "node:path";
-import { REGISTRIES } from "../src/registries.ts";
-import { COMPONENT_REGISTRY_RAW_BASE_URL } from "../src/constants/urls.ts";
+import { REGISTRIES_V3_1 } from "../src/registries/index.ts";
+import { REGISTRY_RAW_BASE_URLS } from "../src/constants/urls.ts";
 
 async function main() {
   const spinner = ora().start("Building registry...");
 
   try {
-    const registry = [...REGISTRIES];
+    const registry = [...REGISTRIES_V3_1];
 
     // Build the TailGrids registry
     await writeFile(
@@ -29,8 +29,9 @@ async function main() {
         description: item.description,
         registryDependencies: item.requires || [],
         dependencies: item.dependencies || [],
+        ...(item.cssVars ? { cssVars: item.cssVars } : {}),
         files: item.files.map(f => ({
-          path: `${COMPONENT_REGISTRY_RAW_BASE_URL}${f.path}`,
+          path: `${REGISTRY_RAW_BASE_URLS["3.1"]}${f.path}`,
           type: "registry:ui"
         }))
       }))

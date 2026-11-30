@@ -16,7 +16,7 @@ The React Context Menu component displays a menu when you right-click an element
 
 It helps provide quick actions without adding buttons to the UI. For example, you can right-click on a file to see options like rename, delete, or copy.
 
-This component is built on top of [Base UI's Context Menu](https://base-ui.com/react/components/context-menu) and styled with Tailwind CSS. It supports keyboard navigation and accessibility, and it works well across different screen sizes.
+This component is built on top of [React Aria Components](https://react-spectrum.adobe.com/react-aria/Menu.html) `MenuTrigger` and `Menu`, and styled with Tailwind CSS and the Tailgrids theme tokens. It supports keyboard navigation and accessibility, and it works well across different screen sizes.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -32,7 +32,7 @@ This component is built on top of [Base UI's Context Menu](https://base-ui.com/r
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add context-menu
+npx @tailgrids/cli@latest add context-menu
 ```
 </Accordion>
 
@@ -40,7 +40,7 @@ npx @tailgrids/cli add context-menu
 Install the required dependencies:
 
 ```npm
-npm i @base-ui/react @tailgrids/icons
+npm i react-aria-components react-aria class-variance-authority @tailgrids/icons
 ```
 
 Copy and paste the following component code into your project.
@@ -56,32 +56,29 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-Import the component parts and combine them to create a context-aware menu.
+`ContextMenuTrigger` is the root: its first child is the right-click target, and the `ContextMenu` content follows it. `ContextMenu` is the popover plus menu.
 
 ```tsx
 import {
   ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
-  ContextMenuPortal,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
   ContextMenuSeparator,
-  ContextMenuShortcut,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger
-} from "@/components/context-menu";
+} from "@/components/tailgrids/core/context-menu";
 
 export const ContextMenuExample = () => (
-  <ContextMenu>
-    <ContextMenuTrigger>Right click me</ContextMenuTrigger>
-    <ContextMenuContent>
-      <ContextMenuItem>Action</ContextMenuItem>
+  <ContextMenuTrigger>
+    Right click me
+    <ContextMenu>
+      <ContextMenuGroup>
+        <ContextMenuLabel>Actions</ContextMenuLabel>
+        <ContextMenuItem>Action</ContextMenuItem>
+      </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuSub>
         <ContextMenuSubTrigger>Submenu</ContextMenuSubTrigger>
@@ -89,8 +86,8 @@ export const ContextMenuExample = () => (
           <ContextMenuItem>Sub Action</ContextMenuItem>
         </ContextMenuSubContent>
       </ContextMenuSub>
-    </ContextMenuContent>
-  </ContextMenu>
+    </ContextMenu>
+  </ContextMenuTrigger>
 );
 ```
 
@@ -122,7 +119,7 @@ Enhance text editors or content areas with context menus for formatting and tran
 
 ### Settings & Preferences
 
-Use `ContextMenuCheckboxItem` and `ContextMenuRadioGroup` to allow users to toggle settings or select preferences directly from the context menu.
+Set `selectionMode="multiple"` (checkboxes) or `selectionMode="single"` (radio) on `ContextMenu`, and control it with `selectedKeys` and `onSelectionChange`. Items are plain `ContextMenuItem`s with an `id`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -134,200 +131,67 @@ Use `ContextMenuCheckboxItem` and `ContextMenuRadioGroup` to allow users to togg
 
 ## API Reference
 
-### ContextMenu
-
-The root component that provides the context for the menu. It doesn't render any HTML element.
-
-| Prop           | Type                      | Default | Description                                                                                       |
-| :------------- | :------------------------ | :------ | :------------------------------------------------------------------------------------------------ |
-| `defaultOpen`  | `boolean`                 | `false` | Whether the menu is initially open.                                                               |
-| `open`         | `boolean`                 | -       | Whether the menu is currently open.                                                               |
-| `onOpenChange` | `(open: boolean) => void` | -       | Event handler called when the menu is opened or closed.                                           |
-| `disabled`     | `boolean`                 | `false` | Whether the component should ignore user interaction.                                             |
-| `modal`        | `boolean`                 | `true`  | Whether the menu should be rendered as a modal, preventing interaction with the rest of the page. |
-
 ### ContextMenuTrigger
 
-The element that triggers the context menu on right-click or long-press.
+The root, built on React Aria `MenuTrigger`. Renders the right-click target (its first child) and positions the menu (its remaining children).
 
-| Prop       | Type      | Default | Description                                         |
-| :--------- | :-------- | :------ | :-------------------------------------------------- |
-| `disabled` | `boolean` | `false` | Whether the trigger should ignore user interaction. |
-| `render`   | `element` | -       | Replace the default `div` with a custom element.    |
+| Prop           | Type                        | Description                                 |
+| :------------- | :-------------------------- | :------------------------------------------ |
+| `onOpenChange` | `(isOpen: boolean) => void` | Called when the menu opens or closes.       |
+| `className`    | `string`                    | Additional CSS classes for the target.      |
+| `children`     | `React.ReactNode`           | The target element followed by `ContextMenu` |
 
-| Data Attribute    | Values | Description                                |
-| :---------------- | :----- | :----------------------------------------- |
-| `data-popup-open` | -      | Present when the menu is open.             |
-| `data-pressed`    | -      | Present when the trigger is being pressed. |
+### ContextMenu
 
-### ContextMenuPortal
+The popover and menu content. Extends React Aria `MenuProps`.
 
-A portal element that moves the popup to a different part of the DOM, usually `body`.
-
-| Prop          | Type      | Default | Description                                                              |
-| :------------ | :-------- | :------ | :----------------------------------------------------------------------- |
-| `container`   | `element` | `body`  | A parent element to render the portal element into.                      |
-| `keepMounted` | `boolean` | `false` | Whether to keep the portal mounted in the DOM while the popup is hidden. |
-
-### ContextMenuContent
-
-The container for the context menu items.
-
-| Prop                | Type                                     | Default    | Description                                                   |
-| :------------------ | :--------------------------------------- | :--------- | :------------------------------------------------------------ |
-| `align`             | `'start' \| 'center' \| 'end'`           | `'start'`  | The alignment of the popup relative to the anchor.            |
-| `alignOffset`       | `number`                                 | `4`        | Additional offset along the alignment axis in pixels.         |
-| `side`              | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'`  | The side of the anchor the popup should be positioned on.     |
-| `sideOffset`        | `number`                                 | `0`        | Distance between the anchor and the popup in pixels.          |
-| `collisionBoundary` | `element \| element[]`                   | `viewport` | The boundary that the popup should be constrained to.         |
-| `collisionPadding`  | `number \| object`                       | `0`        | The distance from the boundary edge to keep the popup within. |
-| `hideWhenDetached`  | `boolean`                                | `false`    | Whether to hide the popup when its anchor is off-screen.      |
-
-| Data Attribute | Values                                   | Description                                    |
-| :------------- | :--------------------------------------- | :--------------------------------------------- |
-| `data-state`   | `"open" \| "closed"`                     | The current state of the popup.                |
-| `data-side`    | `"top" \| "bottom" \| "left" \| "right"` | The side the popup is currently positioned on. |
-| `data-align`   | `"start" \| "center" \| "end"`           | The current alignment of the popup.            |
+| Prop                | Type                                 | Default          | Description                                   |
+| :------------------ | :----------------------------------- | :--------------- | :-------------------------------------------- |
+| `placement`         | `Placement`                          | `'bottom start'` | Popover placement relative to the trigger.    |
+| `offset`            | `number`                             | `4`              | Distance from the trigger in pixels.          |
+| `crossOffset`       | `number`                             | `0`              | Offset along the cross axis in pixels.        |
+| `selectionMode`     | `'none' \| 'single' \| 'multiple'`   | `'none'`         | Turns items into radio or checkbox items.     |
+| `selectedKeys`      | `Selection`                          | -                | Selected item `id`s.                          |
+| `onSelectionChange` | `(keys: Selection) => void`          | -                | Called when the selection changes.            |
+| `className`         | `string`                             | -                | Additional CSS classes.                       |
 
 ### ContextMenuItem
 
-An individual interactive item in the menu.
+An individual interactive item. Extends React Aria `MenuItemProps`.
 
-| Prop           | Type                                                                   | Default     | Description                                                                |
-| :------------- | :--------------------------------------------------------------------- | :---------- | :------------------------------------------------------------------------- |
-| `variant`      | `'default' \| 'destructive'`                                           | `'default'` | The visual style of the item.                                              |
-| `inset`        | `boolean`                                                              | `false`     | If true, adds left padding to align with items that have icons/indicators. |
-| `disabled`     | `boolean`                                                              | `false`     | Whether the item should ignore user interaction.                           |
-| `onClick`      | `(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void` | -           | Event handler called when the item is clicked.                             |
-| `closeOnClick` | `boolean`                                                              | `true`      | Whether to close the menu when the item is clicked.                        |
+| Prop        | Type                        | Default     | Description                                                                |
+| :---------- | :-------------------------- | :---------- | :------------------------------------------------------------------------- |
+| `id`        | `string`                    | -           | Item key, used by `selectedKeys`.                                          |
+| `variant`   | `'default' \| 'destructive'` | `'default'` | The visual style of the item.                                              |
+| `inset`     | `boolean`                   | `false`     | Adds left padding to align with items that have icons/indicators.          |
+| `isDisabled`| `boolean`                   | `false`     | Whether the item should ignore user interaction.                           |
+| `onAction`  | `() => void`                | -           | Called when the item is selected.                                          |
 
-| Data Attribute     | Values | Description                                  |
-| :----------------- | :----- | :------------------------------------------- |
-| `data-highlighted` | -      | Present when the item is focused or hovered. |
-| `data-disabled`    | -      | Present when the item is disabled.           |
+| Data Attribute  | Description                        |
+| :-------------- | :--------------------------------- |
+| `data-focused`  | Present when the item is focused.  |
+| `data-selected` | Present when the item is selected. |
+| `data-disabled` | Present when the item is disabled. |
 
-### ContextMenuCheckboxItem
+### ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent
 
-An item that can be toggled between a checked and unchecked state.
-
-| Prop              | Type                                                                      | Default | Description                                                                |
-| :---------------- | :------------------------------------------------------------------------ | :------ | :------------------------------------------------------------------------- |
-| `checked`         | `boolean \| 'indeterminate'`                                              | -       | The checked state of the item.                                             |
-| `onCheckedChange` | `(checked: boolean) => void`                                              | -       | Event handler called when the checked state changes.                       |
-| `onClick`         | `(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => boolean` | -       | Event handler called when the checked state changes.                       |
-| `inset`           | `boolean`                                                                 | `false` | If true, adds left padding to align with items that have icons/indicators. |
-| `disabled`        | `boolean`                                                                 | `false` | Whether the item should ignore user interaction.                           |
-| `closeOnClick`    | `boolean`                                                                 | `false` | Whether to close the menu when the item is clicked.                        |
-
-| Data Attribute     | Values | Description                                  |
-| :----------------- | :----- | :------------------------------------------- |
-| `data-checked`     | -      | Present when the item is checked.            |
-| `data-unchecked`   | -      | Present when the item is unchecked.          |
-| `data-highlighted` | -      | Present when the item is focused or hovered. |
-| `data-disabled`    | -      | Present when the item is disabled.           |
-
-### ContextMenuRadioGroup
-
-Used to group multiple `ContextMenuRadioItem` components.
-
-| Prop            | Type                   | Default | Description                                      |
-| :-------------- | :--------------------- | :------ | :----------------------------------------------- |
-| `value`         | `any`                  | -       | The currently selected value in the group.       |
-| `onValueChange` | `(value: any) => void` | -       | Event handler called when the selection changes. |
-| `disabled`      | `boolean`              | `false` | Whether the entire group should be disabled.     |
-
-### ContextMenuRadioItem
-
-An item within a radio group that can be selected.
-
-| Prop           | Type      | Default | Description                            |
-| :------------- | :-------- | :------ | :------------------------------------- |
-| `value`        | `any`     | -       | The unique value for this radio item.  |
-| `inset`        | `boolean` | `false` | Adds padding for consistent alignment. |
-| `disabled`     | `boolean` | `false` | Whether the item should be disabled.   |
-| `closeOnClick` | `boolean` | `false` | Whether to close on click.             |
-
-| Data Attribute     | Values | Description                                  |
-| :----------------- | :----- | :------------------------------------------- |
-| `data-checked`     | -      | Present when the item is selected.           |
-| `data-unchecked`   | -      | Present when the item is not selected.       |
-| `data-highlighted` | -      | Present when the item is focused or hovered. |
-| `data-disabled`    | -      | Present when the item is disabled.           |
-
-### ContextMenuSub, Trigger & Content
-
-Used to create nested submenus.
-
-#### ContextMenuSub
-
-Context menu sub component.
-
-| Prop                   | Type                      | Default | Description                                          |
-| :--------------------- | :------------------------ | :------ | :--------------------------------------------------- |
-| `defaultOpen`          | `boolean`                 | `false` | Whether the submenu is open by default.              |
-| `open`                 | `boolean`                 | -       | Whether the submenu is currently open.               |
-| `onOpenChange`         | `(open: boolean) => void` | -       | Event handler called when the submenu state changes. |
-| `disabled`             | `boolean`                 | `false` | Whether the submenu should be disabled.              |
-| `highlightItemOnHover` | `boolean`                 | `true`  | Whether to highlight the item on hover.              |
-
-#### ContextMenuSubTrigger
-
-Context menu sub trigger component.
-
-| Prop          | Type      | Default | Description                                   |
-| :------------ | :-------- | :------ | :-------------------------------------------- |
-| `inset`       | `boolean` | `false` | Adds padding for consistent alignment.        |
-| `disabled`    | `boolean` | `false` | Whether the trigger should be disabled.       |
-| `openOnHover` | `boolean` | `true`  | Whether the submenu should open when hovered. |
-| `delay`       | `number`  | `100`   | Delay before opening on hover (in ms).        |
-
-| Data Attribute     | Values | Description                                     |
-| :----------------- | :----- | :---------------------------------------------- |
-| `data-popup-open`  | -      | Present when the submenu is open.               |
-| `data-highlighted` | -      | Present when the trigger is focused or hovered. |
-| `data-disabled`    | -      | Present when the trigger is disabled.           |
-
-#### ContextMenuSubContent
-
-Context menu sub content component.
-
-Same props as [ContextMenuContent](#contextmenucontent).
+Nested submenus. Wrap a `ContextMenuSubTrigger` and a `ContextMenuSubContent` in `ContextMenuSub`. `ContextMenuSubTrigger` accepts `inset`.
 
 ### ContextMenuGroup
 
-Groups related menu items.
-
-| Prop       | Type        | Description        |
-| :--------- | :---------- | :----------------- |
-| `children` | `ReactNode` | The group content. |
+A section for grouping related items. Extends React Aria `MenuSectionProps`.
 
 ### ContextMenuLabel
 
-A non-interactive label used to group items.
-
-| Prop       | Type        | Default | Description                            |
-| :--------- | :---------- | :------ | :------------------------------------- |
-| `inset`    | `boolean`   | `false` | Adds padding for consistent alignment. |
-| `children` | `ReactNode` | -       | The label text or content.             |
+A header label for a group. Extends React Aria `Header` props; accepts `inset`.
 
 ### ContextMenuSeparator
 
-A decorative line used to separate groups of items.
-
-| Prop          | Type                         | Default        | Description                       |
-| :------------ | :--------------------------- | :------------- | :-------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The orientation of the separator. |
-| `className`   | `string`                     | -              | Additional CSS classes.           |
-| `render`      | `element`                    | -              | Custom element to render.         |
+A divider between items.
 
 ### ContextMenuShortcut
 
-A decorative element used to display keyboard shortcuts.
-
-| Prop        | Type        | Description                         |
-| :---------- | :---------- | :---------------------------------- |
-| `className` | `string`    | Additional CSS classes for styling. |
-| `children`  | `ReactNode` | The shortcut content (e.g., ⌘C).    |
+A keyboard shortcut hint, rendered at the end of an item.
 
 ## Accessibility
 

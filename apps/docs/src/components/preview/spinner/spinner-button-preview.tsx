@@ -1,9 +1,9 @@
-import { Button } from "@/registry/core/button";
-import { Spinner } from "@/registry/core/spinner";
+import { Button } from "@/registry/ui/button";
+import { Spinner } from "@/registry/ui/spinner";
 
 export default function SpinnerButtonPreview() {
   return (
-    <Button disabled>
+    <Button isDisabled>
       <Spinner size="sm" />
       Loading...
     </Button>

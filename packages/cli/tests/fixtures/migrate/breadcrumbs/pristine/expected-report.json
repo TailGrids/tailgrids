@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/breadcrumbs.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "Breadcrumbs became a composition on RAC Breadcrumbs: replace `items`/`dividerType`/`activeHref` with `Breadcrumb` > `BreadcrumbList` > `BreadcrumbItem` > `BreadcrumbLink`/`BreadcrumbPage` and optional `BreadcrumbSeparator` children (D13)."
+    }
+  ]
+}

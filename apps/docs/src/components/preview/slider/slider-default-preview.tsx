@@ -1,9 +1,9 @@
-import { Slider } from "@/registry/core/slider";
+import { Slider } from "@/registry/ui/slider";
 
 export default function SliderDefaultPreview() {
   return (
     <div className="flex flex-col gap-10 p-10">
-      <Slider defaultValue={[50]} maxValue={100} minValue={0} />
+      <Slider aria-label="Volume" defaultValue={50} maxValue={100} minValue={0} />
     </div>
   );
 }

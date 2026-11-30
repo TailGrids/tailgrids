@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/navigation-menu.tsx",
+      "line": 100,
+      "messageSubstring": "group-data-[viewport=false]/navigation-menu:text-text-50 → group-data-[viewport=false]/navigation-menu:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/navigation-menu.tsx",
+      "line": 129,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/navigation-menu.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of navigation-menu: could not replace with the v3.1 source; re-add with `tailgrids add navigation-menu --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

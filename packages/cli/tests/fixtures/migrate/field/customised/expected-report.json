@@ -1,0 +1,42 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/field.tsx",
+      "line": 172,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/field.tsx",
+      "line": 211,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`FieldGroup` comes from your customised field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`FieldSet` comes from your customised field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/field.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of field: could not replace with the v3.1 source; re-add with `tailgrids add field --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

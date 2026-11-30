@@ -6,14 +6,14 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
-import { Button } from "@/registry/core/button";
+} from "@/registry/ui/alert";
+import { Button } from "@/registry/ui/button";
 import { RefreshCircle3Clockwise, Xmark2x } from "@tailgrids/icons";
 
 export default function AlertFlexibilityPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="info">
+      <Alert variant="info">
         <AlertIndicator>
           <RefreshCircle3Clockwise className="animate-spin [animation-duration:0.67s]" />
         </AlertIndicator>
@@ -26,7 +26,7 @@ export default function AlertFlexibilityPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="success">
+      <Alert variant="success">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Scheduled maintenance</AlertTitle>
@@ -41,7 +41,7 @@ export default function AlertFlexibilityPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="warning">
+      <Alert variant="warning">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Storage almost full</AlertTitle>
@@ -55,7 +55,7 @@ export default function AlertFlexibilityPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="error">
+      <Alert variant="destructive">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>There were 2 problems with your submission</AlertTitle>

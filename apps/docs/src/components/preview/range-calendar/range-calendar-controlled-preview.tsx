@@ -1,17 +1,10 @@
 "use client";
 
 import {
-  DateValue,
   RangeCalendar,
-  RangeCalendarCell,
-  RangeCalendarGrid,
-  RangeCalendarGridBody,
-  RangeCalendarGridHeader,
-  RangeCalendarHeader,
-  RangeCalendarHeading,
-  RangeNavButton,
+  type DateValue,
   type RangeValue
-} from "@/registry/core/range-calendar";
+} from "@/registry/ui/range-calendar";
 import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
 import { useState } from "react";
 
@@ -38,22 +31,9 @@ export default function RangeCalendarControlledPreview() {
           aria-label="Controlled stay dates"
           value={value}
           onChange={setValue}
-        >
-          <RangeCalendarHeader>
-            <RangeNavButton slot="previous" />
-            <RangeCalendarHeading />
-            <RangeNavButton slot="next" />
-          </RangeCalendarHeader>
+        />
 
-          <RangeCalendarGrid>
-            <RangeCalendarGridHeader />
-            <RangeCalendarGridBody>
-              {date => <RangeCalendarCell date={date} />}
-            </RangeCalendarGridBody>
-          </RangeCalendarGrid>
-        </RangeCalendar>
-
-        <p className="text-sm text-text-100 text-center">
+        <p className="text-center text-sm text-muted-foreground">
           Selected:{" "}
           {value && value.start && value.end
             ? intlFormatter.formatRange(

@@ -1,54 +1,29 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { Calendar } from "@/registry/ui/calendar";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/date-picker";
+import { FieldLabel } from "@/registry/ui/field";
 import { getLocalTimeZone, today } from "@internationalized/date";
 
 export default function DatePickerUncontrolledPreview() {
   return (
-    <div className="max-w-xs w-full">
+    <div className="w-full max-w-xs">
       <DatePicker defaultValue={today(getLocalTimeZone())}>
         <FieldLabel>Event Date</FieldLabel>
 
-        <DatePickerGroup data-disabled>
+        <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
-          <DatePickerTrigger>
-            <CalendarIcon className="size-5" />
-          </DatePickerTrigger>
+          <DatePickerTrigger />
         </DatePickerGroup>
 
         <DatePickerPopover>
-          <Calendar aria-label="Event date">
-            <CalendarHeader>
-              <NavButton slot="previous" />
-              <CalendarHeading />
-              <NavButton slot="next" />
-            </CalendarHeader>
-
-            <CalendarGrid>
-              <CalendarGridHeader />
-              <CalendarGridBody>
-                {date => <CalendarCell date={date} />}
-              </CalendarGridBody>
-            </CalendarGrid>
-          </Calendar>
+          <Calendar aria-label="Event date" />
         </DatePickerPopover>
       </DatePicker>
     </div>

@@ -1,8 +1,8 @@
-import { Skeleton } from "@/registry/core/skeleton";
+import { Skeleton } from "@/registry/ui/skeleton";
 
 export default function SkeletonCardPreview() {
   return (
-    <div className="w-full max-w-sm space-y-3 rounded-lg border border-tg-border-1 p-4">
+    <div className="w-full max-w-sm space-y-3 rounded-lg border border-border p-4">
       <Skeleton className="h-8 w-8 rounded-lg" />
       <Skeleton className="h-4 w-3/4" />
       <Skeleton className="h-3 w-full" />

@@ -1,21 +1,19 @@
-import { Description } from "@/registry/core/description";
-import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+"use client";
+
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function TextAreaUncontrolledPreview() {
   return (
     <div className="w-full max-w-md">
       <TextField defaultValue="We should follow up on this later today.">
-        <Label>Uncontrolled message</Label>
-        <TextArea
-          name="uncontrolled-message"
-          placeholder="Write something..."
-        />
-        <Description className="text-sm text-text-50">
+        <FieldLabel>Uncontrolled message</FieldLabel>
+        <Textarea name="uncontrolled-message" placeholder="Write something..." />
+        <FieldDescription>
           An uncontrolled textarea manages its own state internally, without
           external control.
-        </Description>
+        </FieldDescription>
       </TextField>
     </div>
   );

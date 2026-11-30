@@ -1,21 +1,20 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   Drawer,
-  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/core/drawer";
+} from "@/registry/ui/drawer";
 
 export default function DrawerPreview() {
   return (
-    <Drawer>
-      <DrawerTrigger className={buttonStyles()}>Open Drawer</DrawerTrigger>
+    <Drawer showSwipeHandle>
+      <DrawerTrigger className={buttonVariants()}>Open Drawer</DrawerTrigger>
       <DrawerContent side="bottom">
         <DrawerHeader>
           <DrawerTitle>Drawer Title</DrawerTitle>
@@ -24,14 +23,12 @@ export default function DrawerPreview() {
             screen.
           </DrawerDescription>
         </DrawerHeader>
-        <DrawerBody>
-          <p>
-            This is a basic drawer component. It's built on top of React Aria
-            Modal and Dialog components, providing a highly accessible and
-            customizable way to display extra content. You can drag it down to
-            close it.
-          </p>
-        </DrawerBody>
+        <p>
+          This is a basic drawer component. It&apos;s built on top of React Aria
+          Modal and Dialog components, providing a highly accessible and
+          customizable way to display extra content. You can drag it down to
+          close it.
+        </p>
         <DrawerFooter showCloseButton />
       </DrawerContent>
     </Drawer>

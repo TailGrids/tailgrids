@@ -1,9 +1,9 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 
 export default function ButtonCustomPreview() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Button className="bg-badge-cyan-icon-color hover:bg-badge-cyan-text focus:ring-badge-cyan-background text-white-100 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+      <Button className="rounded-full bg-info text-info-foreground shadow-lg transition-all duration-300 hover:bg-info/70 hover:shadow-xl focus-visible:ring-info/20">
         Custom Design
       </Button>
     </div>

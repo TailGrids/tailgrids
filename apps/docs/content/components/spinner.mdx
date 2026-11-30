@@ -31,7 +31,7 @@ This Spinner component is built with React and styled using Tailwind CSS. It sup
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add spinner
+npx @tailgrids/cli@latest add spinner
 ```
 </Accordion>
 
@@ -147,6 +147,7 @@ You can customize the spinner's behavior and appearance using Tailwind CSS utili
 | ----------- | ----------------------------------------- | ----------- | ---------------------- |
 | `type`      | `'default' \| 'dotted' \| 'dotted-round'` | `'default'` | Spinner visual style   |
 | `size`      | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'`   | `'md'`      | Spinner size           |
+| `aria-label` | `string`                                 | `'Loading'` | Accessible name        |
 | `className` | `string`                                  | -           | Additional CSS classes |
 
 ### Sizes
@@ -157,10 +158,26 @@ You can customize the spinner's behavior and appearance using Tailwind CSS utili
 - **xl**: 40px (2.5rem)
 - **xxl**: 48px (3rem)
 
+### DefaultSpinner
+
+Low-level circular arc SVG spinner used when `type="default"`. Accepts all standard `<svg>` props.
+
+| Prop         | Type     | Default | Description                               |
+| :----------- | :------- | :------ | :---------------------------------------- |
+| `size`       | `number` | `130`   | Intrinsic SVG width, height, and viewBox  |
+| `percentage` | `number` | `80`    | Arc length percentage (`0`–`100`)         |
+| `className`  | `string` | -       | Additional CSS classes                    |
+
+### DottedSpinner
+
+Low-level dotted ring SVG spinner used when `type="dotted"`. Accepts all standard `<svg>` props (such as `className`).
+
+### DottedRoundSpinner
+
+Low-level rounded-dot ring SVG spinner used when `type="dotted-round"`. Accepts all standard `<svg>` props (such as `className`).
 ## Accessibility
 
-- Uses `role="presentation"` as the spinner is decorative
-- Includes `alt="Spinner"` for context
+- Renders with `role="status"` and an `aria-label` (default `Loading`)
 - When used in buttons, ensure the button has descriptive text or aria-label
 - Consider using `aria-busy="true"` on parent containers during loading states
 - Animation respects `prefers-reduced-motion` through Tailwind's `animate-spin`

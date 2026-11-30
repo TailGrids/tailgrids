@@ -1,4 +1,4 @@
-import { List } from "@/registry/core/list";
+import { List } from "@/registry/ui/list";
 
 export default function ListWithActiveStatePreview() {
   return (

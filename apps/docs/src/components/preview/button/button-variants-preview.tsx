@@ -1,12 +1,14 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 
 export default function ButtonVariantsPreview() {
   return (
     <div className="flex flex-wrap gap-4">
-      <Button variant="primary">Primary</Button>
-      <Button variant="danger">Danger</Button>
+      <Button variant="default">Default</Button>
+      <Button variant="secondary">Secondary</Button>
       <Button variant="success">Success</Button>
+      <Button variant="destructive">Destructive</Button>
       <Button variant="ghost">Ghost</Button>
+      <Button variant="link">Link</Button>
     </div>
   );
 }

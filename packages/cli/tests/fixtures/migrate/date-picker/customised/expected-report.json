@@ -1,0 +1,37 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/date-picker.tsx",
+      "line": 57,
+      "messageSubstring": "bg-background-50 → bg-background (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`DatePicker` comes from your customised date-picker copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`DatePickerGroup` comes from your customised date-picker copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`DatePickerPopover` comes from your customised date-picker copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`DatePickerTrigger` comes from your customised date-picker copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/date-picker.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of date-picker"
+    }
+  ]
+}

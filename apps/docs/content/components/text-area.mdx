@@ -1,5 +1,5 @@
 ---
-title: React TextArea Components
+title: React Textarea Components
 description: A React TextArea component for multi-line text input. Built on the React Aria textarea primitive with Tailgrids styling, validation states, controlled values, and accessible form handling.
 ---
 
@@ -32,7 +32,7 @@ React Text Area components are used to collect longer, multi-line text input fro
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add text-area
+npx @tailgrids/cli@latest add text-area
 ```
 
 </Accordion>
@@ -60,11 +60,11 @@ fileName="text-area.tsx"
 Import the component and pass the required props.
 
 ```tsx
-import { TextArea } from "@/components/tailgrids/core/text-area";
+import { Textarea } from "@/components/tailgrids/core/text-area";
 
-export default function TextAreaExample() {
+export default function TextareaExample() {
   return (
-    <TextArea name="message" placeholder="Write your message..." rows={5} />
+    <Textarea name="message" placeholder="Write your message..." rows={5} />
   );
 }
 ```
@@ -73,7 +73,7 @@ export default function TextAreaExample() {
 
 ### Basic Usage
 
-Compose the `TextArea` component with a `Label` and optional `Description` for a complete form field.
+Compose the `Textarea` component with a `Label` and optional `Description` for a complete form field.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -110,11 +110,11 @@ Add `defaultValue` prop to the container field to pass an initial value.
   <TextAreaUncontrolledPreview />
 </ComponentPreview>
 
-**Note:** React Aria manages inputs through context, so the `defaultValue` prop must be passed to the container field (`TextField`) rather than the `TextArea` itself for uncontrolled usage.
+**Note:** React Aria manages inputs through context, so the `defaultValue` prop must be passed to the container field (`TextField`) rather than the `Textarea` itself for uncontrolled usage.
 
 ### States
 
-Pass `state` for visual variants like `error` and `success`. Use the `Description` or `FieldError` component to provide feedback messages for each state.
+Set `isInvalid` on the `TextField` container for the error state and pass `state="success"` for the success variant. Use the `Description` or `FieldError` component to provide feedback messages for each state.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -127,7 +127,7 @@ Pass `state` for visual variants like `error` and `success`. Use the `Descriptio
 
 ### Disabled
 
-Prevent user interaction and reflect an inactive state by setting the `disabled` prop to `true`.
+Prevent user interaction and reflect an inactive state by setting the `isDisabled` prop on the `TextField` container.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -138,7 +138,7 @@ Prevent user interaction and reflect an inactive state by setting the `disabled`
   <TextAreaDisabledPreview />
 </ComponentPreview>
 
-**Note:** `disabled` prop can be passed to either the `TextArea` or the container field (`TextField`) to disable the entire field.
+**Note:** `isDisabled` is passed to the container field (`TextField`) to disable the entire field.
 
 ### Rows
 
@@ -155,7 +155,7 @@ Control the visible row count with the native `rows` prop.
 
 ### With Validation
 
-Validation can be implemented through the container field (`TextField`) using the `validate` prop. The `invalid` prop can also be used to manually set the error state.
+Validation can be implemented through the container field (`TextField`) using the `validate` prop. The `isInvalid` prop can also be used to manually set the error state.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -171,22 +171,22 @@ Validation can be implemented through the container field (`TextField`) using th
 
 ## API Reference
 
-### TextArea
+### Textarea
 
 Extends the native `textarea` element props and the React Aria textarea primitive props.
 
 | Prop           | Type                                | Default     | Description                                                                 |
 | -------------- | ----------------------------------- | ----------- | --------------------------------------------------------------------------- |
-| `state`        | `'default' \| 'error' \| 'success'` | `'default'` | Tailgrids visual state variant.                                             |
+| `state`        | `'default' \| 'success'`            | `'default'` | Tailgrids success variant. Error comes from `isInvalid` on the field.       |
 | `value`        | `string`                            | `-`         | Controlled textarea value.                                                  |
 | `defaultValue` | `string`                            | `-`         | Uncontrolled initial value. (Not encouraged to use. Use on field container) |
 | `onChange`     | `(value: string) => void`           | `-`         | Called when the value changes.                                              |
 | `rows`         | `number`                            | `4`         | Native textarea row count.                                                  |
 | `name`         | `string`                            | `-`         | Name used when submitting a form.                                           |
 | `placeholder`  | `string`                            | `-`         | Hint text shown when the field is empty.                                    |
-| `disabled`     | `boolean`                           | `false`     | Disables the textarea programmatically.                                     |
-| `readOnly`     | `boolean`                           | `false`     | Prevents editing while keeping the value selectable.                        |
-| `required`     | `boolean`                           | `false`     | Marks the field as required by native form validation.                      |
+| `isDisabled`   | `boolean`                           | `false`     | Disables the textarea programmatically.                                     |
+| `isReadOnly`   | `boolean`                           | `false`     | Prevents editing while keeping the value selectable.                        |
+| `isRequired`   | `boolean`                           | `false`     | Marks the field as required by native form validation.                      |
 | `className`    | `string`                            | `-`         | Additional classes for customization.                                       |
 
 ## Accessibility

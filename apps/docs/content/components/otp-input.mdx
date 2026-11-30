@@ -18,7 +18,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React OTP Input components are used to collect one-time passwords (OTP) or verification codes. They are commonly used in authentication flows such as login verification, password reset, and two-factor authentication.
 
-This OTP Input component is built with React and styled using Tailwind CSS. It splits the code into multiple-input fields and handles focus, paste, labels, and hints with keyboard interaction.
+This OTP Input component is built with React and styled using Tailwind CSS. It is built on the [`input-otp`](https://input-otp.rodz.dev) package: one hidden input drives a row of slots, so focus, paste and keyboard interaction work like a single text input.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -35,7 +35,7 @@ This OTP Input component is built with React and styled using Tailwind CSS. It s
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add otp-input
+npx @tailgrids/cli@latest add otp-input
 ```
 
 </Accordion>
@@ -44,7 +44,7 @@ npx @tailgrids/cli add otp-input
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i input-otp @tailgrids/icons
 ```
 
 Copy and paste the following component code into your project.
@@ -60,31 +60,48 @@ lang="tsx"
 
 ## Usage
 
-Import the component and control the OTP value using state.
+Compose `InputOTP` with `InputOTPGroup` and one `InputOTPSlot` per digit. Set `maxLength` to the number of slots and put the control inside a `TextField` with `FieldLabel` and `FieldDescription` for a label and hint.
 
 ```tsx
-import { OtpInput } from "@/components/tailgrids/core/otp-input";
+import {
+  FieldDescription,
+  FieldLabel
+} from "@/components/tailgrids/core/field";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot
+} from "@/components/tailgrids/core/otp-input";
+import { TextField } from "@/components/tailgrids/core/text-field";
+import { useState } from "react";
 
-export default OtpInputPreview = () => {
+export default function OtpInputExample() {
   const [value, setValue] = useState("");
 
   return (
-    <OtpInput
-      label="Verification Code"
-      digitLength={6}
-      value={value}
-      onChange={e => setValue(e.target.value)}
-      hint="Enter the 6-digit code sent to your email."
-    />
+    <TextField>
+      <FieldLabel>Verification Code</FieldLabel>
+      <InputOTP maxLength={6} value={value} onChange={setValue}>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+      <FieldDescription>Enter the 6-digit code sent to your email.</FieldDescription>
+    </TextField>
   );
-};
+}
 ```
 
 ## Examples
 
 ### Default
 
-Start with a standard 4-digit code entry by using the default `digitLength` configuration.
+Start with a standard 4-digit code entry: set `maxLength={4}` and render four `InputOTPSlot`s.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -96,7 +113,7 @@ Start with a standard 4-digit code entry by using the default `digitLength` conf
 
 ### Six Digit Code
 
-Accommodate longer verification codes by setting the `digitLength` prop to `6`.
+Accommodate longer verification codes by setting `maxLength={6}` and rendering six slots. Use `InputOTPSeparator` between groups.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -120,7 +137,7 @@ Pass `value` and `onChange` to control the OTP input from state.
 
 ### Disabled
 
-Prevent all user interactions and focus state transitions by setting the `disabled` prop to `true`.
+Prevent all user interactions and focus state transitions by setting the `disabled` prop on `InputOTP`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -132,7 +149,7 @@ Prevent all user interactions and focus state transitions by setting the `disabl
 
 ### Custom
 
-Use `className` to customize the input appearance.
+Use `className` on `InputOTPSlot` to customize the slot appearance.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -146,32 +163,43 @@ Note: The custom example demonstrates how you can override styles and structure 
 
 ## API Reference
 
-### OtpInput
+### InputOTP
 
-Extends `input` element props (except `value`).
+Wraps the `input-otp` `OTPInput` and accepts all of its props.
 
-| Prop          | Type                       | Default | Description                                   |
-| ------------- | -------------------------- | ------- | --------------------------------------------- |
-| `digitLength` | `4 \| 6`                   | `4`     | Number of OTP fields                          |
-| `label`       | `string`                   | -       | Optional field label                          |
-| `hint`        | `string`                   | -       | Helper text shown below the field             |
-| `value`       | `string`                   | -       | Controlled OTP value (auto-synced to fields)  |
-| `disabled`    | `boolean`                  | `false` | Disable all OTP inputs                        |
-| `className`   | `string`                   | -       | Appended to each input element                |
-| `onChange`    | `React.ChangeEventHandler` | -       | Returns concatenated OTP digits as one string |
+| Prop                 | Type                      | Default | Description                                           |
+| -------------------- | ------------------------- | ------- | ----------------------------------------------------- |
+| `maxLength`          | `number`                  | -       | Number of characters; render one `InputOTPSlot` each  |
+| `value`              | `string`                  | -       | Controlled OTP value                                  |
+| `onChange`           | `(value: string) => void` | -       | Called with the full OTP string                       |
+| `onComplete`         | `(value: string) => void` | -       | Called when all slots are filled                      |
+| `disabled`           | `boolean`                 | `false` | Disable the OTP input                                 |
+| `pattern`            | `string`                  | -       | Regex source restricting accepted characters          |
+| `className`          | `string`                  | -       | Applied to the hidden input                           |
+| `containerClassName` | `string`                  | -       | Applied to the container                              |
+
+### InputOTPGroup
+
+A `div` that groups consecutive slots. Accepts `className`.
+
+### InputOTPSlot
+
+One character slot. Accepts `className` and `index` (required), the position in the code.
+
+### InputOTPSeparator
+
+A divider (minus icon) between groups of slots. Accepts `className`.
 
 ### Behavior
 
-- Each box only accepts a **single numeric digit**
-- Auto-focus moves to the next box as you type
-- Backspace moves focus to the previous input when empty
-- Handles paste of full OTP (e.g., pasting `"123456"`)
-- Automatically pads if `value` prop is shorter
+- Each slot shows one character from the hidden input
+- Typing and backspace move the active slot automatically
+- Handles paste of a full code (e.g., pasting `"123456"`)
+- The active slot shows a blinking caret
 
 ## Accessibility
 
-- Each digit is a native `<input type="text" />`
-- Label is connected via `htmlFor`
+- A single native `<input>` receives focus and keyboard input
+- Compose inside a `TextField` so `FieldLabel` is connected to the input
 - Focus ring follows system and custom Tailgrids styles
-- Digits select their content when focused—making replacement easier
-- Screen readers read the label and each digit individually
+- Slots are visual; screen readers read the input value

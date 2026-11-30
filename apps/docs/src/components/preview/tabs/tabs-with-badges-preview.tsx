@@ -1,37 +1,47 @@
-import { TabContent, TabList, TabRoot, TabTrigger } from "@/registry/core/tabs";
+import { Badge } from "@/registry/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 import { Envelope1, PenToSquare, Send4 } from "@tailgrids/icons";
 
 export default function TabsWithBadgesPreview() {
   return (
-    <div className="w-full max-w-xl mx-auto">
-      <TabRoot defaultValue="inbox" variant="minimal">
-        <TabList>
-          <TabTrigger value="inbox" icon={<Envelope1 />} badge={12}>
+    <div className="mx-auto w-full max-w-xl">
+      <Tabs defaultSelectedKey="inbox" variant="line">
+        <TabsList>
+          <TabsTrigger id="inbox">
+            <Envelope1 />
             Inbox
-          </TabTrigger>
-          <TabTrigger value="drafts" icon={<PenToSquare />} badge={3}>
+            <Badge size="sm" color="primary">
+              12
+            </Badge>
+          </TabsTrigger>
+          <TabsTrigger id="drafts">
+            <PenToSquare />
             Drafts
-          </TabTrigger>
-          <TabTrigger value="sent" icon={<Send4 />}>
+            <Badge size="sm" color="primary">
+              3
+            </Badge>
+          </TabsTrigger>
+          <TabsTrigger id="sent">
+            <Send4 />
             Sent
-          </TabTrigger>
-        </TabList>
-        <TabContent value="inbox">
-          <p className="text-text-100">
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent id="inbox">
+          <p className="text-muted-foreground">
             You have 12 new messages in your inbox.
           </p>
-        </TabContent>
-        <TabContent value="drafts">
-          <p className="text-text-100">
+        </TabsContent>
+        <TabsContent id="drafts">
+          <p className="text-muted-foreground">
             You have 3 draft messages waiting to be sent.
           </p>
-        </TabContent>
-        <TabContent value="sent">
-          <p className="text-text-100">
+        </TabsContent>
+        <TabsContent id="sent">
+          <p className="text-muted-foreground">
             View history of all messages you have previously sent.
           </p>
-        </TabContent>
-      </TabRoot>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

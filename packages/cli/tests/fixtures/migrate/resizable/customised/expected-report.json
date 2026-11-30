@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/resizable.tsx",
+      "line": 37,
+      "messageSubstring": "focus-visible:bg-primary-300 → focus-visible:bg-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/resizable.tsx",
+      "line": 43,
+      "messageSubstring": "group-focus-visible/handle:bg-primary-300 → group-focus-visible/handle:bg-ring/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/resizable.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of resizable: could not replace with the v3.1 source; re-add with `tailgrids add resizable --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    },
+    {
+      "file": "src/components/tailgrids/resizable.tsx",
+      "line": 37,
+      "messageSubstring": "`focus-visible:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

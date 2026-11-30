@@ -1,17 +1,16 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger,
   MultiCombobox,
   MultiComboboxDisplay
-} from "@/registry/core/combobox";
+} from "@/registry/ui/combobox";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 
@@ -20,24 +19,25 @@ export default function MultiComboboxControlledPreview() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <div className="w-full flex items-center justify-between">
-        <p className="text-sm text-gray-500">Selected: {values.length} items</p>
+      <div className="flex w-full items-center justify-between">
+        <p className="text-sm text-muted-foreground">
+          Selected: {values.length} items
+        </p>
         <Button
-          variant="primary"
+          variant="default"
           appearance="outline"
           size="sm"
-          onClick={() => setValues([])}
-          disabled={values.length === 0}
+          onPress={() => setValues([])}
+          isDisabled={values.length === 0}
         >
           Clear Selection
         </Button>
       </div>
 
       <MultiCombobox value={values} onChange={setValues}>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select fruits" />
+        <ComboboxInput placeholder="Select fruits">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <MultiComboboxDisplay className="capitalize" />
         <ComboboxContent>
           <ComboboxList>

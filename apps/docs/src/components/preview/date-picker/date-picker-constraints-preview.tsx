@@ -1,24 +1,14 @@
 "use client";
 
-import { CalendarIcon } from "@/components/ui/icons";
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+import { Calendar } from "@/registry/ui/calendar";
+import { DateInput, DateSegment } from "@/registry/ui/date-field";
 import {
   DatePicker,
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
+} from "@/registry/ui/date-picker";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
 import { useState } from "react";
 
@@ -29,40 +19,29 @@ export default function DatePickerWithConstraintsPreview() {
   const maxDate = now.add({ months: 3 });
 
   return (
-    <div className="max-w-xs w-full">
+    <div className="w-full max-w-xs">
       <DatePicker
         value={date}
         onChange={setDate}
         minValue={minDate}
         maxValue={maxDate}
-        required
+        isRequired
       >
         <FieldLabel>Appointment Date</FieldLabel>
 
         <DatePickerGroup>
           <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
-          <DatePickerTrigger>
-            <CalendarIcon className="size-5" />
-          </DatePickerTrigger>
+          <DatePickerTrigger />
         </DatePickerGroup>
 
         <FieldDescription>Book within the next 3 months</FieldDescription>
 
         <DatePickerPopover>
-          <Calendar aria-label="Appointment date">
-            <CalendarHeader>
-              <NavButton slot="previous" />
-              <CalendarHeading />
-              <NavButton slot="next" />
-            </CalendarHeader>
-
-            <CalendarGrid>
-              <CalendarGridHeader />
-              <CalendarGridBody>
-                {date => <CalendarCell date={date} />}
-              </CalendarGridBody>
-            </CalendarGrid>
-          </Calendar>
+          <Calendar
+            aria-label="Appointment date"
+            minValue={minDate}
+            maxValue={maxDate}
+          />
         </DatePickerPopover>
       </DatePicker>
     </div>

@@ -1,4 +1,4 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import { Download1, Plus } from "@tailgrids/icons";
 
 export default function ButtonWithIconPreview() {
@@ -9,7 +9,7 @@ export default function ButtonWithIconPreview() {
         Add Item
       </Button>
 
-      <Button iconOnly>
+      <Button size="icon" aria-label="Download">
         <Download1 />
       </Button>
     </div>

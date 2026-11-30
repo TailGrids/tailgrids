@@ -1,12 +1,12 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import { RefreshCircle1Clockwise } from "@tailgrids/icons";
 
 export default function ButtonDisabledPreview() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Button disabled>Disabled Button</Button>
+      <Button isDisabled>Disabled Button</Button>
 
-      <Button disabled pending>
+      <Button isDisabled isPending>
         <RefreshCircle1Clockwise className="animate-spin" />
         Saving...
       </Button>

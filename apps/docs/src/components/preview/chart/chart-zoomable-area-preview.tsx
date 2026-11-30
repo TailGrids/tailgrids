@@ -1,11 +1,12 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   ChartContainer,
+  type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/core/chart";
+} from "@/registry/ui/chart";
 import { useState } from "react";
 import {
   Area,
@@ -15,6 +16,10 @@ import {
   XAxis,
   YAxis
 } from "recharts";
+
+const chartConfig = {
+  uv: { label: "UV", color: "var(--chart-1)" }
+} satisfies ChartConfig;
 
 const initialData = [
   { name: 1, uv: 31, pv: 43 },
@@ -116,11 +121,10 @@ export default function ChartZoomableAreaPreview() {
   };
 
   return (
-    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background-50 rounded select-none relative">
+    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background rounded select-none relative">
       <button
         onClick={zoomOut}
-        className={buttonStyles({
-          appearance: "fill",
+        className={buttonVariants({
           variant: "ghost",
           size: "xs",
           className: "border absolute -top-2 right-10 z-10"
@@ -128,7 +132,10 @@ export default function ChartZoomableAreaPreview() {
       >
         Zoom Out
       </button>
-      <ChartContainer initialDimension={{ width: 280, height: 160 }}>
+      <ChartContainer
+        config={chartConfig}
+        initialDimension={{ width: 280, height: 160 }}
+      >
         <AreaChart
           data={data}
           onMouseDown={e =>
@@ -166,13 +173,13 @@ export default function ChartZoomableAreaPreview() {
             orientation="right"
             hide
           />
-          <ChartTooltip content={<ChartTooltipContent indicator="square" />} />
+          <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
           <Area
             yAxisId="1"
             type="monotone"
             dataKey="uv"
-            stroke="#3758F9"
-            fill="#3758F9"
+            stroke="var(--chart-1)"
+            fill="var(--chart-1)"
             fillOpacity={0.2}
             animationDuration={300}
           />

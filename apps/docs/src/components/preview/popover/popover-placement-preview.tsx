@@ -1,28 +1,40 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { OverlayWrapper } from "@/registry/core/overlay";
-import { Popover, PopoverArrow } from "@/registry/core/popover";
+import { Button } from "@/registry/ui/button";
+import { Popover, PopoverDescription } from "@/registry/ui/popover";
 import { cn } from "@/utils/cn";
-import { useState, type ComponentProps } from "react";
+import { useRef, useState, type ComponentProps } from "react";
+
+type Placement = NonNullable<ComponentProps<typeof Popover>["placement"]>;
 
 export default function PopoverPlacementPreview() {
   const [placement, setPlacement] = useState<Placement>("bottom");
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
   const active = cells.find(c => c.id === placement)!;
 
   return (
     <div className="flex w-full flex-col items-center gap-6 sm:flex-row sm:justify-evenly sm:gap-16">
-      <OverlayWrapper>
-        <Button appearance="outline">Open Popover</Button>
-        <Popover placement={placement} className="max-w-xs shadow-lg">
-          <PopoverArrow />
+      <div>
+        <div ref={triggerRef} className="inline-block">
+          <Button appearance="outline" onPress={() => setIsOpen(v => !v)}>
+            Open Popover
+          </Button>
+        </div>
 
-          <p className="mt-1 text-xs text-text-100">
+        <Popover
+          isOpen={isOpen}
+          onOpenChange={setIsOpen}
+          triggerRef={triggerRef}
+          placement={placement}
+          className="max-w-xs shadow-lg"
+        >
+          <PopoverDescription>
             The popover uses placement=&quot;{active.hint}&quot; and the arrow
             rotates automatically to match.
-          </p>
+          </PopoverDescription>
         </Popover>
-      </OverlayWrapper>
+      </div>
 
       <div className="flex flex-col items-center gap-3">
         <div
@@ -45,8 +57,7 @@ export default function PopoverPlacementPreview() {
                   key={index}
                   aria-hidden
                   className={cn(
-                    isCenter &&
-                      "rounded-md border border-dashed border-stroke-100"
+                    isCenter && "rounded-md border border-dashed border-border"
                   )}
                 />
               );
@@ -63,23 +74,21 @@ export default function PopoverPlacementPreview() {
                 className={cn(
                   "rounded-md border transition",
                   isActive
-                    ? "bg-primary-600 border-primary-600"
-                    : "border-stroke-100 bg-background-100 hover:bg-background-200"
+                    ? "border-primary bg-primary"
+                    : "border-border bg-background hover:bg-accent"
                 )}
               />
             );
           })}
         </div>
 
-        <p className="text-xs text-text-100">
+        <p className="text-xs text-muted-foreground">
           Placement: &quot;{active.hint.split("-").join(" ")}&quot;
         </p>
       </div>
     </div>
   );
 }
-
-type Placement = NonNullable<ComponentProps<typeof Popover>["placement"]>;
 
 type Cell = {
   id: Placement;

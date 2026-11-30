@@ -1,0 +1,38 @@
+{
+  "replaced": [
+    "src/components/tailgrids/pagination.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`Pagination` keeps the v3 page-state props as a Tailgrids-only convenience; compose `PaginationContent`/`PaginationLink`/`PaginationPrevious`/`PaginationNext` instead if you want link-based pagination."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 13,
+      "messageSubstring": "`Pagination` keeps the v3 page-state props as a Tailgrids-only convenience; compose `PaginationContent`/`PaginationLink`/`PaginationPrevious`/`PaginationNext` instead if you want link-based pagination."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "`variant` (`default` | `compact`) is kept as a Tailgrids-only prop on `Pagination`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "`sideLayout` (`full` | `label` | `icon`) is kept as a Tailgrids-only prop on `Pagination`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "`Pagination` keeps the v3 page-state props as a Tailgrids-only convenience; compose `PaginationContent`/`PaginationLink`/`PaginationPrevious`/`PaginationNext` instead if you want link-based pagination."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "`sideLayout` (`full` | `label` | `icon`) is kept as a Tailgrids-only prop on `Pagination`."
+    }
+  ]
+}

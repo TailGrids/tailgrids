@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/link.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 18,
+      "messageSubstring": "dynamic value for `variant` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 21,
+      "messageSubstring": "spread props: cannot verify `variant` in spread"
+    }
+  ]
+}

@@ -1,20 +1,16 @@
 "use client";
 
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger
-} from "@/registry/core/hover-card";
+import { HoverCard, HoverCardTrigger } from "@/registry/ui/hover-card";
 
 export default function HoverCardPreview() {
   return (
-    <HoverCard>
-      <HoverCardTrigger href="#" className="text-title-50">
+    <HoverCardTrigger>
+      <a href="#" className="text-title">
         Hover Me
-      </HoverCardTrigger>
-      <HoverCardContent>
+      </a>
+      <HoverCard>
         <p className="p-2">Hover Card Content</p>
-      </HoverCardContent>
-    </HoverCard>
+      </HoverCard>
+    </HoverCardTrigger>
   );
 }

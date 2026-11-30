@@ -1,0 +1,22 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/pagination.tsx",
+      "line": 55,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`Pagination` comes from your customised pagination copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/pagination.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of pagination: could not replace with the v3.1 source; re-add with `tailgrids add pagination --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

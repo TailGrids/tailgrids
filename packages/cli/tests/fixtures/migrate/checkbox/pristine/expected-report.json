@@ -1,0 +1,28 @@
+{
+  "replaced": [
+    "src/components/tailgrids/checkbox.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`checked` → `isSelected`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`onChange` now receives a boolean (`isSelected`), not an event"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`defaultChecked` → `defaultSelected`"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`size` is Tailgrids-only and still `sm | md`; verify the value"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/menubar.tsx",
+      "line": 16,
+      "messageSubstring": "bg-background-50 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/menubar.tsx",
+      "line": 67,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/menubar.tsx",
+      "line": 168,
+      "messageSubstring": "text-text-200 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/menubar.tsx",
+      "line": 222,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`Menubar` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`MenubarCheckboxItem` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`MenubarMenu` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`MenubarRadioGroup` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`MenubarRadioItem` comes from your customised menubar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/menubar.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of menubar: could not replace with the v3.1 source; re-add with `tailgrids add menubar --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

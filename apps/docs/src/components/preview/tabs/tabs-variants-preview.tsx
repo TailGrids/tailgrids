@@ -1,30 +1,63 @@
-import { TabContent, TabList, TabRoot, TabTrigger } from "@/registry/core/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 
 export default function TabsVariantsPreview() {
   return (
-    <div className="w-full max-w-lg mx-auto">
-      <TabRoot defaultValue="home" variant="minimal">
-        <TabList>
-          <TabTrigger value="home">Home</TabTrigger>
-          <TabTrigger value="profile">Profile</TabTrigger>
-          <TabTrigger value="messages">Messages</TabTrigger>
-        </TabList>
-        <TabContent value="home">
-          <p className="text-text-100">
-            Welcome to your home dashboard. Here you can see recent activities.
-          </p>
-        </TabContent>
-        <TabContent value="profile">
-          <p className="text-text-100">
-            Manage your personal information and profile settings here.
-          </p>
-        </TabContent>
-        <TabContent value="messages">
-          <p className="text-text-100">
-            Check your inbox for new messages and notifications.
-          </p>
-        </TabContent>
-      </TabRoot>
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-10">
+      <div>
+        <p className="mb-3 text-sm font-medium text-muted-foreground">
+          Default
+        </p>
+        <Tabs defaultSelectedKey="home" variant="default">
+          <TabsList>
+            <TabsTrigger id="home">Home</TabsTrigger>
+            <TabsTrigger id="profile">Profile</TabsTrigger>
+            <TabsTrigger id="messages">Messages</TabsTrigger>
+          </TabsList>
+          <TabsContent id="home">
+            <p className="text-muted-foreground">
+              Welcome to your home dashboard. Here you can see recent
+              activities.
+            </p>
+          </TabsContent>
+          <TabsContent id="profile">
+            <p className="text-muted-foreground">
+              Manage your personal information and profile settings here.
+            </p>
+          </TabsContent>
+          <TabsContent id="messages">
+            <p className="text-muted-foreground">
+              Check your inbox for new messages and notifications.
+            </p>
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      <div>
+        <p className="mb-3 text-sm font-medium text-muted-foreground">Line</p>
+        <Tabs defaultSelectedKey="home" variant="line">
+          <TabsList>
+            <TabsTrigger id="home">Home</TabsTrigger>
+            <TabsTrigger id="profile">Profile</TabsTrigger>
+            <TabsTrigger id="messages">Messages</TabsTrigger>
+          </TabsList>
+          <TabsContent id="home">
+            <p className="text-muted-foreground">
+              Welcome to your home dashboard. Here you can see recent
+              activities.
+            </p>
+          </TabsContent>
+          <TabsContent id="profile">
+            <p className="text-muted-foreground">
+              Manage your personal information and profile settings here.
+            </p>
+          </TabsContent>
+          <TabsContent id="messages">
+            <p className="text-muted-foreground">
+              Check your inbox for new messages and notifications.
+            </p>
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 }

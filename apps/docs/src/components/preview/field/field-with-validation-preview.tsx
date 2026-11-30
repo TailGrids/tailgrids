@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   FieldDescription,
   FieldError,
   FieldLabel
-} from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { TextField } from "@/registry/ui/text-field";
 import { useRef, useState, type FormEvent } from "react";
 import { Form } from "react-aria-components";
 
@@ -28,13 +28,13 @@ export default function FieldWithValidationPreview() {
       onSubmit={handleSubmit}
       validationBehavior="native"
       ref={formRef}
-      className="flex flex-col items-center gap-6 w-full max-w-sm p-4"
+      className="flex w-full max-w-sm flex-col items-center gap-6 p-4"
     >
       <TextField
         className="w-full"
         name="email"
         type="email"
-        required
+        isRequired
         validate={v =>
           !v
             ? "Email is required."
@@ -45,12 +45,7 @@ export default function FieldWithValidationPreview() {
       >
         <FieldLabel>Email address</FieldLabel>
 
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-        />
+        <Input name="email" type="email" placeholder="you@example.com" />
 
         <FieldDescription>We&apos;ll never share your email.</FieldDescription>
 
@@ -63,7 +58,7 @@ export default function FieldWithValidationPreview() {
         className="w-full"
         name="password"
         type="password"
-        required
+        isRequired
         validate={v =>
           !v
             ? "Password is required."
@@ -74,7 +69,6 @@ export default function FieldWithValidationPreview() {
       >
         <FieldLabel>Password</FieldLabel>
         <Input
-          id="password"
           name="password"
           type="password"
           placeholder="Enter your password"
@@ -92,7 +86,7 @@ export default function FieldWithValidationPreview() {
         className="w-full"
         name="confirmPassword"
         type="password"
-        required
+        isRequired
         validate={v =>
           !v
             ? "Please confirm your password."
@@ -103,7 +97,6 @@ export default function FieldWithValidationPreview() {
       >
         <FieldLabel>Confirm password</FieldLabel>
         <Input
-          id="confirm-password"
           name="confirmPassword"
           type="password"
           placeholder="Confirm your password"
@@ -116,8 +109,8 @@ export default function FieldWithValidationPreview() {
       </TextField>
 
       {submitted && (
-        <div className="flex flex-col items-center gap-4 w-full max-w-sm p-4">
-          <div className="text-sm font-medium text-green-600">
+        <div className="flex w-full max-w-sm flex-col items-center gap-4 p-4">
+          <div className="text-sm font-medium text-success">
             Form submitted successfully!
           </div>
         </div>

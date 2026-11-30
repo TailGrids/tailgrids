@@ -1,4 +1,4 @@
-import { Link } from "@/registry/core/link";
+import { Link } from "@/registry/ui/link";
 
 export default function LinkVariantsPreview() {
   return (
@@ -7,8 +7,8 @@ export default function LinkVariantsPreview() {
         Primary Link
       </Link>
 
-      <Link variant="dark" href="#">
-        Dark Link
+      <Link variant="default" href="#">
+        Default Link
       </Link>
     </div>
   );

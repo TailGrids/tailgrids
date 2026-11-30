@@ -1,15 +1,14 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   Drawer,
-  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/core/drawer";
+} from "@/registry/ui/drawer";
 
 const SIDES = ["top", "right", "bottom", "left"] as const;
 
@@ -19,7 +18,7 @@ export default function DrawerSidesPreview() {
       {SIDES.map(side => (
         <Drawer key={side}>
           <DrawerTrigger
-            className={buttonStyles({ appearance: "outline", size: "sm" })}
+            className={buttonVariants({ appearance: "outline", size: "sm" })}
           >
             {side.charAt(0).toUpperCase() + side.slice(1)}
           </DrawerTrigger>
@@ -30,13 +29,11 @@ export default function DrawerSidesPreview() {
                 This drawer is sliding from the {side} edge of the screen.
               </DrawerDescription>
             </DrawerHeader>
-            <DrawerBody>
-              <p>
-                You can configure the side of the drawer by passing the{" "}
-                <code>side</code> prop to <code>DrawerContent</code>. The drag
-                handle and gesture axis automatically adapt.
-              </p>
-            </DrawerBody>
+            <p>
+              You can configure the side of the drawer by passing the{" "}
+              <code>side</code> prop to <code>DrawerContent</code>. The drag
+              handle and gesture axis automatically adapt.
+            </p>
           </DrawerContent>
         </Drawer>
       ))}

@@ -1,0 +1,52 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/hover-card.tsx",
+      "line": 38,
+      "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/hover-card.tsx",
+      "line": 38,
+      "messageSubstring": "bg-background-50 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/hover-card.tsx",
+      "line": 38,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`HoverCard` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`HoverCardContent` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`HoverCardTrigger` comes from your customised hover-card copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/hover-card.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of hover-card: could not replace with the v3.1 source; re-add with `tailgrids add hover-card --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

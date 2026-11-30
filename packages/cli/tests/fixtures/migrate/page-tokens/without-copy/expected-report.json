@@ -1,0 +1,11 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/not-found.tsx",
+      "line": 14,
+      "messageSubstring": "focus:border-input-primary-focus-border → focus:border-ring/50"
+    }
+  ],
+  "unresolved": []
+}

@@ -33,7 +33,7 @@ This Avatar component is built with React and styled using Tailwind CSS, giving 
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add avatar
+npx @tailgrids/cli@latest add avatar
 ```
 
 </Accordion>
@@ -69,7 +69,7 @@ import {
 } from "@/components/tailgrids/core/avatar";
 
 export const AvatarExample = () => (
-  <Avatar size="md">
+  <Avatar size="default">
     <AvatarImage
       src="path/to/image.jpg"
       alt="Profile picture of Random Person"
@@ -84,7 +84,7 @@ export const AvatarExample = () => (
 
 ### Sizes
 
-The Avatar component supports six predefined sizes: `xs`, `sm`, `md`, `lg`, `xl`, and `xxl`.
+The Avatar component supports six predefined sizes: `xs`, `sm`, `default`, `lg`, `xl`, and `xxl`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -171,14 +171,14 @@ The root container for an avatar. Wraps an image, fallback, and optional badge.
 
 | Prop        | Type                                            | Default | Description                                    |
 | :---------- | :---------------------------------------------- | :------ | :--------------------------------------------- |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'` | `'md'`  | Sets the size of the avatar                    |
+| `size`      | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl' \| 'xxl'` | `'default'` | Sets the size of the avatar                    |
 | `className` | `string`                                        | -       | Additional CSS classes to apply to the root    |
 | `children`  | `React.ReactNode`                               | -       | `AvatarImage`, `AvatarFallback`, `AvatarBadge` |
 
 | Data Attribute | Values                                          | Description                        |
 | :------------- | :---------------------------------------------- | :--------------------------------- |
 | `data-slot`    | `'avatar'`                                      | Identifies the avatar root element |
-| `data-size`    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'` | Reflects the current `size` prop   |
+| `data-size`    | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl' \| 'xxl'` | Reflects the current `size` prop   |
 
 ### AvatarImage
 
@@ -214,7 +214,7 @@ Displays a status indicator at the bottom-right corner of the avatar.
 | Prop        | Type                                            | Default    | Description                                                            |
 | :---------- | :---------------------------------------------- | :--------- | :--------------------------------------------------------------------- |
 | `status`    | `'online' \| 'offline' \| 'busy'`               | `'online'` | Status color for the badge                                             |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'` | `'md'`     | Sets the badge size; usually matches the parent avatar's `size`        |
+| `size`      | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl' \| 'xxl'` | `'default'` | Sets the badge size; usually matches the parent avatar's `size`        |
 | `live`      | `boolean`                                       | `false`    | When `true`, sets `aria-live="polite"` so status changes are announced |
 | `ping`      | `boolean`                                       | `false`    | When `true`, renders a ping animation around the badge                 |
 | `className` | `string`                                        | -          | Additional CSS classes                                                 |
@@ -243,7 +243,7 @@ Displays an overflow indicator (e.g. `5+`) inside an `<AvatarGroup>`.
 
 | Prop         | Type                   | Default | Description                                                                                        |
 | :----------- | :--------------------- | :------ | :------------------------------------------------------------------------------------------------- |
-| `size`       | `'xs' \| 'sm' \| 'md'` | `'md'`  | Sets the size of the count indicator                                                               |
+| `size`       | `'xs' \| 'sm' \| 'default'` | `'default'` | Sets the size of the count indicator                                                               |
 | `className`  | `string`               | -       | Additional CSS classes                                                                             |
 | `children`   | `React.ReactNode`      | -       | Overflow content (e.g. `5+`)                                                                       |
 | `aria-label` | `string`               | derived | When `children` is a string, the default label is `"${children} more"`. Pass a string to override. |
@@ -251,8 +251,7 @@ Displays an overflow indicator (e.g. `5+`) inside an `<AvatarGroup>`.
 | Data Attribute | Values                 | Description                          |
 | :------------- | :--------------------- | :----------------------------------- |
 | `data-slot`    | `'avatar-group-count'` | Identifies the group count indicator |
-| `data-size`    | `'xs' \| 'sm' \| 'md'` | Reflects the current `size` prop     |
-
+| `data-size`    | `'xs' \| 'sm' \| 'default'` | Reflects the current `size` prop     |
 ## Accessibility
 
 - **Accessible name**: Pass `alt` to `<AvatarImage>` to give the avatar a label. The label is announced separately from the status badge.

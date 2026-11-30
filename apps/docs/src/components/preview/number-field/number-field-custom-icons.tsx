@@ -1,12 +1,12 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/core/number-field";
+} from "@/registry/ui/number-field";
 import { ThumbsUp2, ThumbsDown2 } from "@tailgrids/icons";
 
 export default function NumberFieldCustomIcons() {

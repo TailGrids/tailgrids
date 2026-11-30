@@ -3,22 +3,19 @@
 import {
   Select,
   SelectContent,
-  SelectIndicator,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
 import { Search1 } from "@tailgrids/icons";
 
 export default function SelectCustomIndicatorPreview() {
   return (
     <div className="flex w-full max-w-50 flex-col gap-4">
-      <Select>
+      <Select aria-label="Fruit">
         <SelectTrigger>
+          <Search1 className="size-4 text-muted-foreground" />
           <SelectValue />
-          <SelectIndicator>
-            <Search1 className="h-5 w-5" />
-          </SelectIndicator>
         </SelectTrigger>
         <SelectContent>
           <SelectItem id="apple">Apple</SelectItem>

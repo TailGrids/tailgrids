@@ -7,16 +7,16 @@ import v0Icon from "@/assets/logo/v0.svg";
 import { ChevronRightIcon, CopyIcon } from "@/components/ui/icons";
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import { cn } from "@/utils/cn";
 import { Check, FileText, RefreshCircle1Clockwise } from "@tailgrids/icons";
 import copy from "copy-text-to-clipboard";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Button } from "react-aria-components";
 import { usePageContent } from "./page-content-provider";
 
 export function PageHeaderButtons() {
@@ -91,7 +91,7 @@ export function PageHeaderButtons() {
   ];
 
   const buttonClasses =
-    "group flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 -tracking-[0.2px] bg-white dark:bg-white/5 leading-5 rounded-[10px] shadow-navbar-icon dark:shadow-none hover:text-title-50 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:shadow-none transition-colors outline-none dark:border-[#111827] border border-transparent";
+    "group flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 -tracking-[0.2px] bg-white dark:bg-white/5 leading-5 rounded-[10px] shadow-navbar-icon dark:shadow-none hover:text-title hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:shadow-none transition-colors outline-none dark:border-[#111827] border border-transparent";
 
   return (
     <div className="flex items-center gap-2">
@@ -114,8 +114,8 @@ export function PageHeaderButtons() {
         </span>
       </button>
 
-      <DropdownMenu onOpenChange={setIsDropdownOpen}>
-        <DropdownMenuTrigger
+      <DropdownMenuTrigger isOpen={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
+        <Button
           data-state={isDropdownOpen ? "open" : "closed"}
           className={cn(
             buttonClasses,
@@ -124,9 +124,9 @@ export function PageHeaderButtons() {
         >
           <span>Open in</span>
           <ChevronRightIcon className="size-5 transition-transform duration-200 rotate-90 group-data-[state=open]:-rotate-90 dark:group-hover:text-white" />
-        </DropdownMenuTrigger>
+        </Button>
 
-        <DropdownMenuContent className="w-52 p-2 border border-[#EDEDED] shadow-lg rounded-xl bg-white text-gray-700 dark:bg-gray-950 dark:border-gray-800 dark:text-gray-300">
+        <DropdownMenu className="w-52 p-2 border border-[#EDEDED] shadow-lg rounded-xl bg-white text-gray-700 dark:bg-gray-950 dark:border-gray-800 dark:text-gray-300">
           {menuItems.map(item => (
             <DropdownMenuItem
               key={item.label}
@@ -141,8 +141,8 @@ export function PageHeaderButtons() {
               </span>
             </DropdownMenuItem>
           ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </DropdownMenu>
+      </DropdownMenuTrigger>
     </div>
   );
 }

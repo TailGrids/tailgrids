@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
 export default function CarouselPluginPreview() {
@@ -27,15 +27,23 @@ export default function CarouselPluginPreview() {
         <CarouselContent className="-ml-2 md:-ml-4">
           {[1, 2, 3, 4, 5].map(el => (
             <CarouselItem key={el}>
-              <div className="bg-background-50 relative aspect-2/1 overflow-hidden rounded-xl border border-fd-border flex items-center justify-center">
-                <p className="text-4xl text-title-50 font-semibold">{el}</p>
+              <div className="bg-background relative aspect-2/1 overflow-hidden rounded-xl border border-fd-border flex items-center justify-center">
+                <p className="text-4xl text-title font-semibold">{el}</p>
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
         <div className="flex justify-end gap-2 mt-4">
-          <CarouselPrevious className="static translate-y-0" />
-          <CarouselNext className="static translate-y-0" />
+          <CarouselPrevious
+            variant="default"
+            appearance="outline"
+            className="static translate-y-0"
+          />
+          <CarouselNext
+            variant="default"
+            appearance="outline"
+            className="static translate-y-0"
+          />
         </div>
       </Carousel>
     </div>

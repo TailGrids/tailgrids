@@ -3,19 +3,17 @@
 import {
   Select,
   SelectContent,
-  SelectIndicator,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
 
 export default function SelectPreview() {
   return (
     <div className="w-full max-w-50">
-      <Select placeholder="Select a fruit">
+      <Select placeholder="Select a fruit" aria-label="Fruit">
         <SelectTrigger>
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
         <SelectContent>
           <SelectItem id="apple">Apple</SelectItem>

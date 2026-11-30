@@ -1,6 +1,6 @@
 "use client";
-import { Button } from "@/registry/core/button";
-import { Toast } from "@/registry/core/toast";
+import { Button } from "@/registry/ui/button";
+import { Toast } from "@/registry/ui/toast";
 import { useEffect, useState } from "react";
 
 export default function ToastWithTitlePreview() {

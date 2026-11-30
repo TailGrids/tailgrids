@@ -1,0 +1,24 @@
+{
+  "replaced": [
+    "src/components/tailgrids/popover.tsx"
+  ],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "fill-background-100 → fill-background (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`PopoverArrow` was removed from Popover in v3.1: the arrow is rendered by `Popover` automatically. Delete the `<PopoverArrow />` element."
+    }
+  ]
+}

@@ -2,20 +2,20 @@
 
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import { Copy4, MenuMeatballs1, Pencil1, Trash1 } from "@tailgrids/icons";
+import { Button } from "react-aria-components";
 
 export default function DropdownWithIconsPreview() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="p-3 border text-title-50 rounded-full hover:bg-background-soft-50">
+    <DropdownMenuTrigger>
+      <Button className="rounded-full border p-3 text-title hover:bg-accent outline-none">
         <MenuMeatballs1 />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="p-1.5 border">
+      </Button>
+      <DropdownMenu className="border p-1.5">
         <DropdownMenuItem>
           <Pencil1 className="size-4" />
           Edit
@@ -25,11 +25,11 @@ export default function DropdownWithIconsPreview() {
           Duplicate
         </DropdownMenuItem>
         <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
-        <DropdownMenuItem>
+        <DropdownMenuItem variant="destructive">
           <Trash1 className="size-4" />
           Delete
         </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DropdownMenu>
+    </DropdownMenuTrigger>
   );
 }

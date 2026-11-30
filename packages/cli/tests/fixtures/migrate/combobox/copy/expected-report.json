@@ -1,0 +1,87 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 109,
+      "messageSubstring": "focus-within:border-input-primary-focus-border → focus-within:border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 133,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 153,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 228,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 294,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 339,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`Combobox` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`ComboboxDescription` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`ComboboxErrorMessage` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`ComboboxHeader` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`ComboboxInput` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`ComboboxInputWrapper` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`ComboboxLabel` comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`ComboboxSection` (`ComboboxGroup` in v3.1) comes from your customised combobox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of combobox: could not replace with the v3.1 source; re-add with `tailgrids add combobox --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    },
+    {
+      "file": "src/components/tailgrids/combobox/combobox.tsx",
+      "line": 109,
+      "messageSubstring": "`focus-within:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

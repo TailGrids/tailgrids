@@ -17,7 +17,7 @@ export function ContainerWithGrid({
   return (
     <div
       className={cn(
-        "relative w-full overflow-clip dark:bg-gray-950 dark:[--pattern-fg:var(--border-2)] bg-white [--pattern-fg:var(--border-1)]",
+        "relative w-full overflow-clip dark:bg-gray-950 dark:[--pattern-fg:var(--border)] bg-white [--pattern-fg:var(--border)]",
         rootClassName
       )}
     >
@@ -68,8 +68,8 @@ export function BorderLine({
           "top-0 right-0 h-[200vh] w-px": position === "right"
         },
         darkBg
-          ? "[--pattern-fg:var(--border-2)]"
-          : "[--pattern-fg:var(--border-1)]",
+          ? "[--pattern-fg:var(--border)]"
+          : "[--pattern-fg:var(--border)]",
         className
       )}
     />

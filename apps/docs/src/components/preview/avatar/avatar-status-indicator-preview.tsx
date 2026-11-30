@@ -3,7 +3,7 @@ import {
   AvatarBadge,
   AvatarFallback,
   AvatarImage
-} from "@/registry/core/avatar";
+} from "@/registry/ui/avatar";
 import { teamMembersWithStatus } from "./data";
 
 export default function AvatarStatusIndicatorPreview() {

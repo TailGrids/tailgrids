@@ -1,0 +1,92 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 21,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 55,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 83,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 106,
+      "messageSubstring": "focus:text-text-50 → focus:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 106,
+      "messageSubstring": "focus:*:[svg]:text-text-50 → focus:*:[svg]:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 133,
+      "messageSubstring": "focus:text-text-50 → focus:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 133,
+      "messageSubstring": "data-open:text-text-50 → data-open:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 171,
+      "messageSubstring": "focus:text-text-50 → focus:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 211,
+      "messageSubstring": "focus:text-text-50 → focus:text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 247,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 247,
+      "messageSubstring": "group-focus/context-menu-item:text-text-50 → group-focus/context-menu-item:text-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`ContextMenuCheckboxItem` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`ContextMenuContent` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`ContextMenuRadioGroup` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`ContextMenuRadioItem` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 15,
+      "messageSubstring": "`ContextMenuTrigger` comes from your customised context-menu copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/context-menu.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of context-menu: could not replace with the v3.1 source; re-add with `tailgrids add context-menu --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

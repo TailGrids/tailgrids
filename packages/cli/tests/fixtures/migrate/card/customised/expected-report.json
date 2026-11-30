@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/card.tsx",
+      "line": 43,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/card.tsx",
+      "line": 54,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/card.tsx",
+      "line": 61,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/card.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of card: could not replace with the v3.1 source; re-add with `tailgrids add card --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

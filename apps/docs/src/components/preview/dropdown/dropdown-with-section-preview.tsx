@@ -1,41 +1,38 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuHeader,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSection,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 
 export default function DropdownWithSectionPreview() {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        className={buttonStyles({ variant: "primary", size: "sm" })}
-      >
+    <DropdownMenuTrigger>
+      <Button variant="default" size="sm">
         With Section
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="p-1.5">
-        <DropdownMenuSection>
-          <DropdownMenuHeader>Actions</DropdownMenuHeader>
+      </Button>
+      <DropdownMenu className="p-1.5">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
 
           <DropdownMenuItem>Edit</DropdownMenuItem>
           <DropdownMenuItem>Delete</DropdownMenuItem>
-        </DropdownMenuSection>
+        </DropdownMenuGroup>
 
         <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
 
-        <DropdownMenuSection>
-          <DropdownMenuHeader>More</DropdownMenuHeader>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>More</DropdownMenuLabel>
 
           <DropdownMenuItem>Share</DropdownMenuItem>
           <DropdownMenuItem>Print</DropdownMenuItem>
-        </DropdownMenuSection>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuGroup>
+      </DropdownMenu>
+    </DropdownMenuTrigger>
   );
 }

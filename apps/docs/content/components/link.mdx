@@ -30,7 +30,7 @@ This Link component is built with React and styled using Tailwind CSS. It suppor
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add link
+npx @tailgrids/cli@latest add link
 ```
 
 </Accordion>
@@ -39,7 +39,7 @@ npx @tailgrids/cli add link
 Install the required dependencies:
 
 ```npm
-npm i class-variance-authority
+npm i react-aria-components class-variance-authority
 ```
 
 Copy and paste the following component code into your project.
@@ -128,13 +128,12 @@ Extends `a` element props.
 | Prop        | Type                  | Default  | Description                  |
 | ----------- | --------------------- | -------- | ---------------------------- |
 | `href`      | `string`              | -        | Link destination (required)  |
-| `variant`   | `'primary' \| 'dark'` | `'dark'` | Visual style variant         |
+| `variant`   | `'primary' \| 'default'` | `'default'` | Visual style variant      |
 | `size`      | `'sm' \| 'md'`        | `'sm'`   | Link size                    |
 | `className` | `string`              | -        | Additional CSS classes       |
 | `children`  | `React.ReactNode`     | -        | Link content                 |
 | `target`    | `string`              | -        | Link target (e.g., `_blank`) |
 | `rel`       | `string`              | -        | Link relationship            |
-
 ## Accessibility
 
 - Uses semantic `<a>` elements for proper navigation

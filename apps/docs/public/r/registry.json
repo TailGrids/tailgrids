@@ -14,7 +14,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/accordion.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/accordion.tsx",
           "type": "registry:ui"
         }
       ]
@@ -31,7 +31,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/alert.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -41,15 +41,14 @@
       "type": "registry:ui",
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
       "registryDependencies": [
-        "overlay",
-        "dialog"
+        "button"
       ],
       "dependencies": [
         "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/alert-dialog.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -59,12 +58,10 @@
       "type": "registry:ui",
       "description": "Aspect ratio component to maintain the aspect ratio of an element.",
       "registryDependencies": [],
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/aspect-ratio.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/aspect-ratio.tsx",
           "type": "registry:ui"
         }
       ]
@@ -79,7 +76,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/avatar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -94,7 +91,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/badge.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -109,7 +106,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/breadcrumbs.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/breadcrumbs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -125,7 +122,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/button.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -134,13 +131,15 @@
       "name": "button-group",
       "type": "registry:ui",
       "description": "A component with multiple buttons grouped together.",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "separator"
+      ],
       "dependencies": [
         "class-variance-authority"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/button-group.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/button-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -160,7 +159,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/calendar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -173,7 +172,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/card.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -191,7 +190,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/carousel.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -205,9 +204,32 @@
         "class-variance-authority",
         "recharts"
       ],
+      "cssVars": {
+        "theme": {
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)"
+        },
+        "light": {
+          "chart-1": "oklch(0.544 0.241 267.876)",
+          "chart-2": "oklch(0.725 0.143 168.741)",
+          "chart-3": "oklch(0.667 0.169 53.381)",
+          "chart-4": "oklch(0.606 0.219 292.717)",
+          "chart-5": "oklch(0.593 0.151 245.368)"
+        },
+        "dark": {
+          "chart-1": "oklch(0.646 0.183 267.813)",
+          "chart-2": "oklch(0.773 0.153 163.223)",
+          "chart-3": "oklch(0.772 0.173 65.367)",
+          "chart-4": "oklch(0.709 0.159 293.541)",
+          "chart-5": "oklch(0.692 0.16 240.379)"
+        }
+      },
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/chart.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -218,12 +240,13 @@
       "description": "A checkbox component with label and multiple states.",
       "registryDependencies": [],
       "dependencies": [
+        "react-aria-components",
         "class-variance-authority",
         "@tailgrids/icons"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/checkbox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/checkbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -239,7 +262,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/collapsible.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -250,11 +273,12 @@
       "description": "A context menu component with multiple variants.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "react-aria"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/context-menu.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/context-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -263,24 +287,22 @@
       "name": "combobox",
       "type": "registry:ui",
       "description": "A combobox component with multiple variants.",
-      "registryDependencies": [
-        "badge"
-      ],
+      "registryDependencies": [],
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/combobox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/combobox.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/multi-combobox.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/multi-combobox.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/combobox/index.ts",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/combobox/index.ts",
           "type": "registry:ui"
         }
       ]
@@ -296,7 +318,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/command.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/command.tsx",
           "type": "registry:ui"
         }
       ]
@@ -312,7 +334,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/date-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/date-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -323,11 +345,12 @@
       "description": "A component to select a date.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "@tailgrids/icons"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/date-picker.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -342,7 +365,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/description.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/description.tsx",
           "type": "registry:ui"
         }
       ]
@@ -352,8 +375,7 @@
       "type": "registry:ui",
       "description": "A dialog component that display a modal overlay above the main page content.",
       "registryDependencies": [
-        "button",
-        "overlay"
+        "button"
       ],
       "dependencies": [
         "react-aria-components",
@@ -361,7 +383,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/dialog.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -374,11 +396,12 @@
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons",
-        "class-variance-authority"
+        "class-variance-authority",
+        "framer-motion"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/drawer.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/drawer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -393,7 +416,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/dropdown.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/dropdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -409,7 +432,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -420,11 +443,11 @@
       "description": "A hover card component that displays information when the user hovers over an element.",
       "registryDependencies": [],
       "dependencies": [
-        "@base-ui/react"
+        "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/hover-card.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -440,7 +463,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/input.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -455,11 +478,11 @@
         "button"
       ],
       "dependencies": [
-        "class-variance-authority"
+        "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/input-group.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -474,7 +497,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/label.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -485,11 +508,12 @@
       "description": "A link component with multiple variants.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/link.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/link.tsx",
           "type": "registry:ui"
         }
       ]
@@ -504,7 +528,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/list.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -520,7 +544,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/menubar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/menubar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -528,15 +552,14 @@
     {
       "name": "native-select",
       "type": "registry:ui",
-      "description": "A native select component with multiple variants.",
+      "description": "A native select component with success and error states.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority",
         "@tailgrids/icons"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/native-select.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -552,7 +575,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/navigation-menu.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -568,7 +591,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/number-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -578,25 +601,13 @@
       "type": "registry:ui",
       "description": "A component for entering one-time passwords.",
       "registryDependencies": [],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/otp-input.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overlay",
-      "type": "registry:ui",
-      "description": "A component for displaying content in a floating container.",
-      "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "input-otp",
+        "@tailgrids/icons"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/overlay.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/otp-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -614,7 +625,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/pagination.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -624,15 +635,14 @@
       "type": "registry:ui",
       "description": "A popover component that displays content in a floating container.",
       "registryDependencies": [
-        "button",
-        "overlay"
+        "button"
       ],
       "dependencies": [
         "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/popover.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/popover.tsx",
           "type": "registry:ui"
         }
       ]
@@ -642,10 +652,12 @@
       "type": "registry:ui",
       "description": "A progress bar component with multiple variants.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "react-aria-components"
+      ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/progress.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/progress.tsx",
           "type": "registry:ui"
         }
       ]
@@ -653,14 +665,15 @@
     {
       "name": "radio-input",
       "type": "registry:ui",
-      "description": "A radio button component with label and multiple states.",
+      "description": "A radio group component with labels and multiple states.",
       "registryDependencies": [],
       "dependencies": [
+        "react-aria-components",
         "class-variance-authority"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/radio-input.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/radio-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -680,7 +693,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/range-calendar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/range-calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -695,7 +708,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/resizable.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/resizable.tsx",
           "type": "registry:ui"
         }
       ]
@@ -711,7 +724,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/scroll-area.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -729,7 +742,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/select.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -745,7 +758,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/separator.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -762,7 +775,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/sheet.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/sheet.tsx",
           "type": "registry:ui"
         }
       ]
@@ -772,15 +785,49 @@
       "type": "registry:ui",
       "description": "A reusable, responsive, and accessible sidebar component.",
       "registryDependencies": [
-        "sheet",
-        "tooltip"
+        "input",
+        "separator",
+        "skeleton"
       ],
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "react-aria-components"
       ],
+      "cssVars": {
+        "theme": {
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)"
+        },
+        "light": {
+          "sidebar": "oklch(1 0 0)",
+          "sidebar-foreground": "oklch(0.52 0.017 264.418)",
+          "sidebar-primary": "oklch(0.544 0.241 267.876)",
+          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-accent": "oklch(0.21 0.034 263.436 / 5%)",
+          "sidebar-accent-foreground": "oklch(0.21 0.034 263.436)",
+          "sidebar-border": "oklch(0.928 0.006 264.531)",
+          "sidebar-ring": "oklch(0.544 0.241 267.876)"
+        },
+        "dark": {
+          "sidebar": "oklch(0.21 0.032 264.665)",
+          "sidebar-foreground": "oklch(0.707 0.022 261.749)",
+          "sidebar-primary": "oklch(0.544 0.241 267.876)",
+          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-accent": "oklch(1 0 0 / 7%)",
+          "sidebar-accent-foreground": "oklch(1 0 0 / 90%)",
+          "sidebar-border": "oklch(0.373 0.034 260.169 / 70%)",
+          "sidebar-ring": "oklch(0.646 0.183 267.813)"
+        }
+      },
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/sidebar.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/sidebar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -793,7 +840,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/skeleton.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/skeleton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -804,12 +851,11 @@
       "description": "A slider component to select a value from a range.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components",
-        "react-stately"
+        "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/slider.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/slider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -824,7 +870,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/social-button.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/social-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -837,19 +883,19 @@
       "dependencies": [],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/index.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/index.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/default.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/default.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/dotted.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/dotted.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/spinner/dotted-round.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/dotted-round.tsx",
           "type": "registry:ui"
         }
       ]
@@ -864,7 +910,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/table.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -881,7 +927,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/tabs.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -897,7 +943,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/text-area.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/text-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -908,12 +954,11 @@
       "description": "A wrapper for text inputs.",
       "registryDependencies": [],
       "dependencies": [
-        "class-variance-authority",
         "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/text-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/text-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -928,7 +973,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/time-field.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -943,7 +988,7 @@
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/time-picker.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/time-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -954,29 +999,32 @@
       "description": "A toast component for displaying notifications.",
       "registryDependencies": [
         "avatar",
-        "button",
-        "link"
+        "button"
       ],
       "dependencies": [
         "class-variance-authority",
-        "@tailgrids/icons"
+        "@tailgrids/icons",
+        "sonner"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/toast.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "toggle",
+      "name": "switch",
       "type": "registry:ui",
-      "description": "A toggle switch component.",
+      "description": "A switch component for toggling a setting on or off.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "react-aria-components",
+        "class-variance-authority"
+      ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/toggle.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -987,11 +1035,11 @@
       "description": "A tooltip component.",
       "registryDependencies": [],
       "dependencies": [
-        "@floating-ui/react"
+        "react-aria-components"
       ],
       "files": [
         {
-          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/core/tooltip.tsx",
+          "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]

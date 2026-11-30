@@ -27,13 +27,13 @@ export default function VersionDropdown() {
       </button>
       <div
         className={cn(
-          "absolute top-full left-0 z-50 mt-2 min-w-20 rounded-xl border border-tg-border-1 bg-white p-1 shadow-lg transition-all duration-200 dark:bg-gray-950 dark:border-gray-800",
+          "absolute top-full left-0 z-50 mt-2 min-w-20 rounded-xl border border-gray-200 bg-white p-1 shadow-lg transition-all duration-200 dark:bg-gray-950 dark:border-gray-800",
           open ? "visible opacity-100" : "invisible opacity-0"
         )}
       >
         <Link
           href="https://tailgrids.com"
-          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-tg-text-color duration-200 hover:bg-gray-100 hover:text-tg-title-color dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700 duration-200 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           onClick={() => {
             setVersion("v3.0");
             setOpen(false);
@@ -43,7 +43,7 @@ export default function VersionDropdown() {
         </Link>
         <Link
           href="https://tailgrids.com/docs/changelog#current-version-230"
-          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-tg-text-color duration-200 hover:bg-gray-100 hover:text-tg-title-color dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700 duration-200 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           onClick={() => {
             setVersion("v2.3");
             setOpen(false);
@@ -53,7 +53,7 @@ export default function VersionDropdown() {
         </Link>{" "}
         <Link
           href="https://tailgrids.com/docs/changelog#version-110"
-          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-tg-text-color duration-200 hover:bg-gray-100 hover:text-tg-title-color dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="block rounded-lg px-3 py-1.5 text-xs font-medium text-gray-700 duration-200 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           onClick={() => {
             setVersion("v1.1");
             setOpen(false);

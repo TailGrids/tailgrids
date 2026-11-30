@@ -2,9 +2,10 @@ import chalk from "chalk";
 import fs from "node:fs/promises";
 import path from "node:path";
 import ora from "ora";
-import { COMPONENT_REGISTRY_RAW_BASE_URL } from "../../constants/urls.ts";
+import { readRegistryFile } from "../../registry-source/index.ts";
 import { directoryExists, getDefaultTargetPath } from "../../utils/index.ts";
 import { logger } from "../../utils/logger.ts";
+import type { RegistryVersion } from "../../utils/project-config.ts";
 
 interface FileConfig {
   type: "core";
@@ -27,17 +28,19 @@ export type AddFilesResult = {
 type InstallFilesParams = {
   files: FileConfig[];
   overwriteExisting: boolean;
+  version: RegistryVersion;
 };
 
 export async function getFileTargets({
-  files
-}: Pick<InstallFilesParams, "files">): Promise<FileTarget[]> {
+  files,
+  version
+}: Pick<InstallFilesParams, "files" | "version">): Promise<FileTarget[]> {
   const cwd = process.cwd();
   const srcExists = await directoryExists(path.join(cwd, "src"));
 
   return Promise.all(
     files.map(async file => {
-      const targetPath = getTargetPath({ file, srcExists });
+      const targetPath = getTargetPath({ file, srcExists, version });
 
       return {
         file,
@@ -51,10 +54,11 @@ export async function getFileTargets({
 
 export async function addFiles({
   files,
-  overwriteExisting
+  overwriteExisting,
+  version
 }: InstallFilesParams): Promise<AddFilesResult> {
   const spinner = ora();
-  const targets = await getFileTargets({ files });
+  const targets = await getFileTargets({ files, version });
   let written = 0;
   let overwritten = 0;
 
@@ -64,7 +68,7 @@ export async function addFiles({
     try {
       if (target.exists && !overwriteExisting) continue;
 
-      await addFile(target);
+      await addFile(target, version);
       written += 1;
 
       if (target.exists) overwritten += 1;
@@ -85,10 +89,12 @@ export async function addFiles({
 
 function getTargetPath({
   file,
-  srcExists
+  srcExists,
+  version
 }: {
   file: FileConfig;
   srcExists: boolean;
+  version: RegistryVersion;
 }) {
   const { type, path: sourcePath, targetPath } = file;
   const cwd = process.cwd();
@@ -104,21 +110,20 @@ function getTargetPath({
     : getDefaultTargetPath({
         type,
         sourcePath,
-        srcExists
+        srcExists,
+        version
       });
 }
 
-async function addFile(target: FileTarget) {
+async function addFile(target: FileTarget, version: RegistryVersion) {
   const { file, path: finalTargetPath, relativePath } = target;
   const { path: sourcePath } = file;
-
-  const downloadUrl = `${COMPONENT_REGISTRY_RAW_BASE_URL}${sourcePath}`;
 
   logger.log(
     `  ${chalk.blue("-")} ${path.basename(sourcePath)} → ${relativePath}`
   );
 
-  const content = await fetchFileContent(downloadUrl);
+  const content = await readRegistryFile(version, sourcePath);
 
   await fs.mkdir(path.dirname(finalTargetPath), { recursive: true });
 
@@ -132,20 +137,4 @@ async function fileExists(filePath: string) {
   } catch {
     return false;
   }
-}
-
-async function fetchFileContent(url: string) {
-  const response = await fetch(url, {
-    headers: {
-      "User-Agent": "Tailgrids CLI"
-    }
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch ${url}: ${response.status} ${response.statusText}`
-    );
-  }
-
-  return response.text();
 }

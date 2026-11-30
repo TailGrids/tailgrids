@@ -4,21 +4,29 @@ description: CSS Variable file to be used in globally
 ---
 
 import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 # Global CSS Variables
 
 Copy and paste the following CSS styles in your main CSS file according to your project theme. These variables are being referenced across multiple core components.
 
 <CodeBlockCard
-  snippet={getFileContent("content/get-started/themes/default.css")}
+  snippet={getFileContent("content/get-started/themes/tailgrids.css")}
   lang="css"
-  fileName="light.css"
+  fileName="tailgrids.css"
   showLineNumbers
 />
 
+<Accordions>
+<Accordion title="Compatibility stylesheet">
+
+Components installed before v3.1 use the previous token names. Import `tailgrids-v3.0-compat.css` after the stylesheet above to keep them rendering while you migrate.
+
 <CodeBlockCard
-  snippet={getFileContent("content/get-started/themes/dark.css")}
+  snippet={getFileContent("content/get-started/themes/tailgrids-v3.0-compat.css")}
   lang="css"
-  fileName="dark.css"
+  fileName="tailgrids-v3.0-compat.css"
   showLineNumbers
 />
+</Accordion>
+</Accordions>

@@ -1,40 +1,37 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
-import { TimePicker, TimePickerTrigger } from "@/registry/core/time-picker";
+import { buttonVariants } from "@/registry/ui/button";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { TimePicker, TimePickerTrigger } from "@/registry/ui/time-picker";
 import { useState } from "react";
-import { Label } from "react-aria-components";
+import { useDateFormatter } from "react-aria";
 
 export default function TimePickerLabelPreview() {
   const [selectedTime, setSelectedTime] = useState<Date | null>(null);
+  const formatter = useDateFormatter({ timeStyle: "short" });
 
   return (
-    <div className="flex flex-col gap-2 w-full max-w-xs mx-auto">
-      <Label className="text-sm font-medium text-text-50">
-        Select Meeting Time
-      </Label>
+    <div className="flex w-full flex-col items-center gap-6 p-4">
+      <div className="flex w-full max-w-xs flex-col gap-2">
+        <FieldLabel>Select Meeting Time</FieldLabel>
 
-      <TimePicker onSelect={setSelectedTime}>
-        <TimePickerTrigger
-          className={buttonStyles({
-            appearance: "outline",
-            className: "min-w-37.5 justify-start"
-          })}
-        >
-          {selectedTime ? formatTime(selectedTime) : "Pick a time"}
-        </TimePickerTrigger>
-      </TimePicker>
+        <TimePicker onSelect={setSelectedTime}>
+          <TimePickerTrigger
+            className={buttonVariants({
+              appearance: "outline",
+              className: "w-full justify-start"
+            })}
+          >
+            {selectedTime ? formatter.format(selectedTime) : "Pick a time"}
+          </TimePickerTrigger>
+        </TimePicker>
 
-      <p className="text-sm text-text-100">
-        Selected: {selectedTime ? formatTime(selectedTime) : "No time selected"}
-      </p>
+        {selectedTime && (
+          <FieldDescription className="mt-2 text-sm">
+            Selected: {formatter.format(selectedTime)}
+          </FieldDescription>
+        )}
+      </div>
     </div>
   );
-}
-
-function formatTime(time: Date) {
-  return time.toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit"
-  });
 }

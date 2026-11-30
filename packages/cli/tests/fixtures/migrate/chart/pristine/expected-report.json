@@ -1,0 +1,16 @@
+{
+  "replaced": ["src/components/tailgrids/chart.tsx"],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "`indicator=\"square\"` was removed from ChartTooltipContent"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "dynamic value for `indicator`"
+    }
+  ]
+}

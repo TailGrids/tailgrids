@@ -1,33 +1,43 @@
 import {
   NativeSelect,
   NativeSelectOption
-} from "@/registry/core/native-select";
+} from "@/registry/ui/native-select";
 
 export default function NativeSelectStatesPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
       <div>
-        <label className="mb-2.5 block text-sm font-medium text-input-label-text">
+        <label className="mb-2.5 block text-sm font-medium text-title">
           Success State
         </label>
-        <NativeSelect variant="success">
+        <NativeSelect state="success">
           <NativeSelectOption value="">Select an option</NativeSelectOption>
           <NativeSelectOption value="option1">Option 1</NativeSelectOption>
           <NativeSelectOption value="option2">Option 2</NativeSelectOption>
         </NativeSelect>
-        <p className="mt-2 text-sm text-input-success">Success message</p>
+        <p className="mt-2 text-sm text-success">Success message</p>
       </div>
 
       <div>
-        <label className="mb-2.5 block text-sm font-medium text-input-label-text">
+        <label className="mb-2.5 block text-sm font-medium text-title">
           Error State
         </label>
-        <NativeSelect variant="error">
+        <NativeSelect isInvalid>
           <NativeSelectOption value="">Select an option</NativeSelectOption>
           <NativeSelectOption value="option1">Option 1</NativeSelectOption>
           <NativeSelectOption value="option2">Option 2</NativeSelectOption>
         </NativeSelect>
-        <p className="mt-2 text-sm text-input-error">Error message</p>
+        <p className="mt-2 text-sm text-destructive">Error message</p>
+      </div>
+
+      <div>
+        <label className="mb-2.5 block text-sm font-medium text-title">
+          Small Size
+        </label>
+        <NativeSelect size="sm" placeholder="Select an option">
+          <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+          <NativeSelectOption value="option2">Option 2</NativeSelectOption>
+        </NativeSelect>
       </div>
     </div>
   );

@@ -1,40 +1,32 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 
 export default function ButtonAppearancesPreview() {
   return (
     <div className="space-y-10 lg:space-y-5">
       <div className="flex items-center justify-between gap-6 md:gap-11 flex-wrap">
-        <p className="text-title-50">Fill:</p>
+        <p className="text-title">Default:</p>
         <div className="flex flex-wrap gap-4">
-          <Button variant="primary" appearance="fill">
-            Primary
-          </Button>
-          <Button variant="danger" appearance="fill">
-            Danger
-          </Button>
-          <Button variant="success" appearance="fill">
-            Success
-          </Button>
-          <Button variant="ghost" appearance="fill">
-            Ghost
-          </Button>
+          <Button variant="default">Default</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="success">Success</Button>
+          <Button variant="destructive">Destructive</Button>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-6 md:gap-11 flex-wrap">
-        <p className="text-title-50">Outline:</p>
+        <p className="text-title">Outline:</p>
         <div className="flex flex-wrap gap-4">
-          <Button variant="primary" appearance="outline">
-            Primary
+          <Button variant="default" appearance="outline">
+            Default
           </Button>
-          <Button variant="danger" appearance="outline">
-            Danger
+          <Button variant="secondary" appearance="outline">
+            Secondary
           </Button>
           <Button variant="success" appearance="outline">
             Success
           </Button>
-          <Button variant="ghost" appearance="outline">
-            Ghost
+          <Button variant="destructive" appearance="outline">
+            Destructive
           </Button>
         </div>
       </div>

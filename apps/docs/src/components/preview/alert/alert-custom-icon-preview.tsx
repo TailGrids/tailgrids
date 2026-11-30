@@ -6,13 +6,13 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
+} from "@/registry/ui/alert";
 import { Sparkle } from "@tailgrids/icons";
 
 export default function AlertCustomIconPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="success">
+      <Alert variant="success">
         <AlertIndicator>
           <Sparkle />
         </AlertIndicator>

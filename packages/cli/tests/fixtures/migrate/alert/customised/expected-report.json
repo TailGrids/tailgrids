@@ -1,0 +1,47 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 25,
+      "messageSubstring": "bg-alert-default-background → bg-muted/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 26,
+      "messageSubstring": "border-alert-success-border → border-success/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 27,
+      "messageSubstring": "border-alert-warning-border → border-warning/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 28,
+      "messageSubstring": "border-alert-danger-border → border-destructive/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 29,
+      "messageSubstring": "border-alert-info-border → border-info/30 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 202,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`Alert` comes from your customised alert copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/alert.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of alert: could not replace with the v3.1 source; re-add with `tailgrids add alert --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

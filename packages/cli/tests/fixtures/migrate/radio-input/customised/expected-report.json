@@ -1,0 +1,22 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/radio-input.tsx",
+      "line": 6,
+      "messageSubstring": "peer-focus:border-primary-300 → peer-focus:border-ring/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`RadioInput` (`RadioGroupItem` in v3.1) comes from your customised radio-input copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/radio-input.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of radio-input: could not replace with the v3.1 source; re-add with `tailgrids add radio-input --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

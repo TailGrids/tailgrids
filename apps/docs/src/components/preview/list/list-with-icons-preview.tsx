@@ -1,4 +1,4 @@
-import { List } from "@/registry/core/list";
+import { List } from "@/registry/ui/list";
 import { CheckCircle1 } from "@tailgrids/icons";
 
 export default function ListWithIconsPreview() {
@@ -14,7 +14,7 @@ export default function ListWithIconsPreview() {
     <List className="max-w-70">
       {features.map((feature, index) => (
         <li key={index}>
-          <CheckCircle1 className="size-5 text-primary-500!" />
+          <CheckCircle1 className="size-5 text-primary!" />
           {feature}
         </li>
       ))}

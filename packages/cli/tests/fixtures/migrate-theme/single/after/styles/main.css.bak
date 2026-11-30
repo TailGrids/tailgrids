@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-primary-500: #3758f9;
+  --color-primary-600: #2237ee;
+
+  /* Text Color */
+  --color-text-50: #374151;
+  --color-text-100: #6b7280;
+
+  /* Brand */
+  --color-brand-500: #465fff;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.card {
+  border-radius: 8px;
+}

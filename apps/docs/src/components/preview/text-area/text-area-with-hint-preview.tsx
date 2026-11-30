@@ -1,19 +1,18 @@
 "use client";
 
-import { Description } from "@/registry/core/description";
-import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function TextAreaWithHintPreview() {
   return (
     <div className="w-full max-w-md">
       <TextField>
-        <Label>Bio</Label>
-        <TextArea placeholder="Your bio..." />
-        <Description className="text-sm text-text-50">
+        <FieldLabel>Bio</FieldLabel>
+        <Textarea placeholder="Your bio..." />
+        <FieldDescription>
           Tell us a little about yourself.
-        </Description>
+        </FieldDescription>
       </TextField>
     </div>
   );

@@ -5,7 +5,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupTextarea
-} from "@/registry/core/input-group";
+} from "@/registry/ui/input-group";
 import { Microphone1, Paperclip2, Send4 } from "@tailgrids/icons";
 import { useState } from "react";
 
@@ -20,7 +20,7 @@ export default function InputGroupTextareaPreview() {
 
   return (
     <div className="w-full max-w-lg">
-      <InputGroup className=" py-1.5 px-2 flex-col items-stretch shadow-sm transition-all focus-within:shadow-md hover:border-base-400">
+      <InputGroup className="flex-col items-stretch px-2 py-1.5 shadow-sm transition-all hover:border-ring/50 focus-within:shadow-md">
         <InputGroupTextarea
           placeholder="Ask AI anything..."
           className="min-h-22 resize-none py-2.5 text-sm"
@@ -35,38 +35,38 @@ export default function InputGroupTextareaPreview() {
         />
         <InputGroupAddon
           align="block-end"
-          className="flex justify-between items-center gap-1 pb-1.5 px-1"
+          className="flex items-center justify-between gap-1 px-1 pb-1.5"
         >
           <InputGroupButton
             size="icon-sm"
             aria-label="Add attachment"
-            className="text-base-400 hover:text-title-100 hover:bg-base-200"
+            className="text-muted-foreground hover:bg-accent hover:text-title"
           >
-            <Paperclip2 className="h-5 w-5" />
+            <Paperclip2 className="size-5" />
           </InputGroupButton>
 
           <div>
             <InputGroupButton
               size="icon-sm"
               aria-label="Voice input"
-              className="text-base-400 hover:text-title-100 hover:bg-base-200 transition-colors"
+              className="text-muted-foreground transition-colors hover:bg-accent hover:text-title"
             >
-              <Microphone1 className="h-5 w-5" />
+              <Microphone1 className="size-5" />
             </InputGroupButton>
 
             <InputGroupButton
               size="icon-sm"
               aria-label="Send message"
-              className="text-base-400 hover:text-title-100 hover:bg-base-200 transition-colors"
-              onClick={handleSend}
+              className="text-muted-foreground transition-colors hover:bg-accent hover:text-title"
+              onPress={handleSend}
             >
-              <Send4 className="h-5 w-5" />
+              <Send4 className="size-5" />
             </InputGroupButton>
           </div>
         </InputGroupAddon>
       </InputGroup>
 
-      <div className="text-center text-xs text-base-400 px-4 mt-3">
+      <div className="mt-3 px-4 text-center text-xs text-muted-foreground">
         AI can make mistakes. Consider verifying important information.
       </div>
     </div>

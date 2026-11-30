@@ -1,0 +1,16 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`TimeField` comes from your customised time-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/time-field.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of time-field"
+    }
+  ]
+}

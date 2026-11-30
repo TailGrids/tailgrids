@@ -1,12 +1,12 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/core/number-field";
+} from "@/registry/ui/number-field";
 import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronUp } from "@tailgrids/icons";
 
@@ -32,7 +32,7 @@ export default function NumberFieldChevronRight() {
               slot="increment"
               aria-label="Increase"
               className={cn(
-                "h-1/2 w-full p-0 border-0! relative inset-auto! flex items-center justify-center translate-y-0 rounded-none! rounded-tr-lg after:absolute after:-bottom-px after:h-px after:w-[calc(100%+2px)] after:bg-button-outline-border after:content-['']"
+                "h-1/2 w-full p-0 border-0! relative inset-auto! flex items-center justify-center translate-y-0 rounded-none! rounded-tr-lg after:absolute after:-bottom-px after:h-px after:w-[calc(100%+2px)] after:bg-input after:content-['']"
               )}
             >
               <ChevronUp className="size-4" />

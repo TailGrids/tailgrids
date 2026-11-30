@@ -1,21 +1,27 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { OverlayWrapper } from "@/registry/core/overlay";
-import { Popover, PopoverArrow } from "@/registry/core/popover";
+import { Button } from "@/registry/ui/button";
+import {
+  Popover,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger
+} from "@/registry/ui/popover";
 
 export default function PopoverDefaultPreview() {
   return (
-    <OverlayWrapper>
+    <PopoverTrigger>
       <Button appearance="outline">Open Popover</Button>
       <Popover className="max-w-xs">
-        <h2 className="text-base font-semibold text-title-50">Heads up!</h2>
-        <p className="mt-1 text-sm text-text-100">
-          Popovers are great for showing small bits of context without
-          navigating away from the current page.
-        </p>
-        <PopoverArrow />
+        <PopoverHeader>
+          <PopoverTitle>Heads up!</PopoverTitle>
+          <PopoverDescription>
+            Popovers are great for showing small bits of context without
+            navigating away from the current page.
+          </PopoverDescription>
+        </PopoverHeader>
       </Popover>
-    </OverlayWrapper>
+    </PopoverTrigger>
   );
 }

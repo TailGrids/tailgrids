@@ -1,0 +1,22 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/table.tsx",
+      "line": 62,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`TableRoot` (`Table` in v3.1) comes from your customised table copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/table.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of table: could not replace with the v3.1 source; re-add with `tailgrids add table --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "bg-background-100 → bg-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 86,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 137,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 196,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 210,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 238,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 238,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`Sheet` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`SheetBody` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`SheetClose` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`SheetContent` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`SheetDescription` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`SheetFooter` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`SheetHeader` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`SheetOverlay` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`SheetTitle` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 12,
+      "messageSubstring": "`SheetTrigger` comes from your customised sheet copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/sheet.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of sheet: could not replace with the v3.1 source; re-add with `tailgrids add sheet --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

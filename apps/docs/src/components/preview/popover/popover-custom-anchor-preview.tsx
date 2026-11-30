@@ -1,31 +1,45 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { OverlayWrapper } from "@/registry/core/overlay";
-import { Popover, PopoverArrow } from "@/registry/core/popover";
+import { Button } from "@/registry/ui/button";
+import {
+  Popover,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle
+} from "@/registry/ui/popover";
 import { InfoCircle } from "@tailgrids/icons";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function PopoverCustomAnchorPreview() {
+  const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLParagraphElement>(null);
 
   return (
-    <OverlayWrapper>
+    <>
       <div className="flex items-center gap-5">
-        <Button variant="primary">Open Popover</Button>
+        <Button appearance="outline" onPress={() => setIsOpen(v => !v)}>
+          Open Popover
+        </Button>
 
-        <p ref={triggerRef}>
+        <p ref={triggerRef} className="text-muted-foreground">
           <InfoCircle size={16} />
         </p>
       </div>
 
-      <Popover triggerRef={triggerRef} className="max-w-64" placement="right">
-        <h3 className="text-sm font-semibold text-title-50">Custom Anchor</h3>
-        <p className="mt-1 text-xs text-text-100">
-          The popover is anchored to the info icon on the right.
-        </p>
-        <PopoverArrow />
+      <Popover
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        triggerRef={triggerRef}
+        className="max-w-64"
+        placement="right"
+      >
+        <PopoverHeader>
+          <PopoverTitle>Custom Anchor</PopoverTitle>
+          <PopoverDescription>
+            The popover is anchored to the info icon on the right.
+          </PopoverDescription>
+        </PopoverHeader>
       </Popover>
-    </OverlayWrapper>
+    </>
   );
 }

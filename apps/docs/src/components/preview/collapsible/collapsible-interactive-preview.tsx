@@ -4,7 +4,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { Check, Copy1, Eye, EyeDisabled } from "@tailgrids/icons";
 import { useState } from "react";
 
@@ -32,21 +32,21 @@ export default function CollapsibleInteractivePreview() {
       <Collapsible>
         <CollapsibleTrigger>
           Environment Variables
-          <span className="rounded-full bg-background-soft-100 px-2 py-0.5 text-xs font-medium text-text-100">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
             {envVars.length}
           </span>
         </CollapsibleTrigger>
-        <CollapsibleContent className="group-data-expanded:border-t border-base-100 group-data-expanded:pt-4">
+        <CollapsibleContent className="group-data-expanded:border-t border-border group-data-expanded:pt-4">
           <ul className="space-y-2">
             {envVars.map(({ key, value }) => (
               <li
                 key={key}
-                className="flex items-center gap-2 rounded-lg bg-background-soft-50 px-3 py-2"
+                className="flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2"
               >
-                <code className="w-36 shrink-0 truncate text-xs font-semibold text-title-50">
+                <code className="w-36 shrink-0 truncate text-xs font-semibold text-title">
                   {key}
                 </code>
-                <code className="flex-1 truncate font-mono text-xs text-text-100">
+                <code className="flex-1 truncate font-mono text-xs text-muted-foreground">
                   {revealed[key] ? value : "••••••••••••••••"}
                 </code>
                 <div className="flex shrink-0 items-center gap-0.5">
@@ -54,7 +54,7 @@ export default function CollapsibleInteractivePreview() {
                     type="button"
                     onClick={() => toggleReveal(key)}
                     aria-label={revealed[key] ? "Hide value" : "Show value"}
-                    className="rounded p-1 text-text-100 transition-colors hover:bg-background-soft-200 hover:text-title-50"
+                    className="rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-title"
                   >
                     {revealed[key] ? (
                       <EyeDisabled size={14} />
@@ -66,7 +66,7 @@ export default function CollapsibleInteractivePreview() {
                     type="button"
                     onClick={() => copyValue(key, value)}
                     aria-label="Copy value"
-                    className="rounded p-1 text-text-100 transition-colors hover:bg-background-soft-200 hover:text-title-50"
+                    className="rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-title"
                   >
                     {copied === key ? <Check size={14} /> : <Copy1 size={14} />}
                   </button>

@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Dialog,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/registry/core/dialog";
+} from "@/registry/ui/dialog";
 import { useState } from "react";
 
 export default function DialogControlledPreview() {
@@ -15,7 +15,7 @@ export default function DialogControlledPreview() {
 
   return (
     <div className="flex h-100 w-full items-center justify-center p-10 dark:bg-black/20">
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
+      <Button onPress={() => setIsOpen(true)}>Open</Button>
 
       <Dialog isOpen={isOpen} onOpenChange={setIsOpen}>
         <DialogHeader>
@@ -25,7 +25,7 @@ export default function DialogControlledPreview() {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button onClick={() => setIsOpen(false)}>Close</Button>
+          <Button onPress={() => setIsOpen(false)}>Close</Button>
         </DialogFooter>
       </Dialog>
     </div>

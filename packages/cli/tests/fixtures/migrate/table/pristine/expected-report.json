@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/table.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`fullBleed` was removed from Table; remove it and use a container-level `className` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 33,
+      "messageSubstring": "`fullBleed` was removed from Table; remove it and use a container-level `className` instead."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 40,
+      "messageSubstring": "spread props: cannot verify `fullBleed` in spread"
+    }
+  ]
+}

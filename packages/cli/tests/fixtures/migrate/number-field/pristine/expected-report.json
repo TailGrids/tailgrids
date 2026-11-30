@@ -1,0 +1,13 @@
+{
+  "replaced": [
+    "src/components/tailgrids/number-field.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "spread props: cannot verify `disabled`/`readOnly`/`required`/`invalid` in spread"
+    }
+  ]
+}

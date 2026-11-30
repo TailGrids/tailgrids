@@ -42,3 +42,4 @@ yarn-error.log*
 .mcpjam
 skills-lock.json
 .commandcode
+.scratch

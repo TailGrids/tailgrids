@@ -8,7 +8,7 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger
-} from "@/registry/core/menubar";
+} from "@/registry/ui/menubar";
 
 export default function MenubarWithShortcuts() {
   return (

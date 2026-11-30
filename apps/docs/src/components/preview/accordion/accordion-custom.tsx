@@ -1,9 +1,9 @@
 import {
+  Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionRoot,
   AccordionTrigger
-} from "@/registry/core/accordion";
+} from "@/registry/ui/accordion";
 
 const items = [
   {
@@ -28,18 +28,18 @@ const items = [
 
 export function AccordionCustom() {
   return (
-    <AccordionRoot className="border border-(--border-color-base-300) rounded-xl gap-0">
+    <Accordion className="border border-border rounded-xl gap-0">
       {items.map(item => (
         <AccordionItem
           key={item.id}
-          className="border-0 border-b border-b-(--border-color-base-300) last-of-type:border-b-0 rounded-none"
+          className="border-0 border-b border-b-border last-of-type:border-b-0 rounded-none"
         >
-          <AccordionTrigger className="data-[state=open]:text-title-50">
+          <AccordionTrigger className="group-data-expanded/accordion-item:text-primary">
             {item.title}
           </AccordionTrigger>
           <AccordionContent>{item.content}</AccordionContent>
         </AccordionItem>
       ))}
-    </AccordionRoot>
+    </Accordion>
   );
 }

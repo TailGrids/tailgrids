@@ -1,0 +1,132 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 120,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 162,
+      "messageSubstring": "bg-background-100 → bg-sidebar"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 162,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 182,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 192,
+      "messageSubstring": "bg-background-100 → bg-sidebar"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 203,
+      "messageSubstring": "bg-background-100 → bg-sidebar"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 227,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 316,
+      "messageSubstring": "text-text-200 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 365,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 365,
+      "messageSubstring": "focus-visible:bg-background-soft-50 → focus-visible:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 365,
+      "messageSubstring": "active:bg-background-soft-50 → active:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 365,
+      "messageSubstring": "active:text-text-100 → active:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 369,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 369,
+      "messageSubstring": "hover:text-text-100 → hover:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 371,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 371,
+      "messageSubstring": "hover:text-text-100 → hover:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "hover:bg-background-soft-50 → hover:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "hover:text-text-100 → hover:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "active:bg-background-soft-50 → active:bg-muted/50"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "active:text-text-100 → active:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "[&>svg]:text-text-100/70 → [&>svg]:text-muted-foreground/70"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`SidebarTrigger` comes from your customised sidebar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of sidebar"
+    },
+    {
+      "file": "src/components/tailgrids/sidebar.tsx",
+      "line": 483,
+      "messageSubstring": "has an opacity suffix"
+    }
+  ]
+}

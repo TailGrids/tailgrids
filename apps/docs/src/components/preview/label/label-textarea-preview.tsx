@@ -1,15 +1,15 @@
 "use client";
 
-import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+import { FieldLabel } from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function LabelTextAreaPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto p-8">
+    <div className="mx-auto w-full max-w-sm p-8">
       <TextField>
-        <Label>Your Message</Label>
-        <TextArea placeholder="Type your message here..." />
+        <FieldLabel>Your Message</FieldLabel>
+        <Textarea placeholder="Type your message here..." />
       </TextField>
     </div>
   );

@@ -1,21 +1,19 @@
 "use client";
 
-import { Checkbox } from "@/registry/core/checkbox";
-import { Label } from "@/registry/core/label";
-import { useId, useState } from "react";
+import { Checkbox } from "@/registry/ui/checkbox";
+import { useState } from "react";
 
 export default function CheckboxControlledPreview() {
-  const [checked, setChecked] = useState(false);
-  const id = useId();
+  const [isSelected, setIsSelected] = useState(false);
 
   return (
-    <div className="flex items-center gap-3">
-      <Checkbox
-        id={id}
-        checked={checked}
-        onChange={e => setChecked(e.target.checked)}
-      />
-      <Label htmlFor={id}>Subscribe to newsletter</Label>
+    <div className="flex flex-col gap-3">
+      <Checkbox isSelected={isSelected} onChange={setIsSelected}>
+        Subscribe to newsletter
+      </Checkbox>
+      <p className="text-sm text-muted-foreground">
+        {isSelected ? "Subscribed" : "Not subscribed"}
+      </p>
     </div>
   );
 }

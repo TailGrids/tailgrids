@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
-import { cn } from "@/utils/cn";
+import { Calendar } from "@/registry/ui/calendar";
 import { CalendarDate } from "@internationalized/date";
 
 export default function CalendarCellIndicatorPreview() {
@@ -27,33 +17,27 @@ export default function CalendarCellIndicatorPreview() {
       <Calendar
         aria-label="Event timeline"
         defaultValue={new CalendarDate(2026, 8, 14)}
-      >
-        <CalendarHeader>
-          <NavButton slot="previous" />
-          <CalendarHeading />
-          <NavButton slot="next" />
-        </CalendarHeader>
+        renderCell={({ date, defaultChildren }) => {
+          const hasEvent = datesWithEvents.some(
+            eventDate =>
+              eventDate.year === date.year &&
+              eventDate.month === date.month &&
+              eventDate.day === date.day
+          );
 
-        <CalendarGrid>
-          <CalendarGridHeader />
-          <CalendarGridBody>
-            {date => (
-              <CalendarCell
-                date={date}
-                className={cn(
-                  datesWithEvents.some(
-                    eventDate =>
-                      eventDate.year === date.year &&
-                      eventDate.month === date.month &&
-                      eventDate.day === date.day
-                  ) &&
-                    "relative after:absolute after:bottom-1 after:h-1 after:w-1 after:rounded-full after:bg-current after:content-[''] data-[selected=true]:after:bg-white-100"
-                )}
-              />
-            )}
-          </CalendarGridBody>
-        </CalendarGrid>
-      </Calendar>
+          return (
+            <span className="relative inline-flex size-full items-center justify-center">
+              {defaultChildren}
+              {hasEvent ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1 size-1 rounded-full bg-primary group-data-[selected=true]:bg-primary-foreground"
+                />
+              ) : null}
+            </span>
+          );
+        }}
+      />
     </div>
   );
 }

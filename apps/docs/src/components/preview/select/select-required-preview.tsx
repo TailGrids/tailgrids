@@ -1,35 +1,32 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
 import {
   Select,
   SelectContent,
-  SelectErrorMessage,
-  SelectIndicator,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
 
 export default function SelectRequiredPreview() {
   return (
     <form
       className="flex w-full max-w-50 flex-col gap-4"
-      onSubmit={e => {
-        e.preventDefault();
+      onSubmit={event => {
+        event.preventDefault();
         alert("Form submitted");
       }}
     >
-      <Select isRequired>
-        <SelectLabel>
-          Select Country <span className="text-error-500">*</span>
-        </SelectLabel>
+      <Select isRequired placeholder="Select a country">
+        <FieldLabel>
+          Select Country <span className="text-destructive">*</span>
+        </FieldLabel>
         <SelectTrigger>
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
-        <SelectErrorMessage>Please select a country.</SelectErrorMessage>
+        <FieldError>Please select a country.</FieldError>
         <SelectContent>
           <SelectItem id="usa">USA</SelectItem>
           <SelectItem id="canada">Canada</SelectItem>

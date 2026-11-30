@@ -1,9 +1,9 @@
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 
 export default function ButtonPreview() {
   return (
-    <Button variant="primary" size="sm">
-      Primary
+    <Button variant="default" size="sm">
+      Default
     </Button>
   );
 }

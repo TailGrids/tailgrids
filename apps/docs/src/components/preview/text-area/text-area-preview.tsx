@@ -1,12 +1,12 @@
 "use client";
 
-import { TextArea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function TextAreaPreview() {
   return (
     <TextField className="w-full max-w-md">
-      <TextArea name="text-area" placeholder="Write something..." />
+      <Textarea name="text-area" placeholder="Write something..." />
     </TextField>
   );
 }

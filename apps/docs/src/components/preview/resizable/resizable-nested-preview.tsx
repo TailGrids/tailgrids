@@ -2,17 +2,17 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup
-} from "@/registry/core/resizable";
+} from "@/registry/ui/resizable";
 
 export default function ResizableNested() {
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      className="max-h-100 min-h-100 w-full rounded-lg border border-(--border-color-base-200)"
+      className="max-h-100 min-h-100 w-full rounded-lg border border-border"
     >
       <ResizablePanel defaultSize={40} minSize={30}>
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-medium text-sm text-title-50">Sidebar</span>
+          <span className="font-medium text-sm text-title">Sidebar</span>
         </div>
       </ResizablePanel>
 
@@ -22,7 +22,7 @@ export default function ResizableNested() {
         <ResizablePanelGroup orientation="vertical">
           <ResizablePanel defaultSize={40}>
             <div className="flex h-full items-center justify-center p-6">
-              <span className="font-medium text-sm text-title-50">
+              <span className="font-medium text-sm text-title">
                 Top Content
               </span>
             </div>
@@ -32,7 +32,7 @@ export default function ResizableNested() {
 
           <ResizablePanel defaultSize={60}>
             <div className="flex h-full items-center justify-center p-6">
-              <span className="font-medium text-sm text-title-50">
+              <span className="font-medium text-sm text-title">
                 Bottom Content
               </span>
             </div>

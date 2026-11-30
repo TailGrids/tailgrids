@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardAction, CardHeader } from "@/registry/core/card";
+import { Card, CardAction, CardHeader } from "@/registry/ui/card";
 import Image from "next/image";
 
 export default function CardWithBadgePreview() {
@@ -15,20 +15,20 @@ export default function CardWithBadgePreview() {
             width={350}
             height={240}
           />
-          <CardAction className="bg-background-100 rounded-[10px] w-12 h-13.5 flex flex-col items-center justify-center shadow-card-2">
-            <span className="text-lg font-bold text-title-50 leading-none mb-0.5">
+          <CardAction className="bg-background rounded-[10px] w-12 h-13.5 flex flex-col items-center justify-center">
+            <span className="text-lg font-bold text-title leading-none mb-0.5">
               17
             </span>
-            <span className="text-xs font-medium text-text-100 leading-none">
+            <span className="text-xs font-medium text-muted-foreground leading-none">
               Mar
             </span>
           </CardAction>
         </div>
         <div className="p-5">
-          <span className="block text-base font-medium text-text-100">
+          <span className="block text-base font-medium text-muted-foreground">
             Cartoon
           </span>
-          <h3 className="text-xl md:text-2xl mt-2 font-bold text-title-50 leading-tight">
+          <h3 className="text-xl md:text-2xl mt-2 font-bold text-title leading-tight">
             Behind the Scenes of Popular Cartoons
           </h3>
         </div>

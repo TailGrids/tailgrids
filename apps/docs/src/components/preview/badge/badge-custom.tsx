@@ -1,15 +1,18 @@
-import { Badge } from "@/registry/core/badge";
+import { Badge } from "@/registry/ui/badge";
 
 export default function BadgeCustom() {
   return (
     <div className="flex items-center gap-4">
-      <Badge className="border border-primary-500 bg-transparent text-primary-500">
+      <Badge
+        variant="outline"
+        className="border-primary bg-transparent text-primary"
+      >
         Outline Badge
       </Badge>
-      <Badge className="rounded-none bg-foreground-50 text-text-white">
+      <Badge className="rounded-none bg-foreground text-background">
         Square Badge
       </Badge>
-      <Badge className="bg-linear-to-r from-primary-500 to-badge-purple-icon-color text-white-100">
+      <Badge className="bg-linear-to-r from-primary to-info text-white">
         Gradient Badge
       </Badge>
     </div>

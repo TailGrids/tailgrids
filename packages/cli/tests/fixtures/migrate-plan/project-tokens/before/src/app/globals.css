@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./css/default.css";
+
+@theme {
+  /* v3.0 Tailgrids tokens */
+  --color-primary-500: var(--primary-500);
+  --color-text-50: var(--text-50);
+
+  /* v3.1 Tailgrids tokens */
+  --color-foreground: var(--foreground);
+
+  /* project tokens */
+  --color-text-primary: var(--text-primary);
+  --color-card-border: var(--card-border);
+  --color-icon-tertiary: var(--icon-tertiary);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.panel {
+  @apply border-card-border text-text-primary;
+  color: var(--color-icon-tertiary);
+}

@@ -8,7 +8,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/accordion.tsx"
+        "path": "/accordion.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "@tailgrids/icons"]
@@ -21,7 +21,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/alert.tsx"
+        "path": "/alert.tsx"
       }
     ],
     "dependencies": [
@@ -39,12 +39,12 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/alert-dialog.tsx"
+        "path": "/alert-dialog.tsx"
       }
     ],
     "dependencies": ["react-aria-components"],
     "exampleCount": 3,
-    "requires": ["overlay", "dialog"]
+    "requires": ["button"]
   },
   {
     "id": "aspect-ratio",
@@ -55,10 +55,9 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/aspect-ratio.tsx"
+        "path": "/aspect-ratio.tsx"
       }
-    ],
-    "dependencies": ["class-variance-authority"]
+    ]
   },
   {
     "id": "avatar",
@@ -69,7 +68,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/avatar.tsx"
+        "path": "/avatar.tsx"
       }
     ],
     "dependencies": ["@base-ui/react"]
@@ -83,7 +82,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/badge.tsx"
+        "path": "/badge.tsx"
       }
     ],
     "dependencies": ["class-variance-authority"]
@@ -96,7 +95,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/breadcrumbs.tsx"
+        "path": "/breadcrumbs.tsx"
       }
     ],
     "dependencies": ["@tailgrids/icons"],
@@ -111,7 +110,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/button.tsx"
+        "path": "/button.tsx"
       }
     ],
     "dependencies": ["react-aria-components", "class-variance-authority"]
@@ -125,10 +124,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/button-group.tsx"
+        "path": "/button-group.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"]
+    "dependencies": ["class-variance-authority"],
+    "requires": ["separator"]
   },
   {
     "id": "calendar",
@@ -139,7 +139,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/calendar.tsx"
+        "path": "/calendar.tsx"
       }
     ],
     "dependencies": [
@@ -158,7 +158,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/card.tsx"
+        "path": "/card.tsx"
       }
     ],
     "exampleCount": 7
@@ -171,7 +171,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/carousel.tsx"
+        "path": "/carousel.tsx"
       }
     ],
     "dependencies": ["embla-carousel-react", "@tailgrids/icons"],
@@ -186,11 +186,34 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/chart.tsx"
+        "path": "/chart.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "recharts"],
-    "exampleCount": 5
+    "exampleCount": 5,
+    "cssVars": {
+      "theme": {
+        "color-chart-1": "var(--chart-1)",
+        "color-chart-2": "var(--chart-2)",
+        "color-chart-3": "var(--chart-3)",
+        "color-chart-4": "var(--chart-4)",
+        "color-chart-5": "var(--chart-5)"
+      },
+      "light": {
+        "chart-1": "oklch(0.544 0.241 267.876)",
+        "chart-2": "oklch(0.725 0.143 168.741)",
+        "chart-3": "oklch(0.667 0.169 53.381)",
+        "chart-4": "oklch(0.606 0.219 292.717)",
+        "chart-5": "oklch(0.593 0.151 245.368)"
+      },
+      "dark": {
+        "chart-1": "oklch(0.646 0.183 267.813)",
+        "chart-2": "oklch(0.773 0.153 163.223)",
+        "chart-3": "oklch(0.772 0.173 65.367)",
+        "chart-4": "oklch(0.709 0.159 293.541)",
+        "chart-5": "oklch(0.692 0.16 240.379)"
+      }
+    }
   },
   {
     "id": "checkbox",
@@ -201,10 +224,14 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/checkbox.tsx"
+        "path": "/checkbox.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority", "@tailgrids/icons"]
+    "dependencies": [
+      "react-aria-components",
+      "class-variance-authority",
+      "@tailgrids/icons"
+    ]
   },
   {
     "id": "collapsible",
@@ -215,7 +242,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/collapsible.tsx"
+        "path": "/collapsible.tsx"
       }
     ],
     "dependencies": ["@base-ui/react", "@tailgrids/icons"]
@@ -229,10 +256,10 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/context-menu.tsx"
+        "path": "/context-menu.tsx"
       }
     ],
-    "dependencies": ["react-aria-components"]
+    "dependencies": ["react-aria-components", "react-aria"]
   },
   {
     "id": "combobox",
@@ -242,23 +269,22 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/combobox/combobox.tsx",
-        "targetPath": "/core/combobox/combobox.tsx"
+        "path": "/combobox/combobox.tsx",
+        "targetPath": "/combobox/combobox.tsx"
       },
       {
         "type": "core",
-        "path": "/core/combobox/multi-combobox.tsx",
-        "targetPath": "/core/combobox/multi-combobox.tsx"
+        "path": "/combobox/multi-combobox.tsx",
+        "targetPath": "/combobox/multi-combobox.tsx"
       },
       {
         "type": "core",
-        "path": "/core/combobox/index.ts",
-        "targetPath": "/core/combobox/index.ts"
+        "path": "/combobox/index.ts",
+        "targetPath": "/combobox/index.ts"
       }
     ],
     "dependencies": ["react-aria-components", "@tailgrids/icons"],
-    "exampleCount": 10,
-    "requires": ["badge"]
+    "exampleCount": 10
   },
   {
     "id": "command",
@@ -269,7 +295,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/command.tsx"
+        "path": "/command.tsx"
       }
     ],
     "dependencies": ["react-aria-components", "@tailgrids/icons"]
@@ -282,8 +308,8 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/date-field.tsx",
-        "targetPath": "/core/date-field.tsx"
+        "path": "/date-field.tsx",
+        "targetPath": "/date-field.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "react-aria-components"],
@@ -297,11 +323,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/date-picker.tsx",
-        "targetPath": "/core/date-picker.tsx"
+        "path": "/date-picker.tsx",
+        "targetPath": "/date-picker.tsx"
       }
     ],
-    "dependencies": ["react-aria-components"],
+    "dependencies": ["react-aria-components", "@tailgrids/icons"],
     "exampleCount": 11
   },
   {
@@ -313,7 +339,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/description.tsx"
+        "path": "/description.tsx"
       }
     ],
     "dependencies": ["react-aria-components"]
@@ -327,11 +353,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/dialog.tsx"
+        "path": "/dialog.tsx"
       }
     ],
     "dependencies": ["react-aria-components", "@tailgrids/icons"],
-    "requires": ["button", "overlay"]
+    "requires": ["button"]
   },
   {
     "id": "drawer",
@@ -342,13 +368,14 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/drawer.tsx"
+        "path": "/drawer.tsx"
       }
     ],
     "dependencies": [
       "react-aria-components",
       "@tailgrids/icons",
-      "class-variance-authority"
+      "class-variance-authority",
+      "framer-motion"
     ]
   },
   {
@@ -360,7 +387,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/dropdown.tsx"
+        "path": "/dropdown.tsx"
       }
     ],
     "dependencies": ["react-aria-components"]
@@ -374,7 +401,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/field.tsx"
+        "path": "/field.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "react-aria-components"]
@@ -387,11 +414,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/hover-card.tsx"
+        "path": "/hover-card.tsx"
       }
     ],
-    "dependencies": ["@base-ui/react"],
-    "exampleCount": 4
+    "dependencies": ["react-aria-components"],
+    "exampleCount": 5
   },
   {
     "id": "input",
@@ -402,7 +429,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/input.tsx"
+        "path": "/input.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "react-aria-components"]
@@ -415,10 +442,10 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/input-group.tsx"
+        "path": "/input-group.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"],
+    "dependencies": ["react-aria-components"],
     "exampleCount": 4,
     "requires": ["input", "text-area", "button"]
   },
@@ -431,7 +458,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/label.tsx"
+        "path": "/label.tsx"
       }
     ],
     "dependencies": ["react-aria-components"]
@@ -445,10 +472,10 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/link.tsx"
+        "path": "/link.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"]
+    "dependencies": ["class-variance-authority", "react-aria-components"]
   },
   {
     "id": "list",
@@ -459,7 +486,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/list.tsx"
+        "path": "/list.tsx"
       }
     ],
     "dependencies": ["class-variance-authority"]
@@ -473,7 +500,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/menubar.tsx"
+        "path": "/menubar.tsx"
       }
     ],
     "dependencies": ["@base-ui/react", "@tailgrids/icons"]
@@ -481,16 +508,16 @@
   {
     "id": "native-select",
     "name": "Native Select",
-    "description": "A native select component with multiple variants.",
+    "description": "A native select component with success and error states.",
     "type": "component",
     "exampleCount": 4,
     "files": [
       {
         "type": "core",
-        "path": "/core/native-select.tsx"
+        "path": "/native-select.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority", "@tailgrids/icons"]
+    "dependencies": ["@tailgrids/icons"]
   },
   {
     "id": "navigation-menu",
@@ -501,7 +528,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/navigation-menu.tsx"
+        "path": "/navigation-menu.tsx"
       }
     ],
     "dependencies": ["@base-ui/react", "@tailgrids/icons"]
@@ -514,7 +541,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/number-field.tsx"
+        "path": "/number-field.tsx"
       }
     ],
     "exampleCount": 9,
@@ -528,24 +555,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/otp-input.tsx"
+        "path": "/otp-input.tsx"
       }
     ],
+    "dependencies": ["input-otp", "@tailgrids/icons"],
     "exampleCount": 5
-  },
-  {
-    "id": "overlay",
-    "name": "Overlay",
-    "description": "A component for displaying content in a floating container.",
-    "type": "component",
-    "files": [
-      {
-        "type": "core",
-        "path": "/core/overlay.tsx"
-      }
-    ],
-    "dependencies": ["react-aria-components"],
-    "exampleCount": 3
   },
   {
     "id": "pagination",
@@ -556,7 +570,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/pagination.tsx"
+        "path": "/pagination.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "@tailgrids/icons"],
@@ -571,11 +585,11 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/popover.tsx"
+        "path": "/popover.tsx"
       }
     ],
     "dependencies": ["react-aria-components"],
-    "requires": ["button", "overlay"]
+    "requires": ["button"]
   },
   {
     "id": "progress",
@@ -585,24 +599,25 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/progress.tsx"
+        "path": "/progress.tsx"
       }
     ],
+    "dependencies": ["react-aria-components"],
     "exampleCount": 3
   },
   {
     "id": "radio-input",
     "name": "Radio Input",
-    "description": "A radio button component with label and multiple states.",
+    "description": "A radio group component with labels and multiple states.",
     "type": "component",
     "exampleCount": 7,
     "files": [
       {
         "type": "core",
-        "path": "/core/radio-input.tsx"
+        "path": "/radio-input.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"]
+    "dependencies": ["react-aria-components", "class-variance-authority"]
   },
   {
     "id": "range-calendar",
@@ -612,7 +627,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/range-calendar.tsx"
+        "path": "/range-calendar.tsx"
       }
     ],
     "dependencies": [
@@ -632,7 +647,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/resizable.tsx"
+        "path": "/resizable.tsx"
       }
     ],
     "dependencies": ["react-resizable-panels"],
@@ -646,7 +661,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/scroll-area.tsx"
+        "path": "/scroll-area.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "@base-ui/react"],
@@ -660,7 +675,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/select.tsx"
+        "path": "/select.tsx"
       }
     ],
     "dependencies": ["react-aria-components", "@tailgrids/icons"],
@@ -676,7 +691,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/separator.tsx"
+        "path": "/separator.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "react-aria-components"]
@@ -690,7 +705,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/sheet.tsx"
+        "path": "/sheet.tsx"
       }
     ],
     "dependencies": [
@@ -707,12 +722,44 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/sidebar.tsx"
+        "path": "/sidebar.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority"],
-    "requires": ["sheet", "tooltip"],
-    "exampleCount": 4
+    "dependencies": ["class-variance-authority", "react-aria-components"],
+    "requires": ["input", "separator", "skeleton"],
+    "exampleCount": 4,
+    "cssVars": {
+      "theme": {
+        "color-sidebar": "var(--sidebar)",
+        "color-sidebar-foreground": "var(--sidebar-foreground)",
+        "color-sidebar-primary": "var(--sidebar-primary)",
+        "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+        "color-sidebar-accent": "var(--sidebar-accent)",
+        "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+        "color-sidebar-border": "var(--sidebar-border)",
+        "color-sidebar-ring": "var(--sidebar-ring)"
+      },
+      "light": {
+        "sidebar": "oklch(1 0 0)",
+        "sidebar-foreground": "oklch(0.52 0.017 264.418)",
+        "sidebar-primary": "oklch(0.544 0.241 267.876)",
+        "sidebar-primary-foreground": "oklch(1 0 0)",
+        "sidebar-accent": "oklch(0.21 0.034 263.436 / 5%)",
+        "sidebar-accent-foreground": "oklch(0.21 0.034 263.436)",
+        "sidebar-border": "oklch(0.928 0.006 264.531)",
+        "sidebar-ring": "oklch(0.544 0.241 267.876)"
+      },
+      "dark": {
+        "sidebar": "oklch(0.21 0.032 264.665)",
+        "sidebar-foreground": "oklch(0.707 0.022 261.749)",
+        "sidebar-primary": "oklch(0.544 0.241 267.876)",
+        "sidebar-primary-foreground": "oklch(1 0 0)",
+        "sidebar-accent": "oklch(1 0 0 / 7%)",
+        "sidebar-accent-foreground": "oklch(1 0 0 / 90%)",
+        "sidebar-border": "oklch(0.373 0.034 260.169 / 70%)",
+        "sidebar-ring": "oklch(0.646 0.183 267.813)"
+      }
+    }
   },
   {
     "id": "skeleton",
@@ -722,7 +769,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/skeleton.tsx"
+        "path": "/skeleton.tsx"
       }
     ],
     "exampleCount": 9
@@ -735,10 +782,10 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/slider.tsx"
+        "path": "/slider.tsx"
       }
     ],
-    "dependencies": ["react-aria-components", "react-stately"],
+    "dependencies": ["react-aria-components"],
     "exampleCount": 5
   },
   {
@@ -750,7 +797,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/social-button.tsx"
+        "path": "/social-button.tsx"
       }
     ],
     "requires": ["button"]
@@ -763,23 +810,23 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/spinner/index.tsx",
-        "targetPath": "/core/spinner/index.tsx"
+        "path": "/spinner/index.tsx",
+        "targetPath": "/spinner/index.tsx"
       },
       {
         "type": "core",
-        "path": "/core/spinner/default.tsx",
-        "targetPath": "/core/spinner/default.tsx"
+        "path": "/spinner/default.tsx",
+        "targetPath": "/spinner/default.tsx"
       },
       {
         "type": "core",
-        "path": "/core/spinner/dotted.tsx",
-        "targetPath": "/core/spinner/dotted.tsx"
+        "path": "/spinner/dotted.tsx",
+        "targetPath": "/spinner/dotted.tsx"
       },
       {
         "type": "core",
-        "path": "/core/spinner/dotted-round.tsx",
-        "targetPath": "/core/spinner/dotted-round.tsx"
+        "path": "/spinner/dotted-round.tsx",
+        "targetPath": "/spinner/dotted-round.tsx"
       }
     ],
     "exampleCount": 4
@@ -793,7 +840,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/table.tsx"
+        "path": "/table.tsx"
       }
     ],
     "dependencies": ["class-variance-authority"]
@@ -806,7 +853,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/tabs.tsx"
+        "path": "/tabs.tsx"
       }
     ],
     "dependencies": ["class-variance-authority"],
@@ -822,7 +869,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/text-area.tsx"
+        "path": "/text-area.tsx"
       }
     ],
     "dependencies": ["class-variance-authority", "react-aria-components"]
@@ -836,10 +883,10 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/text-field.tsx"
+        "path": "/text-field.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority", "react-aria-components"]
+    "dependencies": ["react-aria-components"]
   },
   {
     "id": "time-field",
@@ -850,7 +897,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/time-field.tsx"
+        "path": "/time-field.tsx"
       }
     ],
     "dependencies": ["react-aria-components"]
@@ -864,7 +911,7 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/time-picker.tsx"
+        "path": "/time-picker.tsx"
       }
     ],
     "dependencies": ["react-aria-components"]
@@ -877,25 +924,26 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/toast.tsx"
+        "path": "/toast.tsx"
       }
     ],
-    "dependencies": ["class-variance-authority", "@tailgrids/icons"],
+    "dependencies": ["class-variance-authority", "@tailgrids/icons", "sonner"],
     "exampleCount": 5,
-    "requires": ["avatar", "button", "link"]
+    "requires": ["avatar", "button"]
   },
   {
-    "id": "toggle",
-    "name": "Toggle",
-    "description": "A toggle switch component.",
+    "id": "switch",
+    "name": "Switch",
+    "description": "A switch component for toggling a setting on or off.",
     "type": "component",
     "files": [
       {
         "type": "core",
-        "path": "/core/toggle.tsx"
+        "path": "/switch.tsx"
       }
     ],
-    "exampleCount": 3
+    "dependencies": ["react-aria-components", "class-variance-authority"],
+    "exampleCount": 4
   },
   {
     "id": "tooltip",
@@ -906,9 +954,9 @@
     "files": [
       {
         "type": "core",
-        "path": "/core/tooltip.tsx"
+        "path": "/tooltip.tsx"
       }
     ],
-    "dependencies": ["@floating-ui/react"]
+    "dependencies": ["react-aria-components"]
   }
 ]

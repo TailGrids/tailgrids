@@ -17,7 +17,7 @@ The React Chart component helps you build charts and data visualizations in your
 
 You can use it to display data as line, bar, area, or pie charts. For example, you can show sales data, user growth, or performance metrics in a visual format.
 
-Built with React and [Recharts](https://recharts.org/), it supports responsive charts, custom tooltips, legends, and flexible styling using Tailwind CSS.
+It follows the shadcn React Aria chart API: a `ChartContainer` that takes a `config`, a `ChartStyle` that injects each series' color, `ChartTooltipContent` and `ChartLegendContent` that read it. Chart series colors come from the `--chart-1`…`--chart-5` CSS variables.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -34,8 +34,10 @@ Built with React and [Recharts](https://recharts.org/), it supports responsive c
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add chart
+npx @tailgrids/cli@latest add chart
 ```
+
+The CLI also writes the `--chart-1`…`--chart-5` variables into your main stylesheet. If it cannot find one, add them by hand with the block below.
 
 </Accordion>
 
@@ -46,7 +48,7 @@ Install the required dependencies:
 npm i recharts class-variance-authority
 ```
 
-Copy and paste the following component code into your project. The component includes `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent`.
+Copy and paste the following component code into your project. The component includes `ChartContainer`, `ChartStyle`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` and `useChart`.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/chart.tsx")}
@@ -54,22 +56,56 @@ Copy and paste the following component code into your project. The component inc
   fileName="chart.tsx"
   showLineNumbers
 />
+
+Add the chart color variables to your main CSS file. They are defined for light mode and `.dark`, and mapped to Tailwind with `@theme inline`:
+
+```css title="globals.css"
+:root {
+  --chart-1: oklch(0.544 0.241 267.876);
+  --chart-2: oklch(0.725 0.143 168.741);
+  --chart-3: oklch(0.667 0.169 53.381);
+  --chart-4: oklch(0.606 0.219 292.717);
+  --chart-5: oklch(0.593 0.151 245.368);
+}
+
+.dark {
+  --chart-1: oklch(0.646 0.183 267.813);
+  --chart-2: oklch(0.773 0.153 163.223);
+  --chart-3: oklch(0.772 0.173 65.367);
+  --chart-4: oklch(0.709 0.159 293.541);
+  --chart-5: oklch(0.692 0.16 240.379);
+}
+
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+```
+
 </Accordion>
 </Accordions>
 
 ## Anatomy
 
-Import the component and build your chart by combining Recharts components with our custom wrappers.
+Import the component and build your chart by combining Recharts components with our custom wrappers. Pass a `config` to `ChartContainer` describing each series.
 
 ```tsx
 import {
   ChartContainer,
+  type ChartConfig,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent
 } from "@/components/tailgrids/core/chart";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+
+const chartConfig = {
+  uv: { label: "Visitors", color: "var(--chart-1)" }
+} satisfies ChartConfig;
 
 export const ChartExample = () => {
   const data = [
@@ -78,14 +114,17 @@ export const ChartExample = () => {
   ];
 
   return (
-    <ChartContainer initialDimension={{ width: 280, height: 160 }}>
+    <ChartContainer
+      config={chartConfig}
+      initialDimension={{ width: 280, height: 160 }}
+    >
       <AreaChart data={data}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="name" />
         <YAxis />
-        <ChartTooltip content={<ChartTooltipContent indicator="square" />} />
+        <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Area dataKey="uv" stroke="#3758F9" fill="#3758F9" />
+        <Area dataKey="uv" stroke="var(--chart-1)" fill="var(--chart-1)" />
       </AreaChart>
     </ChartContainer>
   );
@@ -150,41 +189,60 @@ The Chart components are thin wrappers around Recharts. For complete API details
 
 | Prop               | Type                                | Default | Description                                                                         |
 | :----------------- | :---------------------------------- | :------ | :---------------------------------------------------------------------------------- |
+| `config`           | `ChartConfig`                       | `{}`    | Label and color (or per-theme colors) for each data series.                         |
+| `id`               | `string`                            | -       | Stable id used to scope the injected CSS variables. Generated with `useId` if absent. |
 | `children`         | `React.ReactNode`                   | -       | The Recharts chart components (e.g., `AreaChart`, `BarChart`) to render inside.     |
-| `className`        | `string`                            | -       | Additional CSS classes applied to the underlying `ResponsiveContainer`.             |
 | `initialDimension` | `{ width: number, height: number }` | -       | Initial dimensions before hydration or when responsive width is not yet calculated. |
+| `className`        | `string`                            | -       | Additional CSS classes applied to the container.                                    |
 
 **Note:** `initialDimension` is required for the chart to render properly. If you don't provide it, you might get warning at the console.
+
+### ChartTooltip
+
+Re-export of Recharts `Tooltip` (`RechartsPrimitive.Tooltip`). Accepts all standard Recharts `Tooltip` props; pass `<ChartTooltipContent />` to `content` for Tailgrids styling.
 
 ### ChartTooltipContent
 
 Extends Recharts `TooltipContentProps`.
 
-| Prop             | Type                               | Default | Description                                                              |
-| :--------------- | :--------------------------------- | :------ | :----------------------------------------------------------------------- |
-| `indicator`      | `'dot' \| 'line' \| 'square'`      | `'dot'` | The shape of the indicator next to legend/tooltip items.                 |
-| `hideLabel`      | `boolean`                          | `false` | Whether to hide the top label (usually the X-axis value) in the tooltip. |
-| `hideIndicator`  | `boolean`                          | `false` | Whether to hide the color indicator shape completely.                    |
-| `labelClassName` | `string`                           | -       | Additional CSS classes for the tooltip label.                            |
-| `formatter`      | `(value, name, item, index) => {}` | -       | Custom formatter for the tooltip values.                                 |
-| `labelFormatter` | `(label, payload) => {}`           | -       | Custom formatter for the tooltip label.                                  |
-| `className`      | `string`                           | -       | Additional CSS classes for the tooltip container.                        |
+| Prop             | Type                            | Default | Description                                                              |
+| :--------------- | :------------------------------ | :------ | :----------------------------------------------------------------------- |
+| `indicator`      | `'dot' \| 'line' \| 'dashed'`   | `'dot'` | The shape of the indicator next to tooltip items.                        |
+| `hideLabel`      | `boolean`                       | `false` | Whether to hide the top label (usually the X-axis value) in the tooltip. |
+| `hideIndicator`  | `boolean`                       | `false` | Whether to hide the color indicator shape completely.                    |
+| `labelClassName` | `string`                        | -       | Additional CSS classes for the tooltip label.                            |
+| `formatter`      | `(value, name, item, index) => {}` | -     | Custom formatter for the tooltip values.                                 |
+| `labelFormatter` | `(label, payload) => {}`        | -       | Custom formatter for the tooltip label.                                  |
+| `className`      | `string`                        | -       | Additional CSS classes for the tooltip container.                        |
+
+### ChartLegend
+
+Re-export of Recharts `Legend` (`RechartsPrimitive.Legend`). Accepts all standard Recharts `Legend` props; pass `<ChartLegendContent />` to `content` for Tailgrids styling.
 
 ### ChartLegendContent
 
 Extends Recharts `DefaultLegendContentProps`.
 
-| Prop            | Type      | Default | Description                                                     |
-| :-------------- | :-------- | :------ | :-------------------------------------------------------------- |
-| `hideIndicator` | `boolean` | `false` | Whether to hide the color indicator shape next to legend items. |
-| `className`     | `string`  | -       | Additional CSS classes for the legend container.                |
+| Prop            | Type                          | Default | Description                                                     |
+| :-------------- | :---------------------------- | :------ | :-------------------------------------------------------------- |
+| `indicator`     | `'dot' \| 'line' \| 'dashed'` | `'dot'` | The shape of the indicator next to legend items.                |
+| `hideIndicator` | `boolean`                     | `false` | Whether to hide the color indicator shape next to legend items. |
+| `className`     | `string`                      | -       | Additional CSS classes for the legend container.                |
 
-The Chart components are designed with accessibility in mind, ensuring that data visualizations are perceivable and navigable.
+### ChartStyle
 
+Injects scoped CSS custom properties (`--color-<key>`) for each configured series in light mode and `.dark`. Rendered automatically by `ChartContainer`.
+
+| Prop     | Type          | Default | Description                                      |
+| :------- | :------------ | :------ | :----------------------------------------------- |
+| `id`     | `string`      | -       | **Required.** Unique chart id matching `data-chart`. |
+| `config` | `ChartConfig` | -       | **Required.** Series labels, icons, and colors.  |
+
+`ChartContainer` also exports `useChart` (read the config from a custom child).
 ## Accessibility
 
 - **Focus management:** The chart can receive focus and shows clear visual indicators when it is active.
 - **Screen reader support:** Tooltips and legends help screen readers describe data values.
 - **Data clarity:** Use clear labels, legends, and axis titles so users can easily understand the data.
-- **Visual distinction:** Different colors and indicator styles (dot, line, square) help users distinguish between data series.
+- **Visual distinction:** Different colors and indicator styles (dot, line, dashed) help users distinguish between data series.
 - **ARIA support:** The chart uses accessible SVG elements and roles provided by Recharts.

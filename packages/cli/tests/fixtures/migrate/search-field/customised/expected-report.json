@@ -1,0 +1,16 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`SearchField` comes from your customised search-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/search-field.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of search-field: could not replace with the v3.1 source; re-add with `tailgrids add search-field --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

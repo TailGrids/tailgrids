@@ -1,24 +1,23 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
-import { Input } from "@/registry/core/input";
+import { Badge } from "@/registry/ui/badge";
+import { Input } from "@/registry/ui/input";
 
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 
-import { buttonStyles } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  TableRoot,
+  Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { Search1, SlidersDoubleHorizontal } from "@tailgrids/icons";
 import Image from "next/image";
 
@@ -79,42 +78,40 @@ export default function TableRecentOrdersPreview() {
   return (
     <div className="w-full">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-title-50">Recent Orders</h3>
+        <h3 className="text-lg font-semibold text-title">Recent Orders</h3>
         <div className="flex gap-2">
           <div className="relative">
             <Input
               placeholder="Search..."
               className="pl-8 pr-3 py-1.5 text-sm w-48 sm:w-64"
             />
-            <Search1 className="absolute left-2.5 top-2.5 h-4 w-4 text-text-200" />
+            <Search1 className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              className={buttonStyles({
-                appearance: "outline",
-                size: "xs",
-                className: "pl-3.25 py-1 font-semibold gap-2"
-              })}
+          <DropdownMenuTrigger>
+            <Button
+              appearance="outline"
+              size="xs"
+              className="pl-3.25 py-1 font-semibold gap-2"
             >
               <SlidersDoubleHorizontal />
 
               <span>Filter</span>
-            </DropdownMenuTrigger>
+            </Button>
 
-            <DropdownMenuContent placement="bottom end" className="p-2">
+            <DropdownMenu placement="bottom end" className="p-2">
               <DropdownMenuItem>All Orders</DropdownMenuItem>
               <DropdownMenuItem>Delivered</DropdownMenuItem>
               <DropdownMenuItem>Pending</DropdownMenuItem>
               <DropdownMenuItem>Canceled</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </DropdownMenu>
+          </DropdownMenuTrigger>
         </div>
       </div>
 
-      <TableRoot className="mb-1">
+      <Table className="mb-1">
         <TableHeader>
-          <TableRow className="border-b border-(--border-color-base-50)">
+          <TableRow className="border-b border-border/50">
             <TableHead>Products</TableHead>
             <TableHead>Category</TableHead>
             <TableHead>Date</TableHead>
@@ -127,11 +124,11 @@ export default function TableRecentOrdersPreview() {
           {DATA.map(item => (
             <TableRow
               key={item.id}
-              className="text-sm border-b border-(--border-color-base-50) last:border-none"
+              className="text-sm border-b border-border/50 last:border-none"
             >
               <TableCell>
                 <div className="flex items-center gap-3">
-                  <div className="size-12.5 rounded-md border border-(--border-color-base-50) flex items-center justify-center overflow-hidden">
+                  <div className="size-12.5 rounded-md border border-border/50 flex items-center justify-center overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.product}
@@ -141,35 +138,35 @@ export default function TableRecentOrdersPreview() {
                     />
                   </div>
                   <div>
-                    <div className="font-medium text-title-50 whitespace-nowrap">
+                    <div className="font-medium text-title whitespace-nowrap">
                       {item.product}
                     </div>
-                    <div className="text-xs text-text-100 whitespace-nowrap">
+                    <div className="text-xs text-muted-foreground whitespace-nowrap">
                       {item.variants}
                     </div>
                   </div>
                 </div>
               </TableCell>
 
-              <TableCell className="text-text-50 whitespace-nowrap">
+              <TableCell className="text-foreground whitespace-nowrap">
                 {item.category}
               </TableCell>
 
-              <TableCell className="text-xs -tracking-[0.2px] text-text-100 whitespace-nowrap">
+              <TableCell className="text-xs -tracking-[0.2px] text-muted-foreground whitespace-nowrap">
                 {item.date}
               </TableCell>
 
-              <TableCell className="font-semibold text-text-100 -tracking-[0.2px] whitespace-nowrap">
+              <TableCell className="font-semibold text-muted-foreground -tracking-[0.2px] whitespace-nowrap">
                 {item.price}
               </TableCell>
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Delivered"
                       ? "success"
                       : item.status === "Canceled"
-                        ? "error"
+                        ? "destructive"
                         : "warning"
                   }
                 >
@@ -179,7 +176,7 @@ export default function TableRecentOrdersPreview() {
             </TableRow>
           ))}
         </TableBody>
-      </TableRoot>
+      </Table>
     </div>
   );
 }

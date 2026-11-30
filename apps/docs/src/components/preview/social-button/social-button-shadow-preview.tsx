@@ -1,21 +1,21 @@
-import { SocialButton } from "@/registry/core/social-button";
+import { SocialButton } from "@/registry/ui/social-button";
 
 const SocialButtonShadowPreview = () => {
   return (
     <div className="flex flex-col gap-3 w-full max-w-84">
-      <SocialButton className="shadow-sm border-tg-border-1 hover:shadow-md transition-shadow">
+      <SocialButton className="shadow-sm border-gray-200 hover:shadow-md transition-shadow">
         <GoogleIcon />
         Sign in with Google
       </SocialButton>
-      <SocialButton className="shadow-sm border-tg-border-1 hover:shadow-md transition-shadow">
+      <SocialButton className="shadow-sm border-gray-200 hover:shadow-md transition-shadow">
         <FacebookIcon />
         Sign in with Facebook
       </SocialButton>
-      <SocialButton className="shadow-sm border-tg-border-1 hover:shadow-md transition-shadow">
+      <SocialButton className="shadow-sm border-gray-200 hover:shadow-md transition-shadow">
         <XIcon />
         Sign in with X
       </SocialButton>
-      <SocialButton className="shadow-sm border-tg-border-1 hover:shadow-md transition-shadow">
+      <SocialButton className="shadow-sm border-gray-200 hover:shadow-md transition-shadow">
         <AppleIcon />
         Sign in with Apple
       </SocialButton>

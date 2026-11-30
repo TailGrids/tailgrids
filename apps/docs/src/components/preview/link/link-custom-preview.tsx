@@ -1,4 +1,4 @@
-import { Link } from "@/registry/core/link";
+import { Link } from "@/registry/ui/link";
 import { ArrowRight, Download1, Globe2 } from "@tailgrids/icons";
 
 export default function LinkCustomPreview() {
@@ -9,7 +9,7 @@ export default function LinkCustomPreview() {
         <ArrowRight />
       </Link>
 
-      <Link variant="dark" size="md" href="#">
+      <Link variant="default" size="md" href="#">
         <Download1 />
         Download Files
       </Link>

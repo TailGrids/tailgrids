@@ -1,0 +1,16 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`AspectRatio` comes from your customised aspect-ratio copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/aspect-ratio.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of aspect-ratio: could not replace with the v3.1 source; re-add with `tailgrids add aspect-ratio --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

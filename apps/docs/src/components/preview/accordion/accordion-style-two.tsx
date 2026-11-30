@@ -1,13 +1,13 @@
 import {
   AccordionContent,
   AccordionItem,
-  AccordionRoot,
+  Accordion,
   AccordionTrigger
-} from "@/registry/core/accordion";
+} from "@/registry/ui/accordion";
 
 export function AccordionStyleTwo() {
   return (
-    <AccordionRoot variant="style_two">
+    <Accordion variant="style_two">
       <AccordionItem>
         <AccordionTrigger>What is your return policy?</AccordionTrigger>
         <AccordionContent>
@@ -23,6 +23,6 @@ export function AccordionStyleTwo() {
           are available at checkout.
         </AccordionContent>
       </AccordionItem>
-    </AccordionRoot>
+    </Accordion>
   );
 }

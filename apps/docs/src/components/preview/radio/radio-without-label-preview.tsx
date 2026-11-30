@@ -1,15 +1,12 @@
-import { Label } from "@/registry/core/label";
-import { RadioInput } from "@/registry/core/radio-input";
+"use client";
+
+import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-input";
 
 export default function RadioWithoutLabelPreview() {
   return (
-    <div className="flex items-center gap-3">
-      <Label id="" aria-label="Option 1" className="cursor-pointer">
-        <RadioInput name="option" value="1" size="sm" />
-      </Label>
-      <Label aria-label="Option 2" className="cursor-pointer">
-        <RadioInput name="option" value="2" size="md" />
-      </Label>
-    </div>
+    <RadioGroup aria-label="Options" className="flex-row items-center gap-3">
+      <RadioGroupItem value="1" size="sm" aria-label="Option 1" />
+      <RadioGroupItem value="2" size="md" aria-label="Option 2" />
+    </RadioGroup>
   );
 }

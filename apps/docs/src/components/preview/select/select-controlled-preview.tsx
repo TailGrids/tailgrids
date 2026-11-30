@@ -3,35 +3,31 @@
 import {
   Select,
   SelectContent,
-  SelectDescription,
-  SelectIndicator,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
+import { Description } from "@/registry/ui/description";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 
 export default function SelectControlledPreview() {
-  const [animal, setAnimal] = useState<Key>("");
+  const [animal, setAnimal] = useState<Key | null>("");
 
   return (
     <div className="min-w-50">
-      <Select value={animal} onChange={setAnimal}>
+      <Select value={animal} onChange={setAnimal} aria-label="Animal">
         <SelectTrigger className="w-full min-w-56">
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
-        <SelectDescription>
-          <p className="text-text-100 text-sm">
-            Selected animal:{" "}
-            {animal ? (
-              <span className="capitalize font-medium">{animal}</span>
-            ) : (
-              <span>No animal selected</span>
-            )}
-          </p>
-        </SelectDescription>
+        <Description>
+          Selected animal:{" "}
+          {animal ? (
+            <span className="font-medium capitalize">{animal}</span>
+          ) : (
+            <span>No animal selected</span>
+          )}
+        </Description>
         <SelectContent>
           <SelectItem id="cat">Cat</SelectItem>
           <SelectItem id="dog">Dog</SelectItem>

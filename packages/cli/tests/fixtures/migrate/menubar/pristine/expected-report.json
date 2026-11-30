@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "src/components/tailgrids/menubar.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 44,
+      "messageSubstring": "`MenubarRadioGroup`/`MenubarRadioItem` were folded into `MenubarItem`: put `selectionMode=\"single\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 45,
+      "messageSubstring": "`MenubarRadioGroup`/`MenubarRadioItem` were folded into `MenubarItem`: put `selectionMode=\"single\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 48,
+      "messageSubstring": "`MenubarCheckboxItem` was folded into `MenubarItem`: put `selectionMode=\"multiple\"` and `selectedKeys` on `MenubarContent` and render plain `MenubarItem`s with `id`s (React Aria has menu-level selection)."
+    }
+  ]
+}

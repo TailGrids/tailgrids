@@ -8,49 +8,34 @@ import type { Config } from "./index.ts";
 
 const __dirname = getDirname();
 
-export async function getAvailableThemesChoices() {
-  const files = await fs.readdir(path.resolve(__dirname, "./templates/themes"));
+const THEME_TEMPLATE = "tailgrids.css";
+const COMPAT_TEMPLATE = "tailgrids-v3.0-compat.css";
 
-  const choices: { name: string; value: string }[] = [];
-
-  for (const file of files) {
-    const themeName = file.split(".")[0]!;
-
-    const capitalizedThemeName = themeName
-      .split("-")
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-
-    choices.push({
-      name: capitalizedThemeName,
-      value: themeName
-    });
+function getTemplatePath(fileName: string, label: string) {
+  const templatePath = path.resolve(__dirname, "./templates/themes", fileName);
+  if (!existsSync(templatePath)) {
+    throw new Error(`${label} template not found`);
   }
-
-  return choices;
+  return templatePath;
 }
 
-export async function createCSSFile(theme: string, spinner: Ora) {
+/** Path to the Theme stylesheet shipped in the CLI templates. */
+export function getThemeTemplatePath() {
+  return getTemplatePath(THEME_TEMPLATE, "Theme stylesheet");
+}
+
+/** Path to the Compatibility stylesheet shipped in the CLI templates. */
+export function getCompatStylesheetPath() {
+  return getTemplatePath(COMPAT_TEMPLATE, "Compatibility stylesheet");
+}
+
+export async function createCSSFile(spinner: Ora) {
   const fileName = "tailgrids.css";
 
   try {
     spinner.text = `Creating ${fileName}...`;
-
-    const templatePath = path.resolve(
-      __dirname,
-      "./templates/themes",
-      `${theme}.css`
-    );
-
-    if (!existsSync(templatePath)) {
-      throw new Error(`Theme template not found for: "${theme}"`);
-    }
-
-    await fs.copyFile(templatePath, fileName);
-
-    spinner.succeed(
-      `Created ${chalk.cyan(fileName)} with ${theme} theme variables`
-    );
+    await fs.copyFile(getThemeTemplatePath(), fileName);
+    spinner.succeed(`Created ${chalk.cyan(fileName)} with theme variables`);
   } catch (error) {
     spinner.fail(`Failed to create ${fileName}`);
     if (error instanceof Error) {
@@ -61,39 +46,28 @@ export async function createCSSFile(theme: string, spinner: Ora) {
 }
 
 export async function replaceMainCSSFile(
-  theme: string,
   cssPath: string | null,
   spinner: Ora
 ) {
   if (!cssPath) {
     spinner.warn("No main CSS file found. Falling back to creating tailgrids.css");
-    return createCSSFile(theme, spinner);
+    return createCSSFile(spinner);
   }
 
   try {
     spinner.text = `Updating ${cssPath}...`;
 
-    const templatePath = path.resolve(
-      __dirname,
-      "./templates/themes",
-      `${theme}.css`
-    );
-
-    if (!existsSync(templatePath)) {
-      throw new Error(`Theme template not found for: "${theme}"`);
-    }
-
+    const templatePath = getThemeTemplatePath();
     const targetPath = path.resolve(process.cwd(), cssPath);
 
     if (!existsSync(targetPath)) {
       spinner.warn(`${cssPath} not found. Falling back to creating tailgrids.css`);
-      return createCSSFile(theme, spinner);
+      return createCSSFile(spinner);
     }
 
-    const templateContent = await fs.readFile(templatePath, "utf-8");
-    await fs.writeFile(targetPath, templateContent, "utf-8");
+    await fs.copyFile(templatePath, targetPath);
 
-    spinner.succeed(`Replaced ${chalk.cyan(cssPath)} with ${theme} theme variables`);
+    spinner.succeed(`Replaced ${chalk.cyan(cssPath)} with theme variables`);
   } catch (error) {
     spinner.fail(`Failed to update ${cssPath}`);
     if (error instanceof Error) {
@@ -102,7 +76,6 @@ export async function replaceMainCSSFile(
     throw new Error("Could not update CSS file. Check write permissions.");
   }
 }
-
 
 export async function createCNUtility(alias: string, spinner: Ora) {
   try {
@@ -136,13 +109,13 @@ export async function createCNUtility(alias: string, spinner: Ora) {
   }
 }
 
-export async function getProjectInfo(): Promise<{
+/** Detects the framework and its main stylesheet (relative to `cwd`). */
+export async function getProjectInfo(cwd: string = process.cwd()): Promise<{
   framework: "Next.js" | "Vite" | "Unknown";
   cssPath: string | null;
 }> {
   let framework: "Next.js" | "Vite" | "Unknown" = "Unknown";
   let cssPath: string | null = null;
-  const cwd = process.cwd();
 
   const packageJsonPath = path.resolve(cwd, "package.json");
   if (existsSync(packageJsonPath)) {
@@ -204,7 +177,7 @@ export async function createConfigFile(config: Config, spinner: Ora) {
     spinner.text = "Creating configuration file...";
     await fs.writeFile(
       configFileName,
-      JSON.stringify(config, null, 2),
+      JSON.stringify({ ...config, registryVersion: "3.1" }, null, 2),
       "utf-8"
     );
     spinner.succeed(`Created ${chalk.cyan(configFileName)}`);

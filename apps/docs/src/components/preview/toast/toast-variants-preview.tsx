@@ -1,5 +1,5 @@
 "use client";
-import { Toast } from "@/registry/core/toast";
+import { Toast } from "@/registry/ui/toast";
 
 export default function ToastVariantsPreview() {
   return (

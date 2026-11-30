@@ -1,0 +1,103 @@
+{
+  "replaced": [
+    "src/components/tailgrids/range-calendar.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 18,
+      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 19,
+      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 20,
+      "messageSubstring": "RangeCalendarHeading was removed: RangeCalendar renders its caption itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 21,
+      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 23,
+      "messageSubstring": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 24,
+      "messageSubstring": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 25,
+      "messageSubstring": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 26,
+      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 34,
+      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 35,
+      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 36,
+      "messageSubstring": "RangeCalendarYearPicker was removed: use `captionLayout=\"dropdown\"` on RangeCalendar. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 37,
+      "messageSubstring": "RangeNavButton was removed: RangeCalendar renders month navigation itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 39,
+      "messageSubstring": "RangeCalendarGrid was removed: RangeCalendar renders its grid itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 40,
+      "messageSubstring": "RangeCalendarGridHeader was removed: RangeCalendar renders the weekday header itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 41,
+      "messageSubstring": "RangeCalendarGridBody was removed: RangeCalendar renders the day cells itself. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 42,
+      "messageSubstring": "RangeCalendarCell was removed: pass `renderCell` to RangeCalendar to customize cells. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 47,
+      "messageSubstring": "`visibleDuration` is now `numberOfMonths` (a number). Replace it by hand."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 50,
+      "messageSubstring": "RangeCalendarHeader was removed: RangeCalendar renders its own header. Delete it."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 53,
+      "messageSubstring": "spread props: cannot verify `disabled`/`readonly`/`visibleDuration` in spread"
+    }
+  ]
+}

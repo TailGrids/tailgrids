@@ -1,64 +1,68 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
+import { buttonVariants } from "@/registry/ui/button";
 import {
   Drawer,
-  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/core/drawer";
-import { Label } from "@/registry/core/label";
-import { Toggle } from "@/registry/core/toggle";
+} from "@/registry/ui/drawer";
+import { Label } from "@/registry/ui/label";
 import { Gear1 } from "@tailgrids/icons";
+import { Switch } from "@/registry/ui/switch";
+
+
+function SettingsRow({
+  label,
+  description,
+  defaultSelected
+}: {
+  label: string;
+  description: string;
+  defaultSelected?: boolean;
+}) {
+  return (
+    <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-1">
+        <Label className="text-base">{label}</Label>
+        <span className="text-sm text-muted-foreground">{description}</span>
+      </div>
+      <Switch aria-label={label} defaultSelected={defaultSelected} />
+    </div>
+  );
+}
 
 export default function DrawerSettingsPreview() {
   return (
     <Drawer>
-      <DrawerTrigger className={buttonStyles({ appearance: "outline" })}>
+      <DrawerTrigger className={buttonVariants({ appearance: "outline" })}>
         <Gear1 className="mr-2 size-4" />
         Quick Settings
       </DrawerTrigger>
-      <DrawerContent side="bottom" className="sm:max-w-sm sm:mx-auto">
+      <DrawerContent side="bottom" className="sm:mx-auto sm:max-w-sm">
         <DrawerHeader>
           <DrawerTitle>Preferences</DrawerTitle>
           <DrawerDescription>
             Manage your notification settings.
           </DrawerDescription>
         </DrawerHeader>
-        <DrawerBody className="px-6 pb-6">
-          <div className="flex flex-col gap-6 pt-4">
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col gap-1">
-                <Label className="text-base">Push Notifications</Label>
-                <span className="text-sm text-text-100">
-                  Receive alerts on your device.
-                </span>
-              </div>
-              <Toggle defaultChecked />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col gap-1">
-                <Label className="text-base">Email Digests</Label>
-                <span className="text-sm text-text-100">
-                  Weekly summary of activity.
-                </span>
-              </div>
-              <Toggle />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex flex-col gap-1">
-                <Label className="text-base">Marketing Emails</Label>
-                <span className="text-sm text-text-100">
-                  Promotions and offers.
-                </span>
-              </div>
-              <Toggle />
-            </div>
-          </div>
-        </DrawerBody>
+        <div className="flex flex-col gap-6 px-6 pt-4 pb-6">
+          <SettingsRow
+            label="Push Notifications"
+            description="Receive alerts on your device."
+            defaultSelected
+          />
+          <SettingsRow
+            label="Email Digests"
+            description="Weekly summary of activity."
+          />
+          <SettingsRow
+            label="Marketing Emails"
+            description="Promotions and offers."
+          />
+        </div>
       </DrawerContent>
     </Drawer>
   );

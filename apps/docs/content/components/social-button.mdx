@@ -30,7 +30,7 @@ This component focuses only on **visual presentation**. It does not handle authe
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add social-button
+npx @tailgrids/cli@latest add social-button
 ```
 
 </Accordion>
@@ -125,9 +125,10 @@ Extends `button` element props and inherits all Button component props.
 | ----------- | ----------------- | ------- | ------------------------------ |
 | `children`  | `React.ReactNode` | -       | Button content (icon and text) |
 | `className` | `string`          | -       | Additional CSS classes         |
-| `disabled`  | `boolean`         | `false` | Disable button interaction     |
-| `onClick`   | `() => void`      | -       | Click event handler            |
-
+| `variant`   | Button `variant`  | -       | Inherited from `Button`        |
+| `size`      | Button `size`     | -       | Inherited from `Button`        |
+| `isDisabled` | `boolean`        | `false` | Disable button interaction     |
+| `onPress`   | `(e: PressEvent) => void` | - | Press handler            |
 ## Accessibility
 
 - Built on top of the [Button](./button) component with all its accessibility features

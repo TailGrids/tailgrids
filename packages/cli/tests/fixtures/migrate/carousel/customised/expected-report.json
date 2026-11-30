@@ -1,0 +1,11 @@
+{
+  "replaced": [],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/components/tailgrids/carousel.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of carousel: could not replace with the v3.1 source; re-add with `tailgrids add carousel --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

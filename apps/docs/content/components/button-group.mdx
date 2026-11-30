@@ -31,7 +31,7 @@ This Button Group component is built with React and styled using Tailwind CSS, p
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add button-group
+npx @tailgrids/cli@latest add button-group
 ```
 
 </Accordion>
@@ -43,7 +43,7 @@ Install the required dependencies:
 npm i class-variance-authority
 ```
 
-Copy and paste the following component code into your project.
+Copy and paste the following component code into your project. Make sure the `Separator` and `Button` components are installed as well.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/button-group.tsx")}
@@ -56,16 +56,17 @@ Copy and paste the following component code into your project.
 
 ## Usage
 
-Import the component and wrap related buttons inside it.
+Import the component and wrap related `Button`s inside it. `ButtonGroup` has no variant or size of its own: each button carries its own `variant`, `appearance` and `size`.
 
 ```tsx
+import { Button } from "@/components/tailgrids/core/button";
 import { ButtonGroup } from "@/components/tailgrids/core/button-group";
 
 export const ButtonGroupExample = () => (
   <ButtonGroup>
-    <button>Day</button>
-    <button>Week</button>
-    <button>Month</button>
+    <Button appearance="outline">Day</Button>
+    <Button appearance="outline">Week</Button>
+    <Button appearance="outline">Month</Button>
   </ButtonGroup>
 );
 ```
@@ -74,7 +75,7 @@ export const ButtonGroupExample = () => (
 
 ### Variants
 
-Use variants to change the visual style of the button group.
+Give each `Button` its own `variant` / `appearance`, and add `ButtonGroupSeparator` or `ButtonGroupText` parts between or beside them.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -86,7 +87,7 @@ Use variants to change the visual style of the button group.
 
 ### Sizes
 
-Adjust the size to match surrounding UI elements.
+Set `size` on each `Button` to match surrounding UI elements.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -112,11 +113,18 @@ Create a custom styled example using `className` to override styles.
 
 ### ButtonGroup
 
-Extends `div` element props.
+Extends `div` element props. Renders `role="group"`.
 
-| Prop        | Type                       | Default     | Description            |
-| ----------- | -------------------------- | ----------- | ---------------------- |
-| `variant`   | `'primary' \| 'secondary'` | `'primary'` | Visual style variant   |
-| `size`      | `'sm' \| 'md' \| 'lg'`     | `'md'`      | Button group size      |
-| `className` | `string`                   | -           | Additional CSS classes |
-| `children`  | `React.ReactNode`          | -           | Button elements        |
+| Prop          | Type                         | Default        | Description                                          |
+| :------------ | :--------------------------- | :------------- | :--------------------------------------------------- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction the grouped controls are laid out          |
+| `className`   | `string`                     | -              | Additional CSS classes                               |
+| `children`    | `React.ReactNode`            | -              | `Button`s, `ButtonGroupSeparator`, `ButtonGroupText` |
+
+### ButtonGroupSeparator
+
+A `Separator` between grouped controls. Its `orientation` defaults to `'vertical'`.
+
+### ButtonGroupText
+
+A static, styled label (for example a currency symbol) rendered next to the grouped controls.

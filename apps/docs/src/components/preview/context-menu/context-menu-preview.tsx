@@ -1,28 +1,27 @@
+"use client";
+
 import {
   ContextMenu,
-  ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger
-} from "@/registry/core/context-menu";
+} from "@/registry/ui/context-menu";
 
 export function ContextMenuPreview() {
   return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border-color-base-100 text-sm">
-        Right click here
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-64">
+    <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
+      Right click here
+      <ContextMenu className="w-64">
         <ContextMenuGroup>
           <ContextMenuLabel>Actions</ContextMenuLabel>
           <ContextMenuItem>
             Back
             <ContextMenuShortcut>⌘[</ContextMenuShortcut>
           </ContextMenuItem>
-          <ContextMenuItem disabled>
+          <ContextMenuItem isDisabled>
             Forward
             <ContextMenuShortcut>⌘]</ContextMenuShortcut>
           </ContextMenuItem>
@@ -39,7 +38,7 @@ export function ContextMenuPreview() {
           </ContextMenuItem>
           <ContextMenuItem>Print...</ContextMenuItem>
         </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      </ContextMenu>
+    </ContextMenuTrigger>
   );
 }

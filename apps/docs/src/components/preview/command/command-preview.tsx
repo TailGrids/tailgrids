@@ -9,7 +9,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut
-} from "@/registry/core/command";
+} from "@/registry/ui/command";
 import {
   Calendar,
   CreditCard,
@@ -21,7 +21,7 @@ import {
 
 export function CommandPreview() {
   return (
-    <Command className="rounded-xl border border-border-color-base-100 shadow-lg">
+    <Command className="rounded-xl border border-border shadow-lg">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>

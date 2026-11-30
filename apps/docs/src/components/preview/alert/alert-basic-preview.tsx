@@ -6,7 +6,7 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
+} from "@/registry/ui/alert";
 import { Xmark2x } from "@tailgrids/icons";
 
 export default function AlertBasicPreview() {
@@ -23,7 +23,7 @@ export default function AlertBasicPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="success">
+      <Alert variant="success">
         <AlertContent>
           <AlertTitle>Success</AlertTitle>
           <AlertDescription>
@@ -32,7 +32,7 @@ export default function AlertBasicPreview() {
         </AlertContent>
       </Alert>
 
-      <Alert status="info">
+      <Alert variant="info">
         <AlertContent className="flex-row justify-between">
           <AlertTitle>Your account settings have been updated.</AlertTitle>
 

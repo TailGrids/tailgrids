@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/checkbox.tsx",
+      "line": 8,
+      "messageSubstring": "peer-focus:border-primary-300 → peer-focus:border-ring/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/checkbox.tsx",
+      "line": 8,
+      "messageSubstring": "peer-disabled:border-base-50 → peer-disabled:border-input (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`Checkbox` comes from your customised checkbox copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/checkbox.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of checkbox: could not replace with the v3.1 source; re-add with `tailgrids add checkbox --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  RangeCalendar,
-  RangeCalendarCell,
-  RangeCalendarGrid,
-  RangeCalendarGridBody,
-  RangeCalendarGridHeader,
-  RangeCalendarHeader,
-  RangeCalendarHeading,
-  RangeNavButton
-} from "@/registry/core/range-calendar";
+import { RangeCalendar } from "@/registry/ui/range-calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
 
 export default function RangeCalendarDisabledCellPreview() {
@@ -21,20 +12,7 @@ export default function RangeCalendarDisabledCellPreview() {
         aria-label="Disabled days"
         minValue={now}
         maxValue={now.add({ days: 7 })}
-      >
-        <RangeCalendarHeader>
-          <RangeNavButton slot="previous" />
-          <RangeCalendarHeading />
-          <RangeNavButton slot="next" />
-        </RangeCalendarHeader>
-
-        <RangeCalendarGrid>
-          <RangeCalendarGridHeader />
-          <RangeCalendarGridBody>
-            {date => <RangeCalendarCell date={date} />}
-          </RangeCalendarGridBody>
-        </RangeCalendarGrid>
-      </RangeCalendar>
+      />
     </div>
   );
 }

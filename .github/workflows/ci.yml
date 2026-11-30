@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v3.1]
+  pull_request:
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "npm"
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Token contract check (registry build)
+        run: npm run registry:build --workspace=@tailgrids/cli

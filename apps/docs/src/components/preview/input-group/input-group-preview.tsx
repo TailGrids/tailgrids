@@ -7,7 +7,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from "@/registry/core/input-group";
+} from "@/registry/ui/input-group";
 import { Check, Copy4, Link1AngularRight } from "@tailgrids/icons";
 
 export default function InputGroupPreview() {
@@ -34,14 +34,13 @@ export default function InputGroupPreview() {
         <InputGroupAddon align="inline-end">
           {copied ? (
             <InputGroupButton size="icon-xs" aria-label="Link copied">
-              <Check className="size-5 text-current hover:text-current" />
+              <Check className="size-5" />
             </InputGroupButton>
           ) : (
             <InputGroupButton
               size="icon-xs"
               aria-label="Copy link"
-              className="hover:text-current"
-              onClick={handleCopy}
+              onPress={handleCopy}
             >
               <Copy4 className="size-5" />
             </InputGroupButton>

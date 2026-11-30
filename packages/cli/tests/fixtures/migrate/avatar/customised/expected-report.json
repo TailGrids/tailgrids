@@ -1,0 +1,42 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/avatar.tsx",
+      "line": 122,
+      "messageSubstring": "ring-background-50 → ring-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/avatar.tsx",
+      "line": 151,
+      "messageSubstring": "*:data-[slot=avatar]:ring-background-50 → *:data-[slot=avatar]:ring-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/avatar.tsx",
+      "line": 178,
+      "messageSubstring": "ring-background-50 → ring-background (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`Avatar` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`AvatarBadge` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`AvatarGroupCount` comes from your customised avatar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/avatar.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of avatar: could not replace with the v3.1 source; re-add with `tailgrids add avatar --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

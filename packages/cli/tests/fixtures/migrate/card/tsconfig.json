@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/utils/cn": ["../../../../../../apps/docs/src/utils/cn.ts"]
+    }
+  },
+  "include": ["**/src/components/tailgrids/**/*.tsx"]
+}

@@ -1,23 +1,23 @@
 "use client";
 
-import { Badge } from "@/registry/core/badge";
-import { Pagination } from "@/registry/core/pagination";
+import { Badge } from "@/registry/ui/badge";
+import { Pagination } from "@/registry/ui/pagination";
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import {
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  TableRoot,
+  Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 import { ArrowBothDirectionHorizontal2, MenuKebab1 } from "@tailgrids/icons";
 import { useState } from "react";
+import { Button } from "react-aria-components";
 
 const DATA = [
   {
@@ -67,37 +67,37 @@ export default function TableOrderHistoryPreview() {
     <div className="w-full">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-title-50">Order History</h3>
-          <p className="text-sm text-text-100 mt-1">
+          <h3 className="text-lg font-semibold text-title">Order History</h3>
+          <p className="text-sm text-muted-foreground mt-1">
             Review all your past purchases in one convenient place.
           </p>
         </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger className="p-2 hover:bg-background-soft-100 rounded-full cursor-pointer outline-none">
-            <MenuKebab1 className="h-5 w-5 text-text-100" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent placement="bottom end" className="p-2">
+        <DropdownMenuTrigger>
+          <Button className="p-2 hover:bg-muted rounded-full cursor-pointer outline-none">
+            <MenuKebab1 className="h-5 w-5 text-muted-foreground" />
+          </Button>
+          <DropdownMenu placement="bottom end" className="p-2">
             <DropdownMenuItem>Export as CSV</DropdownMenuItem>
             <DropdownMenuItem>Print Report</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </DropdownMenu>
+        </DropdownMenuTrigger>
       </div>
 
-      <TableRoot fullBleed className="mb-1">
+      <Table className="mb-1 rounded-none border-x-0">
         <TableHeader>
-          <TableRow className="border-b border-(--border-color-base-100)">
+          <TableRow className="border-b border-border">
             <TableHead>Order ID</TableHead>
             <TableHead>Customer Name</TableHead>
             <TableHead>Product</TableHead>
             <TableHead>Amount</TableHead>
             <TableHead>
-              <div className="flex items-center gap-1 cursor-pointer hover:text-title-50">
+              <div className="flex items-center gap-1 cursor-pointer hover:text-title">
                 Status <ArrowBothDirectionHorizontal2 className="h-3 w-3" />
               </div>
             </TableHead>
             <TableHead>
-              <div className="flex items-center gap-1 cursor-pointer whitespace-nowrap hover:text-title-50">
+              <div className="flex items-center gap-1 cursor-pointer whitespace-nowrap hover:text-title">
                 Order Date <ArrowBothDirectionHorizontal2 className="h-3 w-3" />
               </div>
             </TableHead>
@@ -107,36 +107,36 @@ export default function TableOrderHistoryPreview() {
         <TableBody>
           {DATA.map(item => (
             <TableRow key={item.id} className="text-sm">
-              <TableCell className="font-medium text-title-50 whitespace-nowrap">
+              <TableCell className="font-medium text-title whitespace-nowrap">
                 {item.id}
               </TableCell>
-              <TableCell className="whitespace-nowrap text-text-100">
+              <TableCell className="whitespace-nowrap text-muted-foreground">
                 {item.customer}
               </TableCell>
-              <TableCell className="text-text-50 whitespace-nowrap">
+              <TableCell className="text-foreground whitespace-nowrap">
                 {item.product}
               </TableCell>
-              <TableCell className="font-semibold text-text-100 -tracking-[0.2px] whitespace-nowrap">
+              <TableCell className="font-semibold text-muted-foreground -tracking-[0.2px] whitespace-nowrap">
                 {item.amount}
               </TableCell>
 
               <TableCell>
                 <Badge
-                  color={
+                  variant={
                     item.status === "Shipped"
                       ? "success"
                       : item.status === "Cancelled"
-                        ? "error"
+                        ? "destructive"
                         : "warning"
                   }
-                  prefixIcon={
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
                         item.status === "Shipped"
-                          ? "bg-success-500"
+                          ? "bg-success"
                           : item.status === "Cancelled"
-                            ? "bg-error-500"
-                            : "bg-warning-500"
+                            ? "bg-destructive"
+                            : "bg-warning"
                       }`}
                     />
                   }
@@ -151,7 +151,7 @@ export default function TableOrderHistoryPreview() {
             </TableRow>
           ))}
         </TableBody>
-      </TableRoot>
+      </Table>
 
       <div className="w-full mt-5">
         <Pagination

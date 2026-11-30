@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CalendarCell,
-  CalendarGrid,
-  CalendarGridBody,
-  CalendarGridHeader,
-  CalendarHeader,
-  CalendarHeading,
-  NavButton
-} from "@/registry/core/calendar";
+import { Calendar } from "@/registry/ui/calendar";
 import { getLocalTimeZone, today } from "@internationalized/date";
 
 export default function CalendarDisabledCellPreview() {
@@ -24,20 +15,7 @@ export default function CalendarDisabledCellPreview() {
         defaultValue={now.add({ days: 2 })}
         minValue={minValue}
         maxValue={maxValue}
-      >
-        <CalendarHeader>
-          <NavButton slot="previous" />
-          <CalendarHeading />
-          <NavButton slot="next" />
-        </CalendarHeader>
-
-        <CalendarGrid>
-          <CalendarGridHeader />
-          <CalendarGridBody>
-            {date => <CalendarCell date={date} />}
-          </CalendarGridBody>
-        </CalendarGrid>
-      </Calendar>
+      />
     </div>
   );
 }

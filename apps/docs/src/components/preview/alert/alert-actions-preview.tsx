@@ -6,12 +6,12 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
-import { Button } from "@/registry/core/button";
+} from "@/registry/ui/alert";
+import { Button } from "@/registry/ui/button";
 export default function AlertActionsPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="info">
+      <Alert variant="info">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Settings</AlertTitle>

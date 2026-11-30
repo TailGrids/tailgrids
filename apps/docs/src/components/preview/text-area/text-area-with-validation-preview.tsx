@@ -1,12 +1,14 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { Description } from "@/registry/core/description";
-import { FieldError } from "@/registry/core/field";
-import { Label } from "@/registry/core/label";
-import { TextArea } from "@/registry/core/text-area";
-import { TextField } from "@/registry/core/text-field";
-import { FormEvent, useState } from "react";
+import { Button } from "@/registry/ui/button";
+import {
+  FieldDescription,
+  FieldError,
+  FieldLabel
+} from "@/registry/ui/field";
+import { Textarea } from "@/registry/ui/text-area";
+import { TextField } from "@/registry/ui/text-field";
+import { useState, type FormEvent } from "react";
 import { Form } from "react-aria-components";
 
 export default function TextAreaWithValidationPreview() {
@@ -26,30 +28,30 @@ export default function TextAreaWithValidationPreview() {
     <Form className="w-full max-w-md space-y-4" onSubmit={handleSubmit}>
       <TextField
         name="message"
-        required
+        isRequired
         validate={value =>
           value.trim().length < 12
             ? "Please enter at least 12 characters."
             : null
         }
       >
-        <Label>Message</Label>
-        <TextArea
+        <FieldLabel>Message</FieldLabel>
+        <Textarea
           rows={5}
           value={message}
-          onChange={e => setMessage(e.currentTarget.value)}
+          onChange={e => setMessage(e.target.value)}
           placeholder="Tell us what happened..."
         />
-        <Description>
+        <FieldDescription>
           Add enough detail so we can respond with the right context.
-        </Description>
+        </FieldDescription>
         <FieldError>
           {validation => validation.validationErrors.join(" ")}
         </FieldError>
       </TextField>
 
       {submitted && (
-        <div className="text-sm font-medium text-green-600">
+        <div className="text-sm font-medium text-success">
           Form submitted successfully!
         </div>
       )}

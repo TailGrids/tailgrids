@@ -1,14 +1,14 @@
 "use client";
 
-import { Label } from "@/registry/core/label";
+import { Label } from "@/registry/ui/label";
 import {
   NativeSelect,
   NativeSelectOption
-} from "@/registry/core/native-select";
+} from "@/registry/ui/native-select";
 
 export default function LabelSelectPreview() {
   return (
-    <div className="max-w-sm w-full mx-auto p-8">
+    <div className="mx-auto w-full max-w-sm p-8">
       <div className="grid grid-cols-1 gap-2">
         <Label htmlFor="country">Country</Label>
         <NativeSelect id="country" defaultValue="">

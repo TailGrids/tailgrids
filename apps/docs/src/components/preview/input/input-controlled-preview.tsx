@@ -1,8 +1,7 @@
 "use client";
 
-import { Description } from "@/registry/core/description";
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
 import { useId, useState } from "react";
 
 export default function InputControlledPreview() {
@@ -10,17 +9,15 @@ export default function InputControlledPreview() {
   const id = useId();
 
   return (
-    <div className="max-w-sm w-full mx-auto grid gap-2">
-      <Label htmlFor={id}>Controlled Input</Label>
+    <div className="mx-auto grid w-full max-w-sm gap-2">
+      <FieldLabel htmlFor={id}>Controlled Input</FieldLabel>
       <Input
         id={id}
         placeholder="Start typing..."
         value={value}
         onChange={e => setValue(e.target.value)}
       />
-      <Description className="text-sm text-text-50">
-        {value.length} characters
-      </Description>
+      <FieldDescription>{value.length} characters</FieldDescription>
     </div>
   );
 }

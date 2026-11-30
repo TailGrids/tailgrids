@@ -1,20 +1,26 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
-import { OverlayWrapper } from "@/registry/core/overlay";
-import { Popover, PopoverArrow } from "@/registry/core/popover";
+import { Button } from "@/registry/ui/button";
+import {
+  Popover,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger
+} from "@/registry/ui/popover";
 
 export default function PopoverPreview() {
   return (
-    <OverlayWrapper>
+    <PopoverTrigger>
       <Button appearance="outline">Open Popover</Button>
       <Popover>
-        <PopoverArrow />
-        <h2 className="text-lg font-semibold">Popover Title</h2>
-        <p className="text-sm text-muted-foreground">
-          This is a popover with heading and description.
-        </p>
+        <PopoverHeader>
+          <PopoverTitle>Popover Title</PopoverTitle>
+          <PopoverDescription>
+            This is a popover with heading and description.
+          </PopoverDescription>
+        </PopoverHeader>
       </Popover>
-    </OverlayWrapper>
+    </PopoverTrigger>
   );
 }

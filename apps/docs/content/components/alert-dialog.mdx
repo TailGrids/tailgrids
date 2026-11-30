@@ -15,7 +15,7 @@ The React Alert Dialog component shows a modal window on top of the page to ask 
 
 It opens as an overlay and blocks interaction with the background until the user takes action. For example, users must confirm before deleting an account or removing a file.
 
-Built with React and `react-aria-components`, and styled using Tailwind CSS. It supports keyboard navigation, focus management, and accessible modal behavior.
+Built with React and `react-aria-components`, and styled with Tailwind CSS and the Tailgrids theme tokens. It follows the shadcn React Aria composition: `AlertDialogTrigger` → `AlertDialog` → header/description/footer, with dedicated `AlertDialogAction` and `AlertDialogCancel` buttons.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -32,13 +32,13 @@ Built with React and `react-aria-components`, and styled using Tailwind CSS. It 
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add alert-dialog
+npx @tailgrids/cli@latest add alert-dialog
 ```
 
 </Accordion>
 
 <Accordion title="Manual">
-The Alert Dialog component relies on the `react-aria-components` library. Install the required dependencies:
+The Alert Dialog component relies on the `react-aria-components` and `button` components. Install the required dependencies:
 
 ```npm
 npm i react-aria-components
@@ -57,38 +57,36 @@ Copy and paste the following component code into your project.
 
 ## Anatomy
 
-Wrap the `AlertDialog` component with `Backdrop` to create a complete alert dialog experience with backdrop behavior.
-
 ```tsx
-"use client";
-
-import { AlertDialog } from "@/registry/core/alert-dialog";
-import { Button } from "@/registry/core/button";
 import {
-  DialogClose,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/registry/core/dialog";
-import { OverlayWrapper } from "@/registry/core/overlay";
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from "@/components/tailgrids/core/alert-dialog";
+import { Button } from "@/components/tailgrids/core/button";
 
-export default function AlertDialogPreview() {
+export default function AlertDialogAnatomy() {
   return (
-    <OverlayWrapper>
+    <AlertDialogTrigger>
       <Button />
 
       <AlertDialog>
-        <DialogHeader>
-          <DialogTitle />
-          <DialogDescription />
-        </DialogHeader>
-
-        <DialogFooter>
-          <DialogClose />
-        </DialogFooter>
+        <AlertDialogHeader>
+          <AlertDialogTitle />
+          <AlertDialogDescription />
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel />
+          <AlertDialogAction />
+        </AlertDialogFooter>
       </AlertDialog>
-    </OverlayWrapper>
+    </AlertDialogTrigger>
   );
 }
 ```
@@ -97,7 +95,7 @@ export default function AlertDialogPreview() {
 
 ### Basic
 
-Wrap the `AlertDialog` component with `OverlayWrapper` to create a basic alert dialog component.
+`AlertDialogTrigger` composes the trigger button with the alert dialog and manages the open state.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -115,55 +113,100 @@ Use the `isOpen` and `onOpenChange` props to control the open state of the alert
   codeSnippet={getFileContent(
     "/src/components/preview/alert-dialog/alert-dialog-controlled-preview.tsx"
   )}
-  highlightLines={[20]}
+  highlightLines={[18]}
 >
   <AlertDialogControlledPreview />
 </ComponentPreview>
 
-### Autofocus
+### Destructive
 
-Pass `autoFocus` to desired elements to automatically focus them when the alert dialog opens.
+Use `AlertDialogAction` with `variant="destructive"` for irreversible actions, and `autoFocus` on the cancel button so the safe option is focused first.
 
 <ComponentPreview
   codeSnippet={getFileContent(
     "/src/components/preview/alert-dialog/alert-dialog-destructive-preview.tsx"
   )}
-  highlightWords={["autoFocus"]}
+  highlightWords={["autoFocus", "destructive"]}
 >
   <AlertDialogDestructivePreview />
 </ComponentPreview>
 
 ## API Reference
 
+### AlertDialogTrigger
+
+The root component that composes the trigger and the alert dialog and manages the open state. Accepts every React Aria `DialogTrigger` prop.
+
 ### AlertDialog
 
-The root component that wraps all the content and provides alert dialog behavior and accessibility features.
+The overlay, modal panel and the `alertdialog` role.
 
-| Prop           | Type                        | Default | Description                        |
-| :------------- | :-------------------------- | :------ | :--------------------------------- |
-| `children`     | `React.ReactNode`           | -       | The trigger and content elements   |
-| `isOpen`       | `boolean`                   | -       | Controlled open state              |
-| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state    |
-| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes |
-| `className`    | `string`                    | -       | Additional CSS classes             |
+| Prop                        | Type                        | Default | Description                                        |
+| :-------------------------- | :-------------------------- | :------ | :------------------------------------------------- |
+| `children`                  | `React.ReactNode`           | -       | The header, description and footer                 |
+| `isOpen`                    | `boolean`                   | -       | Controlled open state                              |
+| `defaultOpen`               | `boolean`                   | -       | Uncontrolled default open state                    |
+| `onOpenChange`              | `(isOpen: boolean) => void` | -       | Called when the open state changes                 |
+| `isDismissable`             | `boolean`                   | `false` | Whether clicking outside closes the dialog         |
+| `isKeyboardDismissDisabled` | `boolean`                   | `true`  | Whether pressing Escape is disabled                |
+| `className`                 | `string`                    | -       | Additional CSS classes                             |
+
+### AlertDialogContent
+
+Alias of `AlertDialog`. Use it when you prefer the shadcn part name.
+
+### AlertDialogOverlay
+
+Backdrop overlay wrapping the modal panel. Wraps React Aria `ModalOverlay`.
+
+| Prop                        | Type                        | Default | Description                                |
+| :-------------------------- | :-------------------------- | :------ | :----------------------------------------- |
+| `children`                  | `React.ReactNode`           | -       | Modal content rendered inside the overlay  |
+| `isOpen`                    | `boolean`                   | -       | Controlled open state                      |
+| `defaultOpen`               | `boolean`                   | -       | Uncontrolled default open state            |
+| `onOpenChange`              | `(isOpen: boolean) => void` | -       | Called when the open state changes         |
+| `isDismissable`             | `boolean`                   | -       | Whether clicking outside closes the dialog |
+| `isKeyboardDismissDisabled` | `boolean`                   | -       | Whether pressing Escape is disabled        |
+| `className`                 | `string`                    | -       | Additional CSS classes                     |
+
+### AlertDialogHeader / AlertDialogFooter
+
+Layout containers for the header and the action bar. Accept `children` and `className`.
+
+### AlertDialogTitle
+
+The accessible title, rendered with `Heading slot="title"`.
+
+### AlertDialogDescription
+
+Supplementary text, rendered with `Text slot="description"`.
+
+### AlertDialogMedia
+
+An optional icon or media slot above the header (`size-10`, `bg-muted`).
+
+### AlertDialogAction / AlertDialogCancel
+
+Buttons with `slot="close"`; pressing either closes the dialog. Both accept every `Button` prop. `AlertDialogCancel` defaults to `appearance="outline"`.
 
 ## Composition
 
-The Alert Dialog should be composed the same as `Dialog` without the `Backdrop` component.
-
 ```
-OverlayWrapper                  — A stateful wrapper that manages the open state of the alert dialog and backdrop.
-└── Button                      — The trigger button that opens the alert dialog.
-    └── AriaDialog              — The dialog panel with `alertdialog` role and accessible behavior.
-        └── children            — Content of the dialog.
+AlertDialogTrigger              — Root. Manages the open state and composes trigger + dialog.
+├── Button (trigger)            — The trigger button.
+└── AlertDialog                 — Overlay + modal panel + dialog with role="alertdialog".
+    ├── AlertDialogHeader       — Header container.
+    │   ├── AlertDialogMedia    — Optional icon/media slot.
+    │   ├── AlertDialogTitle    — Title with slot="title".
+    │   └── AlertDialogDescription — Description with slot="description".
+    └── AlertDialogFooter       — Action bar.
+        ├── AlertDialogCancel   — Outline button that closes the dialog.
+        └── AlertDialogAction   — Default/primary button that closes the dialog.
 ```
-
-- Follow the same composition as `Dialog` without the `Backdrop` component.
-- Use `DialogHeader`, `DialogTitle`, `DialogDescription` and other `Dialog` sub-components to structure the content of the alert dialog.
 
 ## Accessibility
 
-- **Dialog role:** The `AlertDialog` component renders with `role="alertdialog"` by default.
+- **Dialog role:** `AlertDialog` renders with `role="alertdialog"`.
 - **Focus management:** The alert dialog keeps focus while open and returns focus to the trigger when it closes.
-- **Outside click and Keyboard support:** Closing the dialog by clicking outside and `Escape` key is disabled by default. Can be enabled with `isDismissable` and `isKeyboardDismissDisabled` props.
+- **Outside click and keyboard:** Closing by clicking outside and the `Escape` key are disabled by default; enable them with `isDismissable` and `isKeyboardDismissDisabled`.
 - **Screen reader support:** Screen readers announce the dialog as an alertdialog, so users understand that immediate action is required.

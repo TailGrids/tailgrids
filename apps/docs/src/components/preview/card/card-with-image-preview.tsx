@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/core/badge";
-import { Card } from "@/registry/core/card";
+import { Badge } from "@/registry/ui/badge";
+import { Card } from "@/registry/ui/card";
 import Image from "next/image";
 
 export default function CardArticlePreview() {
@@ -16,10 +16,10 @@ export default function CardArticlePreview() {
       {/* Overlay Content */}
       <div className="absolute left-2 right-2 bottom-2">
         <div className="p-6 rounded-xl bg-[rgba(3,7,18,0.30)] backdrop-blur-lg shadow-lg">
-          <Badge className="px-2.5 bg-primary-600 text-white-100 border-0 mb-3 hover:bg-primary-600">
+          <Badge className="px-2.5 bg-primary text-primary-foreground border-0 mb-3 hover:bg-primary">
             Design
           </Badge>
-          <h3 className="text-xl font-bold leading-normal text-white-100">
+          <h3 className="text-xl font-bold leading-normal text-white">
             Everything you need to know About UI/UX Design.
           </h3>
         </div>

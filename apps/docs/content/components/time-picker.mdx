@@ -31,7 +31,7 @@ The Time Picker relies on the `react-aria-components` and `react-stately` librar
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add time-picker
+npx @tailgrids/cli@latest add time-picker
 ```
 </Accordion>
 
@@ -128,8 +128,29 @@ Extends `Button` props from `react-aria-components`.
 | :---------- | :------- | :----------------------------------- |
 | `className` | `string` | Custom styles for the trigger button |
 
+### TimePickerPopover
+
+Popover container for the time picker columns. Extends `Popover` props from `react-aria-components`.
+
+| Prop        | Type              | Default | Description                                      |
+| :---------- | :---------------- | :------ | :----------------------------------------------- |
+| `placement` | `Placement`       | -       | Placement of the popover relative to the trigger |
+| `offset`    | `number`          | -       | Distance between the trigger and the popover     |
+| `children`  | `React.ReactNode` | -       | Popover content                                  |
+| `className` | `string`          | -       | Additional CSS classes                           |
+
+### TimePickerColumn
+
+Single scrollable column (`listbox`) for Hour, Minute, or Period selection. Extends `ListBox` props from `react-aria-components`.
+
+| Prop          | Type                      | Default | Description                                        |
+| :------------ | :------------------------ | :------ | :------------------------------------------------- |
+| `values`      | `string[]`                | -       | **Required.** List of selectable string values     |
+| `selectedKey` | `string`                  | -       | Currently selected value                           |
+| `onChange`    | `(value: string) => void` | -       | Callback fired when the column selection changes   |
+| `className`   | `string`                  | -       | Additional CSS classes                             |
 ## Accessibility
 
-- **Keyboard Support**: Users can navigate the popover columns using `Arrow` keys and select values with `Enter`.
-- **Screen Readers**: Uses `MenuTrigger` and `Popover` roles to ensure screen readers announce the interactive elements correctly.
-- **Focus Management**: Focus is moved into the popover when opened and returned to the trigger upon selection or dismissal.
+- **Keyboard Support**: `Arrow Up` / `Arrow Down` navigate values within a column (wrapping at the ends), `Tab` / `Shift + Tab` move between the Hour, Minute, and Period columns, `Enter` or `Space` selects the focused value, and `Home` / `End` jump to the first or last value. Typing digits or letters (e.g. `0`, `1`, `P`) jumps to the matching value.
+- **Screen Readers**: Each column is a `listbox` with a single-select `option` per value, labeled "Hour", "Minute", and "Period" inside the `MenuTrigger` popover.
+- **Focus Management**: Focus moves to the selected hour when the popover opens, and the popover stays open while adjusting hour, minute, and period. Pressing `Escape`, clicking outside, or activating the trigger closes it and returns focus to the trigger.

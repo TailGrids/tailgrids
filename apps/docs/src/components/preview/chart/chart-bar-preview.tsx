@@ -2,12 +2,18 @@
 
 import {
   ChartContainer,
+  type ChartConfig,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/core/chart";
+} from "@/registry/ui/chart";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" }
+} satisfies ChartConfig;
 
 export default function ChartBarPreview() {
   const data = [
@@ -20,8 +26,9 @@ export default function ChartBarPreview() {
   ];
 
   return (
-    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background-50 rounded">
+    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background rounded">
       <ChartContainer
+        config={chartConfig}
         initialDimension={{ width: 280, height: 160 }}
       >
         <BarChart data={data}>
@@ -34,18 +41,10 @@ export default function ChartBarPreview() {
             tickCount={6}
           />
           <YAxis axisLine={false} tickLine={false} />
-          <ChartTooltip content={<ChartTooltipContent indicator="square" />} />
-          <ChartLegend content={<ChartLegendContent />} />
-          <Bar
-            dataKey="desktop"
-            fill="#3758F9"
-            radius={[4, 4, 0, 0]}
-          />
-          <Bar
-            dataKey="mobile"
-            fill="#13C296"
-            radius={[4, 4, 0, 0]}
-          />
+          <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
+          <ChartLegend content={<ChartLegendContent indicator="dot" />} />
+          <Bar dataKey="desktop" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="mobile" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ChartContainer>
     </div>

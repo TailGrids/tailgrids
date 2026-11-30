@@ -8,7 +8,7 @@ import {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger
-} from "@/registry/core/navigation-menu";
+} from "@/registry/ui/navigation-menu";
 import Image from "next/image";
 
 export default function NavigationMenuPreview() {
@@ -23,7 +23,7 @@ export default function NavigationMenuPreview() {
                 <div className="row-span-3">
                   <NavigationMenuLink
                     href="/"
-                    className="in-data-[slot=navigation-menu-content]:h-full w-full bg-background-200 flex flex-col items-start justify-end gap-4 rounded-md no-underline outline-hidden select-none focus:shadow-md"
+                    className="in-data-[slot=navigation-menu-content]:h-full w-full bg-muted flex flex-col items-start justify-end gap-4 rounded-md no-underline outline-hidden select-none focus:shadow-md"
                   >
                     <Image
                       src={LogoLightMode}
@@ -41,10 +41,10 @@ export default function NavigationMenuPreview() {
                     />
 
                     <div>
-                      <div className="text-lg font-medium text-title-100">
+                      <div className="text-lg font-medium text-title">
                         Tailgrids UI
                       </div>
-                      <p className="text-sm leading-tight text-text-100">
+                      <p className="text-sm leading-tight text-muted-foreground">
                         Beautifully designed components built with Tailwind CSS.
                       </p>
                     </div>
@@ -55,10 +55,10 @@ export default function NavigationMenuPreview() {
                   href="/docs"
                   className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden"
                 >
-                  <div className="text-sm font-medium leading-none text-title-100">
+                  <div className="text-sm font-medium leading-none text-title">
                     Introduction
                   </div>
-                  <p className="line-clamp-2 text-sm leading-snug text-text-100">
+                  <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                     Re-usable components built using Base UI and Tailwind CSS.
                   </p>
                 </NavigationMenuLink>
@@ -67,10 +67,10 @@ export default function NavigationMenuPreview() {
                   href="/docs/installation"
                   className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden"
                 >
-                  <div className="text-sm font-medium leading-none text-title-100">
+                  <div className="text-sm font-medium leading-none text-title">
                     Installation
                   </div>
-                  <p className="line-clamp-2 text-sm leading-snug text-text-100">
+                  <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                     How to install dependencies and structure your app.
                   </p>
                 </NavigationMenuLink>
@@ -79,10 +79,10 @@ export default function NavigationMenuPreview() {
                   href="/docs/components/navigation-menu"
                   className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden"
                 >
-                  <div className="text-sm font-medium leading-none text-title-100">
+                  <div className="text-sm font-medium leading-none text-title">
                     Typography
                   </div>
-                  <p className="line-clamp-2 text-sm leading-snug text-text-100">
+                  <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                     Styles for headings, paragraphs, lists, etc.
                   </p>
                 </NavigationMenuLink>
@@ -100,10 +100,10 @@ export default function NavigationMenuPreview() {
                       href={component.href}
                       className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-hidden"
                     >
-                      <div className="text-sm font-medium leading-none text-title-100">
+                      <div className="text-sm font-medium leading-none text-title">
                         {component.title}
                       </div>
-                      <p className="line-clamp-2 text-sm leading-snug text-text-100">
+                      <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                         {component.description}
                       </p>
                     </NavigationMenuLink>

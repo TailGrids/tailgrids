@@ -1,0 +1,67 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 99,
+      "messageSubstring": "bg-background-100 → bg-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 100,
+      "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 101,
+      "messageSubstring": "bg-background-100 → bg-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 102,
+      "messageSubstring": "bg-background-soft-50 → bg-muted/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 103,
+      "messageSubstring": "bg-background-soft-50 → bg-muted/50 (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 194,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 199,
+      "messageSubstring": "border-base-50 → border-border/50 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`AccordionContent` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`AccordionItem` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`AccordionRoot` (`Accordion` in v3.1) comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`AccordionTrigger` comes from your customised accordion copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/accordion.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of accordion: could not replace with the v3.1 source; re-add with `tailgrids add accordion --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

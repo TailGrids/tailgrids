@@ -1,0 +1,43 @@
+{
+  "replaced": [
+    "src/components/tailgrids/aspect-ratio.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`ratio` preset names were removed: pass a number, e.g. `ratio={16 / 9}` (video 16/9, square 1, 4/3, 3/4, 21/9, 9/16, 3/2, 2/3)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`ratio` preset names were removed: pass a number, e.g. `ratio={16 / 9}` (video 16/9, square 1, 4/3, 3/4, 21/9, 9/16, 3/2, 2/3)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`ratio` preset names were removed: pass a number, e.g. `ratio={16 / 9}` (video 16/9, square 1, 4/3, 3/4, 21/9, 9/16, 3/2, 2/3)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`ratio` preset names were removed: pass a number, e.g. `ratio={16 / 9}` (video 16/9, square 1, 4/3, 3/4, 21/9, 9/16, 3/2, 2/3)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`customRatio` and `ratio` are both set; `ratio` is now a single number — keep the intended value and delete `customRatio`."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 16,
+      "messageSubstring": "dynamic value for `ratio` cannot be migrated automatically"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 17,
+      "messageSubstring": "spread props: cannot verify `ratio`/`customRatio` in spread"
+    }
+  ]
+}

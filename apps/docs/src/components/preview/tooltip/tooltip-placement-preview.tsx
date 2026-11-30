@@ -1,53 +1,52 @@
 "use client";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger
-} from "@/registry/core/tooltip";
+import { Tooltip, TooltipTrigger } from "@/registry/ui/tooltip";
+
+const triggerStyles =
+  "rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition hover:bg-accent";
 
 export default function TooltipPlacementPreview() {
   return (
-    <div className="w-full max-w-lg mx-auto flex flex-col items-center justify-center gap-6 p-8">
-      <h3 className="text-base font-semibold text-text-50 dark:text-text-200">
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center justify-center gap-6 p-8">
+      <h3 className="text-base font-semibold text-title">
         All Placements Example
       </h3>
 
-      <div className="grid w-full max-w-[320px] grid-cols-3 gap-4 rounded-lg border border-dashed border-base-200 p-6 dark:border-foreground-soft-200">
+      <div className="grid w-full max-w-[320px] grid-cols-3 gap-4 rounded-lg border border-dashed border-border p-6">
         <div className="col-start-2 flex justify-center">
-          <Tooltip placement="top">
-            <TooltipTrigger className="rounded-md border border-(--border-color-base-100) bg-background-50 px-4 py-2 text-sm font-medium text-text-50 shadow-sm transition hover:bg-background-soft-50 dark:border-white/10 dark:bg-foreground-50 dark:text-text-200 dark:hover:bg-foreground-soft-200">
-              Top
-            </TooltipTrigger>
-            <TooltipContent>Tooltip on top</TooltipContent>
-          </Tooltip>
+          <TooltipTrigger>
+            <button className={triggerStyles}>Top</button>
+            <Tooltip placement="top" offset={10}>
+              Tooltip on top
+            </Tooltip>
+          </TooltipTrigger>
         </div>
 
         <div className="col-start-1 flex items-center justify-center">
-          <Tooltip placement="left">
-            <TooltipTrigger className="rounded-md border border-(--border-color-base-100) bg-background-50 px-4 py-2 text-sm font-medium text-text-50 shadow-sm transition hover:bg-background-soft-50 dark:border-white/10 dark:bg-foreground-50 dark:text-text-200 dark:hover:bg-foreground-soft-200">
-              Left
-            </TooltipTrigger>
-            <TooltipContent>Tooltip on left</TooltipContent>
-          </Tooltip>
+          <TooltipTrigger>
+            <button className={triggerStyles}>Left</button>
+            <Tooltip placement="left" offset={10}>
+              Tooltip on left
+            </Tooltip>
+          </TooltipTrigger>
         </div>
 
         <div className="col-start-3 flex items-center justify-center">
-          <Tooltip placement="right">
-            <TooltipTrigger className="rounded-md border border-(--border-color-base-100) bg-background-50 px-4 py-2 text-sm font-medium text-text-50 shadow-sm transition hover:bg-background-soft-50 dark:border-white/10 dark:bg-foreground-50 dark:text-text-200 dark:hover:bg-foreground-soft-200">
-              Right
-            </TooltipTrigger>
-            <TooltipContent>Tooltip on right</TooltipContent>
-          </Tooltip>
+          <TooltipTrigger>
+            <button className={triggerStyles}>Right</button>
+            <Tooltip placement="right" offset={10}>
+              Tooltip on right
+            </Tooltip>
+          </TooltipTrigger>
         </div>
 
         <div className="col-start-2 flex justify-center">
-          <Tooltip placement="bottom">
-            <TooltipTrigger className="rounded-md border border-(--border-color-base-100) bg-background-50 px-4 py-2 text-sm font-medium text-text-50 shadow-sm transition hover:bg-background-soft-50 dark:border-white/10 dark:bg-foreground-50 dark:text-text-200 dark:hover:bg-foreground-soft-200">
-              Bottom
-            </TooltipTrigger>
-            <TooltipContent>Tooltip on bottom</TooltipContent>
-          </Tooltip>
+          <TooltipTrigger>
+            <button className={triggerStyles}>Bottom</button>
+            <Tooltip placement="bottom" offset={10}>
+              Tooltip on bottom
+            </Tooltip>
+          </TooltipTrigger>
         </div>
       </div>
     </div>

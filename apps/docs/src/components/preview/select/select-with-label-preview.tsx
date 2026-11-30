@@ -3,23 +3,19 @@
 import {
   Select,
   SelectContent,
-  SelectDescription,
-  SelectIndicator,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue
-} from "@/registry/core/select";
+} from "@/registry/ui/select";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
 
 export default function SelectWithLabelPreview() {
   return (
     <div className="flex w-full max-w-50 flex-col gap-4">
-      <Select>
-        <SelectLabel>Favorite Animal</SelectLabel>
-
+      <Select placeholder="Select a favorite animal">
+        <FieldLabel>Favorite Animal</FieldLabel>
         <SelectTrigger>
           <SelectValue />
-          <SelectIndicator />
         </SelectTrigger>
         <SelectContent>
           <SelectItem id="cat">Cat</SelectItem>
@@ -28,10 +24,9 @@ export default function SelectWithLabelPreview() {
           <SelectItem id="parrot">Parrot</SelectItem>
           <SelectItem id="rabbit">Rabbit</SelectItem>
         </SelectContent>
-
-        <SelectDescription>
+        <FieldDescription>
           Choose an animal that you like the most.
-        </SelectDescription>
+        </FieldDescription>
       </Select>
     </div>
   );

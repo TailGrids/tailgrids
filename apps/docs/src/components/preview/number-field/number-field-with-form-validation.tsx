@@ -1,13 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { FieldError, FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/core/number-field";
+} from "@/registry/ui/number-field";
 import { Minus, Plus } from "@tailgrids/icons";
 import { Form } from "react-aria-components";
 
@@ -33,7 +33,7 @@ export default function NumberFieldWithFormValidation() {
           name="tickets"
           minValue={1}
           maxValue={10}
-          required
+          isRequired
           validationBehavior="native"
           validate={v => {
             if (v == null) {
@@ -65,7 +65,7 @@ export default function NumberFieldWithFormValidation() {
           </FieldError>
         </NumberField>
 
-        <Button variant="primary" type="submit" className="mt-2">
+        <Button type="submit" className="mt-2">
           Submit
         </Button>
       </Form>

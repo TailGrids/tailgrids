@@ -2,12 +2,18 @@
 
 import {
   ChartContainer,
+  type ChartConfig,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/core/chart";
+} from "@/registry/ui/chart";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+
+const chartConfig = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" }
+} satisfies ChartConfig;
 
 export default function ChartLinePreview() {
   const data = [
@@ -20,8 +26,9 @@ export default function ChartLinePreview() {
   ];
 
   return (
-    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background-50 rounded">
+    <div className="w-80 p-4 md:p-8 md:w-140 aspect-video bg-background rounded">
       <ChartContainer
+        config={chartConfig}
         initialDimension={{ width: 280, height: 160 }}
       >
         <LineChart data={data}>
@@ -35,18 +42,18 @@ export default function ChartLinePreview() {
           />
           <YAxis axisLine={false} tickLine={false} />
           <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
-          <ChartLegend content={<ChartLegendContent />} />
+          <ChartLegend content={<ChartLegendContent indicator="line" />} />
           <Line
             dataKey="desktop"
             type="monotone"
-            stroke="#3758F9"
+            stroke="var(--chart-1)"
             strokeWidth={2}
             dot={false}
           />
           <Line
             dataKey="mobile"
             type="monotone"
-            stroke="#13C296"
+            stroke="var(--chart-2)"
             strokeWidth={2}
             dot={false}
           />

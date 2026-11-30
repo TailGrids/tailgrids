@@ -1,0 +1,47 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "fill-background-100 → fill-background (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/popover.tsx",
+      "line": 17,
+      "messageSubstring": "text-text-50 → text-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/popover.tsx",
+      "line": 17,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/popover.tsx",
+      "line": 34,
+      "messageSubstring": "fill-background-100 → fill-popover (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`Popover` comes from your customised popover copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`PopoverArrow` comes from your customised popover copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/popover.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of popover: could not replace with the v3.1 source; re-add with `tailgrids add popover --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

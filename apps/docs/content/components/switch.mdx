@@ -1,0 +1,140 @@
+---
+title: React Switch Components
+description: A React switch component for turning a setting on or off. An accessible on/off control built on React Aria, commonly used in settings and preferences.
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import SwitchBasicPreview from "@/components/preview/switch/switch-basic-preview";
+import SwitchControlledPreview from "@/components/preview/switch/switch-controlled-preview";
+import SwitchSizesPreview from "@/components/preview/switch/switch-sizes-preview";
+import SwitchVariantsPreview from "@/components/preview/switch/switch-variants-preview";
+import SwitchWithoutLabelPreview from "@/components/preview/switch/switch-without-label-preview";
+import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+# Switch
+
+The Switch component allows users to turn a setting **on or off**. It represents a binary choice and is typically used for preferences, feature flags, and configuration options.
+
+It was named `Toggle` in v3. It is built with React Aria Components' `Switch`, styled with Tailwind CSS and the Tailgrids theme tokens, and supports labels, two sizes, two visual variants, controlled and uncontrolled usage, and full keyboard and screen reader accessibility.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/switch/switch-basic-preview.tsx"
+  )}
+>
+  <SwitchBasicPreview />
+</ComponentPreview>
+
+## Installation
+
+<Accordions defaultValue="CLI">
+<Accordion title="CLI">
+Install the component using the Tailgrids CLI.
+
+```npm
+npx @tailgrids/cli@latest add switch
+```
+
+</Accordion>
+
+<Accordion title="Manual">
+Copy and paste the component code into your project.
+
+<CodeBlockCard
+snippet={getFileContent("/src/registry/core/switch.tsx")}
+lang="tsx"
+fileName="switch.tsx"
+  showLineNumbers
+/>
+</Accordion>
+</Accordions>
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/tailgrids/core/switch";
+
+export default function SwitchBasic() {
+  return <Switch defaultSelected>Enable Feature X</Switch>;
+}
+```
+
+## Examples
+
+### Sizes
+
+The switch comes in `sm` and `default` sizes. The default size is `sm`.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/switch/switch-sizes-preview.tsx"
+  )}
+>
+  <SwitchSizesPreview />
+</ComponentPreview>
+
+### Variants
+
+`variant="default"` is the standard switch. `variant="new"` is a Tailgrids variant with the thumb inset into a pill track.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/switch/switch-variants-preview.tsx"
+  )}
+>
+  <SwitchVariantsPreview />
+</ComponentPreview>
+
+### Label
+
+The label is the switch's `children`. When omitted, provide an accessible name using `aria-label`.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/switch/switch-without-label-preview.tsx"
+  )}
+>
+  <SwitchWithoutLabelPreview />
+</ComponentPreview>
+
+### Controlled State
+
+Use `isSelected` and `onChange` to control the switch. `onChange` receives the new boolean value.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/switch/switch-controlled-preview.tsx"
+  )}
+>
+  <SwitchControlledPreview />
+</ComponentPreview>
+
+## API Reference
+
+### Switch
+
+Extends React Aria's `Switch` props.
+
+| Prop              | Type                           | Default     | Description                                                          |
+| :---------------- | :----------------------------- | :---------- | :------------------------------------------------------------------- |
+| `variant`         | `'default' \| 'new'`           | `'default'` | The visual style of the switch.                                      |
+| `size`            | `'sm' \| 'default'`            | `'sm'`      | The size of the track and thumb.                                     |
+| `children`        | `ReactNode`                    | -           | The label displayed next to the switch.                              |
+| `isSelected`      | `boolean`                      | -           | The controlled state.                                                |
+| `defaultSelected` | `boolean`                      | -           | The initial state when uncontrolled.                                 |
+| `onChange`        | `(isSelected: boolean) => void` | -          | Called with the new state when it changes.                           |
+| `isDisabled`      | `boolean`                      | `false`     | Disables the switch.                                                 |
+| `isReadOnly`      | `boolean`                      | `false`     | Makes the switch read-only.                                          |
+| `className`       | `string`                       | -           | Additional CSS classes for the root element.                         |
+
+## Migrating from Toggle
+
+`npx @tailgrids/cli migrate` reports every `Toggle` import and usage. To update by hand: rename `Toggle` to `Switch`, move `label` into children, replace `checked` with `isSelected`, `disabled` with `isDisabled`, and `size="md"` with `size="default"`. `onChange` now receives a boolean instead of an event.
+
+## Accessibility
+
+- Built on React Aria's `Switch`, which renders a visually hidden `<input type="checkbox" role="switch">`.
+- Toggle the switch using the **Space** key when it is focused.
+- The visible label is associated automatically; without one, pass `aria-label`.
+- Focus, hover, disabled and invalid states are exposed as data attributes and styled with the theme tokens.

@@ -1,0 +1,42 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/tabs.tsx",
+      "line": 157,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/tabs.tsx",
+      "line": 238,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabContent` (`TabsContent` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabList` (`TabsList` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabRoot` (`Tabs` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`TabTrigger` (`TabsTrigger` in v3.1) comes from your customised tabs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/tabs.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of tabs: could not replace with the v3.1 source; re-add with `tailgrids add tabs --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

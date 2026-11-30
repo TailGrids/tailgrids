@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselApi
-} from "@/registry/core/carousel";
+} from "@/registry/ui/carousel";
 import * as React from "react";
 
 export default function CarouselApiPreview() {
@@ -34,7 +34,7 @@ export default function CarouselApiPreview() {
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index}>
-              <div className="flex aspect-video items-center justify-center rounded-2xl border border-color-base-100 bg-background-50 shadow-sm">
+              <div className="flex aspect-video items-center justify-center rounded-2xl border border-border bg-background shadow-sm">
                 <span className="text-4xl font-bold text-primary">
                   {index + 1}
                 </span>
@@ -42,10 +42,10 @@ export default function CarouselApiPreview() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselPrevious variant="default" appearance="outline" />
+        <CarouselNext variant="default" appearance="outline" />
       </Carousel>
-      <div className="py-2 text-center text-sm text-text-100 mt-4 tabular-nums">
+      <div className="py-2 text-center text-sm text-muted-foreground mt-4 tabular-nums">
         Slide {current} of {count}
       </div>
     </div>

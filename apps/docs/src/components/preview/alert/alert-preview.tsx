@@ -6,12 +6,12 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/core/alert";
+} from "@/registry/ui/alert";
 
 export function AlertPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">
-      <Alert status="success">
+      <Alert variant="success">
         <AlertIndicator />
         <AlertContent>
           <AlertTitle>Success</AlertTitle>

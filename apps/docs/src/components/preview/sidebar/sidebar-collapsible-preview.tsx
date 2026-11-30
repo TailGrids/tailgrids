@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/core/button";
+import { Button } from "@/registry/ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -13,7 +13,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger
-} from "@/registry/core/sidebar";
+} from "@/registry/ui/sidebar";
 import {
   AngleDoubleLeft,
   BarChart2,
@@ -29,17 +29,17 @@ export default function SidebarCollapsiblePreview() {
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      <div className="flex items-center gap-2 mb-2 p-2 rounded-lg bg-base-100">
-        <label className="mr-2 text-sm text-title-50 font-medium">
-          {" "}
+      <div className="flex items-center gap-2 mb-2 p-2 rounded-lg bg-muted">
+        <label className="mr-2 text-sm text-title font-medium">
           Collapsible modes:
         </label>
         <div className="flex items-center gap-2">
           {(["offcanvas", "icon"] as const).map(t => (
             <Button
               key={t}
-              onClick={() => setCollapsibleType(t)}
-              appearance={collapsibleType === t ? "fill" : "outline"}
+              onPress={() => setCollapsibleType(t)}
+              appearance={collapsibleType === t ? "default" : "outline"}
+              size="sm"
               className="py-1 capitalize"
             >
               {t}
@@ -48,13 +48,13 @@ export default function SidebarCollapsiblePreview() {
         </div>
       </div>
 
-      <div className="flex h-100 w-full border border-base-200 bg-background-100 overflow-hidden rounded-md">
+      <div className="flex h-100 w-full border border-border bg-background overflow-hidden rounded-md">
         <SidebarProvider defaultOpen={true}>
           <Sidebar collapsible={collapsibleType}>
             <SidebarHeader>
               <p className="flex items-center gap-2 h-8 w-full group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center">
                 <Layout5 className="size-5 shrink-0" />
-                <span className="group-data-[collapsible=icon]:hidden truncate font-semibold">
+                <span className="group-data-[collapsible=icon]:hidden truncate font-semibold text-title">
                   Collapsible App
                 </span>
               </p>
@@ -90,19 +90,19 @@ export default function SidebarCollapsiblePreview() {
           </Sidebar>
 
           <div className="flex flex-1 flex-col">
-            <header className="flex h-14 items-center gap-4 border-b border-base-200 bg-background-100 px-6">
+            <header className="flex h-14 items-center gap-4 border-b border-border bg-background px-6">
               <SidebarTrigger>
                 <AngleDoubleLeft className="group-data-[sidebar=closed]/sidebar-wrapper:rotate-180 duration-300" />
               </SidebarTrigger>
 
-              <p className="text-sm font-semibold capitalize">
+              <p className="text-sm font-semibold capitalize text-title">
                 {collapsibleType} style
               </p>
             </header>
 
-            <main className="flex-1 overflow-auto p-6 bg-background-50">
-              <div className="h-full rounded-xl border border-dashed border-base-200 p-4">
-                <p className="text-sm text-text-400">
+            <main className="flex-1 overflow-auto p-6 bg-background">
+              <div className="h-full rounded-xl border border-dashed border-border p-4">
+                <p className="text-sm text-muted-foreground">
                   {collapsibleType === "icon" &&
                     "When clicking the trigger, the sidebar shrinks to icons. Tooltips will appear on hover."}
                   {collapsibleType === "offcanvas" &&

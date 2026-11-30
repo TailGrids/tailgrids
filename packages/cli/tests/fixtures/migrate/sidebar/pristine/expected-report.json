@@ -1,0 +1,11 @@
+{
+  "replaced": ["src/components/tailgrids/sidebar.tsx"],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 41,
+      "messageSubstring": "`onClick` was removed from SidebarTrigger"
+    }
+  ]
+}

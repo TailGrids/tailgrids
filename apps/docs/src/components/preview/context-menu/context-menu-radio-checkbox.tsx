@@ -2,60 +2,62 @@
 
 import {
   ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
   ContextMenuGroup,
+  ContextMenuItem,
   ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuTrigger
-} from "@/registry/core/context-menu";
+} from "@/registry/ui/context-menu";
 import * as React from "react";
 
+function toSet(keys: "all" | Iterable<React.Key>) {
+  return new Set<string>(
+    keys === "all" ? [] : [...keys].map(key => String(key))
+  );
+}
+
 export function ContextMenuRadioCheckbox() {
-  const [showBookmarks, setShowBookmarks] = React.useState(true);
-  const [showFullURLs, setShowFullURLs] = React.useState(false);
-  const [theme, setTheme] = React.useState("system");
+  const [bookmarks, setBookmarks] = React.useState<Set<string>>(
+    new Set(["bookmarks"])
+  );
+  const [theme, setTheme] = React.useState<Set<string>>(new Set(["system"]));
 
   return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border-color-base-100 text-sm">
-        Right click for settings
+    <div className="flex flex-col gap-6 sm:flex-row w-full">
+      <ContextMenuTrigger className="flex h-37.5 w-1/2 max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
+        Right click for checkboxes
+        <ContextMenu
+          className="w-64"
+          selectionMode="multiple"
+          selectedKeys={bookmarks}
+          onSelectionChange={keys => setBookmarks(toSet(keys))}
+        >
+          <ContextMenuGroup>
+            <ContextMenuLabel>Page Settings</ContextMenuLabel>
+            <ContextMenuItem id="bookmarks">Show Bookmarks Bar</ContextMenuItem>
+            <ContextMenuItem id="urls">Show Full URLs</ContextMenuItem>
+          </ContextMenuGroup>
+        </ContextMenu>
       </ContextMenuTrigger>
 
-      <ContextMenuContent className="w-64">
-        <ContextMenuGroup>
-          <ContextMenuLabel>Page Settings</ContextMenuLabel>
-          <ContextMenuCheckboxItem
-            checked={showBookmarks}
-            onCheckedChange={setShowBookmarks}
-          >
-            Show Bookmarks Bar
-          </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem
-            checked={showFullURLs}
-            onCheckedChange={setShowFullURLs}
-          >
-            Show Full URLs
-          </ContextMenuCheckboxItem>
-        </ContextMenuGroup>
-
-        <ContextMenuSeparator />
-
-        <ContextMenuGroup>
-          <ContextMenuLabel>Appearance</ContextMenuLabel>
-          <ContextMenuRadioGroup value={theme} onValueChange={setTheme}>
-            <ContextMenuRadioItem value="light">
-              Light Mode
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem value="dark">Dark Mode</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="system">
-              System Default
-            </ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      <ContextMenuTrigger className="flex h-37.5 w-full max-w-75 items-center justify-center rounded-md border border-dashed border-border text-sm">
+        Right click for options
+        <ContextMenu
+          className="w-64"
+          selectionMode="single"
+          selectedKeys={theme}
+          onSelectionChange={keys => setTheme(toSet(keys))}
+        >
+          <ContextMenuGroup>
+            <ContextMenuLabel>Appearance</ContextMenuLabel>
+            <ContextMenuItem id="light">Light Mode</ContextMenuItem>
+            <ContextMenuItem id="dark">Dark Mode</ContextMenuItem>
+            <ContextMenuItem id="system">System Default</ContextMenuItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuItem>Reset to Defaults</ContextMenuItem>
+        </ContextMenu>
+      </ContextMenuTrigger>
+    </div>
   );
 }

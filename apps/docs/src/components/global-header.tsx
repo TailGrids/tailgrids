@@ -10,7 +10,6 @@ import {
   SunIcon,
   XIcon
 } from "@/icons";
-import { useThemeStore } from "@/store/useThemeStore";
 import { MenuHamburger1 } from "@tailgrids/icons";
 import { useSidebar } from "fumadocs-ui/provider";
 import { useTheme } from "next-themes";
@@ -26,12 +25,9 @@ export default function GlobalHeader() {
   const { theme, setTheme } = useTheme();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const setSandboxTheme = useThemeStore(state => state.setTheme);
 
   const handleThemeToggle = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    setSandboxTheme(nextTheme);
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   useEffect(() => {
@@ -134,7 +130,7 @@ export default function GlobalHeader() {
                 <div className="flex items-center gap-4">
                   <a
                     href="https://tailgrids.com/signin"
-                    className="text-gray-700 dark:text-gray-400 font-medium text-base hover:text-tg-text-color-secondary"
+                    className="text-gray-700 dark:text-gray-400 font-medium text-base hover:text-gray-500"
                   >
                     Account
                   </a>
@@ -155,7 +151,7 @@ export default function GlobalHeader() {
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
-                className="md:hidden text-gray-700 dark:text-gray-300 hover:text-primary-500"
+                className="md:hidden text-gray-700 dark:text-gray-300 hover:text-primary"
               >
                 <MenuHamburger1 className="size-6" />
               </button>

@@ -1,0 +1,27 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/breadcrumbs.tsx",
+      "line": 25,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/breadcrumbs.tsx",
+      "line": 52,
+      "messageSubstring": "bg-text-200 → bg-muted-foreground/60 (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`Breadcrumbs` comes from your customised breadcrumbs copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/breadcrumbs.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of breadcrumbs: could not replace with the v3.1 source; re-add with `tailgrids add breadcrumbs --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

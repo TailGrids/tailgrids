@@ -2,7 +2,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/core/collapsible";
+} from "@/registry/ui/collapsible";
 import { CheckCircle1 } from "@tailgrids/icons";
 
 const logs: { text: string; ok: boolean }[] = [
@@ -22,19 +22,19 @@ export default function CollapsibleWithIconPreview() {
     <div className="w-full max-w-lg">
       <Collapsible>
         <CollapsibleTrigger>
-          <CheckCircle1 className="size-5 shrink-0 text-success-500" />
+          <CheckCircle1 className="size-5 shrink-0 text-success" />
           <span className="flex-1">Build &amp; Deploy</span>
-          <span className="rounded-full bg-background-soft-100 px-2 py-0.5 text-xs font-normal text-text-100">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
             42s
           </span>
         </CollapsibleTrigger>
 
-        <CollapsibleContent className="group-data-expanded:border-t border-base-100 group-data-expanded:pt-4">
-          <code className="block rounded-lg bg-background-soft-50 p-4 font-mono text-xs leading-6">
+        <CollapsibleContent className="group-data-expanded:border-t border-border group-data-expanded:pt-4">
+          <code className="block rounded-lg bg-muted/50 p-4 font-mono text-xs leading-6">
             {logs.map((log, i) => (
               <div
                 key={i}
-                className={log.ok ? "text-success-500" : "text-text-100"}
+                className={log.ok ? "text-success" : "text-muted-foreground"}
               >
                 {log.text}
               </div>

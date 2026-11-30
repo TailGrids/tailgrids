@@ -1,18 +1,17 @@
 "use client";
 
-import { Description } from "@/registry/core/description";
-import { Input } from "@/registry/core/input";
-import { Label } from "@/registry/core/label";
-import { TextField } from "@/registry/core/text-field";
+import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function DescriptionPreview() {
   return (
-    <TextField className="max-w-sm w-full mx-auto grid gap-2">
-      <Label>Email</Label>
+    <TextField className="mx-auto w-full max-w-sm">
+      <FieldLabel>Email</FieldLabel>
       <Input placeholder="Enter your email" />
-      <Description>
+      <FieldDescription>
         We will never share your email with anyone else.
-      </Description>
+      </FieldDescription>
     </TextField>
   );
 }

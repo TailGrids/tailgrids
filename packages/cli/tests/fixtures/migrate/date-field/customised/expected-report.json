@@ -1,0 +1,42 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/date-field.tsx",
+      "line": 69,
+      "messageSubstring": "data-focus-within:border-input-primary-focus-border → data-focus-within:border-ring/50"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`DateField` comes from your customised date-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`DateInput` comes from your customised date-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`DateSegment` comes from your customised date-field copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/date-field.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of date-field"
+    },
+    {
+      "file": "src/components/tailgrids/date-field.tsx",
+      "line": 69,
+      "messageSubstring": "`data-focus-within:ring-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    },
+    {
+      "file": "src/components/tailgrids/date-field.tsx",
+      "line": 111,
+      "messageSubstring": "`bg-input-primary-focus-border/20` has an opacity suffix; migrate manually: Brand focus border (primary-300). `border-` → `border-ring/50`; `ring-X/20` → `ring-ring/20`; `bg-X/20` → `bg-ring/20`."
+    }
+  ]
+}

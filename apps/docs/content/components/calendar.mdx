@@ -19,7 +19,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 The React Calendar component lets users pick a date from an accessible grid of days. It is a good fit for scheduling, bookings, reminders, and any interface where date selection needs to stay clear and keyboard-friendly.
 
-It is built on top of **React Aria Components** and our Tailwind-styled registry wrapper in `calendar.tsx`. That wrapper adds a polished header, month navigation, a year picker, and accessible day cells with state-driven styling.
+It is built on **React Aria Components** and follows the shadcn React Aria `calendar` API: a single `Calendar` renders the header, month navigation, caption and grid. Custom cells go through `renderCell`, and the styling only uses the Tailgrids theme tokens (`popover`, `primary`, `accent`, `muted-foreground`, …).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -36,7 +36,7 @@ It is built on top of **React Aria Components** and our Tailwind-styled registry
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add calendar
+npx @tailgrids/cli@latest add calendar
 ```
 
 </Accordion>
@@ -48,7 +48,7 @@ The Calendar component is built on `react-aria-components` and uses date utiliti
 npm i react-aria-components @internationalized/date @tailgrids/icons class-variance-authority
 ```
 
-Copy the component code into your project. The registry exports `Calendar`, `CalendarHeader`, `NavButton`, `CalendarYearPicker`, `CalendarGrid`, `CalendarGridHeader`, `CalendarGridBody`, and `CalendarCell`.
+Copy the component code into your project. `Calendar` also needs `buttonVariants` from the Button component.
 
 <CodeBlockCard
   snippet={getFileContent("/src/registry/core/calendar.tsx")}
@@ -59,39 +59,16 @@ Copy the component code into your project. The registry exports `Calendar`, `Cal
 </Accordion>
 </Accordions>
 
-## Anatomy
+## Usage
 
-Import the building blocks and compose the calendar.
+`Calendar` is a single component. Give it an accessible label or a `Label`, and control the value with `value` / `onChange`.
 
 ```tsx
-import {
-  Calendar,
-  CalendarHeader,
-  NavButton,
-  CalendarYearPicker,
-  CalendarGrid,
-  CalendarGridHeader,
-  CalendarGridBody,
-  CalendarCell
-} from "@/components/tailgrids/core/calendar";
+import { Calendar } from "@/components/tailgrids/core/calendar";
 
-export default function CalendarExample() {
-  return (
-    <Calendar aria-label="Choose a date">
-      <CalendarHeader>
-        <NavButton slot="previous" />
-        <CalendarYearPicker />
-        <NavButton slot="next" />
-      </CalendarHeader>
-      <CalendarGrid>
-        <CalendarGridHeader />
-        <CalendarGridBody>
-          {date => <CalendarCell date={date} />}
-        </CalendarGridBody>
-      </CalendarGrid>
-    </Calendar>
-  );
-}
+export const CalendarExample = () => (
+  <Calendar aria-label="Choose a date" />
+);
 ```
 
 ## Examples
@@ -146,7 +123,7 @@ Use `isDateUnavailable` for marking specific dates, such as weekends, as unavail
 
 ### Cell Indicator
 
-Because `CalendarCell` accepts `className`, you can add a visual marker for selected or important dates without changing the component API.
+Pass `renderCell` to decorate individual dates without leaving the `Calendar` API. The callback receives the React Aria cell render props and the default children.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -158,7 +135,7 @@ Because `CalendarCell` accepts `className`, you can add a visual marker for sele
 
 ### Validation
 
-Calendar component state can be used to implement custom validation logic according to your application's needs.
+Calendar state can be used to implement custom validation logic according to your application's needs.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -168,9 +145,9 @@ Calendar component state can be used to implement custom validation logic accord
   <CalendarValidationPreview />
 </ComponentPreview>
 
-### Year Picker
+### Month and Year Dropdown
 
-Use `CalendarYearPicker` component that opens a year menu and updates the focused date. This is a wrapper-specific addition and is not part of React Aria's base `Calendar` API.
+Use `captionLayout="dropdown"` to replace the caption with month and year selects.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -179,6 +156,18 @@ Use `CalendarYearPicker` component that opens a year menu and updates the focuse
 >
   <CalendarYearPickerPreview />
 </ComponentPreview>
+
+### Multiple Months
+
+Use `numberOfMonths` to render more than one month at a time.
+
+```tsx
+import { Calendar } from "@/components/tailgrids/core/calendar";
+
+export const TwoMonthCalendar = () => (
+  <Calendar aria-label="Choose a date" numberOfMonths={2} />
+);
+```
 
 ### International Calendar
 
@@ -198,115 +187,48 @@ See [here](https://react-aria.adobe.com/Calendar#international-calendars) for mo
 
 ### Calendar
 
-The root component wraps React Aria’s `Calendar` but exposes the registry wrapper props below.
+The root component wraps React Aria's `Calendar` and exposes the wrapper props below. It also renders the header, caption and grid.
 
-| Prop                  | Type                                                          | Default      | Description                                  |
-| :-------------------- | :------------------------------------------------------------ | :----------- | :------------------------------------------- |
-| `value`               | `DateValue \| null`                                           | —            | Controlled selected date                     |
-| `defaultValue`        | `DateValue \| null`                                           | —            | Initial selected date for uncontrolled usage |
-| `onChange`            | `(value: DateValue \| null) => void`                          | —            | Called when the selected date changes        |
-| `minValue`            | `DateValue`                                                   | —            | Lowest selectable date                       |
-| `maxValue`            | `DateValue`                                                   | —            | Highest selectable date                      |
-| `isDateUnavailable`   | `(date: DateValue) => boolean`                                | —            | Marks specific dates as unavailable          |
-| `disabled`            | `boolean`                                                     | `false`      | Disables the entire calendar                 |
-| `readonly`            | `boolean`                                                     | `false`      | Prevents changing the selected date          |
-| `focusedValue`        | `DateValue \| null`                                           | —            | Controlled focused date                      |
-| `defaultFocusedValue` | `DateValue \| null`                                           | —            | Initial focused date                         |
-| `pageBehavior`        | `"visible" \| "single"`                                       | `"visible"`  | Controls how paging advances                 |
-| `firstDayOfWeek`      | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | locale-based | Overrides the first weekday                  |
-| `className`           | `string`                                                      | —            | Additional classes applied to the root       |
-| `children`            | `ReactNode`                                                   | —            | Calendar content                             |
+| Prop                  | Type                                                                     | Default     | Description                                                       |
+| :-------------------- | :----------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------- |
+| `value`               | `DateValue \| null`                                                      | —           | Controlled selected date                                          |
+| `defaultValue`        | `DateValue \| null`                                                      | —           | Initial selected date for uncontrolled usage                      |
+| `onChange`            | `(value: DateValue \| null) => void`                                     | —           | Called when the selected date changes                             |
+| `minValue`            | `DateValue`                                                              | —           | Lowest selectable date                                            |
+| `maxValue`            | `DateValue`                                                              | —           | Highest selectable date                                           |
+| `isDateUnavailable`   | `(date: DateValue) => boolean`                                           | —           | Marks specific dates as unavailable                               |
+| `isDisabled`          | `boolean`                                                                | `false`     | Disables the entire calendar                                      |
+| `isReadOnly`          | `boolean`                                                                | `false`     | Prevents changing the selected date                               |
+| `focusedValue`        | `DateValue \| null`                                                      | —           | Controlled focused date                                           |
+| `defaultFocusedValue` | `DateValue \| null`                                                      | —           | Initial focused date                                              |
+| `pageBehavior`        | `"visible" \| "single"`                                                  | `"visible"` | Controls how paging advances                                      |
+| `firstDayOfWeek`      | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'`            | locale-based | Overrides the first weekday                                       |
+| `numberOfMonths`      | `number`                                                                 | `1`         | Number of months rendered at once                                 |
+| `captionLayout`       | `"label" \| "dropdown"`                                                  | `"label"`   | Renders the caption as text or as month/year dropdowns            |
+| `buttonVariant`       | `Button["variant"]`                                                      | `"ghost"`   | Variant of the previous/next month buttons                        |
+| `headerFormat`        | `Intl.DateTimeFormatOptions`                                             | —           | Caption formatting options                                        |
+| `renderCell`          | `(props) => ReactNode`                                                   | —           | Custom cell renderer; receives the React Aria render props        |
+| `className`           | `string`                                                                 | —           | Additional classes applied to the root                            |
 
-### CalendarHeader
-
-The header wrapper used for navigation and month/year controls. This is a Tailgrids registry wrapper around a native `<header>` element, not a React Aria component.
-
-| Prop        | Type        | Default | Description               |
-| :---------- | :---------- | :------ | :------------------------ |
-| `className` | `string`    | —       | Additional header classes |
-| `children`  | `ReactNode` | —       | Header content            |
-
-### NavButton
-
-The previous and next month buttons. Labels are fixed to `Previous month` and `Next month` in the registry wrapper.
-
-| Prop         | Type                   | Default        | Description                      |
-| :----------- | :--------------------- | :------------- | :------------------------------- |
-| `slot`       | `"previous" \| "next"` | —              | Chooses the navigation direction |
-| `className`  | `string`               | —              | Additional button classes        |
-| `aria-label` | `string`               | auto-generated | Accessible label for the button  |
-
-### CalendarHeading
-
-The centered month and year heading used inside the header row. This is a direct wrapper around React Aria’s `Heading` component.
-
-| Prop        | Type     | Default | Description                |
-| :---------- | :------- | :------ | :------------------------- |
-| `className` | `string` | —       | Additional heading classes |
-
-### CalendarYearPicker
-
-An in-header year picker driven by `CalendarStateContext`. This is a Tailgrids-specific control and is not part of React Aria’s public `Calendar` API.
-
-| Prop        | Type     | Default | Description                |
-| :---------- | :------- | :------ | :------------------------- |
-| `className` | `string` | —       | Additional trigger classes |
-
-### CalendarGrid
-
-Wraps React Aria’s `CalendarGrid` for each visible month.
-
-| Prop           | Type                                                                  | Default    | Description                                          |
-| :------------- | :-------------------------------------------------------------------- | :--------- | :--------------------------------------------------- |
-| `children`     | `ReactElement \| ReactElement[] \| (date: DateValue) => ReactElement` | —          | Renders calendar cells or custom grid children       |
-| `weekdayStyle` | `"narrow" \| "short" \| "long"`                                       | `"narrow"` | Controls weekday label formatting in the grid header |
-| `className`    | `string`                                                              | —          | Additional grid classes                              |
-
-### CalendarGridHeader
-
-Renders the weekday labels for a month grid.
-
-| Prop       | Type                         | Default | Description                                     |
-| :--------- | :--------------------------- | :------ | :---------------------------------------------- |
-| `children` | `(day: string) => ReactNode` | —       | Renders a `CalendarHeaderCell` for each weekday |
-
-### CalendarGridBody
-
-Renders the calendar week rows and day cells.
-
-| Prop       | Type                             | Default | Description                            |
-| :--------- | :------------------------------- | :------ | :------------------------------------- |
-| `children` | `(date: DateValue) => ReactNode` | —       | Renders a `CalendarCell` for each date |
-
-### CalendarCell
-
-Renders a date cell using React Aria’s calendar cell state.
-
-| Prop           | Type        | Default | Description                                      |
-| :------------- | :---------- | :------ | :----------------------------------------------- |
-| `date`         | `DateValue` | —       | The date represented by the cell                 |
-| `className`    | `string`    | —       | Additional classes applied to the day pill       |
-| `disabled`     | `boolean`   | —       | Overrides the disabled state data attribute      |
-| `focusVisible` | `boolean`   | —       | Overrides the focus-visible state data attribute |
-| `outsideMonth` | `boolean`   | —       | Overrides the outside-month state data attribute |
-| `pressed`      | `boolean`   | —       | Overrides the pressed state data attribute       |
-| `selected`     | `boolean`   | —       | Overrides the selected state data attribute      |
-
-Data attributes exposed by the cell content:
-
-| Attribute            | Meaning                                                       |
-| :------------------- | :------------------------------------------------------------ |
-| `data-selected`      | The date is selected                                          |
-| `data-disabled`      | The date is disabled by `minValue`, `maxValue`, or `disabled` |
-| `data-focus-visible` | The date has keyboard focus                                   |
-| `data-outside-month` | The date belongs to a different month in the grid             |
-| `data-pressed`       | The cell is being pressed                                     |
+`Calendar` exports `calendarVariants` and `calendarCellVariants` (the `cva` definitions) so other components can reuse the styles.
 
 Visit React Aria's [Calendar](https://react-aria.adobe.com/Calendar#api) documentation for more information.
 
+## Composition
+
+```
+Calendar
+├── header (internal)      — Previous/next navigation + caption (or dropdowns)
+└── grid (internal)        — Weekday header + day cells
+    └── cell (internal)    — `renderCell` overrides the contents
+```
+
+- `Calendar` owns the whole layout, so an invalid or read-only state is expressed through props rather than composition.
+- Use `renderCell` to add indicators or custom content to a day cell.
+- Use `Field`/`Label` around `Calendar` when it is part of a form control.
 ## Accessibility
 
 - **Keyboard support:** Users can move between days with arrow keys and activate dates with `Enter` or `Space`.
 - **Screen reader support:** React Aria provides the correct calendar roles, labels, and state announcements.
 - **Disabled and unavailable states:** Disabled dates cannot be focused or selected, while unavailable dates remain focusable but blocked from selection.
-- **Year navigation:** The custom year picker updates focused calendar state instead of bypassing it.
+- **Captions:** The month/year caption is exposed as a heading; the dropdown layout uses labelled listboxes.

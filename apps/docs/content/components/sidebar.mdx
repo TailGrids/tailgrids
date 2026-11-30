@@ -14,9 +14,9 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 The React Sidebar component lets users navigate an application's sections via a side menu. It is commonly used in dashboards, admin panels, and multi-page apps.
 
-It allows users to access links, expand nested menus, and collapse the sidebar to save space. For example, users can switch between sections like dashboard, settings, and reports using grouped navigation items.
+It allows users to access links, expand nested menus, and collapse the sidebar to save space. It follows the shadcn React Aria sidebar API — the same exported parts, `data-slot` attributes and `sidebarMenuButtonVariants` — built on React Aria and Tailwind CSS. It supports collapsible layouts, off-canvas mobile behavior, keyboard shortcuts, and accessible navigation.
 
-Built with React and styled with Tailwind CSS, it supports collapsible layouts, off-canvas mobile behavior, keyboard shortcuts, and accessible navigation.
+The sidebar is themed with its own `--sidebar-*` CSS variables (light and `.dark`), which ship with this page rather than the theme stylesheet.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -32,8 +32,10 @@ Built with React and styled with Tailwind CSS, it supports collapsible layouts, 
 <Accordion title="CLI">
 Install the component using the Tailgrids CLI.
 ```npm
-npx @tailgrids/cli add sidebar
+npx @tailgrids/cli@latest add sidebar
 ```
+
+The CLI also writes the `--sidebar-*` variables into your main stylesheet. If it cannot find one, add them by hand with the block below.
 
 </Accordion>
 
@@ -52,6 +54,44 @@ Copy and paste the following component code into your project.
   fileName="sidebar.tsx"
   showLineNumbers
 />
+
+Add the sidebar variables to your main CSS file. They are defined for light mode and `.dark`, and mapped to Tailwind with `@theme inline`:
+
+```css title="globals.css"
+:root {
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.52 0.017 264.418);
+  --sidebar-primary: oklch(0.544 0.241 267.876);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.21 0.034 263.436 / 5%);
+  --sidebar-accent-foreground: oklch(0.21 0.034 263.436);
+  --sidebar-border: oklch(0.928 0.006 264.531);
+  --sidebar-ring: oklch(0.544 0.241 267.876);
+}
+
+.dark {
+  --sidebar: oklch(0.21 0.032 264.665);
+  --sidebar-foreground: oklch(0.707 0.022 261.749);
+  --sidebar-primary: oklch(0.544 0.241 267.876);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0 / 7%);
+  --sidebar-accent-foreground: oklch(1 0 0 / 90%);
+  --sidebar-border: oklch(0.373 0.034 260.169 / 70%);
+  --sidebar-ring: oklch(0.646 0.183 267.813);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+```
+
 </Accordion>
 </Accordions>
 
@@ -89,10 +129,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
 Here are the most critical components supplied in the Sidebar registry and how they function:
 
-- **`SidebarProvider`**: Handles collapsible state, mobile viewport tracking, cookie persistence, and keyboard shortcuts (`CMD + B` / `CTRL + B`). You must wrap your application navigation inside this component.
-- **`Sidebar`**: The actual physical sidebar container. It listens to the `SidebarProvider` to smoothly expand/collapse or shrink into an icon list based on your `collapsible` parameters.
-- **`SidebarGroup` & `SidebarGroupLabel`**: Semantically groups related navigational lists logically (e.g., "Settings", "Marketing"). Group labels gracefully fade out when the sidebar is minimized to icon layout.
-- **`SidebarMenuButton`**: Primary navigation element inside lists. Use this for actual links because it automatically hooks into `isActive` states and correctly registers contextual hover `tooltip` components when the sidebar operates in `icon` collapsed mode. You can use the `render` prop to wrap Next.js `<Link>` elements transparently or replace the `<button>` tag with an `<a>` or `<Link>` tag.
+- **`SidebarProvider`**: Handles collapsible state, mobile viewport tracking, cookie persistence, and keyboard shortcuts (`CMD + B` / `CTRL + B`). You must wrap your application navigation inside this component. Read the state with `useSidebar()`.
+- **`Sidebar`**: The physical sidebar container. It listens to the `SidebarProvider` to smoothly expand/collapse or shrink into an icon list based on your `collapsible` parameter, and renders as an off-canvas `Dialog` on mobile.
+- **`SidebarGroup` & `SidebarGroupLabel`**: Semantically groups related navigational lists logically (e.g., "Settings", "Marketing"). Group labels gracefully fade out when the sidebar is minimized to icon layout. Add a `SidebarGroupAction` for a group-level button.
+- **`SidebarMenuButton`**: Primary navigation element inside lists. Pass `href` for a link or omit it for a button; it automatically hooks into `isActive` state and correctly registers its `tooltip` when the sidebar operates in `icon` collapsed mode.
+- **`SidebarMenuAction` / `SidebarMenuBadge`**: The trailing action button and badge inside a menu item.
+- **`SidebarInset`**, **`SidebarSeparator`**, **`SidebarInput`**, **`SidebarMenuSkeleton`**, **`SidebarRail`**: Supporting parts for the inset layout, dividers, search inputs, loading states and the drag rail.
 
 ## Examples
 
@@ -124,6 +166,7 @@ The `collapsible` prop allows configuring the exact behavior when the `SidebarTr
 
 - `icon` (default here): Shrinks the sidebar minimally to the width of the navigation icons. `SidebarMenuButton` wrappers detect this and gracefully show their `tooltip` props on hover to keep links identifiable.
 - `offcanvas`: Completely slides the sidebar out of the user's viewport on desktop, freeing up maximum space.
+- `none`: Renders a static, non-collapsible sidebar (mobile sheet is skipped).
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -152,12 +195,12 @@ The root component that manages the sidebar state, mobile responsiveness, and ke
 
 The main container for the sidebar, handling visual variants and collapsible behavior.
 
-| Prop                   | Type                                 | Default       | Description                                          |
-| :--------------------- | :----------------------------------- | :------------ | :--------------------------------------------------- |
-| `side`                 | `'left' \| 'right'`                  | `'left'`      | The side of the screen the sidebar is positioned on. |
-| `variant`              | `'sidebar' \| 'floating' \| 'inset'` | `'sidebar'`   | The visual variant of the sidebar.                   |
-| `collapsible`          | `'offcanvas' \| 'icon'`              | `'offcanvas'` | The behavior of the sidebar when collapsed.          |
-| `showSheetCloseButton` | `boolean`                            | `true`        | Whether to show the close button in the sheet.       |
+| Prop                   | Type                                            | Default       | Description                                          |
+| :--------------------- | :---------------------------------------------- | :------------ | :--------------------------------------------------- |
+| `side`                 | `'left' \| 'right'`                             | `'left'`      | The side of the screen the sidebar is positioned on. |
+| `variant`              | `'sidebar' \| 'floating' \| 'inset'`            | `'sidebar'`   | The visual variant of the sidebar.                   |
+| `collapsible`          | `'offcanvas' \| 'icon' \| 'none'`               | `'offcanvas'` | The behavior of the sidebar when collapsed.          |
+| `showSheetCloseButton` | `boolean`                                       | `true`        | Whether to show the close button in the mobile sheet. |
 
 | Data Attribute     | Value                                | Description                                                  |
 | :----------------- | :----------------------------------- | :----------------------------------------------------------- |
@@ -165,129 +208,48 @@ The main container for the sidebar, handling visual variants and collapsible beh
 | `data-collapsible` | `"offcanvas" \| "icon"`              | The collapsible mode currently active (only when collapsed). |
 | `data-variant`     | `"sidebar" \| "floating" \| "inset"` | The active visual variant.                                   |
 | `data-side`        | `"left" \| "right"`                  | The active side position.                                    |
-| `data-sidebar`     | `"sidebar"`                          | Identifies the sidebar element (mobile).                     |
 | `data-mobile`      | `"true"`                             | Applied when the viewport is mobile.                         |
 
 ### SidebarTrigger
 
-A button component used to toggle the sidebar's open/collapsed state.
+A React Aria `Button` that toggles the sidebar's open/collapsed state.
 
-| Prop        | Type                                | Default | Description                            |
-| :---------- | :---------------------------------- | :------ | :------------------------------------- |
-| `className` | `string`                            | -       | Custom classes for the trigger button. |
-| `onClick`   | `(event: React.MouseEvent) => void` | -       | Custom click handler.                  |
+| Prop        | Type              | Default | Description                            |
+| :---------- | :---------------- | :------ | :------------------------------------- |
+| `className` | `string`          | -       | Custom classes for the trigger button. |
+| `onPress`   | `(e: PressEvent) => void` | - | Custom press handler.                  |
 
 | Data Attribute | Value       | Description                     |
 | :------------- | :---------- | :------------------------------ |
 | `data-sidebar` | `"trigger"` | Identifies the trigger element. |
 
-### SidebarHeader
+### SidebarHeader / SidebarFooter / SidebarContent / SidebarGroup / SidebarGroupContent / SidebarGroupLabel / SidebarSeparator / SidebarInset / SidebarInput
 
-The top section of the sidebar, typically used for logos or team switchers.
+Layout parts that accept `className` and spread the rest onto their element. Each sets a `data-sidebar` attribute (`"header"`, `"footer"`, `"content"`, `"group"`, `"group-content"`, `"group-label"`, `"separator"`, `"input"`). `SidebarGroupLabel` accepts an `elementType` to change its tag.
 
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
+### SidebarGroupAction
 
-| Data Attribute | Value      | Description                    |
-| :------------- | :--------- | :----------------------------- |
-| `data-sidebar` | `"header"` | Identifies the header element. |
+Trailing action button inside a `SidebarGroup` (hidden when collapsed to icons). Accepts `className` and all standard `<button>` props, and sets `data-sidebar="group-action"`.
 
-### SidebarContent
+### SidebarRail
 
-The main scrollable area of the sidebar for navigation links and groups.
+Interactive edge rail (`<button>`) rendered inside `Sidebar` to toggle the sidebar open/collapsed state. Accepts `className` and all standard `<button>` props, and sets `data-sidebar="rail"`.
 
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
+### SidebarMenu / SidebarMenuItem
 
-| Data Attribute | Value       | Description                  |
-| :------------- | :---------- | :--------------------------- |
-| `data-sidebar` | `"content"` | Identifies the content area. |
-
-### SidebarFooter
-
-The bottom section of the sidebar, often used for user profiles or secondary actions.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value      | Description                    |
-| :------------- | :--------- | :----------------------------- |
-| `data-sidebar` | `"footer"` | Identifies the footer element. |
-
-### SidebarGroup
-
-A container used to group related navigation items.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value     | Description                     |
-| :------------- | :-------- | :------------------------------ |
-| `data-sidebar` | `"group"` | Identifies the group container. |
-
-### SidebarGroupLabel
-
-A label for a sidebar group, which fades out when the sidebar is collapsed in `icon` mode.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value           | Description                 |
-| :------------- | :-------------- | :-------------------------- |
-| `data-sidebar` | `"group-label"` | Identifies the group label. |
-
-### SidebarGroupContent
-
-A wrapper for the content within a sidebar group.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value             | Description                        |
-| :------------- | :---------------- | :--------------------------------- |
-| `data-sidebar` | `"group-content"` | Identifies the group content area. |
-
-### SidebarMenu
-
-The root list component for navigation items.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value    | Description               |
-| :------------- | :------- | :------------------------ |
-| `data-sidebar` | `"menu"` | Identifies the menu list. |
-
-### SidebarMenuItem
-
-A wrapper for an individual menu item.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value         | Description               |
-| :------------- | :------------ | :------------------------ |
-| `data-sidebar` | `"menu-item"` | Identifies the menu item. |
+The list (`ul`) and item (`li`) primitives for navigation.
 
 ### SidebarMenuButton
 
-The primary interaction element for navigation.
+The primary interaction element for navigation. Renders a React Aria `Link` when `href` is set, otherwise a `Button`.
 
-| Prop        | Type                            | Default     | Description                                          |
-| :---------- | :------------------------------ | :---------- | :--------------------------------------------------- |
-| `className` | `string`                        | -           | Custom classes for the trigger button.               |
-| `isActive`  | `boolean`                       | `false`     | Whether the button is in an active/selected state.   |
-| `variant`   | `'default' \| 'outline'`        | `'default'` | The visual variant of the button.                    |
-| `size`      | `'default' \| 'sm' \| 'lg'`     | `'default'` | The size scale of the button.                        |
-| `tooltip`   | `string \| TooltipContentProps` | -           | Tooltip content shown when the sidebar is collapsed. |
+| Prop        | Type                    | Default     | Description                                          |
+| :---------- | :---------------------- | :---------- | :--------------------------------------------------- |
+| `className` | `string`                | -           | Custom classes for the button.                       |
+| `isActive`  | `boolean`               | `false`     | Whether the button is in an active/selected state.   |
+| `variant`   | `'default' \| 'outline'`| `'default'` | The visual variant of the button.                    |
+| `size`      | `'default' \| 'sm' \| 'lg'` | `'default'` | The size scale of the button.                    |
+| `tooltip`   | `React.ReactNode`       | -           | Tooltip shown when the sidebar is collapsed to icons. |
 
 | Data Attribute | Value                       | Description                        |
 | :------------- | :-------------------------- | :--------------------------------- |
@@ -295,49 +257,20 @@ The primary interaction element for navigation.
 | `data-size`    | `"default" \| "sm" \| "lg"` | The active size scale.             |
 | `data-active`  | `boolean`                   | Indicates if the button is active. |
 
-### SidebarMenuSub
+### SidebarMenuAction / SidebarMenuBadge / SidebarMenuSkeleton
 
-A nested list container for secondary navigation items.
+Trailing action (a React Aria `Button`, optional `showOnHover`), badge, and skeleton placeholders for a menu item.
 
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
+### SidebarMenuSub / SidebarMenuSubItem / SidebarMenuSubButton
 
-| Data Attribute | Value        | Description                   |
-| :------------- | :----------- | :---------------------------- |
-| `data-sidebar` | `"menu-sub"` | Identifies the sub-menu list. |
-
-### SidebarMenuSubItem
-
-A wrapper for an individual sub-menu item.
-
-| Prop        | Type     | Default | Description                            |
-| :---------- | :------- | :------ | :------------------------------------- |
-| `className` | `string` | -       | Custom classes for the trigger button. |
-
-| Data Attribute | Value             | Description                   |
-| :------------- | :---------------- | :---------------------------- |
-| `data-sidebar` | `"menu-sub-item"` | Identifies the sub-menu item. |
-
-### SidebarMenuSubButton
-
-The interaction element for nested navigation items. Renders an `a` tag.
-
-| Prop       | Type      | Default | Description                                            |
-| :--------- | :-------- | :------ | :----------------------------------------------------- |
-| `isActive` | `boolean` | `false` | Whether the sub-button is in an active/selected state. |
-
-| Data Attribute | Value               | Description                            |
-| :------------- | :------------------ | :------------------------------------- |
-| `data-sidebar` | `"menu-sub-button"` | Identifies the sub-menu button.        |
-| `data-active`  | `boolean`           | Indicates if the sub-button is active. |
+The nested list (`ul`), item (`li`) and link/button primitives for secondary navigation. `SidebarMenuSubButton` takes `isActive` and a `size` of `'sm' | 'md'`, and renders a link when `href` is set.
 
 ## Accessibility
 
 - **Semantic structure:** Use the sidebar as a navigation region (e.g., a `<nav>` element) with grouped, nested links so screen readers can understand the structure.
 - **Keyboard support:** Users can navigate between items using keyboard keys and toggle the sidebar using shortcuts such as `Ctrl + B` or `Cmd + B`.
-- **Focus management:** Focus moves between menu items and stays usable when the sidebar is expanded, collapsed, or in mobile view.
+- **Focus management:** Focus moves between menu items and stays usable when the sidebar is expanded, collapsed, or in mobile view. Menu buttons use a visible `focus-visible:ring-2` ring in the sidebar ring color.
 - **Trigger behavior:** The sidebar is controlled by a trigger button and managed through the SidebarProvider, supporting both mouse and keyboard interaction.
 - **Screen reader support:** Active items, expanded groups, and navigation hierarchy are announced clearly.
 - **Collapsed state:** When collapsed to icons, provide tooltips or labels so users can still understand each navigation item.
-- **Mobile behavior:** On smaller screens, the sidebar behaves like an off-canvas panel, with focus trapped within and background interactions disabled.
+- **Mobile behavior:** On smaller screens, the sidebar behaves like an off-canvas panel built on a React Aria `Dialog`, with focus trapped within and background interactions disabled.

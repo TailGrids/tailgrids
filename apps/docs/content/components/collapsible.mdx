@@ -36,7 +36,7 @@ This component is built on top of **React Aria's `Disclosure`** primitive and st
 Install the component using the Tailgrids CLI.
 
 ```npm
-npx @tailgrids/cli add collapsible
+npx @tailgrids/cli@latest add collapsible
 ```
 
 </Accordion>
@@ -216,7 +216,6 @@ The collapsible panel that shows content when the trigger is activated. Maps to 
 | `children`  | `ReactNode` | —       | Content to display when the collapsible is open |
 
 The panel is hidden from the accessibility tree when collapsed. React Aria handles the `hidden` attribute automatically.
-
 ## Accessibility
 
 - **Keyboard support:** Users can press `Enter` or `Space` on the trigger to expand or collapse the content.
@@ -224,4 +223,4 @@ The panel is hidden from the accessibility tree when collapsed. React Aria handl
 - **ARIA behavior:** The component automatically manages expanded (`aria-expanded`) and collapsed states so screen readers know when content is visible.
 - **Semantic structure:** The trigger is rendered as a button within a heading, helping screen readers understand the content hierarchy.
 - **Content visibility:** When collapsed, the content is hidden from assistive technologies and becomes available when expanded.
-- **Disabled state:** When `disabled`, the trigger cannot be focused or activated.
+- **Disabled state:** When `isDisabled` is set, the trigger cannot be focused or activated.

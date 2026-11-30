@@ -1,0 +1,37 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/alert-dialog.tsx",
+      "line": 44,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`AlertDialog` comes from your customised alert-dialog copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 14,
+      "messageSubstring": "`<OverlayWrapper>` is from `overlay`, which was removed in v3.1. Recompose with `dialog`."
+    },
+    {
+      "file": "src/components/tailgrids/alert-dialog.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of alert-dialog: could not replace with the v3.1 source; re-add with `tailgrids add alert-dialog --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    },
+    {
+      "file": "src/components/tailgrids/overlay.tsx",
+      "line": 1,
+      "messageSubstring": "`overlay` was removed in v3.1 (D17): `OverlayWrapper`/`Backdrop` are no longer needed; `Dialog`, `Sheet` and `AlertDialog` compose React Aria's `DialogTrigger`/`ModalOverlay` themselves."
+    }
+  ]
+}

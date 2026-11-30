@@ -1,12 +1,12 @@
-import { Badge } from "@/registry/core/badge";
+import { Badge } from "@/registry/ui/badge";
 import {
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  TableRoot,
+  Table,
   TableRow
-} from "@/registry/core/table";
+} from "@/registry/ui/table";
 
 const DATA = [
   {
@@ -29,9 +29,9 @@ const DATA = [
 export default function TablePreview() {
   return (
     <div className="w-full">
-      <TableRoot>
+      <Table>
         <TableHeader>
-          <TableRow className="bg-background-soft-50 [&>th]:text-text-50">
+          <TableRow className="bg-muted/50 [&>th]:text-foreground">
             <TableHead scope="col">Product</TableHead>
             <TableHead scope="col">Price</TableHead>
             <TableHead scope="col">Stock</TableHead>
@@ -43,22 +43,22 @@ export default function TablePreview() {
             <TableRow key={item.price + item.product} className="text-sm">
               <TableCell
                 scope="row"
-                className="font-medium text-title-50 whitespace-nowrap"
+                className="font-medium text-title whitespace-nowrap"
               >
                 {item.product}
               </TableCell>
 
-              <TableCell className="font-semibold text-text-100 -tracking-[0.2px] whitespace-nowrap">
+              <TableCell className="font-semibold text-muted-foreground -tracking-[0.2px] whitespace-nowrap">
                 {item.price}
               </TableCell>
 
               <TableCell>
                 <Badge
-                  color={item.inStock < 10 ? "warning" : "success"}
-                  prefixIcon={
+                  variant={item.inStock < 10 ? "warning" : "success"}
+                  leadingIcon={
                     <span
                       className={`size-1.5 rounded-full ${
-                        item.inStock < 10 ? "bg-warning-500" : "bg-success-500"
+                        item.inStock < 10 ? "bg-warning" : "bg-success"
                       }`}
                     />
                   }
@@ -69,7 +69,7 @@ export default function TablePreview() {
             </TableRow>
           ))}
         </TableBody>
-      </TableRoot>
+      </Table>
     </div>
   );
 }

@@ -3,27 +3,22 @@
 import {
   Combobox,
   ComboboxContent,
-  ComboboxErrorMessage,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
-  ComboboxLabel,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox/combobox";
+} from "@/registry/ui/combobox";
+import { FieldError, FieldLabel } from "@/registry/ui/field";
 
 export default function ComboboxValidationPreview() {
   return (
     <div className="w-full max-w-xs">
       <Combobox isInvalid isRequired>
-        <ComboboxLabel>Required Selection</ComboboxLabel>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select a framework" />
+        <FieldLabel>Required Selection</FieldLabel>
+        <ComboboxInput placeholder="Select a framework">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
-        <ComboboxErrorMessage>
-          Please select a framework to continue.
-        </ComboboxErrorMessage>
+        </ComboboxInput>
+        <FieldError>Please select a framework to continue.</FieldError>
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem id="nextjs">Next.js</ComboboxItem>

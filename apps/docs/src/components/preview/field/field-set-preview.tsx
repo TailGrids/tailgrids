@@ -7,16 +7,16 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle
-} from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
-import { TextField } from "@/registry/core/text-field";
+} from "@/registry/ui/field";
+import { Input } from "@/registry/ui/input";
+import { TextField } from "@/registry/ui/text-field";
 
 export default function FieldSetPreview() {
   return (
-    <div className="flex flex-col items-center gap-10 w-full max-w-sm p-4">
-      <FieldSet className="flex flex-col gap-6 w-full">
+    <div className="flex w-full max-w-sm flex-col items-center gap-10 p-4">
+      <FieldSet className="flex w-full flex-col gap-6">
         <div>
-          <FieldTitle className="text-title-50 block text-lg font-semibold mb-1">
+          <FieldTitle className="mb-1 block text-lg font-semibold text-title">
             Profile
           </FieldTitle>
           <FieldDescription>Update your personal information.</FieldDescription>

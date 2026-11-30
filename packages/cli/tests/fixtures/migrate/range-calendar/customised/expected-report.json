@@ -1,0 +1,117 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 37,
+      "messageSubstring": "bg-background-50 → bg-popover"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 106,
+      "messageSubstring": "text-text-50 → text-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 165,
+      "messageSubstring": "bg-background-50 → bg-popover"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 165,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 207,
+      "messageSubstring": "data-[outside-month=true]:text-text-200 → data-[outside-month=true]:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 207,
+      "messageSubstring": "group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-text-100 → group-[&[data-disabled=true]:not([data-outside-month]):not([data-today])]:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 207,
+      "messageSubstring": "group-data-[unavailable=true]:text-text-100 → group-data-[unavailable=true]:text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 207,
+      "messageSubstring": "data-[focus-visible=true]:ring-offset-background-50 → data-[focus-visible=true]:ring-offset-background"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 243,
+      "messageSubstring": "bg-background-50 → bg-popover"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 386,
+      "messageSubstring": "bg-background-100 → bg-popover"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 393,
+      "messageSubstring": "text-text-100 → text-muted-foreground"
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 433,
+      "messageSubstring": "text-text-50 → text-foreground"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 2,
+      "messageSubstring": "`RangeCalendar` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 3,
+      "messageSubstring": "`RangeCalendarCell` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 4,
+      "messageSubstring": "`RangeCalendarGrid` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 5,
+      "messageSubstring": "`RangeCalendarGridBody` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 6,
+      "messageSubstring": "`RangeCalendarGridHeader` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 7,
+      "messageSubstring": "`RangeCalendarHeader` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 8,
+      "messageSubstring": "`RangeCalendarHeading` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 9,
+      "messageSubstring": "`RangeCalendarYearPicker` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 10,
+      "messageSubstring": "`RangeNavButton` comes from your customised range-calendar copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/range-calendar.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of range-calendar"
+    }
+  ]
+}

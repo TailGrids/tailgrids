@@ -5,20 +5,18 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
+} from "@/registry/ui/combobox";
 
 export default function ComboboxDisabledPreview() {
   return (
-    <div className="flex flex-col gap-8 w-full max-w-xs">
-      <Combobox isDisabled>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Disabled combobox" />
+    <div className="flex w-full max-w-xs flex-col gap-8">
+      <Combobox isDisabled aria-label="Disabled combobox">
+        <ComboboxInput placeholder="Disabled combobox">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem id="apple">Apple</ComboboxItem>
@@ -27,11 +25,10 @@ export default function ComboboxDisabledPreview() {
         </ComboboxContent>
       </Combobox>
 
-      <Combobox>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select an option" />
+      <Combobox aria-label="Options">
+        <ComboboxInput placeholder="Select an option">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem id="1">Available Option</ComboboxItem>

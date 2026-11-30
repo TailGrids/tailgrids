@@ -1,0 +1,18 @@
+{
+  "replaced": [
+    "src/components/tailgrids/tabs.tsx"
+  ],
+  "review": [],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`icon` moved from a prop to children on `TabTrigger`; render the icon inside the element (D07)."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 11,
+      "messageSubstring": "`badge` moved from a prop to children on `TabTrigger`; render a `<Badge>` inside the element (D07)."
+    }
+  ]
+}

@@ -1,9 +1,19 @@
-import { Progress } from "@/registry/core/progress";
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressTrack,
+  ProgressValue
+} from "@/registry/ui/progress";
 
 export default function ProgressWithLabelPreview() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
-      <Progress progress={75} withLabel />
+      <Progress value={75}>
+        <ProgressTrack>
+          <ProgressIndicator />
+        </ProgressTrack>
+        <ProgressValue />
+      </Progress>
     </div>
   );
 }

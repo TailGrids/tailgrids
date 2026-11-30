@@ -1,0 +1,42 @@
+{
+  "replaced": [],
+  "review": [
+    {
+      "file": "src/components/tailgrids/toast.tsx",
+      "line": 61,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/toast.tsx",
+      "line": 87,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/toast.tsx",
+      "line": 138,
+      "messageSubstring": "bg-background-100 → bg-popover (derived value: verify visually)"
+    },
+    {
+      "file": "src/components/tailgrids/toast.tsx",
+      "line": 147,
+      "messageSubstring": "text-text-100 → text-muted-foreground (derived value: verify visually)"
+    }
+  ],
+  "unresolved": [
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`AvatarToast` comes from your customised toast copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/app/page.tsx",
+      "line": 1,
+      "messageSubstring": "`Toast` comes from your customised toast copy, which was kept at the v3.0 API: call sites were not rewritten. Port the copy to v3.1, then update these usages."
+    },
+    {
+      "file": "src/components/tailgrids/toast.tsx",
+      "line": 1,
+      "messageSubstring": "customized copy of toast: could not replace with the v3.1 source; re-add with `tailgrids add toast --overwrite` and port your changes, or follow `tailgrids-migrate/AGENT.md`"
+    }
+  ]
+}

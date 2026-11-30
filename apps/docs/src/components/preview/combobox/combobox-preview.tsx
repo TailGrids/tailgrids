@@ -5,20 +5,18 @@ import {
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/core/combobox";
+} from "@/registry/ui/combobox";
 
 export default function ComboboxPreview() {
   return (
     <div className="w-full max-w-xs">
-      <Combobox>
-        <ComboboxInputWrapper>
-          <ComboboxInput placeholder="Select a fruit" />
+      <Combobox aria-label="Fruit">
+        <ComboboxInput placeholder="Select a fruit">
           <ComboboxTrigger />
-        </ComboboxInputWrapper>
+        </ComboboxInput>
         <ComboboxContent>
           <ComboboxList>
             <ComboboxItem id="apple">Apple</ComboboxItem>
