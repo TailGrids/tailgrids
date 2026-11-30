@@ -75,8 +75,8 @@ function split(directory: string, items: ReportItem[]): Group[] {
  */
 function copyFiles({ result }: HandoffContext): string[] {
   const { customised, renamed, removed } = result.plan.components;
-  const found = [...customised, ...removed, ...renamed.filter((entry) => !entry.pristine)].map(
-    (entry) => entry.file
+  const found = [...customised, ...removed, ...renamed.filter((entry) => !entry.pristine)].flatMap(
+    (entry) => ("files" in entry && entry.files ? entry.files : [entry.file])
   );
   // Report items name a file where it ended up, after `migrate` moved it out of core/.
   const moved = new Map(result.moved.map((move) => [move.from, move.to]));

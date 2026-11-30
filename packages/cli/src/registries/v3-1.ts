@@ -284,17 +284,17 @@ export const REGISTRIES_V3_1: Registry[] = [
       {
         type: "core",
         path: "/combobox/combobox.tsx",
-        targetPath: "/core/combobox/combobox.tsx"
+        targetPath: "/combobox/combobox.tsx"
       },
       {
         type: "core",
         path: "/combobox/multi-combobox.tsx",
-        targetPath: "/core/combobox/multi-combobox.tsx"
+        targetPath: "/combobox/multi-combobox.tsx"
       },
       {
         type: "core",
         path: "/combobox/index.ts",
-        targetPath: "/core/combobox/index.ts"
+        targetPath: "/combobox/index.ts"
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
@@ -323,7 +323,7 @@ export const REGISTRIES_V3_1: Registry[] = [
       {
         type: "core",
         path: "/date-field.tsx",
-        targetPath: "/core/date-field.tsx"
+        targetPath: "/date-field.tsx"
       }
     ],
     dependencies: ["class-variance-authority", "react-aria-components"],
@@ -338,7 +338,7 @@ export const REGISTRIES_V3_1: Registry[] = [
       {
         type: "core",
         path: "/date-picker.tsx",
-        targetPath: "/core/date-picker.tsx"
+        targetPath: "/date-picker.tsx"
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
@@ -839,22 +839,22 @@ export const REGISTRIES_V3_1: Registry[] = [
       {
         type: "core",
         path: "/spinner/index.tsx",
-        targetPath: "/core/spinner/index.tsx"
+        targetPath: "/spinner/index.tsx"
       },
       {
         type: "core",
         path: "/spinner/default.tsx",
-        targetPath: "/core/spinner/default.tsx"
+        targetPath: "/spinner/default.tsx"
       },
       {
         type: "core",
         path: "/spinner/dotted.tsx",
-        targetPath: "/core/spinner/dotted.tsx"
+        targetPath: "/spinner/dotted.tsx"
       },
       {
         type: "core",
         path: "/spinner/dotted-round.tsx",
-        targetPath: "/core/spinner/dotted-round.tsx"
+        targetPath: "/spinner/dotted-round.tsx"
       }
     ],
     exampleCount: 4
