@@ -95,8 +95,7 @@ describe("agent hooks", () => {
     expect(launches).toHaveLength(1);
     expect(launches[0]).toMatchObject({ command: "codex", cwd: "/project" });
     expect(launches[0]!.args).toEqual([agentPrompt()]);
-    expect(agentPrompt()).toContain("tailgrids-migrate-report.md");
-    expect(agentPrompt()).toContain("Agent prompt");
+    expect(agentPrompt()).toBe("Read `tailgrids-migrate/AGENT.md` and follow it.");
   });
 
   it("does not launch when declined", async () => {
