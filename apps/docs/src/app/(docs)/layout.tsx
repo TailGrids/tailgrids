@@ -6,7 +6,11 @@ import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { ContainerWithGrid } from "@/components/ContainerGrid";
 import Footer from "@/components/Footer";
 import MobileNav from "@/components/mobile-nav";
-import { CustomFolder, CustomItem, CustomSeparator } from "@/components/sidebar-components";
+import {
+  CustomFolder,
+  CustomItem,
+  CustomSeparator
+} from "@/components/sidebar-components";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
@@ -16,6 +20,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         tree={source.pageTree}
         {...baseOptions()}
         sidebar={{
+          className: "border-border",
           collapsible: false,
           enabled: true,
           banner: <ThemeToggleLink />,

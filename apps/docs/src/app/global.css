@@ -275,7 +275,7 @@ aside#nd-sidebar-mobile > div:first-child > button {
   flex-shrink: 0;
 }
 
-#nd-page article table {
+#nd-page article table:not(.not-prose table) {
   @apply bg-white dark:bg-[#030712];
 
   & th:not(.table-grid-header-cell) {

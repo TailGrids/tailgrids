@@ -9,13 +9,14 @@ import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/core/dropdown";
+} from "@/registry/ui/dropdown";
 import { cn } from "@/utils/cn";
 import { Check, FileText, RefreshCircle1Clockwise } from "@tailgrids/icons";
 import copy from "copy-text-to-clipboard";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Button } from "react-aria-components";
 import { usePageContent } from "./page-content-provider";
 
 export function PageHeaderButtons() {
@@ -114,7 +115,7 @@ export function PageHeaderButtons() {
       </button>
 
       <DropdownMenuTrigger isOpen={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
-        <button
+        <Button
           data-state={isDropdownOpen ? "open" : "closed"}
           className={cn(
             buttonClasses,
@@ -123,7 +124,7 @@ export function PageHeaderButtons() {
         >
           <span>Open in</span>
           <ChevronRightIcon className="size-5 transition-transform duration-200 rotate-90 group-data-[state=open]:-rotate-90 dark:group-hover:text-white" />
-        </button>
+        </Button>
 
         <DropdownMenu className="w-52 p-2 border border-[#EDEDED] shadow-lg rounded-xl bg-white text-gray-700 dark:bg-gray-950 dark:border-gray-800 dark:text-gray-300">
           {menuItems.map(item => (
