@@ -346,7 +346,7 @@ describe("migrate command runner", () => {
     expect(report).toMatch(/src\/components\/tailgrids\/badge\.tsx:1/);
     expect(report).toContain("## Project tokens");
     expect(report).toContain("| brand-500 | 0 |");
-    expect(report).toContain("## Agent prompt");
+    expect(report).toContain("## Agent hand-off");
     expect(report).toContain("## Diff");
     expect(report).toContain("```diff");
     expect(report).toContain("+++ b/src/app/page.tsx");

@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import chalk from "chalk";
 import ora from "ora";
-import { AGENT_PROMPT_URL, GUIDE_URL, renderAgentPrompt } from "./docs.ts";
+import { GUIDE_URL } from "./docs.ts";
+import { HANDOFF_AGENT_FILE, HANDOFF_DIR, HANDOFF_PROMPT, needsHandoff, writeHandoff } from "./handoff.ts";
 import { countLabels, isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult, type ReportItem } from "./index.ts";
 import { getRemovedHint } from "./mapping.ts";
 import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
@@ -454,7 +455,12 @@ function renderSummary(
   if (options.agent) {
     steps.push(`Starting ${options.agent} to finish it ${chalk.dim(`(with ${REPORT_FILE})`)}`);
   } else if (plan.hasFollowUp) {
-    steps.push(`Or let your coding agent finish it: give it ${chalk.cyan(AGENT_PROMPT_URL)} and ${REPORT_FILE}`);
+    steps.push(`Or let your coding agent finish it: ${chalk.cyan(HANDOFF_PROMPT)}`);
+  }
+  if (plan.hasFollowUp && !options.dryRun) {
+    steps.push(
+      `${chalk.cyan(`${HANDOFF_DIR}/`)} holds the agent hand-off ${chalk.dim("(delete it when you are done, like the .bak files)")}`
+    );
   }
   if (steps.length > 0 && !options.dryRun) {
     line(out);
@@ -516,7 +522,9 @@ export function renderReport(result: MigrateResult, answers: CssAnswers): string
     for (const token of plan.projectTokens) L.push(`| ${token.name} | ${token.uses} |`);
   }
   L.push("");
-  L.push("## Agent prompt", "", `Source: ${AGENT_PROMPT_URL}`, "", renderAgentPrompt().trimEnd(), "");
+  if (needsHandoff(result)) {
+    L.push("## Agent hand-off", "", `Give your coding agent [${HANDOFF_AGENT_FILE}](${HANDOFF_AGENT_FILE}).`, "");
+  }
   L.push("## Diff", "", "```diff", result.diff.trimEnd(), "```", "");
   return L.join("\n");
 }
@@ -652,6 +660,7 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
 
     const reportPath = path.join(cwd, REPORT_FILE);
     fs.writeFileSync(reportPath, renderReport(result, answers));
+    writeHandoff(cwd, { result, answers, reportFile: REPORT_FILE });
 
     if (verbose) {
       line(out);

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import chalk from "chalk";
 import type { MigrateRunnerHooks } from "./runner.ts";
-import { REPORT_FILE } from "./runner.ts";
+import { HANDOFF_PROMPT } from "./handoff.ts";
 
 /**
  * Agent hand-off: detects coding-agent CLIs on the PATH, asks whether to hand
@@ -34,14 +34,9 @@ export interface AgentLaunch {
   cwd: string;
 }
 
-/** Short prompt: the report holds the work list and (offline) the agent prompt. */
+/** The one-line prompt: the generated folder holds everything else. */
 export function agentPrompt(): string {
-  return (
-    `Finish the Tailgrids v3.0 to v3.1 migration of this project. ` +
-    `Read ${REPORT_FILE}: its "Agent prompt" section has the migration rules (it works offline). ` +
-    `Resolve every unresolved and review item listed in the report. ` +
-    `Then, optionally, map the project tokens it lists onto v3.1 semantic tokens.`
-  );
+  return HANDOFF_PROMPT;
 }
 
 /** Names of the table's agents whose executable is on the PATH. */
