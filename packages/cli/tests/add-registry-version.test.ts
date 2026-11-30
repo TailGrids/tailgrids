@@ -22,6 +22,8 @@ let infoSpy: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
   cwd = process.cwd();
+  // vitest.config points the v3.0 source at the monorepo; this suite fetches it
+  delete process.env.TAILGRIDS_REGISTRY_V3_0;
   project = fs.realpathSync(
     fs.mkdtempSync(path.join(os.tmpdir(), "cli-addv-"))
   );

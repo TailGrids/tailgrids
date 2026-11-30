@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { CssAnswers, MigrateResult } from "./index.ts";
+import { buildWave1Files, wave1ProgressLines, type Wave1Copy } from "./wave1.ts";
 import { buildWave2Files } from "./wave2.ts";
 
 /**
@@ -21,6 +22,8 @@ export interface HandoffContext {
   answers: CssAnswers;
   /** file name of the migration report in the project root */
   reportFile: string;
+  /** wave-1 copies with their sources, from `loadWave1Copies` (wave1.ts) */
+  wave1?: Wave1Copy[];
 }
 
 /** Whether a real run leaves work an agent could pick up. */
@@ -63,10 +66,11 @@ export function renderAgentMd({ result, answers, reportFile }: HandoffContext): 
   ].join("\n");
 }
 
-export function renderProgressMd({ reportFile }: HandoffContext): string {
+export function renderProgressMd({ reportFile, wave1 }: HandoffContext): string {
   return [
     "# Migration progress",
     "",
+    ...wave1ProgressLines(wave1 ?? []),
     `- [ ] Work through the items in \`${reportFile}\``,
     "- [ ] Type-check and build pass",
     ""
@@ -78,6 +82,7 @@ export function buildHandoffFiles(context: HandoffContext): Record<string, strin
   return {
     [HANDOFF_AGENT_FILE]: renderAgentMd(context),
     [HANDOFF_PROGRESS_FILE]: renderProgressMd(context),
+    ...buildWave1Files(context.result, context.wave1 ?? []),
     ...buildWave2Files(context)
   };
 }

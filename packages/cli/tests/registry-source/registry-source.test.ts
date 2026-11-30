@@ -16,13 +16,13 @@ describe("readRegistryFile", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    delete process.env[ENV];
+    delete process.env[ENV]; delete process.env.TAILGRIDS_REGISTRY_V3_0;
     fetchMock = vi.fn(async () => okResponse("remote"));
     vi.stubGlobal("fetch", fetchMock);
   });
 
   afterEach(() => {
-    delete process.env[ENV];
+    delete process.env[ENV]; delete process.env.TAILGRIDS_REGISTRY_V3_0;
     vi.unstubAllGlobals();
   });
 

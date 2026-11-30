@@ -9,7 +9,8 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     // Tests read the v3.1 sources from the monorepo, never from the network.
     env: {
-      TAILGRIDS_REGISTRY_V3_1: path.join(REPO_ROOT, "apps/docs/src/registry/ui")
+      TAILGRIDS_REGISTRY_V3_1: path.join(REPO_ROOT, "apps/docs/src/registry/ui"),
+      TAILGRIDS_REGISTRY_V3_0: path.join(REPO_ROOT, "apps/docs/src/registry/core")
     }
   }
 });

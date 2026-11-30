@@ -3,7 +3,8 @@ import path from "node:path";
 import chalk from "chalk";
 import ora from "ora";
 import { GUIDE_URL } from "./docs.ts";
-import { HANDOFF_AGENT_FILE, HANDOFF_DIR, HANDOFF_PROMPT, needsHandoff, writeHandoff } from "./handoff.ts";
+import { loadWave1Copies } from "./wave1.ts";
+import { HANDOFF_AGENT_FILE,HANDOFF_DIR, HANDOFF_PROMPT, needsHandoff, writeHandoff } from "./handoff.ts";
 import { countLabels, isAlreadyMigrated, migrate, type CssAnswers, type Item, type MigratePlan, type MigrateResult, type ReportItem } from "./index.ts";
 import { getRemovedHint } from "./mapping.ts";
 import { COMPAT_STYLESHEET, THEME_STYLESHEET } from "./theme.ts";
@@ -660,7 +661,12 @@ export async function runMigrate(options: RunMigrateOptions): Promise<number> {
 
     const reportPath = path.join(cwd, REPORT_FILE);
     fs.writeFileSync(reportPath, renderReport(result, answers));
-    writeHandoff(cwd, { result, answers, reportFile: REPORT_FILE });
+    writeHandoff(cwd, {
+      result,
+      answers,
+      reportFile: REPORT_FILE,
+      wave1: needsHandoff(result) ? await loadWave1Copies(result) : []
+    });
 
     if (verbose) {
       line(out);
