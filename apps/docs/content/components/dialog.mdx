@@ -53,7 +53,7 @@ npm i react-aria-components @tailgrids/icons
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/dialog.tsx")}
+  snippet={getFileContent("/src/registry/ui/dialog.tsx")}
   lang="tsx"
   fileName="dialog.tsx"
   showLineNumbers
@@ -66,7 +66,7 @@ Copy and paste the following component code into your project.
 `DialogTrigger` is the root: it composes the trigger element and the dialog content, and manages the open state. `Dialog` renders the overlay, the modal panel and the dialog itself.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogClose,
@@ -75,7 +75,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/components/tailgrids/core/dialog";
+} from "@/components/tailgrids/dialog";
 
 export default function DialogAnatomy() {
   return (

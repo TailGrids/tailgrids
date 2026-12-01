@@ -5,8 +5,8 @@ import {
   AvatarBadge,
   AvatarFallback,
   AvatarImage
-} from "@/registry/ui/avatar";
-import { buttonVariants } from "@/registry/ui/button";
+} from "@/components/tailgrids/avatar";
+import { buttonVariants } from "@/components/tailgrids/button";
 import {
   Drawer,
   DrawerClose,
@@ -16,8 +16,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/ui/drawer";
-import { Separator } from "@/registry/ui/separator";
+} from "@/components/tailgrids/drawer";
+import { Separator } from "@/components/tailgrids/separator";
 import { Envelope1, MapMarker5, Phone } from "@tailgrids/icons";
 
 export default function DrawerProfilePreview() {

@@ -58,7 +58,7 @@ npm i react-aria-components
 Copy and paste the code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/date-picker.tsx")}
+  snippet={getFileContent("/src/registry/ui/date-picker.tsx")}
   lang="tsx"
   fileName="date-picker.tsx"
   showLineNumbers
@@ -76,13 +76,13 @@ import {
   DatePickerGroup,
   DatePickerPopover,
   DatePickerTrigger
-} from "@/registry/core/date-picker";
-import { Calendar } from "@/registry/core/calendar";
-import { DateInput, DateSegment } from "@/registry/core/date-field";
+} from "@/components/tailgrids/date-picker";
+import { Calendar } from "@/components/tailgrids/calendar";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
 import { useState } from "react";
 
-import { Calendar } from "@/registry/core/calendar";
+import { Calendar } from "@/components/tailgrids/calendar";
 
 export default function DatePickerUsage() {
   const [date, setDate] = useState<CalendarDate | null>(

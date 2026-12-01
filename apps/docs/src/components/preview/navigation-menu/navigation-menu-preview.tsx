@@ -8,7 +8,7 @@ import {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger
-} from "@/registry/ui/navigation-menu";
+} from "@/components/tailgrids/navigation-menu";
 import Image from "next/image";
 
 export default function NavigationMenuPreview() {

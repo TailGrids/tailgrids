@@ -1,15 +1,15 @@
 "use client";
 
-import { Badge } from "@/registry/ui/badge";
-import { Input } from "@/registry/ui/input";
+import { Badge } from "@/components/tailgrids/badge";
+import { Input } from "@/components/tailgrids/input";
 
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   TableBody,
   TableCell,
@@ -17,7 +17,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/ui/table";
+} from "@/components/tailgrids/table";
 import { Search1, SlidersDoubleHorizontal } from "@tailgrids/icons";
 import Image from "next/image";
 

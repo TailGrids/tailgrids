@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/ui/collapsible";
+} from "@/components/tailgrids/collapsible";
 import { InfoCircle } from "@tailgrids/icons";
 import { useState } from "react";
 

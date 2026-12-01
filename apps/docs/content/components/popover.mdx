@@ -49,7 +49,7 @@ npm i react-aria-components
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/popover.tsx")}
+  snippet={getFileContent("/src/registry/ui/popover.tsx")}
   lang="tsx"
   fileName="popover.tsx"
   showLineNumbers
@@ -63,14 +63,14 @@ Copy and paste the following component code into your project.
 `PopoverTrigger` is the root. The arrow is rendered by `Popover` automatically.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Popover,
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger
-} from "@/components/tailgrids/core/popover";
+} from "@/components/tailgrids/popover";
 
 export default function PopoverAnatomy() {
   return (

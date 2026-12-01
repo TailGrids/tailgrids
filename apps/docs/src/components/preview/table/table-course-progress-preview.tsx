@@ -5,7 +5,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/ui/table";
+} from "@/components/tailgrids/table";
 import { MenuKebab1 } from "@tailgrids/icons";
 import Image from "next/image";
 

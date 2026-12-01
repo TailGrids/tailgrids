@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox } from "@/registry/ui/checkbox";
+import { Checkbox } from "@/components/tailgrids/checkbox";
 import { useState } from "react";
 
 export default function CheckboxControlledPreview() {

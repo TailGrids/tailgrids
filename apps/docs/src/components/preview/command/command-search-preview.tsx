@@ -8,7 +8,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator
-} from "@/registry/ui/command";
+} from "@/components/tailgrids/command";
 import { FileText, Folder1, Search1 } from "@tailgrids/icons";
 
 export function CommandSearchPreview() {

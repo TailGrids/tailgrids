@@ -46,7 +46,7 @@ npm i react-aria-components react-stately
 Copy and paste the component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/time-picker.tsx")}
+  snippet={getFileContent("/src/registry/ui/time-picker.tsx")}
   lang="tsx"
   fileName="time-picker.tsx"
   showLineNumbers
@@ -62,7 +62,7 @@ Import the component and pass the required props.
 import {
   TimePicker,
   TimePickerTrigger
-} from "@/components/tailgrids/core/time-picker";
+} from "@/components/tailgrids/time-picker";
 
 export const TimePickerExample = () => (
   <TimePicker onSelect={date => console.log(date)}>

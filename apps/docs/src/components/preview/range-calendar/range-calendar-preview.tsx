@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeCalendar, type DateValue } from "@/registry/ui/range-calendar";
+import { RangeCalendar, type DateValue } from "@/components/tailgrids/range-calendar";
 import { isWeekend } from "@internationalized/date";
 import { useLocale } from "react-aria-components";
 

@@ -46,7 +46,7 @@ npm i class-variance-authority
 Copy and paste the following component code into your project. Make sure the `Separator` and `Button` components are installed as well.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/button-group.tsx")}
+  snippet={getFileContent("/src/registry/ui/button-group.tsx")}
   lang="tsx"
   fileName="button-group.tsx"
   showLineNumbers
@@ -59,8 +59,8 @@ Copy and paste the following component code into your project. Make sure the `Se
 Import the component and wrap related `Button`s inside it. `ButtonGroup` has no variant or size of its own: each button carries its own `variant`, `appearance` and `size`.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
-import { ButtonGroup } from "@/components/tailgrids/core/button-group";
+import { Button } from "@/components/tailgrids/button";
+import { ButtonGroup } from "@/components/tailgrids/button-group";
 
 export const ButtonGroupExample = () => (
   <ButtonGroup>

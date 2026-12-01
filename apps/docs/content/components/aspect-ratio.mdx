@@ -41,7 +41,7 @@ npx @tailgrids/cli@latest add aspect-ratio
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-snippet={getFileContent("/src/registry/core/aspect-ratio.tsx")}
+snippet={getFileContent("/src/registry/ui/aspect-ratio.tsx")}
 lang="tsx"
   fileName="aspect-ratio.tsx"
   showLineNumbers
@@ -54,7 +54,7 @@ lang="tsx"
 Import the component and pass the desired aspect ratio as a number (width ÷ height).
 
 ```tsx
-import { AspectRatio } from "@/components/tailgrids/core/aspect-ratio";
+import { AspectRatio } from "@/components/tailgrids/aspect-ratio";
 
 export const AspectRatioExample = () => (
   <AspectRatio ratio={16 / 9} className="rounded-lg overflow-hidden">

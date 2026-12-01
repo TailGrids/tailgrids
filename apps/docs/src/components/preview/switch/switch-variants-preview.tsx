@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@/registry/ui/switch";
+import { Switch } from "@/components/tailgrids/switch";
 
 export default function SwitchVariantsPreview() {
   return (

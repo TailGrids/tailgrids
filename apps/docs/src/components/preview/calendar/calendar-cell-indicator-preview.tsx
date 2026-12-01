@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar } from "@/registry/ui/calendar";
+import { Calendar } from "@/components/tailgrids/calendar";
 import { CalendarDate } from "@internationalized/date";
 
 export default function CalendarCellIndicatorPreview() {

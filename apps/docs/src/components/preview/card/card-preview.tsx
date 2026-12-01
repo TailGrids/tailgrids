@@ -1,11 +1,11 @@
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle
-} from "@/registry/ui/card";
+} from "@/components/tailgrids/card";
 
 export default function CardPreview() {
   return (

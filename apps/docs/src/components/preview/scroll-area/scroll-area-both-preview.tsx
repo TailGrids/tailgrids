@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/registry/ui/scroll-area";
+import { ScrollArea } from "@/components/tailgrids/scroll-area";
 
 export function ScrollAreaBothPreview() {
   return (

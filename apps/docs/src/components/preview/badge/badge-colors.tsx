@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/ui/badge";
+import { Badge } from "@/components/tailgrids/badge";
 
 export default function BadgeColors() {
   return (

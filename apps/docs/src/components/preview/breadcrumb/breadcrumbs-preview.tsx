@@ -4,7 +4,7 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage
-} from "@/registry/ui/breadcrumbs";
+} from "@/components/tailgrids/breadcrumbs";
 
 export default function BreadcrumbsPreview() {
   return (

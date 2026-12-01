@@ -8,7 +8,7 @@ import {
   MenubarMenu,
   MenubarSeparator,
   MenubarTrigger
-} from "@/registry/ui/menubar";
+} from "@/components/tailgrids/menubar";
 import * as React from "react";
 
 function toSet(keys: "all" | Iterable<React.Key>) {

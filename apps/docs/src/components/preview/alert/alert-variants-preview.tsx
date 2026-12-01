@@ -6,7 +6,7 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/ui/alert";
+} from "@/components/tailgrids/alert";
 
 export default function AlertVariantsPreview() {
   return (

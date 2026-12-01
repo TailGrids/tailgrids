@@ -9,7 +9,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut
-} from "@/registry/ui/command";
+} from "@/components/tailgrids/command";
 import {
   Calendar,
   CreditCard,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/registry/ui/dialog";
+} from "@/components/tailgrids/dialog";
 import { useState } from "react";
 
 export default function DialogControlledWithBackdropPreview() {

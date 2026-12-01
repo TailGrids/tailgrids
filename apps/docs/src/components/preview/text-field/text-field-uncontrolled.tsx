@@ -1,8 +1,8 @@
 "use client";
 
-import { FieldLabel } from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
-import { TextField } from "@/registry/ui/text-field";
+import { FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
+import { TextField } from "@/components/tailgrids/text-field";
 
 export default function TextFieldUncontrolled() {
   return (

@@ -1,4 +1,4 @@
-import { Link } from "@/registry/ui/link";
+import { Link } from "@/components/tailgrids/link";
 import { Link1AngularRight } from "@tailgrids/icons";
 
 export default function LinkExternalPreview() {

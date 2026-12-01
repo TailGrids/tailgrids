@@ -10,8 +10,8 @@ import {
   MultiCombobox,
   MultiComboboxContext,
   MultiComboboxDisplay
-} from "@/registry/ui/combobox";
-import { FieldLabel } from "@/registry/ui/field";
+} from "@/components/tailgrids/combobox";
+import { FieldLabel } from "@/components/tailgrids/field";
 import { XmarkCircle2x } from "@tailgrids/icons";
 import React from "react";
 import type { Key } from "react-aria-components";

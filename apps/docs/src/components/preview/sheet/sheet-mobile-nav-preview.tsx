@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
-import { Link } from "@/registry/ui/link";
+import { Button } from "@/components/tailgrids/button";
+import { Link } from "@/components/tailgrids/link";
 import {
   Sheet,
   SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/ui/sheet";
+} from "@/components/tailgrids/sheet";
 
 export default function SheetMobileNavPreview() {
   const NAV_LINKS = [

@@ -1,12 +1,12 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
+import { FieldDescription, FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/ui/number-field";
+} from "@/components/tailgrids/number-field";
 import { Minus, Plus } from "@tailgrids/icons";
 
 export default function NumberFieldWithStep() {

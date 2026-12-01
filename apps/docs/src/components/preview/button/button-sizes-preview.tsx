@@ -1,4 +1,4 @@
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 
 export default function ButtonSizesPreview() {
   return (

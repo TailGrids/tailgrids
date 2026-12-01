@@ -7,7 +7,7 @@ import {
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuTrigger
-} from "@/registry/ui/context-menu";
+} from "@/components/tailgrids/context-menu";
 import * as React from "react";
 
 function toSet(keys: "all" | Iterable<React.Key>) {

@@ -18,6 +18,7 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
+      "@/components/tailgrids/*": ["./src/registry/ui/*"],
       "@/*": ["./src/*"],
       "@/.source": [".source"]
     },

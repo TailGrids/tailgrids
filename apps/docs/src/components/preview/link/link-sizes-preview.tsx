@@ -1,4 +1,4 @@
-import { Link } from "@/registry/ui/link";
+import { Link } from "@/components/tailgrids/link";
 
 export default function LinkSizesPreview() {
   return (

@@ -3,9 +3,9 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText
-} from "@/registry/ui/input-group";
-import { FieldLabel } from "@/registry/ui/field";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/input-group";
+import { FieldLabel } from "@/components/tailgrids/field";
+import { TextField } from "@/components/tailgrids/text-field";
 import { Locked3, Search1 } from "@tailgrids/icons";
 
 export default function InputGroupAddonPreview() {

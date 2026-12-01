@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogClose,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/ui/dialog";
+} from "@/components/tailgrids/dialog";
 import { InfoCircle } from "@tailgrids/icons";
 
 export default function DialogBasicPreview() {

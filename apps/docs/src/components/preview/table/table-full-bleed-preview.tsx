@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/ui/badge";
+import { Badge } from "@/components/tailgrids/badge";
 import {
   TableBody,
   TableCell,
@@ -6,7 +6,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/ui/table";
+} from "@/components/tailgrids/table";
 
 const DATA = [
   {

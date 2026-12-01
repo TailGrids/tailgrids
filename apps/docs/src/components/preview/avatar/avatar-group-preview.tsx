@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarImage
-} from "@/registry/ui/avatar";
+} from "@/components/tailgrids/avatar";
 import { teamMembersGroup } from "./data";
 
 export default function AvatarGroupPreview() {

@@ -1,4 +1,4 @@
-import { List } from "@/registry/ui/list";
+import { List } from "@/components/tailgrids/list";
 import { Exit, Gear1, Home, User2 } from "@tailgrids/icons";
 
 export default function ListPreview() {

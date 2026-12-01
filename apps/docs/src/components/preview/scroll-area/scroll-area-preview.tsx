@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/registry/ui/scroll-area";
+import { ScrollArea } from "@/components/tailgrids/scroll-area";
 
 const tags = Array.from({ length: 50 }).map(
   (_, i, a) => `v1.2.0-beta.${a.length - i}`

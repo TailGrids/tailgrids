@@ -8,7 +8,7 @@ import CheckboxControlledPreview from "@/components/preview/checkbox/checkbox-co
 import CheckboxPreview from "@/components/preview/checkbox/checkbox-preview";
 import CheckboxSizesPreview from "@/components/preview/checkbox/checkbox-sizes-preview";
 import CheckboxWithLabelPreview from "@/components/preview/checkbox/checkbox-with-label-preview";
-import { Checkbox } from "@/registry/core/checkbox";
+import { Checkbox } from "@/registry/ui/checkbox";
 import { getFileContent } from "@/utils/get-file-content";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
@@ -46,7 +46,7 @@ npm i class-variance-authority
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/checkbox.tsx")}
+  snippet={getFileContent("/src/registry/ui/checkbox.tsx")}
   lang="tsx"
   fileName="checkbox.tsx"
   showLineNumbers
@@ -62,7 +62,7 @@ You'll also need the check icon SVG referenced in the component.
 Import the component and pass the label as `children`. Without a visible label, provide an accessible name with `aria-label`.
 
 ```tsx
-import { Checkbox } from "@/components/tailgrids/core/checkbox";
+import { Checkbox } from "@/components/tailgrids/checkbox";
 
 export default function CheckboxExample() {
   return <Checkbox defaultSelected>Accept terms and conditions</Checkbox>;

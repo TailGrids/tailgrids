@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Popover,
   PopoverDescription,
   PopoverHeader,
   PopoverTitle
-} from "@/registry/ui/popover";
+} from "@/components/tailgrids/popover";
 import { InfoCircle } from "@tailgrids/icons";
 import { useRef, useState } from "react";
 

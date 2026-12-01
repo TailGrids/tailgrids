@@ -10,7 +10,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger
-} from "@/registry/ui/menubar";
+} from "@/components/tailgrids/menubar";
 
 export default function MenubarWithSubmenus() {
   return (

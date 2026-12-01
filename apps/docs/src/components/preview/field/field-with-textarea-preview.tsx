@@ -4,9 +4,9 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel
-} from "@/registry/ui/field";
-import { Textarea } from "@/registry/ui/text-area";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/field";
+import { Textarea } from "@/components/tailgrids/text-area";
+import { TextField } from "@/components/tailgrids/text-field";
 
 export default function FieldWithTextareaPreview() {
   return (

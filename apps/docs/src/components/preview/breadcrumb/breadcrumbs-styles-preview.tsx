@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator
-} from "@/registry/ui/breadcrumbs";
+} from "@/components/tailgrids/breadcrumbs";
 
 export default function BreadcrumbsStylesPreview() {
   return (

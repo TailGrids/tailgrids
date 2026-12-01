@@ -1,7 +1,7 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
+import { FieldDescription, FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
 import { useId, useState } from "react";
 
 export default function InputControlledPreview() {

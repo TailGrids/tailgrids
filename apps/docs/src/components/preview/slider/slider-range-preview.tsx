@@ -1,4 +1,4 @@
-import { Slider } from "@/registry/ui/slider";
+import { Slider } from "@/components/tailgrids/slider";
 
 export default function SliderRangePreview() {
   return (

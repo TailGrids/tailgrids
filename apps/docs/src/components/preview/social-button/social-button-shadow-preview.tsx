@@ -1,4 +1,4 @@
-import { SocialButton } from "@/registry/ui/social-button";
+import { SocialButton } from "@/components/tailgrids/social-button";
 
 const SocialButtonShadowPreview = () => {
   return (

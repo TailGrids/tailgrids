@@ -1,8 +1,8 @@
 "use client";
 
-import { DateField, DateInput, DateSegment } from "@/registry/ui/date-field";
-import { Description } from "@/registry/ui/description";
-import { Label } from "@/registry/ui/label";
+import { DateField, DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { Description } from "@/components/tailgrids/description";
+import { Label } from "@/components/tailgrids/label";
 
 export default function DateFieldBasicPreview() {
   return (

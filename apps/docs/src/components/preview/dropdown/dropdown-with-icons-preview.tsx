@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 import { Copy4, MenuMeatballs1, Pencil1, Trash1 } from "@tailgrids/icons";
 import { Button } from "react-aria-components";
 

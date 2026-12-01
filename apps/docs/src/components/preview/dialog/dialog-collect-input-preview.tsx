@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogClose,
@@ -9,11 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/ui/dialog";
-import { Input } from "@/registry/ui/input";
-import { Label } from "@/registry/ui/label";
-import { Textarea } from "@/registry/ui/text-area";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/dialog";
+import { Input } from "@/components/tailgrids/input";
+import { Label } from "@/components/tailgrids/label";
+import { Textarea } from "@/components/tailgrids/text-area";
+import { TextField } from "@/components/tailgrids/text-field";
 
 export default function DialogCollectInputPreview() {
   return (

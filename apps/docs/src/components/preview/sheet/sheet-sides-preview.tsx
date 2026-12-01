@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Sheet,
   SheetClose,
@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/ui/sheet";
+} from "@/components/tailgrids/sheet";
 
 const SIDES = ["top", "right", "bottom", "left"] as const;
 

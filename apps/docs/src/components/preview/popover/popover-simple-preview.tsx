@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Popover,
   PopoverDescription,
   PopoverTrigger
-} from "@/registry/ui/popover";
+} from "@/components/tailgrids/popover";
 
 export default function PopoverSimplePreview() {
   return (

@@ -6,8 +6,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/ui/select";
-import { FieldLabel } from "@/registry/ui/field";
+} from "@/components/tailgrids/select";
+import { FieldLabel } from "@/components/tailgrids/field";
 
 export default function SelectMultiplePreview() {
   return (

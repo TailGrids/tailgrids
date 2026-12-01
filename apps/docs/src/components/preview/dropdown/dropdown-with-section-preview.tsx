@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 
 export default function DropdownWithSectionPreview() {
   return (

@@ -1,12 +1,12 @@
 "use client";
 
-import { Badge } from "@/registry/ui/badge";
-import { Pagination } from "@/registry/ui/pagination";
+import { Badge } from "@/components/tailgrids/badge";
+import { Pagination } from "@/components/tailgrids/pagination";
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 import {
   TableBody,
   TableCell,
@@ -14,7 +14,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/ui/table";
+} from "@/components/tailgrids/table";
 import { ArrowBothDirectionHorizontal2, MenuKebab1 } from "@tailgrids/icons";
 import { useState } from "react";
 import { Button } from "react-aria-components";

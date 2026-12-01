@@ -1,4 +1,4 @@
-import { Progress, ProgressIndicator, ProgressTrack } from "@/registry/ui/progress";
+import { Progress, ProgressIndicator, ProgressTrack } from "@/components/tailgrids/progress";
 
 export default function ProgressBasicPreview() {
   return (

@@ -50,7 +50,7 @@ npm i input-otp @tailgrids/icons
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-snippet={getFileContent("/src/registry/core/otp-input.tsx")}
+snippet={getFileContent("/src/registry/ui/otp-input.tsx")}
 lang="tsx"
   fileName="otp-input.tsx"
   showLineNumbers
@@ -66,13 +66,13 @@ Compose `InputOTP` with `InputOTPGroup` and one `InputOTPSlot` per digit. Set `m
 import {
   FieldDescription,
   FieldLabel
-} from "@/components/tailgrids/core/field";
+} from "@/components/tailgrids/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
-} from "@/components/tailgrids/core/otp-input";
-import { TextField } from "@/components/tailgrids/core/text-field";
+} from "@/components/tailgrids/otp-input";
+import { TextField } from "@/components/tailgrids/text-field";
 import { useState } from "react";
 
 export default function OtpInputExample() {

@@ -1,9 +1,9 @@
-import { Badge } from "@/registry/ui/badge";
+import { Badge } from "@/components/tailgrids/badge";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger
-} from "@/registry/ui/collapsible";
+} from "@/components/tailgrids/collapsible";
 
 export default function CollapsibleOrderSummeryPreview() {
   return (

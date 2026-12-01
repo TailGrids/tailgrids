@@ -11,7 +11,7 @@ import {
   ComboboxList,
   ComboboxSeparator,
   ComboboxTrigger
-} from "@/registry/ui/combobox";
+} from "@/components/tailgrids/combobox";
 
 export default function ComboboxSectionsPreview() {
   return (

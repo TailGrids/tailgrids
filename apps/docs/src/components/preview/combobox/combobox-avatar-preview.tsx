@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/tailgrids/avatar";
 import {
   Combobox,
   ComboboxContent,
@@ -9,8 +9,8 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/ui/combobox";
-import { FieldLabel } from "@/registry/ui/field";
+} from "@/components/tailgrids/combobox";
+import { FieldLabel } from "@/components/tailgrids/field";
 
 const users = [
   {

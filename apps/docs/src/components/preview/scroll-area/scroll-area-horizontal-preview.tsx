@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/registry/ui/scroll-area";
+import { ScrollArea } from "@/components/tailgrids/scroll-area";
 
 const items = Array.from({ length: 20 }).map((_, i) => `Item ${i + 1}`);
 

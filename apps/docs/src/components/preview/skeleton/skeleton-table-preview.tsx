@@ -1,4 +1,4 @@
-import { Skeleton } from "@/registry/ui/skeleton";
+import { Skeleton } from "@/components/tailgrids/skeleton";
 
 export default function SkeletonTablePreview() {
   return (

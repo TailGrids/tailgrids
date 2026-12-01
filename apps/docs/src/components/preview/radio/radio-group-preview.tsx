@@ -1,6 +1,6 @@
 "use client";
 
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-input";
+import { RadioGroup, RadioGroupItem } from "@/components/tailgrids/radio-input";
 
 export default function RadioGroupPreview() {
   return (

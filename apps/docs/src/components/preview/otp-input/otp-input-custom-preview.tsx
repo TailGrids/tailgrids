@@ -1,12 +1,12 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/ui/field";
+import { FieldDescription, FieldLabel } from "@/components/tailgrids/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
-} from "@/registry/ui/otp-input";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/otp-input";
+import { TextField } from "@/components/tailgrids/text-field";
 
 export default function OtpInputCustomPreview() {
   return (

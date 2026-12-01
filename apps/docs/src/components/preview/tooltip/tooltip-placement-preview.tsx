@@ -1,6 +1,6 @@
 "use client";
 
-import { Tooltip, TooltipTrigger } from "@/registry/ui/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/tailgrids/tooltip";
 
 const triggerStyles =
   "rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition hover:bg-accent";

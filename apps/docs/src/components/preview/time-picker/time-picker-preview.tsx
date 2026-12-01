@@ -1,8 +1,8 @@
 "use client";
 
-import { buttonVariants } from "@/registry/ui/button";
-import { FieldDescription } from "@/registry/ui/field";
-import { TimePicker, TimePickerTrigger } from "@/registry/ui/time-picker";
+import { buttonVariants } from "@/components/tailgrids/button";
+import { FieldDescription } from "@/components/tailgrids/field";
+import { TimePicker, TimePickerTrigger } from "@/components/tailgrids/time-picker";
 import { useState } from "react";
 import { useDateFormatter } from "react-aria";
 

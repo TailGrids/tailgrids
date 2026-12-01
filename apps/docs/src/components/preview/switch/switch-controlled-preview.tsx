@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@/registry/ui/switch";
+import { Switch } from "@/components/tailgrids/switch";
 import { useState } from "react";
 
 export default function SwitchControlledPreview() {

@@ -1,10 +1,10 @@
 "use client";
 
-import { Label } from "@/registry/ui/label";
+import { Label } from "@/components/tailgrids/label";
 import {
   NativeSelect,
   NativeSelectOption
-} from "@/registry/ui/native-select";
+} from "@/components/tailgrids/native-select";
 
 export default function LabelSelectPreview() {
   return (

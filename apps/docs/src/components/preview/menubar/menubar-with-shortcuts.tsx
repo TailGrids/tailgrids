@@ -8,7 +8,7 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger
-} from "@/registry/ui/menubar";
+} from "@/components/tailgrids/menubar";
 
 export default function MenubarWithShortcuts() {
   return (

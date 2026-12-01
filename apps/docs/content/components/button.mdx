@@ -49,7 +49,7 @@ npm i react-aria-components class-variance-authority
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/button.tsx")}
+  snippet={getFileContent("/src/registry/ui/button.tsx")}
   lang="tsx"
   fileName="button.tsx"
   showLineNumbers
@@ -62,7 +62,7 @@ Copy and paste the following component code into your project.
 Import the component and pass the required props.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 
 export const ButtonExample = () => <Button variant="default">Click me</Button>;
 ```
@@ -157,7 +157,7 @@ You can use `className` to add custom styles or create custom states like loadin
 `LinkButton` renders a React Aria `Link` with the same variants, appearances and sizes, for navigation that should look like a button.
 
 ```tsx
-import { LinkButton } from "@/components/tailgrids/core/button";
+import { LinkButton } from "@/components/tailgrids/button";
 
 export const LinkButtonExample = () => (
   <LinkButton href="/pricing" variant="secondary">

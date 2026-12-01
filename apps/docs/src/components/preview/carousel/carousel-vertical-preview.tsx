@@ -4,7 +4,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/ui/carousel";
+} from "@/components/tailgrids/carousel";
 
 export default function CarouselVerticalPreview() {
   return (

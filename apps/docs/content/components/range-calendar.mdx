@@ -52,7 +52,7 @@ npm i react-aria-components @internationalized/date @tailgrids/icons class-varia
 Copy the component code into your project. `RangeCalendar` also needs `buttonVariants` from the Button component.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/range-calendar.tsx")}
+  snippet={getFileContent("/src/registry/ui/range-calendar.tsx")}
   lang="tsx"
   fileName="range-calendar.tsx"
   showLineNumbers
@@ -65,7 +65,7 @@ Copy the component code into your project. `RangeCalendar` also needs `buttonVar
 `RangeCalendar` is a single component. Give it an accessible label, and control the range with `value` / `onChange`.
 
 ```tsx
-import { RangeCalendar } from "@/components/tailgrids/core/range-calendar";
+import { RangeCalendar } from "@/components/tailgrids/range-calendar";
 
 export const RangeCalendarExample = () => (
   <RangeCalendar aria-label="Choose a date range" />

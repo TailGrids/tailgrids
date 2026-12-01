@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
-import { Popover, PopoverDescription } from "@/registry/ui/popover";
+import { Button } from "@/components/tailgrids/button";
+import { Popover, PopoverDescription } from "@/components/tailgrids/popover";
 import { cn } from "@/utils/cn";
 import { useRef, useState, type ComponentProps } from "react";
 

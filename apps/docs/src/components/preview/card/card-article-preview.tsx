@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader } from "@/registry/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/tailgrids/card";
 import Image from "next/image";
 
 export default function CardArticlePreview() {

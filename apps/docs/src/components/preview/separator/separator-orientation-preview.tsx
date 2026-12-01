@@ -1,4 +1,4 @@
-import { Separator } from "@/registry/ui/separator";
+import { Separator } from "@/components/tailgrids/separator";
 
 export default function SeparatorOrientationPreview() {
   return (

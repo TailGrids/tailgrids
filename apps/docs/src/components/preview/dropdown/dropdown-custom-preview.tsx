@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 import {
   ChevronDown,
   CreditCard,

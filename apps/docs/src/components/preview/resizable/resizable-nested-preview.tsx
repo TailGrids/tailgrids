@@ -2,7 +2,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup
-} from "@/registry/ui/resizable";
+} from "@/components/tailgrids/resizable";
 
 export default function ResizableNested() {
   return (

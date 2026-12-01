@@ -1,7 +1,7 @@
 "use client";
 
-import { DateField, DateInput, DateSegment } from "@/registry/ui/date-field";
-import { Label } from "@/registry/ui/label";
+import { DateField, DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { Label } from "@/components/tailgrids/label";
 import { I18nProvider } from "react-aria-components";
 
 export default function DateFieldInternationalizationPreview() {

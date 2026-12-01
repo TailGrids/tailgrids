@@ -1,5 +1,5 @@
-import { Badge } from "@/registry/ui/badge";
-import { Card } from "@/registry/ui/card";
+import { Badge } from "@/components/tailgrids/badge";
+import { Card } from "@/components/tailgrids/card";
 import Image from "next/image";
 
 export default function CardArticlePreview() {

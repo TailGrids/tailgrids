@@ -51,7 +51,7 @@ npm i react-aria-components @internationalized/date @tailgrids/icons class-varia
 Copy the component code into your project. `Calendar` also needs `buttonVariants` from the Button component.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/calendar.tsx")}
+  snippet={getFileContent("/src/registry/ui/calendar.tsx")}
   lang="tsx"
   fileName="calendar.tsx"
   showLineNumbers
@@ -64,7 +64,7 @@ Copy the component code into your project. `Calendar` also needs `buttonVariants
 `Calendar` is a single component. Give it an accessible label or a `Label`, and control the value with `value` / `onChange`.
 
 ```tsx
-import { Calendar } from "@/components/tailgrids/core/calendar";
+import { Calendar } from "@/components/tailgrids/calendar";
 
 export const CalendarExample = () => (
   <Calendar aria-label="Choose a date" />
@@ -162,7 +162,7 @@ Use `captionLayout="dropdown"` to replace the caption with month and year select
 Use `numberOfMonths` to render more than one month at a time.
 
 ```tsx
-import { Calendar } from "@/components/tailgrids/core/calendar";
+import { Calendar } from "@/components/tailgrids/calendar";
 
 export const TwoMonthCalendar = () => (
   <Calendar aria-label="Choose a date" numberOfMonths={2} />

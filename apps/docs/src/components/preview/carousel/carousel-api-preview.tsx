@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselApi
-} from "@/registry/ui/carousel";
+} from "@/components/tailgrids/carousel";
 import * as React from "react";
 
 export default function CarouselApiPreview() {

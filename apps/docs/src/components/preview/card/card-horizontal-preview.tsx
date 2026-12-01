@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
-import { Card } from "@/registry/ui/card";
+import { Button } from "@/components/tailgrids/button";
+import { Card } from "@/components/tailgrids/card";
 import { ChevronRight } from "@tailgrids/icons";
 import Image from "next/image";
 

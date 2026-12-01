@@ -10,7 +10,7 @@ import InputPreview from "@/components/preview/input/input-preview";
 import InputStatesPreview from "@/components/preview/input/input-states-preview";
 import InputDisabledPreview from "@/components/preview/input/input-disabled-preview";
 import InputWithLabelPreview from "@/components/preview/input/input-with-label-preview";
-import { Input } from "@/registry/core/input";
+import { Input } from "@/registry/ui/input";
 import { getFileContent } from "@/utils/get-file-content";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
@@ -52,7 +52,7 @@ npm i class-variance-authority react-aria-components
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/input.tsx")}
+  snippet={getFileContent("/src/registry/ui/input.tsx")}
   lang="tsx"
   fileName="input.tsx"
   showLineNumbers
@@ -65,8 +65,8 @@ Copy and paste the following component code into your project.
 Import the component and pair it with a label for accessibility. The input accepts the standard HTML input props, along with the Tailgrids `state` variant and `className`.
 
 ```tsx
-import { Input } from "@/components/tailgrids/core/input";
-import { Label } from "@/components/tailgrids/core/label";
+import { Input } from "@/components/tailgrids/input";
+import { Label } from "@/components/tailgrids/label";
 import { useId } from "react";
 
 export default function InputPreview() {

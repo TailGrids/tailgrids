@@ -1,6 +1,6 @@
 "use client";
 
-import { Tooltip, TooltipTrigger } from "@/registry/ui/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/tailgrids/tooltip";
 import { cn } from "@/utils/cn";
 import * as React from "react";
 

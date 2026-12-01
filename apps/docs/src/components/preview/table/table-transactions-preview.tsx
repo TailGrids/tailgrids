@@ -1,13 +1,13 @@
 "use client";
 
-import { Badge } from "@/registry/ui/badge";
-import { Input } from "@/registry/ui/input";
+import { Badge } from "@/components/tailgrids/badge";
+import { Input } from "@/components/tailgrids/input";
 
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from "@/registry/ui/dropdown";
+} from "@/components/tailgrids/dropdown";
 import {
   TableBody,
   TableCell,
@@ -15,7 +15,7 @@ import {
   TableHeader,
   Table,
   TableRow
-} from "@/registry/ui/table";
+} from "@/components/tailgrids/table";
 import { MenuMeatballs1, Search1 } from "@tailgrids/icons";
 import { Button } from "react-aria-components";
 

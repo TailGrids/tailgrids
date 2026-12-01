@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Sheet,
   SheetDescription,
@@ -8,7 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from "@/registry/ui/sheet";
+} from "@/components/tailgrids/sheet";
 
 export default function SheetScrollablePreview() {
   const SKELETON_ITEMS = Array.from({ length: 20 });

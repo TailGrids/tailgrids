@@ -1,9 +1,9 @@
-import { Button, LinkButton } from "@/registry/ui/button";
+import { Button, LinkButton } from "@/components/tailgrids/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText
-} from "@/registry/ui/button-group";
+} from "@/components/tailgrids/button-group";
 
 export default function ButtonGroupVariantsPreview() {
   return (

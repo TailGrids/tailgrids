@@ -3,13 +3,13 @@
 import {
   FieldDescription,
   FieldLabel
-} from "@/registry/ui/field";
+} from "@/components/tailgrids/field";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
-} from "@/registry/ui/otp-input";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/otp-input";
+import { TextField } from "@/components/tailgrids/text-field";
 import { useState } from "react";
 
 export default function OtpInputControlledPreview() {

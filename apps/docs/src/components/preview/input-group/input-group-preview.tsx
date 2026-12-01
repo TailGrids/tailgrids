@@ -7,7 +7,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from "@/registry/ui/input-group";
+} from "@/components/tailgrids/input-group";
 import { Check, Copy4, Link1AngularRight } from "@tailgrids/icons";
 
 export default function InputGroupPreview() {

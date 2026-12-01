@@ -1,4 +1,4 @@
-import { AspectRatio } from "@/registry/ui/aspect-ratio";
+import { AspectRatio } from "@/components/tailgrids/aspect-ratio";
 import Image from "next/image";
 
 export default function AspectRatioImagePreview() {

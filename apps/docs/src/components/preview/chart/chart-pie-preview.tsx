@@ -5,7 +5,7 @@ import {
   type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/ui/chart";
+} from "@/components/tailgrids/chart";
 import { Cell, Pie, PieChart } from "recharts";
 
 const chartConfig = {

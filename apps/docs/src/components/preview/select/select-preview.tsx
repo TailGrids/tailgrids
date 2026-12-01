@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/ui/select";
+} from "@/components/tailgrids/select";
 
 export default function SelectPreview() {
   return (

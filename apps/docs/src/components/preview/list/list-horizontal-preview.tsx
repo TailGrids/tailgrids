@@ -1,4 +1,4 @@
-import { List } from "@/registry/ui/list";
+import { List } from "@/components/tailgrids/list";
 
 export default function ListHorizontalPreview() {
   return (

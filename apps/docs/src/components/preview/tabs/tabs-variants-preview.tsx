@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tailgrids/tabs";
 
 export default function TabsVariantsPreview() {
   return (

@@ -1,9 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { DateInput, DateSegment } from "@/registry/ui/date-field";
-import { Label } from "@/registry/ui/label";
-import { TimeField } from "@/registry/ui/time-field";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { Label } from "@/components/tailgrids/label";
+import { TimeField } from "@/components/tailgrids/time-field";
 
 export default function TimeFieldWithFormValidation() {
   return (

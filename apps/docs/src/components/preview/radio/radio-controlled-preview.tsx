@@ -1,6 +1,6 @@
 "use client";
 
-import { RadioGroup, RadioGroupItem } from "@/registry/ui/radio-input";
+import { RadioGroup, RadioGroupItem } from "@/components/tailgrids/radio-input";
 import { useState } from "react";
 
 export default function RadioControlledPreview() {

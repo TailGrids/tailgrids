@@ -49,7 +49,7 @@ npm i class-variance-authority @tailgrids/icons
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/pagination.tsx")}
+  snippet={getFileContent("/src/registry/ui/pagination.tsx")}
   lang="tsx"
   fileName="pagination.tsx"
   showLineNumbers
@@ -62,7 +62,7 @@ Copy and paste the following component code into your project.
 Import the component and control the active page using state.
 
 ```tsx
-import { Pagination } from "@/components/tailgrids/core/pagination";
+import { Pagination } from "@/components/tailgrids/pagination";
 
 const PaginationExample = () => (
   <Pagination
@@ -88,7 +88,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious
-} from "@/components/tailgrids/core/pagination";
+} from "@/components/tailgrids/pagination";
 
 export const PaginationComposed = () => (
   <Pagination>

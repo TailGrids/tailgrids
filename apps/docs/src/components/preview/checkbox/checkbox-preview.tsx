@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox } from "@/registry/ui/checkbox";
+import { Checkbox } from "@/components/tailgrids/checkbox";
 
 export default function CheckboxPreview() {
   return (

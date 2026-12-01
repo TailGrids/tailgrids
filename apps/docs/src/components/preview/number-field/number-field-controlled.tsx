@@ -1,12 +1,12 @@
 "use client";
 
-import { FieldLabel } from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
+import { FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/ui/number-field";
+} from "@/components/tailgrids/number-field";
 import { Minus, Plus } from "@tailgrids/icons";
 import { useState } from "react";
 

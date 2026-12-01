@@ -9,7 +9,7 @@ import {
   ComboboxTrigger,
   MultiCombobox,
   MultiComboboxDisplay
-} from "@/registry/ui/combobox";
+} from "@/components/tailgrids/combobox";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 

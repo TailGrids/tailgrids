@@ -6,8 +6,8 @@ import {
   AlertDescription,
   AlertIndicator,
   AlertTitle
-} from "@/registry/ui/alert";
-import { Button } from "@/registry/ui/button";
+} from "@/components/tailgrids/alert";
+import { Button } from "@/components/tailgrids/button";
 export default function AlertActionsPreview() {
   return (
     <div className="flex flex-col gap-6 w-full">

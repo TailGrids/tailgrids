@@ -4,9 +4,9 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel
-} from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
-import { TextField } from "@/registry/ui/text-field";
+} from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
+import { TextField } from "@/components/tailgrids/text-field";
 
 export default function TextFieldWithDescription() {
   return (

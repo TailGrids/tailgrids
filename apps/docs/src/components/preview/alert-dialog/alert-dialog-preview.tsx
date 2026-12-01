@@ -9,8 +9,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger
-} from "@/registry/ui/alert-dialog";
-import { Button } from "@/registry/ui/button";
+} from "@/components/tailgrids/alert-dialog";
+import { Button } from "@/components/tailgrids/button";
 
 export default function AlertDialogPreview() {
   return (

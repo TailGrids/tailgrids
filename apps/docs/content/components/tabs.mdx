@@ -46,14 +46,14 @@ npm i class-variance-authority react-aria-components
 Copy and paste the following component code into your project. Make sure you have the Badge component installed as well.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/tabs.tsx")}
+  snippet={getFileContent("/src/registry/ui/tabs.tsx")}
   lang="tsx"
   fileName="tabs.tsx"
   showLineNumbers
 />
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/badge.tsx")}
+  snippet={getFileContent("/src/registry/ui/badge.tsx")}
   lang="tsx"
   fileName="badge.tsx"
   showLineNumbers
@@ -71,7 +71,7 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent
-} from "@/components/tailgrids/core/tabs";
+} from "@/components/tailgrids/tabs";
 
 const TabsExample = () => (
   <Tabs defaultSelectedKey="tab1">
@@ -97,7 +97,7 @@ import {
   TabsList,
   Tabs,
   TabsTrigger
-} from "@/components/tailgrids/core/tabs";
+} from "@/components/tailgrids/tabs";
 
 export default function TabsExample() {
   return (

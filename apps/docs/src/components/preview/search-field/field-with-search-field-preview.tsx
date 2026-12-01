@@ -1,8 +1,8 @@
 "use client";
 
-import { FieldDescription, FieldLabel } from "@/registry/ui/field";
-import { Input } from "@/registry/ui/input";
-import { SearchField } from "@/registry/ui/search-field";
+import { FieldDescription, FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
+import { SearchField } from "@/components/tailgrids/search-field";
 
 export default function FieldWithSearchFieldPreview() {
   return (

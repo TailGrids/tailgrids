@@ -51,7 +51,7 @@ npm i react-aria-components class-variance-authority
 Copy and paste the component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/number-field.tsx")}
+  snippet={getFileContent("/src/registry/ui/number-field.tsx")}
   lang="tsx"
   fileName="number-field.tsx"
   showLineNumbers
@@ -62,13 +62,13 @@ Copy and paste the component code into your project.
 ## Anatomy
 
 ```tsx
-import { FieldDescription, FieldLabel } from "@/registry/core/field";
-import { Input } from "@/registry/core/input";
+import { FieldDescription, FieldLabel } from "@/components/tailgrids/field";
+import { Input } from "@/components/tailgrids/input";
 import {
   NumberField,
   NumberFieldAction,
   NumberFieldGroup
-} from "@/registry/core/number-field";
+} from "@/components/tailgrids/number-field";
 import { Minus, Plus } from "@tailgrids/icons";
 
 export const NumberFieldExample = () => (

@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/ui/select";
+} from "@/components/tailgrids/select";
 import { Search1 } from "@tailgrids/icons";
 
 export default function SelectCustomIndicatorPreview() {

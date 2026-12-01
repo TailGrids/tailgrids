@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from "@/registry/ui/carousel";
+} from "@/components/tailgrids/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
 export default function CarouselPluginPreview() {

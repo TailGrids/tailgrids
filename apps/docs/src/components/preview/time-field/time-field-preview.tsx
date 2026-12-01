@@ -1,9 +1,9 @@
 "use client";
 
-import { DateInput, DateSegment } from "@/registry/ui/date-field";
-import { Description } from "@/registry/ui/description";
-import { Label } from "@/registry/ui/label";
-import { TimeField } from "@/registry/ui/time-field";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
+import { Description } from "@/components/tailgrids/description";
+import { Label } from "@/components/tailgrids/label";
+import { TimeField } from "@/components/tailgrids/time-field";
 import { Time } from "@internationalized/date";
 import { useState } from "react";
 

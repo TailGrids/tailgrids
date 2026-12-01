@@ -3,7 +3,7 @@ import {
   ProgressIndicator,
   ProgressTrack,
   ProgressValue
-} from "@/registry/ui/progress";
+} from "@/components/tailgrids/progress";
 
 export default function ProgressPreview() {
   return (

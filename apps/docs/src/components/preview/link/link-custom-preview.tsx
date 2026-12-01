@@ -1,4 +1,4 @@
-import { Link } from "@/registry/ui/link";
+import { Link } from "@/components/tailgrids/link";
 import { ArrowRight, Download1, Globe2 } from "@tailgrids/icons";
 
 export default function LinkCustomPreview() {

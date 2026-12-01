@@ -1,8 +1,8 @@
 "use client";
 
-import { Description } from "@/registry/ui/description";
-import { Input } from "@/registry/ui/input";
-import { Label } from "@/registry/ui/label";
+import { Description } from "@/components/tailgrids/description";
+import { Input } from "@/components/tailgrids/input";
+import { Label } from "@/components/tailgrids/label";
 
 export default function DescriptionWithoutFieldPreview() {
   return (

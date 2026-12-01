@@ -1,12 +1,12 @@
 "use client";
 
-import { buttonVariants } from "@/registry/ui/button";
+import { buttonVariants } from "@/components/tailgrids/button";
 import {
   ChartContainer,
   type ChartConfig,
   ChartTooltip,
   ChartTooltipContent
-} from "@/registry/ui/chart";
+} from "@/components/tailgrids/chart";
 import { useState } from "react";
 import {
   Area,

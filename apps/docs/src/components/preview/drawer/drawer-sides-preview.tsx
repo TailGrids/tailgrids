@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/registry/ui/button";
+import { buttonVariants } from "@/components/tailgrids/button";
 import {
   Drawer,
   DrawerContent,
@@ -8,7 +8,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from "@/registry/ui/drawer";
+} from "@/components/tailgrids/drawer";
 
 const SIDES = ["top", "right", "bottom", "left"] as const;
 

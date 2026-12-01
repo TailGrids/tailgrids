@@ -46,14 +46,14 @@ npm i class-variance-authority sonner @tailgrids/icons
 Copy the component code into your project. The Toast component also composes `avatar` and `button`.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/toast.tsx")}
+  snippet={getFileContent("/src/registry/ui/toast.tsx")}
   lang="tsx"
   fileName="toast.tsx"
   showLineNumbers
 />
 
 <CodeBlockCard
-snippet={getFileContent("/src/registry/core/avatar.tsx")}
+snippet={getFileContent("/src/registry/ui/avatar.tsx")}
 lang="tsx"
 fileName="avatar.tsx"
   showLineNumbers
@@ -66,7 +66,7 @@ fileName="avatar.tsx"
 Import the component and pass the required props.
 
 ```tsx
-import { Toast } from "@/components/tailgrids/core/toast";
+import { Toast } from "@/components/tailgrids/toast";
 
 export const ToastExample = () => (
   <Toast
@@ -155,7 +155,7 @@ Icon colors and icons are automatically determined by the `variant` prop.
 Render `Toaster` once in your root layout and call `toast()` from `sonner` to queue notifications. The wrapper applies the Tailgrids tokens to Sonner's toasts.
 
 ```tsx
-import { Toaster } from "@/components/tailgrids/core/toast";
+import { Toaster } from "@/components/tailgrids/toast";
 import { toast } from "sonner";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

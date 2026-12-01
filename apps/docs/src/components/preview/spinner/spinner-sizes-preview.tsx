@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "@/registry/ui/spinner";
+import { Spinner } from "@/components/tailgrids/spinner";
 
 export default function SpinnerSizesPreview() {
   return (

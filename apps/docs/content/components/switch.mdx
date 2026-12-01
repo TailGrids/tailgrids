@@ -42,7 +42,7 @@ npx @tailgrids/cli@latest add switch
 Copy and paste the component code into your project.
 
 <CodeBlockCard
-snippet={getFileContent("/src/registry/core/switch.tsx")}
+snippet={getFileContent("/src/registry/ui/switch.tsx")}
 lang="tsx"
 fileName="switch.tsx"
   showLineNumbers
@@ -53,7 +53,7 @@ fileName="switch.tsx"
 ## Usage
 
 ```tsx
-import { Switch } from "@/components/tailgrids/core/switch";
+import { Switch } from "@/components/tailgrids/switch";
 
 export default function SwitchBasic() {
   return <Switch defaultSelected>Enable Feature X</Switch>;
@@ -116,21 +116,17 @@ Use `isSelected` and `onChange` to control the switch. `onChange` receives the n
 
 Extends React Aria's `Switch` props.
 
-| Prop              | Type                           | Default     | Description                                                          |
-| :---------------- | :----------------------------- | :---------- | :------------------------------------------------------------------- |
-| `variant`         | `'default' \| 'new'`           | `'default'` | The visual style of the switch.                                      |
-| `size`            | `'sm' \| 'default'`            | `'sm'`      | The size of the track and thumb.                                     |
-| `children`        | `ReactNode`                    | -           | The label displayed next to the switch.                              |
-| `isSelected`      | `boolean`                      | -           | The controlled state.                                                |
-| `defaultSelected` | `boolean`                      | -           | The initial state when uncontrolled.                                 |
-| `onChange`        | `(isSelected: boolean) => void` | -          | Called with the new state when it changes.                           |
-| `isDisabled`      | `boolean`                      | `false`     | Disables the switch.                                                 |
-| `isReadOnly`      | `boolean`                      | `false`     | Makes the switch read-only.                                          |
-| `className`       | `string`                       | -           | Additional CSS classes for the root element.                         |
-
-## Migrating from Toggle
-
-`npx @tailgrids/cli migrate` reports every `Toggle` import and usage. To update by hand: rename `Toggle` to `Switch`, move `label` into children, replace `checked` with `isSelected`, `disabled` with `isDisabled`, and `size="md"` with `size="default"`. `onChange` now receives a boolean instead of an event.
+| Prop              | Type                            | Default     | Description                                  |
+| :---------------- | :------------------------------ | :---------- | :------------------------------------------- |
+| `variant`         | `'default' \| 'new'`            | `'default'` | The visual style of the switch.              |
+| `size`            | `'sm' \| 'default'`             | `'sm'`      | The size of the track and thumb.             |
+| `children`        | `ReactNode`                     | -           | The label displayed next to the switch.      |
+| `isSelected`      | `boolean`                       | -           | The controlled state.                        |
+| `defaultSelected` | `boolean`                       | -           | The initial state when uncontrolled.         |
+| `onChange`        | `(isSelected: boolean) => void` | -           | Called with the new state when it changes.   |
+| `isDisabled`      | `boolean`                       | `false`     | Disables the switch.                         |
+| `isReadOnly`      | `boolean`                       | `false`     | Makes the switch read-only.                  |
+| `className`       | `string`                        | -           | Additional CSS classes for the root element. |
 
 ## Accessibility
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { FieldDescription } from "@/registry/ui/field";
-import { TimePicker, TimePickerTrigger } from "@/registry/ui/time-picker";
+import { FieldDescription } from "@/components/tailgrids/field";
+import { TimePicker, TimePickerTrigger } from "@/components/tailgrids/time-picker";
 import { ClockThree } from "@tailgrids/icons";
 import { useState } from "react";
 import { useDateFormatter } from "react-aria";

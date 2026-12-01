@@ -17,7 +17,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger
-} from "@/registry/ui/sidebar";
+} from "@/components/tailgrids/sidebar";
 import {
   BotUser1,
   ChevronRight,

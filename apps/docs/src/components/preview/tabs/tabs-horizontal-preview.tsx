@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tailgrids/tabs";
 import { Gear1, PieChart1, UserMultiple1 } from "@tailgrids/icons";
 
 export default function TabsHorizontalPreview() {

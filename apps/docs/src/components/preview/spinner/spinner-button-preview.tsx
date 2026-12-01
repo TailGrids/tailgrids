@@ -1,5 +1,5 @@
-import { Button } from "@/registry/ui/button";
-import { Spinner } from "@/registry/ui/spinner";
+import { Button } from "@/components/tailgrids/button";
+import { Spinner } from "@/components/tailgrids/spinner";
 
 export default function SpinnerButtonPreview() {
   return (

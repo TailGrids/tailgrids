@@ -47,7 +47,7 @@ npm i react-aria-components class-variance-authority @tailgrids/icons
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/dropdown.tsx")}
+  snippet={getFileContent("/src/registry/ui/dropdown.tsx")}
   lang="tsx"
   fileName="dropdown.tsx"
   showLineNumbers
@@ -60,7 +60,7 @@ Copy and paste the following component code into your project.
 `DropdownMenuTrigger` is the root (React Aria `MenuTrigger`): it holds the trigger element and the menu. The trigger must be a React Aria `Button` (such as Tailgrids `Button` or `Button` from `react-aria-components`), not a plain HTML `<button>`. `DropdownMenu` is the popover plus menu content.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -68,7 +68,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/components/tailgrids/core/dropdown";
+} from "@/components/tailgrids/dropdown";
 
 export const DropdownExample = () => (
   <DropdownMenuTrigger>
@@ -91,7 +91,7 @@ export const DropdownExample = () => (
 Wrap a trigger button and a `DropdownMenu` in `DropdownMenuTrigger`.
 
 ```tsx
-import { Button } from "@/components/tailgrids/core/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -99,7 +99,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from "@/components/tailgrids/core/dropdown";
+} from "@/components/tailgrids/dropdown";
 
 export const DropdownUsageExample = () => (
   <DropdownMenuTrigger>

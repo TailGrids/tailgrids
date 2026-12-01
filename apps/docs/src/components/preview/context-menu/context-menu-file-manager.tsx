@@ -8,7 +8,7 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger
-} from "@/registry/ui/context-menu";
+} from "@/components/tailgrids/context-menu";
 import {
   Copy4,
   Download1,

@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
-} from "@/registry/ui/dialog";
+} from "@/components/tailgrids/dialog";
 import { BarChart2, Bolt1, Sparkle } from "@tailgrids/icons";
 import { useState } from "react";
 

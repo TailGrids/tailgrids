@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
+import { Button } from "@/components/tailgrids/button";
 import {
   ComboboxContent,
   ComboboxEmpty,
@@ -10,7 +10,7 @@ import {
   ComboboxTrigger,
   MultiCombobox,
   MultiComboboxDisplay
-} from "@/registry/ui/combobox";
+} from "@/components/tailgrids/combobox";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 

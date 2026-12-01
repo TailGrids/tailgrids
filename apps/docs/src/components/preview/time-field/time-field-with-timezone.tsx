@@ -1,7 +1,7 @@
 "use client";
-import { Label } from "@/registry/ui/label";
-import { TimeField } from "@/registry/ui/time-field";
-import { DateInput, DateSegment } from "@/registry/ui/date-field";
+import { Label } from "@/components/tailgrids/label";
+import { TimeField } from "@/components/tailgrids/time-field";
+import { DateInput, DateSegment } from "@/components/tailgrids/date-field";
 import { parseAbsoluteToLocal } from "@internationalized/date";
 
 export default function TimeFieldWithTimezone() {

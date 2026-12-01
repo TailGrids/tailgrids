@@ -6,8 +6,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/ui/select";
-import { Description } from "@/registry/ui/description";
+} from "@/components/tailgrids/select";
+import { Description } from "@/components/tailgrids/description";
 import { useState } from "react";
 import type { Key } from "react-aria-components";
 

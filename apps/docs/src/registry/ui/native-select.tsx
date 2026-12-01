@@ -6,10 +6,6 @@ import * as React from "react";
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default";
-  /**
-   * Error styling follows `isInvalid` (or `aria-invalid`), per D04. Success
-   * uses `state="success"`, which v3 kept.
-   */
   isInvalid?: boolean;
   state?: "default" | "success";
   placeholder?: string;

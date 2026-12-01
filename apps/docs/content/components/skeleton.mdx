@@ -43,7 +43,7 @@ npx @tailgrids/cli@latest add skeleton
 Copy and paste the following component code into your project.
 
 <CodeBlockCard
-  snippet={getFileContent("/src/registry/core/skeleton.tsx")}
+  snippet={getFileContent("/src/registry/ui/skeleton.tsx")}
   fileName="  skeleton.tsx"
   lang="tsx"
   showLineNumbers
@@ -96,7 +96,7 @@ Add the custom pulse animation to your `tailwind` config:
 The Skeleton component provides a base animation. You can customize its dimensions by adjusting the height and width using `className` prop to match your layout requirements.
 
 ```tsx
-import { Skeleton } from "@/components/tailgrids/core/skeleton";
+import { Skeleton } from "@/components/tailgrids/skeleton";
 
 export default function SkeletonUsage() {
   return <Skeleton className="h-4 w-48" />;

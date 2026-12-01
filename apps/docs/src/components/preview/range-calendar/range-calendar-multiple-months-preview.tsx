@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeCalendar } from "@/registry/ui/range-calendar";
+import { RangeCalendar } from "@/components/tailgrids/range-calendar";
 
 export default function RangeCalendarMultipleMonthsPreview() {
   return (

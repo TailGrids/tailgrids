@@ -1,5 +1,5 @@
-import { Button } from "@/registry/ui/button";
-import { ButtonGroup } from "@/registry/ui/button-group";
+import { Button } from "@/components/tailgrids/button";
+import { ButtonGroup } from "@/components/tailgrids/button-group";
 
 export default function ButtonGroupSizesPreview() {
   return (

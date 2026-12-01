@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@/registry/ui/button";
-import { FieldError, FieldLabel } from "@/registry/ui/field";
+import { Button } from "@/components/tailgrids/button";
+import { FieldError, FieldLabel } from "@/components/tailgrids/field";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from "@/registry/ui/select";
+} from "@/components/tailgrids/select";
 
 export default function SelectRequiredPreview() {
   return (

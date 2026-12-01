@@ -8,7 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger
-} from "@/registry/ui/combobox";
+} from "@/components/tailgrids/combobox";
 
 export default function ComboboxDisabledPreview() {
   return (

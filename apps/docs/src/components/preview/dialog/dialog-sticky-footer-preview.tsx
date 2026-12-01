@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, buttonVariants } from "@/registry/ui/button";
+import { Button, buttonVariants } from "@/components/tailgrids/button";
 import {
   Dialog,
   DialogClose,
@@ -9,8 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from "@/registry/ui/dialog";
-import { ScrollArea } from "@/registry/ui/scroll-area";
+} from "@/components/tailgrids/dialog";
+import { ScrollArea } from "@/components/tailgrids/scroll-area";
 
 export default function DialogStickyFooterPreview() {
   return (
