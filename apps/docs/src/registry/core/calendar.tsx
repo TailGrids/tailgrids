@@ -1,6 +1,5 @@
 "use client";
 
-import { buttonStyles } from "@/registry/core/button";
 import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import { cva } from "class-variance-authority";
@@ -33,6 +32,7 @@ import {
   type HeadingProps as AriaHeadingProps,
   type DateValue
 } from "react-aria-components";
+import { buttonStyles } from "./button";
 
 const calendarStyles = cva(
   "flex w-full flex-col rounded-3xl border border-base-100 bg-background-50 p-4 shadow-[0_20px_45px_rgba(15,23,42,0.08)] sm:p-5"

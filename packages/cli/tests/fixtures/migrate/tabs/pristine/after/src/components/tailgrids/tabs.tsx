@@ -15,7 +15,6 @@ type TabsVariant = "default" | "line";
 const TabsVariantContext = createContext<TabsVariant | undefined>(undefined);
 
 type TabsProps = ComponentProps<typeof TabsPrimitive> & {
-  /** Tailgrids convenience: forwarded to `TabsList`/`TabsTrigger` when they have no `variant`. */
   variant?: TabsVariant;
 };
 

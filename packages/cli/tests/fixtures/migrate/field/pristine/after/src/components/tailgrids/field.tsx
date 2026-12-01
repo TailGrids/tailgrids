@@ -13,8 +13,6 @@ import {
   type TextProps
 } from "react-aria-components";
 
-// FieldSet
-
 export interface FieldSetProps extends React.ComponentProps<"fieldset"> {}
 
 export function FieldSet({ className, ...props }: FieldSetProps) {
@@ -29,8 +27,6 @@ export function FieldSet({ className, ...props }: FieldSetProps) {
     />
   );
 }
-
-// FieldLegend
 
 export const fieldLegendVariants = cva("mb-1.5 font-medium", {
   variants: {
@@ -64,8 +60,6 @@ export function FieldLegend({
   );
 }
 
-// FieldGroup
-
 export const fieldGroupVariants = cva(
   "group/field-group @container/field-group flex w-full flex-col gap-6"
 );
@@ -84,8 +78,6 @@ export function FieldGroup({ className, ...props }: FieldGroupProps) {
     />
   );
 }
-
-// Field
 
 export const fieldVariants = cva(
   "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
@@ -106,9 +98,7 @@ export const fieldVariants = cva(
 );
 
 export interface FieldProps
-  extends
-    React.ComponentProps<"div">,
-    VariantProps<typeof fieldVariants> {}
+  extends React.ComponentProps<"div">, VariantProps<typeof fieldVariants> {}
 
 export function Field({ className, orientation, ...props }: FieldProps) {
   return (
@@ -121,8 +111,6 @@ export function Field({ className, orientation, ...props }: FieldProps) {
     />
   );
 }
-
-// FieldContent
 
 export const fieldContentVariants = cva(
   "group/field-content flex flex-1 flex-col gap-0.5 leading-snug"
@@ -143,8 +131,6 @@ export function FieldContent({ className, ...props }: FieldContentProps) {
   );
 }
 
-// FieldLabel
-
 export const fieldLabelVariants = cva(
   "group/field-label flex w-fit select-none items-center gap-2 text-sm font-medium text-foreground group-data-[disabled=true]/field:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50"
 );
@@ -162,8 +148,6 @@ export function FieldLabel({ className, ...props }: FieldLabelProps) {
   );
 }
 
-// FieldTitle
-
 export const fieldTitleVariants = cva(
   "flex w-fit select-none items-center gap-2 text-sm font-medium text-foreground group-data-[disabled=true]/field:opacity-50"
 );
@@ -180,8 +164,6 @@ export function FieldTitle({ className, ...props }: FieldTitleProps) {
     />
   );
 }
-
-// FieldDescription
 
 export const fieldDescriptionVariants = cva(
   "text-left text-sm font-normal leading-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary"
@@ -204,8 +186,6 @@ export function FieldDescription({
   );
 }
 
-// FieldError
-
 export const fieldErrorVariants = cva(
   "text-sm font-normal text-destructive group-has-data-horizontal/field:text-balance"
 );
@@ -222,8 +202,6 @@ export function FieldError({ className, ...props }: FieldErrorProps) {
     />
   );
 }
-
-// FieldSeparator
 
 export const fieldSeparatorVariants = cva(
   "relative flex items-center gap-4 text-sm text-muted-foreground",

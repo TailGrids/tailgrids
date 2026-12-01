@@ -217,13 +217,13 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/checkbox.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"]
+    dependencies: ["class-variance-authority"]
   },
   {
     id: "collapsible",
     name: "Collapsible",
     description:
-      "A high-performance context menu component that appears when triggered by a right-click or long-press.",
+      "A collapsible component that expands and collapses a section of content.",
     type: "component",
     exampleCount: 6,
     files: [
@@ -232,7 +232,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/collapsible.tsx"
       }
     ],
-    dependencies: ["@base-ui/react", "@tailgrids/icons"]
+    dependencies: ["react-aria-components"]
   },
   {
     id: "context-menu",
@@ -246,7 +246,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/context-menu.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["@base-ui/react", "@tailgrids/icons"]
   },
   {
     id: "combobox",
@@ -347,7 +347,7 @@ export const REGISTRIES_V3_0: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
-    requires: ["button", "overlay"]
+    requires: ["button", "overlay", "description"]
   },
   {
     id: "drawer",
@@ -365,7 +365,8 @@ export const REGISTRIES_V3_0: Registry[] = [
     dependencies: [
       "react-aria-components",
       "@tailgrids/icons",
-      "class-variance-authority"
+      "class-variance-authority",
+      "framer-motion"
     ]
   },
   {
@@ -738,7 +739,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/sidebar.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"],
+    dependencies: ["class-variance-authority", "react-aria-components"],
     requires: ["sheet", "tooltip"],
     exampleCount: 4
   },
@@ -766,7 +767,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/slider.tsx"
       }
     ],
-    dependencies: ["react-aria-components", "react-stately"],
+    dependencies: ["react-aria", "react-stately"],
     exampleCount: 5
   },
   {
@@ -810,6 +811,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         targetPath: "/core/spinner/dotted-round.tsx"
       }
     ],
+    dependencies: ["class-variance-authority"],
     exampleCount: 4
   },
   {
@@ -881,7 +883,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/time-field.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["react-aria-components", "class-variance-authority"]
   },
   {
     id: "time-picker",
@@ -895,7 +897,7 @@ export const REGISTRIES_V3_0: Registry[] = [
         path: "/time-picker.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["react-aria-components", "react-stately"]
   },
   {
     id: "toast",

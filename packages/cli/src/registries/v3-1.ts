@@ -16,7 +16,11 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/accordion.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"]
+    dependencies: [
+      "class-variance-authority",
+      "react-aria-components",
+      "@tailgrids/icons"
+    ]
   },
   {
     id: "alert",
@@ -108,7 +112,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/breadcrumbs.tsx"
       }
     ],
-    dependencies: ["@tailgrids/icons"],
+    dependencies: ["react-aria-components", "@tailgrids/icons"],
     exampleCount: 2
   },
   {
@@ -173,6 +177,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/card.tsx"
       }
     ],
+    dependencies: ["class-variance-authority"],
     exampleCount: 7
   },
   {
@@ -250,7 +255,7 @@ export const REGISTRIES_V3_1: Registry[] = [
     id: "collapsible",
     name: "Collapsible",
     description:
-      "A high-performance context menu component that appears when triggered by a right-click or long-press.",
+      "A collapsible component that expands and collapses a section of content.",
     type: "component",
     exampleCount: 6,
     files: [
@@ -259,7 +264,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/collapsible.tsx"
       }
     ],
-    dependencies: ["@base-ui/react", "@tailgrids/icons"]
+    dependencies: ["react-aria-components"]
   },
   {
     id: "context-menu",
@@ -273,7 +278,12 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/context-menu.tsx"
       }
     ],
-    dependencies: ["react-aria-components", "react-aria"]
+    dependencies: [
+      "react-aria-components",
+      "react-aria",
+      "@tailgrids/icons",
+      "class-variance-authority"
+    ]
   },
   {
     id: "combobox",
@@ -408,7 +418,11 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/dropdown.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: [
+      "react-aria-components",
+      "@tailgrids/icons",
+      "class-variance-authority"
+    ]
   },
   {
     id: "field",
@@ -526,7 +540,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/menubar.tsx"
       }
     ],
-    dependencies: ["@base-ui/react", "@tailgrids/icons"]
+    dependencies: ["react-aria-components", "@tailgrids/icons"]
   },
   {
     id: "native-select",
@@ -598,7 +612,11 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/pagination.tsx"
       }
     ],
-    dependencies: ["class-variance-authority", "@tailgrids/icons"],
+    dependencies: [
+      "class-variance-authority",
+      "react-aria-components",
+      "@tailgrids/icons"
+    ],
     requires: ["button"]
   },
   {
@@ -614,8 +632,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/popover.tsx"
       }
     ],
-    dependencies: ["react-aria-components"],
-    requires: ["button"]
+    dependencies: ["react-aria-components"]
   },
   {
     id: "progress",
@@ -706,8 +723,7 @@ export const REGISTRIES_V3_1: Registry[] = [
       }
     ],
     dependencies: ["react-aria-components", "@tailgrids/icons"],
-    exampleCount: 9,
-    requires: ["button"]
+    exampleCount: 9
   },
   {
     id: "separator",
@@ -740,7 +756,8 @@ export const REGISTRIES_V3_1: Registry[] = [
       "react-aria-components",
       "@tailgrids/icons",
       "class-variance-authority"
-    ]
+    ],
+    requires: ["button"]
   },
   {
     id: "sidebar",
@@ -857,6 +874,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         targetPath: "/spinner/dotted-round.tsx"
       }
     ],
+    dependencies: ["class-variance-authority"],
     exampleCount: 4
   },
   {
@@ -884,7 +902,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/tabs.tsx"
       }
     ],
-    dependencies: ["class-variance-authority"],
+    dependencies: ["class-variance-authority", "react-aria-components"],
     exampleCount: 5,
     requires: ["badge"]
   },
@@ -928,7 +946,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/time-field.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["react-aria-components", "class-variance-authority"]
   },
   {
     id: "time-picker",
@@ -942,7 +960,7 @@ export const REGISTRIES_V3_1: Registry[] = [
         path: "/time-picker.tsx"
       }
     ],
-    dependencies: ["react-aria-components"]
+    dependencies: ["react-aria-components", "class-variance-authority"]
   },
   {
     id: "toast",

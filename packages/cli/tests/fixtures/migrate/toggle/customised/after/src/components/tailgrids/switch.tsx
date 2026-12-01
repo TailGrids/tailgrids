@@ -9,15 +9,13 @@ import {
 } from "react-aria-components";
 
 export const switchVariants = cva(
-  "relative shrink-0 rounded-full outline-none transition-colors group-data-[focus-visible]/switch:ring-4 group-data-[focus-visible]/switch:ring-ring/20 group-data-[invalid]/switch:ring-4 group-data-[invalid]/switch:ring-destructive/20",
+  "relative shrink-0 rounded-full outline-none transition-colors group-data-focus-visible/switch:ring-4 group-data-focus-visible/switch:ring-ring/20 group-data-invalid/switch:ring-4 group-data-invalid/switch:ring-destructive/20",
   {
     variants: {
       variant: {
         default:
-          "bg-input group-data-[selected]/switch:bg-primary group-data-[hovered]/switch:bg-input/80 group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70",
-        // TailAdmin v2.5 switch (Figma node 2499-31600): the track pads the
-        // thumb by 1.5px (sm) / 2px (default) and the thumb is a wide pill.
-        new: "bg-input group-data-[hovered]/switch:bg-input/80 group-data-[selected]/switch:bg-primary group-data-[selected]/switch:group-data-[hovered]/switch:bg-primary/70"
+          "bg-input group-data-selected/switch:bg-primary group-data-hovered/switch:bg-input/80 group-data-selected/switch:group-data-hovered/switch:bg-primary/70",
+        new: "bg-input group-data-hovered/switch:bg-input/80 group-data-selected/switch:bg-primary group-data-selected/switch:group-data-hovered/switch:bg-primary/70"
       },
       size: {
         sm: "h-5 w-9",
@@ -41,8 +39,8 @@ const switchThumbVariants = cva(
     variants: {
       variant: {
         default:
-          "left-0.5 bg-primary-foreground group-data-[selected]/switch:translate-x-full",
-        new: "left-[1.5px] bg-primary-foreground shadow-md group-data-[selected]/switch:translate-x-[15px]"
+          "left-0.5 bg-primary-foreground group-data-selected/switch:translate-x-full",
+        new: "left-[1.5px] bg-primary-foreground shadow-md group-data-selected/switch:translate-x-3.75"
       },
       size: {
         sm: "size-4",
@@ -50,12 +48,12 @@ const switchThumbVariants = cva(
       }
     },
     compoundVariants: [
-      { variant: "new", size: "sm", className: "h-[17px] w-[26px]" },
+      { variant: "new", size: "sm", className: "h-4.25 w-6.5" },
       {
         variant: "new",
         size: "default",
         className:
-          "left-0.5 h-5 w-[30px] group-data-[selected]/switch:translate-x-[18px]"
+          "left-0.5 h-5 w-7.5 group-data-selected/switch:translate-x-4.5"
       }
     ],
     defaultVariants: {
@@ -83,7 +81,7 @@ export function Switch({
       data-variant={variant}
       data-size={size}
       className={cn(
-        "group/switch inline-flex w-fit cursor-pointer items-center gap-2 outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+        "group/switch inline-flex w-fit cursor-pointer items-center gap-2 outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
       {...props}
