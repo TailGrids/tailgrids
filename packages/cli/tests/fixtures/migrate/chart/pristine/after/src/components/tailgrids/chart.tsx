@@ -6,7 +6,6 @@ import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 import type { Props as DefaultLegendContentProps } from "recharts/types/component/DefaultLegendContent";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const;
 
 export type ChartConfig = Record<
@@ -34,11 +33,6 @@ function useChart() {
   return context;
 }
 
-/**
- * Injects one custom property per configured series, scoped to this chart for
- * light mode and `.dark`. Series without a value of their own use the
- * `--chart-1…5` variables defined in your stylesheet.
- */
 function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   const colorConfig = Object.entries(config).filter(
     ([, itemConfig]) => itemConfig.theme ?? itemConfig.color
@@ -287,7 +281,9 @@ function ChartLegendContent({
   }
 
   return (
-    <ul className={cn("mt-1 flex items-center justify-center gap-5", className)}>
+    <ul
+      className={cn("mt-1 flex items-center justify-center gap-5", className)}
+    >
       {payload
         .filter(item => item.type !== "none")
         .map((item, index) => {

@@ -15,7 +15,10 @@ export function AspectRatio({
     <div
       data-slot="aspect-ratio"
       style={{ "--ratio": ratio, ...style } as CSSProperties}
-      className={cn("relative aspect-(--ratio) w-full overflow-hidden", className)}
+      className={cn(
+        "relative bg-card text-card-foreground border border-border aspect-(--ratio) w-full overflow-hidden",
+        className
+      )}
       {...props}
     />
   );

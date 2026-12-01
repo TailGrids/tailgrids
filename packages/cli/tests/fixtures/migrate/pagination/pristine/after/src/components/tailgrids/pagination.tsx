@@ -10,10 +10,6 @@ import { buttonVariants } from "./button";
 type SideLayout = "full" | "label" | "icon";
 
 type PaginationProps = ComponentProps<"nav"> & {
-  /**
-   * Tailgrids-only convenience mode. When given, `Pagination` renders a
-   * page-state driven list; otherwise compose the `Pagination*` parts yourself.
-   */
   currentPage?: number;
   totalPages?: number;
   onPageChange?: (page: number) => void;
@@ -236,7 +232,11 @@ function PaginationPages({
           disabled={currentPage === 1}
           onClick={() => onPageChange?.(currentPage - 1)}
           className={cn(
-            buttonVariants({ variant: "default", appearance: "outline", size: "sm" }),
+            buttonVariants({
+              variant: "default",
+              appearance: "outline",
+              size: "sm"
+            }),
             sideStyles({ sideLayout }),
             "disabled:opacity-50",
             variant === "compact" && "sm:rounded-r-none sm:border-r-0"
@@ -315,15 +315,17 @@ function PaginationPages({
           disabled={currentPage === totalPages}
           onClick={() => onPageChange?.(currentPage + 1)}
           className={cn(
-            buttonVariants({ variant: "default", appearance: "outline", size: "sm" }),
+            buttonVariants({
+              variant: "default",
+              appearance: "outline",
+              size: "sm"
+            }),
             sideStyles({ sideLayout }),
             "disabled:opacity-50",
             variant === "compact" && "sm:rounded-l-none sm:border-l-0"
           )}
         >
-          {sideLayout !== "icon" && (
-            <span className="max-sm:hidden">Next</span>
-          )}
+          {sideLayout !== "icon" && <span className="max-sm:hidden">Next</span>}
           <ArrowRight
             className={cn("shrink-0", sideLayout === "label" && "sm:hidden")}
           />

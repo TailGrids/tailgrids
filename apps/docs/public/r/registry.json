@@ -10,6 +10,7 @@
       "registryDependencies": [],
       "dependencies": [
         "class-variance-authority",
+        "react-aria-components",
         "@tailgrids/icons"
       ],
       "files": [
@@ -102,6 +103,7 @@
       "description": "Breadcrumbs component with multiple variants and support for icons.",
       "registryDependencies": [],
       "dependencies": [
+        "react-aria-components",
         "@tailgrids/icons"
       ],
       "files": [
@@ -169,7 +171,9 @@
       "type": "registry:ui",
       "description": "A card component with ultimate flexibility and customization.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/card.tsx",
@@ -254,11 +258,10 @@
     {
       "name": "collapsible",
       "type": "registry:ui",
-      "description": "A high-performance context menu component that appears when triggered by a right-click or long-press.",
+      "description": "A collapsible component that expands and collapses a section of content.",
       "registryDependencies": [],
       "dependencies": [
-        "@base-ui/react",
-        "@tailgrids/icons"
+        "react-aria-components"
       ],
       "files": [
         {
@@ -274,7 +277,9 @@
       "registryDependencies": [],
       "dependencies": [
         "react-aria-components",
-        "react-aria"
+        "react-aria",
+        "@tailgrids/icons",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -412,7 +417,9 @@
       "description": "A dropdown component with multiple variants and support for icons.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "@tailgrids/icons",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -539,7 +546,7 @@
       "description": "A responsive menu bar component that provides a horizontal row of menu triggers, each opening a dropdown menu.",
       "registryDependencies": [],
       "dependencies": [
-        "@base-ui/react",
+        "react-aria-components",
         "@tailgrids/icons"
       ],
       "files": [
@@ -621,6 +628,7 @@
       ],
       "dependencies": [
         "class-variance-authority",
+        "react-aria-components",
         "@tailgrids/icons"
       ],
       "files": [
@@ -634,9 +642,7 @@
       "name": "popover",
       "type": "registry:ui",
       "description": "A popover component that displays content in a floating container.",
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "dependencies": [
         "react-aria-components"
       ],
@@ -733,9 +739,7 @@
       "name": "select",
       "type": "registry:ui",
       "description": "A select component with multiple variants.",
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons"
@@ -767,7 +771,9 @@
       "name": "sheet",
       "type": "registry:ui",
       "description": "A sheet component that slides in from the edge of the screen, typically used for navigation or displaying additional content.",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
       "dependencies": [
         "react-aria-components",
         "@tailgrids/icons",
@@ -880,7 +886,9 @@
       "type": "registry:ui",
       "description": "A spinner component to indicate a loading state.",
       "registryDependencies": [],
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "https://raw.githubusercontent.com/TailGrids/tailgrids/refs/heads/main/apps/docs/src/registry/ui/spinner/index.tsx",
@@ -923,7 +931,8 @@
         "badge"
       ],
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "react-aria-components"
       ],
       "files": [
         {
@@ -969,7 +978,8 @@
       "description": "A segment-based time input component.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -984,7 +994,8 @@
       "description": "A component to select a time.",
       "registryDependencies": [],
       "dependencies": [
-        "react-aria-components"
+        "react-aria-components",
+        "class-variance-authority"
       ],
       "files": [
         {
