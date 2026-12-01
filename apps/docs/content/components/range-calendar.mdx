@@ -20,7 +20,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 The React Range Calendar component lets users select a contiguous range of dates from an accessible grid of days. Perfect for booking systems, date range filters, trip planners, and any interface where users need to choose a start and end date with full keyboard and screen reader support.
 
-It is built on **React Aria Components** and follows the shadcn React Aria `calendar` API: a single `RangeCalendar` renders the header, navigation, caption and range grid, with `renderCell` for custom cells. It styles itself only through the Tailgrids theme tokens (`popover`, `primary`, `accent`, `muted-foreground`, …).
+It is built on top of **React Aria Components** and our Tailwind-styled registry wrapper in `range-calendar.tsx`. That wrapper adds a polished header with month navigation, a year picker, and accessible day cells with state-driven styling for range visualization.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -192,34 +192,35 @@ See [here](https://react-aria.adobe.com/RangeCalendar#international-calendars) f
 
 The root component wraps React Aria's `RangeCalendar` and exposes the wrapper props below. It also renders the header, caption and grid.
 
-| Prop                        | Type                                                          | Default         | Description                                              |
-| :-------------------------- | :------------------------------------------------------------ | :-------------- | :------------------------------------------------------- |
-| `value`                     | `RangeValue<DateValue> \| null`                               | —               | Controlled selected date range                           |
-| `defaultValue`              | `RangeValue<DateValue> \| null`                               | —               | Initial selected date range for uncontrolled usage       |
-| `onChange`                  | `(value: RangeValue<DateValue>) => void`                      | —               | Called when the selected date range changes              |
-| `minValue`                  | `DateValue`                                                   | —               | Lowest selectable date                                   |
-| `maxValue`                  | `DateValue`                                                   | —               | Highest selectable date                                  |
-| `isDateUnavailable`         | `(date: DateValue) => boolean`                                | —               | Marks specific dates as unavailable                      |
-| `allowsNonContiguousRanges` | `boolean`                                                     | `false`         | Allows selecting ranges containing unavailable dates     |
-| `isDisabled`                | `boolean`                                                     | `false`         | Disables the entire calendar                             |
-| `isReadOnly`                | `boolean`                                                     | `false`         | Prevents changing the selected date range                |
-| `focusedValue`              | `DateValue \| null`                                           | —               | Controlled focused date                                  |
-| `defaultFocusedValue`       | `DateValue \| null`                                           | —               | Initial focused date                                     |
-| `onFocusChange`             | `(date: DateValue) => void`                                   | —               | Called when the focused date changes                     |
-| `isInvalid`                 | `boolean`                                                     | —               | Whether the current selection is invalid                 |
-| `pageBehavior`              | `"visible" \| "single"`                                       | `"visible"`     | Controls how paging advances                             |
-| `firstDayOfWeek`            | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | locale-based    | Overrides the first weekday                              |
-| `numberOfMonths`            | `number`                                                      | `1`             | Number of months rendered at once                        |
-| `captionLayout`             | `"label" \| "dropdown"`                                       | `"label"`       | Renders the caption as text or as month/year dropdowns   |
-| `buttonVariant`             | `Button["variant"]`                                           | `"ghost"`       | Variant of the previous/next month buttons               |
-| `headerFormat`              | `Intl.DateTimeFormatOptions`                                  | —               | Caption formatting options                               |
-| `renderCell`                | `(props) => ReactNode`                                        | —               | Custom cell renderer; receives the React Aria render props |
-| `commitBehavior`            | `"clear" \| "reset" \| "select"`                              | `"select"`      | Behavior when pointer is released outside or blur occurs |
-| `className`                 | `string`                                                      | —               | Additional classes applied to the root                   |
+| Prop                        | Type                                                          | Default      | Description                                                |
+| :-------------------------- | :------------------------------------------------------------ | :----------- | :--------------------------------------------------------- |
+| `value`                     | `RangeValue<DateValue> \| null`                               | —            | Controlled selected date range                             |
+| `defaultValue`              | `RangeValue<DateValue> \| null`                               | —            | Initial selected date range for uncontrolled usage         |
+| `onChange`                  | `(value: RangeValue<DateValue>) => void`                      | —            | Called when the selected date range changes                |
+| `minValue`                  | `DateValue`                                                   | —            | Lowest selectable date                                     |
+| `maxValue`                  | `DateValue`                                                   | —            | Highest selectable date                                    |
+| `isDateUnavailable`         | `(date: DateValue) => boolean`                                | —            | Marks specific dates as unavailable                        |
+| `allowsNonContiguousRanges` | `boolean`                                                     | `false`      | Allows selecting ranges containing unavailable dates       |
+| `isDisabled`                | `boolean`                                                     | `false`      | Disables the entire calendar                               |
+| `isReadOnly`                | `boolean`                                                     | `false`      | Prevents changing the selected date range                  |
+| `focusedValue`              | `DateValue \| null`                                           | —            | Controlled focused date                                    |
+| `defaultFocusedValue`       | `DateValue \| null`                                           | —            | Initial focused date                                       |
+| `onFocusChange`             | `(date: DateValue) => void`                                   | —            | Called when the focused date changes                       |
+| `isInvalid`                 | `boolean`                                                     | —            | Whether the current selection is invalid                   |
+| `pageBehavior`              | `"visible" \| "single"`                                       | `"visible"`  | Controls how paging advances                               |
+| `firstDayOfWeek`            | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | locale-based | Overrides the first weekday                                |
+| `numberOfMonths`            | `number`                                                      | `1`          | Number of months rendered at once                          |
+| `captionLayout`             | `"label" \| "dropdown"`                                       | `"label"`    | Renders the caption as text or as month/year dropdowns     |
+| `buttonVariant`             | `Button["variant"]`                                           | `"ghost"`    | Variant of the previous/next month buttons                 |
+| `headerFormat`              | `Intl.DateTimeFormatOptions`                                  | —            | Caption formatting options                                 |
+| `renderCell`                | `(props) => ReactNode`                                        | —            | Custom cell renderer; receives the React Aria render props |
+| `commitBehavior`            | `"clear" \| "reset" \| "select"`                              | `"select"`   | Behavior when pointer is released outside or blur occurs   |
+| `className`                 | `string`                                                      | —            | Additional classes applied to the root                     |
 
 `RangeCalendar` exports `rangeCalendarVariants` and `rangeCalendarCellVariants` (the `cva` definitions) so other components can reuse the styles.
 
 Visit React Aria's [RangeCalendar](https://react-aria.adobe.com/RangeCalendar#api) documentation for more information.
+
 ## Accessibility
 
 - **Keyboard support:** Users can navigate between days using arrow keys. They can activate range selection with `Enter` or `Space`, and extend the selection by holding `Shift` while navigating.

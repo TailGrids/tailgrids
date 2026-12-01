@@ -17,7 +17,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Accordion components let users show and hide sections of related content on a page. They are often used for FAQs, menus and submenus, settings panels, and other layouts where content needs to stay organized.
 
-This Accordion component is built on React Aria's `DisclosureGroup` and styled with Tailwind CSS and the Tailgrids theme tokens. It follows the shadcn React Aria API (`Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`, `data-slot` attributes).
+This Accordion component is styled using Tailwind CSS, giving developers control over structure, layout, and styling.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -157,15 +157,15 @@ Use `className` to give a custom look to the component.
 
 Wraps all accordion items and controls the overall layout and style. Extends React Aria's `DisclosureGroup` props.
 
-| Prop                       | Type                                                                          | Default       | Description                                          |
-| -------------------------- | ----------------------------------------------------------------------------- | ------------- | ---------------------------------------------------- |
-| `variant`                  | `'style_one' \| 'style_two' \| 'style_three' \| 'style_four' \| 'style_five'` | `'style_one'` | Tailgrids-only visual style for the accordion        |
-| `allowsMultipleExpanded`   | `boolean`                                                                     | `false`       | Allow more than one item to be expanded at once      |
-| `defaultExpandedKeys`      | `Iterable<Key>`                                                               | -             | Item `id`s expanded initially (uncontrolled)         |
-| `expandedKeys`             | `Iterable<Key>`                                                               | -             | Controlled set of expanded item `id`s                |
-| `onExpandedChange`         | `(keys: Set<Key>) => void`                                                    | -             | Called when the expanded items change                |
-| `className`                | `string`                                                                      | -             | Additional CSS classes                               |
-| `children`                 | `React.ReactNode`                                                             | -             | Accordion items                                      |
+| Prop                     | Type                                                                          | Default       | Description                                     |
+| ------------------------ | ----------------------------------------------------------------------------- | ------------- | ----------------------------------------------- |
+| `variant`                | `'style_one' \| 'style_two' \| 'style_three' \| 'style_four' \| 'style_five'` | `'style_one'` | Tailgrids-only visual style for the accordion   |
+| `allowsMultipleExpanded` | `boolean`                                                                     | `false`       | Allow more than one item to be expanded at once |
+| `defaultExpandedKeys`    | `Iterable<Key>`                                                               | -             | Item `id`s expanded initially (uncontrolled)    |
+| `expandedKeys`           | `Iterable<Key>`                                                               | -             | Controlled set of expanded item `id`s           |
+| `onExpandedChange`       | `(keys: Set<Key>) => void`                                                    | -             | Called when the expanded items change           |
+| `className`              | `string`                                                                      | -             | Additional CSS classes                          |
+| `children`               | `React.ReactNode`                                                             | -             | Accordion items                                 |
 
 ### AccordionItem
 
@@ -177,23 +177,23 @@ A single accordion item that groups a trigger and its content. Extends React Ari
 | `className` | `string`          | Additional CSS classes         |
 | `children`  | `React.ReactNode` | Trigger and content components |
 
-| Data Attribute | Values    | Description                                          |
-| :------------- | :-------- | :--------------------------------------------------- |
-| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute  | Values    | Description                                          |
+| :-------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded` | `boolean` | Indicates whether the item is expanded or collapsed. |
 
 ### AccordionTrigger
 
 Toggles the visibility of the accordion content. Renders a semantic heading wrapping a React Aria button with `slot="trigger"`. Extends React Aria's `Button` props.
 
-| Prop        | Type                         | Default | Description                                 |
-| ----------- | ---------------------------- | ------- | ------------------------------------------- |
-| `level`     | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | Heading level rendered around the trigger   |
-| `className` | `string`                     | -       | Additional CSS classes                      |
-| `children`  | `React.ReactNode`            | -       | Trigger content (typically text)            |
+| Prop        | Type                         | Default | Description                               |
+| ----------- | ---------------------------- | ------- | ----------------------------------------- |
+| `level`     | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3`     | Heading level rendered around the trigger |
+| `className` | `string`                     | -       | Additional CSS classes                    |
+| `children`  | `React.ReactNode`            | -       | Trigger content (typically text)          |
 
-| Data Attribute | Values    | Description                                          |
-| :------------- | :-------- | :--------------------------------------------------- |
-| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute  | Values    | Description                                          |
+| :-------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded` | `boolean` | Indicates whether the item is expanded or collapsed. |
 
 ### AccordionContent
 
@@ -204,9 +204,10 @@ Holds the collapsible content for an accordion item. Maps to React Aria's `Discl
 | `className` | `string`          | Additional CSS classes           |
 | `children`  | `React.ReactNode` | Content to display when expanded |
 
-| Data Attribute | Values    | Description                                          |
-| :------------- | :-------- | :--------------------------------------------------- |
-| `data-expanded`| `boolean` | Indicates whether the item is expanded or collapsed. |
+| Data Attribute  | Values    | Description                                          |
+| :-------------- | :-------- | :--------------------------------------------------- |
+| `data-expanded` | `boolean` | Indicates whether the item is expanded or collapsed. |
+
 ## Accessibility
 
 - Built on React Aria's `DisclosureGroup`, `Disclosure` and `DisclosurePanel`, which manage `aria-expanded`, `aria-controls` and `aria-labelledby`

@@ -20,7 +20,7 @@ The React Radio button component lets users select one option from a radio group
 
 It works by grouping options so only one can be selected at a time. For example, users can choose between Basic, Pro, or Enterprise plans.
 
-Built with React Aria Components' `RadioGroup` and `Radio` and styled with Tailwind CSS and the Tailgrids theme tokens. The group owns the value (`RadioGroup`), each option is a `RadioGroupItem`, and its label is its `children`.
+Built with React Aria Components' `RadioGroup` and `Radio` and styled with Tailwind CSS. The group owns the value (`RadioGroup`), each option is a `RadioGroupItem`, and its label is its `children`.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -63,10 +63,7 @@ Copy and paste the following component code into your project.
 Wrap the options in a `RadioGroup` and give each `RadioGroupItem` a `value`. The label is the item's `children`.
 
 ```tsx
-import {
-  RadioGroup,
-  RadioGroupItem
-} from "@/components/tailgrids/radio-input";
+import { RadioGroup, RadioGroupItem } from "@/components/tailgrids/radio-input";
 
 export default function RadioExample() {
   return (
@@ -171,27 +168,28 @@ Pass `className` to an item to customise its appearance with Tailwind utility cl
 
 Extends React Aria's `RadioGroup` props.
 
-| Prop           | Type                      | Default | Description                              |
-| -------------- | ------------------------- | ------- | ---------------------------------------- |
-| `value`        | `string`                  | -       | Controlled selected value                |
-| `defaultValue` | `string`                  | -       | Initial selected value                   |
-| `onChange`     | `(value: string) => void` | -       | Called with the selected value           |
-| `name`         | `string`                  | -       | Name used when the group is in a form    |
-| `isDisabled`   | `boolean`                 | `false` | Disables every option                    |
-| `orientation`  | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction of the group       |
-| `className`    | `string`                  | -       | Additional CSS classes                   |
+| Prop           | Type                         | Default      | Description                           |
+| -------------- | ---------------------------- | ------------ | ------------------------------------- |
+| `value`        | `string`                     | -            | Controlled selected value             |
+| `defaultValue` | `string`                     | -            | Initial selected value                |
+| `onChange`     | `(value: string) => void`    | -            | Called with the selected value        |
+| `name`         | `string`                     | -            | Name used when the group is in a form |
+| `isDisabled`   | `boolean`                    | `false`      | Disables every option                 |
+| `orientation`  | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction of the group         |
+| `className`    | `string`                     | -            | Additional CSS classes                |
 
 ### RadioGroupItem
 
 Extends React Aria's `Radio` props.
 
-| Prop         | Type           | Default | Description                              |
-| ------------ | -------------- | ------- | ---------------------------------------- |
-| `value`      | `string`       | -       | The value this option represents         |
-| `size`       | `'sm' \| 'md'` | `'sm'`  | Radio size (Tailgrids)                   |
-| `children`   | `ReactNode`    | -       | The option label                         |
-| `isDisabled` | `boolean`      | `false` | Disables this option                     |
-| `className`  | `string`       | -       | Additional CSS classes                   |
+| Prop         | Type           | Default | Description                      |
+| ------------ | -------------- | ------- | -------------------------------- |
+| `value`      | `string`       | -       | The value this option represents |
+| `size`       | `'sm' \| 'md'` | `'sm'`  | Radio size (Tailgrids)           |
+| `children`   | `ReactNode`    | -       | The option label                 |
+| `isDisabled` | `boolean`      | `false` | Disables this option             |
+| `className`  | `string`       | -       | Additional CSS classes           |
+
 ## Accessibility
 
 - **Group semantics:** `RadioGroup` renders `role="radiogroup"`; give it an accessible name with `aria-label` or a visible label.

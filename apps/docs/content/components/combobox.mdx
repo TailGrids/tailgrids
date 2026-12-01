@@ -24,7 +24,7 @@ The React Combobox component combines an input field with a dropdown list, allow
 
 It is useful when you have a large list of options. For example, users can search for a country, user, or category instead of scrolling through a long list. It also supports selecting multiple options with MultiCombobox, with selected items displayed as tags.
 
-Built with React Aria Components' `ComboBox` and styled with Tailwind CSS and the Tailgrids theme tokens. It supports filtering, keyboard navigation, and accessible selection patterns.
+Built with React Aria Components `ComboBox` and styled using Tailwind CSS. It supports filtering, keyboard navigation, and accessible selection patterns.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -234,26 +234,26 @@ A minimalist, search-focused design that can be used as a command palette with k
 
 The root component that manages the selection state and coordinates between the input and the listbox.
 
-| Prop                    | Type                                      | Default | Description                                                |
-| :---------------------- | :---------------------------------------- | :------ | :--------------------------------------------------------- |
-| `value`                 | `Key`                                     | -       | The currently selected key (controlled).                   |
-| `defaultValue`          | `Key`                                     | -       | The initial selected key (uncontrolled).                   |
-| `onChange`              | `(key: Key) => void`                      | -       | Handler that is called when the selection changes.         |
-| `allowsEmptyCollection` | `boolean`                                 | `true`  | Whether the combobox allows an empty collection.           |
-| `items`                 | `Iterable<T>`                             | -       | The items to display in the combobox.                      |
-| `isDisabled`            | `boolean`                                 | -       | Whether the combobox is disabled.                          |
-| `isInvalid`             | `boolean`                                 | -       | Whether the combobox is in an invalid state.               |
-| `isRequired`            | `boolean`                                 | -       | Whether the combobox is required.                          |
-| `className`             | `string`                                  | -       | Additional CSS classes to apply to the combobox container. |
+| Prop                    | Type                 | Default | Description                                                |
+| :---------------------- | :------------------- | :------ | :--------------------------------------------------------- |
+| `value`                 | `Key`                | -       | The currently selected key (controlled).                   |
+| `defaultValue`          | `Key`                | -       | The initial selected key (uncontrolled).                   |
+| `onChange`              | `(key: Key) => void` | -       | Handler that is called when the selection changes.         |
+| `allowsEmptyCollection` | `boolean`            | `true`  | Whether the combobox allows an empty collection.           |
+| `items`                 | `Iterable<T>`        | -       | The items to display in the combobox.                      |
+| `isDisabled`            | `boolean`            | -       | Whether the combobox is disabled.                          |
+| `isInvalid`             | `boolean`            | -       | Whether the combobox is in an invalid state.               |
+| `isRequired`            | `boolean`            | -       | Whether the combobox is required.                          |
+| `className`             | `string`             | -       | Additional CSS classes to apply to the combobox container. |
 
 ### ComboboxInput
 
 Renders the input group: the text field where users type to filter options. Render `ComboboxTrigger` as its child to add the toggle button.
 
-| Prop          | Type        | Default | Description                                         |
-| :------------ | :---------- | :------ | :-------------------------------------------------- |
-| `children`    | `ReactNode` | -       | Elements shown at the end of the group, such as `ComboboxTrigger`. |
-| `className`   | `string`    | -       | Additional CSS classes to apply to the input field. |
+| Prop        | Type        | Default | Description                                                        |
+| :---------- | :---------- | :------ | :----------------------------------------------------------------- |
+| `children`  | `ReactNode` | -       | Elements shown at the end of the group, such as `ComboboxTrigger`. |
+| `className` | `string`    | -       | Additional CSS classes to apply to the input field.                |
 
 ### ComboboxTrigger
 
@@ -324,9 +324,9 @@ The heading for a group of items.
 
 Renders the currently selected value(s) from React Aria `ComboBoxValue`.
 
-| Prop       | Type                                         | Default | Description                                      |
-| :--------- | :------------------------------------------- | :------ | :----------------------------------------------- |
-| `children` | `ReactNode \| ((props: ComboBoxValueRenderProps<T>) => ReactNode)` | - | Custom render function or fallback content. |
+| Prop       | Type                                                               | Default | Description                                 |
+| :--------- | :----------------------------------------------------------------- | :------ | :------------------------------------------ |
+| `children` | `ReactNode \| ((props: ComboBoxValueRenderProps<T>) => ReactNode)` | -       | Custom render function or fallback content. |
 
 ### ComboboxSeparator
 
@@ -344,27 +344,27 @@ Re-export of React Aria `Collection` for rendering dynamic item lists inside `Co
 
 Multi-select input container that wraps selected chips and `ComboboxChipsInput`. Extends React Aria `Group` props.
 
-| Prop        | Type        | Default | Description                                        |
-| :---------- | :---------- | :------ | :------------------------------------------------- |
-| `children`  | `ReactNode` | -       | `ComboboxChipList` and `ComboboxChipsInput`.       |
-| `className` | `string`    | -       | Additional CSS classes to apply to the container.  |
+| Prop        | Type        | Default | Description                                       |
+| :---------- | :---------- | :------ | :------------------------------------------------ |
+| `children`  | `ReactNode` | -       | `ComboboxChipList` and `ComboboxChipsInput`.      |
+| `className` | `string`    | -       | Additional CSS classes to apply to the container. |
 
 ### ComboboxChipList
 
 Renders the list of selected items inside `ComboboxChips`. Extends React Aria `ComboBoxValue` props.
 
-| Prop       | Type                                         | Default | Description                                            |
-| :--------- | :------------------------------------------- | :------ | :----------------------------------------------------- |
-| `children` | `ReactNode \| ((props: ComboBoxValueRenderProps<T>) => ReactNode)` | - | Render function or elements for each selected chip. |
+| Prop       | Type                                                               | Default | Description                                         |
+| :--------- | :----------------------------------------------------------------- | :------ | :-------------------------------------------------- |
+| `children` | `ReactNode \| ((props: ComboBoxValueRenderProps<T>) => ReactNode)` | -       | Render function or elements for each selected chip. |
 
 ### ComboboxChip
 
 An individual removable chip/tag representing a selected item. Extends React Aria `Tag` props.
 
-| Prop        | Type        | Default | Description                                    |
-| :---------- | :---------- | :------ | :--------------------------------------------- |
-| `children`  | `ReactNode` | -       | Label content rendered inside the chip.        |
-| `className` | `string`    | -       | Additional CSS classes to apply to the chip.   |
+| Prop        | Type        | Default | Description                                  |
+| :---------- | :---------- | :------ | :------------------------------------------- |
+| `children`  | `ReactNode` | -       | Label content rendered inside the chip.      |
+| `className` | `string`    | -       | Additional CSS classes to apply to the chip. |
 
 ### ComboboxChipsInput
 
@@ -401,6 +401,7 @@ Renders the selected items as removable tags above or below `MultiCombobox`. Ext
 | `className` | `string`             | -       | Additional CSS classes to apply to the tags container. |
 
 The `Key` type supports `string` and `number`. See [React Aria's Combobox](https://react-aria.adobe.com/ComboBox) for more details.
+
 ## Accessibility
 
 - **Keyboard support:** Users can navigate options using `Arrow` keys, select an option with `Enter`, and close the list with `Escape`.

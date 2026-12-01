@@ -17,7 +17,7 @@ The React Chart component helps you build charts and data visualizations in your
 
 You can use it to display data as line, bar, area, or pie charts. For example, you can show sales data, user growth, or performance metrics in a visual format.
 
-It follows the shadcn React Aria chart API: a `ChartContainer` that takes a `config`, a `ChartStyle` that injects each series' color, `ChartTooltipContent` and `ChartLegendContent` that read it. Chart series colors come from the `--chart-1`…`--chart-5` CSS variables.
+Built with React and [Recharts](https://recharts.org/), it supports responsive charts, custom tooltips, legends, and flexible styling using Tailwind CSS. Chart series colors come from the `--chart-1`…`--chart-5` CSS variables.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -187,13 +187,13 @@ The Chart components are thin wrappers around Recharts. For complete API details
 
 ### ChartContainer
 
-| Prop               | Type                                | Default | Description                                                                         |
-| :----------------- | :---------------------------------- | :------ | :---------------------------------------------------------------------------------- |
-| `config`           | `ChartConfig`                       | `{}`    | Label and color (or per-theme colors) for each data series.                         |
+| Prop               | Type                                | Default | Description                                                                           |
+| :----------------- | :---------------------------------- | :------ | :------------------------------------------------------------------------------------ |
+| `config`           | `ChartConfig`                       | `{}`    | Label and color (or per-theme colors) for each data series.                           |
 | `id`               | `string`                            | -       | Stable id used to scope the injected CSS variables. Generated with `useId` if absent. |
-| `children`         | `React.ReactNode`                   | -       | The Recharts chart components (e.g., `AreaChart`, `BarChart`) to render inside.     |
-| `initialDimension` | `{ width: number, height: number }` | -       | Initial dimensions before hydration or when responsive width is not yet calculated. |
-| `className`        | `string`                            | -       | Additional CSS classes applied to the container.                                    |
+| `children`         | `React.ReactNode`                   | -       | The Recharts chart components (e.g., `AreaChart`, `BarChart`) to render inside.       |
+| `initialDimension` | `{ width: number, height: number }` | -       | Initial dimensions before hydration or when responsive width is not yet calculated.   |
+| `className`        | `string`                            | -       | Additional CSS classes applied to the container.                                      |
 
 **Note:** `initialDimension` is required for the chart to render properly. If you don't provide it, you might get warning at the console.
 
@@ -205,15 +205,15 @@ Re-export of Recharts `Tooltip` (`RechartsPrimitive.Tooltip`). Accepts all stand
 
 Extends Recharts `TooltipContentProps`.
 
-| Prop             | Type                            | Default | Description                                                              |
-| :--------------- | :------------------------------ | :------ | :----------------------------------------------------------------------- |
-| `indicator`      | `'dot' \| 'line' \| 'dashed'`   | `'dot'` | The shape of the indicator next to tooltip items.                        |
-| `hideLabel`      | `boolean`                       | `false` | Whether to hide the top label (usually the X-axis value) in the tooltip. |
-| `hideIndicator`  | `boolean`                       | `false` | Whether to hide the color indicator shape completely.                    |
-| `labelClassName` | `string`                        | -       | Additional CSS classes for the tooltip label.                            |
-| `formatter`      | `(value, name, item, index) => {}` | -     | Custom formatter for the tooltip values.                                 |
-| `labelFormatter` | `(label, payload) => {}`        | -       | Custom formatter for the tooltip label.                                  |
-| `className`      | `string`                        | -       | Additional CSS classes for the tooltip container.                        |
+| Prop             | Type                               | Default | Description                                                              |
+| :--------------- | :--------------------------------- | :------ | :----------------------------------------------------------------------- |
+| `indicator`      | `'dot' \| 'line' \| 'dashed'`      | `'dot'` | The shape of the indicator next to tooltip items.                        |
+| `hideLabel`      | `boolean`                          | `false` | Whether to hide the top label (usually the X-axis value) in the tooltip. |
+| `hideIndicator`  | `boolean`                          | `false` | Whether to hide the color indicator shape completely.                    |
+| `labelClassName` | `string`                           | -       | Additional CSS classes for the tooltip label.                            |
+| `formatter`      | `(value, name, item, index) => {}` | -       | Custom formatter for the tooltip values.                                 |
+| `labelFormatter` | `(label, payload) => {}`           | -       | Custom formatter for the tooltip label.                                  |
+| `className`      | `string`                           | -       | Additional CSS classes for the tooltip container.                        |
 
 ### ChartLegend
 
@@ -233,12 +233,13 @@ Extends Recharts `DefaultLegendContentProps`.
 
 Injects scoped CSS custom properties (`--color-<key>`) for each configured series in light mode and `.dark`. Rendered automatically by `ChartContainer`.
 
-| Prop     | Type          | Default | Description                                      |
-| :------- | :------------ | :------ | :----------------------------------------------- |
+| Prop     | Type          | Default | Description                                          |
+| :------- | :------------ | :------ | :--------------------------------------------------- |
 | `id`     | `string`      | -       | **Required.** Unique chart id matching `data-chart`. |
-| `config` | `ChartConfig` | -       | **Required.** Series labels, icons, and colors.  |
+| `config` | `ChartConfig` | -       | **Required.** Series labels, icons, and colors.      |
 
 `ChartContainer` also exports `useChart` (read the config from a custom child).
+
 ## Accessibility
 
 - **Focus management:** The chart can receive focus and shows clear visual indicators when it is active.

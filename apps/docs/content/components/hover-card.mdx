@@ -17,7 +17,7 @@ The React Hover Card component shows a small preview panel when a user hovers ov
 
 It helps users quickly view details without having to click. For example, you can display a user profile, product info, or a link preview when hovering over a name or an item.
 
-Built with React Aria Components and styled using Tailwind CSS and the Tailgrids theme tokens. It follows shadcn's React Aria composition: `HoverCardTrigger` is the root and `HoverCard` is the content.
+Built with React Aria Components and styled using Tailwind CSS and the Tailgrids theme tokens.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -62,10 +62,7 @@ Copy and paste the following component code into your project.
 `HoverCardTrigger` wraps the trigger element and the `HoverCard` content.
 
 ```tsx
-import {
-  HoverCard,
-  HoverCardTrigger
-} from "@/components/tailgrids/hover-card";
+import { HoverCard, HoverCardTrigger } from "@/components/tailgrids/hover-card";
 
 export const HoverCardAnatomy = () => (
   <HoverCardTrigger>

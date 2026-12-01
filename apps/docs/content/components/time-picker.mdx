@@ -143,12 +143,13 @@ Popover container for the time picker columns. Extends `Popover` props from `rea
 
 Single scrollable column (`listbox`) for Hour, Minute, or Period selection. Extends `ListBox` props from `react-aria-components`.
 
-| Prop          | Type                      | Default | Description                                        |
-| :------------ | :------------------------ | :------ | :------------------------------------------------- |
-| `values`      | `string[]`                | -       | **Required.** List of selectable string values     |
-| `selectedKey` | `string`                  | -       | Currently selected value                           |
-| `onChange`    | `(value: string) => void` | -       | Callback fired when the column selection changes   |
-| `className`   | `string`                  | -       | Additional CSS classes                             |
+| Prop          | Type                      | Default | Description                                      |
+| :------------ | :------------------------ | :------ | :----------------------------------------------- |
+| `values`      | `string[]`                | -       | **Required.** List of selectable string values   |
+| `selectedKey` | `string`                  | -       | Currently selected value                         |
+| `onChange`    | `(value: string) => void` | -       | Callback fired when the column selection changes |
+| `className`   | `string`                  | -       | Additional CSS classes                           |
+
 ## Accessibility
 
 - **Keyboard Support**: `Arrow Up` / `Arrow Down` navigate values within a column (wrapping at the ends), `Tab` / `Shift + Tab` move between the Hour, Minute, and Period columns, `Enter` or `Space` selects the focused value, and `Home` / `End` jump to the first or last value. Typing digits or letters (e.g. `0`, `1`, `P`) jumps to the matching value.

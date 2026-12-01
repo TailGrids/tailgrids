@@ -16,7 +16,7 @@ The React Sidebar component lets users navigate an application's sections via a 
 
 It allows users to access links, expand nested menus, and collapse the sidebar to save space. It follows the shadcn React Aria sidebar API — the same exported parts, `data-slot` attributes and `sidebarMenuButtonVariants` — built on React Aria and Tailwind CSS. It supports collapsible layouts, off-canvas mobile behavior, keyboard shortcuts, and accessible navigation.
 
-The sidebar is themed with its own `--sidebar-*` CSS variables (light and `.dark`), which ship with this page rather than the theme stylesheet.
+Built with React and styled with Tailwind CSS, it supports collapsible layouts, off-canvas mobile behavior, keyboard shortcuts, and accessible navigation.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -195,12 +195,12 @@ The root component that manages the sidebar state, mobile responsiveness, and ke
 
 The main container for the sidebar, handling visual variants and collapsible behavior.
 
-| Prop                   | Type                                            | Default       | Description                                          |
-| :--------------------- | :---------------------------------------------- | :------------ | :--------------------------------------------------- |
-| `side`                 | `'left' \| 'right'`                             | `'left'`      | The side of the screen the sidebar is positioned on. |
-| `variant`              | `'sidebar' \| 'floating' \| 'inset'`            | `'sidebar'`   | The visual variant of the sidebar.                   |
-| `collapsible`          | `'offcanvas' \| 'icon' \| 'none'`               | `'offcanvas'` | The behavior of the sidebar when collapsed.          |
-| `showSheetCloseButton` | `boolean`                                       | `true`        | Whether to show the close button in the mobile sheet. |
+| Prop                   | Type                                 | Default       | Description                                           |
+| :--------------------- | :----------------------------------- | :------------ | :---------------------------------------------------- |
+| `side`                 | `'left' \| 'right'`                  | `'left'`      | The side of the screen the sidebar is positioned on.  |
+| `variant`              | `'sidebar' \| 'floating' \| 'inset'` | `'sidebar'`   | The visual variant of the sidebar.                    |
+| `collapsible`          | `'offcanvas' \| 'icon' \| 'none'`    | `'offcanvas'` | The behavior of the sidebar when collapsed.           |
+| `showSheetCloseButton` | `boolean`                            | `true`        | Whether to show the close button in the mobile sheet. |
 
 | Data Attribute     | Value                                | Description                                                  |
 | :----------------- | :----------------------------------- | :----------------------------------------------------------- |
@@ -214,10 +214,10 @@ The main container for the sidebar, handling visual variants and collapsible beh
 
 A React Aria `Button` that toggles the sidebar's open/collapsed state.
 
-| Prop        | Type              | Default | Description                            |
-| :---------- | :---------------- | :------ | :------------------------------------- |
-| `className` | `string`          | -       | Custom classes for the trigger button. |
-| `onPress`   | `(e: PressEvent) => void` | - | Custom press handler.                  |
+| Prop        | Type                      | Default | Description                            |
+| :---------- | :------------------------ | :------ | :------------------------------------- |
+| `className` | `string`                  | -       | Custom classes for the trigger button. |
+| `onPress`   | `(e: PressEvent) => void` | -       | Custom press handler.                  |
 
 | Data Attribute | Value       | Description                     |
 | :------------- | :---------- | :------------------------------ |
@@ -243,13 +243,13 @@ The list (`ul`) and item (`li`) primitives for navigation.
 
 The primary interaction element for navigation. Renders a React Aria `Link` when `href` is set, otherwise a `Button`.
 
-| Prop        | Type                    | Default     | Description                                          |
-| :---------- | :---------------------- | :---------- | :--------------------------------------------------- |
-| `className` | `string`                | -           | Custom classes for the button.                       |
-| `isActive`  | `boolean`               | `false`     | Whether the button is in an active/selected state.   |
-| `variant`   | `'default' \| 'outline'`| `'default'` | The visual variant of the button.                    |
-| `size`      | `'default' \| 'sm' \| 'lg'` | `'default'` | The size scale of the button.                    |
-| `tooltip`   | `React.ReactNode`       | -           | Tooltip shown when the sidebar is collapsed to icons. |
+| Prop        | Type                        | Default     | Description                                           |
+| :---------- | :-------------------------- | :---------- | :---------------------------------------------------- |
+| `className` | `string`                    | -           | Custom classes for the button.                        |
+| `isActive`  | `boolean`                   | `false`     | Whether the button is in an active/selected state.    |
+| `variant`   | `'default' \| 'outline'`    | `'default'` | The visual variant of the button.                     |
+| `size`      | `'default' \| 'sm' \| 'lg'` | `'default'` | The size scale of the button.                         |
+| `tooltip`   | `React.ReactNode`           | -           | Tooltip shown when the sidebar is collapsed to icons. |
 
 | Data Attribute | Value                       | Description                        |
 | :------------- | :-------------------------- | :--------------------------------- |

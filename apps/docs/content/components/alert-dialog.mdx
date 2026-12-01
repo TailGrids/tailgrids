@@ -15,7 +15,7 @@ The React Alert Dialog component shows a modal window on top of the page to ask 
 
 It opens as an overlay and blocks interaction with the background until the user takes action. For example, users must confirm before deleting an account or removing a file.
 
-Built with React and `react-aria-components`, and styled with Tailwind CSS and the Tailgrids theme tokens. It follows the shadcn React Aria composition: `AlertDialogTrigger` → `AlertDialog` → header/description/footer, with dedicated `AlertDialogAction` and `AlertDialogCancel` buttons.
+Built with React and `react-aria-components`, and styled using Tailwind CSS. It supports keyboard navigation, focus management, and accessible modal behavior.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -141,15 +141,15 @@ The root component that composes the trigger and the alert dialog and manages th
 
 The overlay, modal panel and the `alertdialog` role.
 
-| Prop                        | Type                        | Default | Description                                        |
-| :-------------------------- | :-------------------------- | :------ | :------------------------------------------------- |
-| `children`                  | `React.ReactNode`           | -       | The header, description and footer                 |
-| `isOpen`                    | `boolean`                   | -       | Controlled open state                              |
-| `defaultOpen`               | `boolean`                   | -       | Uncontrolled default open state                    |
-| `onOpenChange`              | `(isOpen: boolean) => void` | -       | Called when the open state changes                 |
-| `isDismissable`             | `boolean`                   | `false` | Whether clicking outside closes the dialog         |
-| `isKeyboardDismissDisabled` | `boolean`                   | `true`  | Whether pressing Escape is disabled                |
-| `className`                 | `string`                    | -       | Additional CSS classes                             |
+| Prop                        | Type                        | Default | Description                                |
+| :-------------------------- | :-------------------------- | :------ | :----------------------------------------- |
+| `children`                  | `React.ReactNode`           | -       | The header, description and footer         |
+| `isOpen`                    | `boolean`                   | -       | Controlled open state                      |
+| `defaultOpen`               | `boolean`                   | -       | Uncontrolled default open state            |
+| `onOpenChange`              | `(isOpen: boolean) => void` | -       | Called when the open state changes         |
+| `isDismissable`             | `boolean`                   | `false` | Whether clicking outside closes the dialog |
+| `isKeyboardDismissDisabled` | `boolean`                   | `true`  | Whether pressing Escape is disabled        |
+| `className`                 | `string`                    | -       | Additional CSS classes                     |
 
 ### AlertDialogContent
 

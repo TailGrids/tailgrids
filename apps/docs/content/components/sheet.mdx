@@ -17,7 +17,7 @@ The React Sheet component shows a panel that slides in from the edge of the scre
 
 It helps you show things like menus, forms, or details while keeping the main screen visible. For example, you can open a side panel to edit a profile or show navigation on mobile.
 
-Built with React Aria and styled using Tailwind CSS and the Tailgrids theme tokens. It follows the shadcn React Aria composition: `SheetTrigger` and `Sheet` (which owns the overlay and the sliding panel), plus content parts.
+Built with React Aria and styled using Tailwind CSS. It supports accessibility and keyboard navigation, and it works well across different screen sizes.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -179,11 +179,11 @@ The root that composes the trigger and the sheet, and manages the open state. Ac
 
 The overlay and the sliding panel.
 
-| Prop              | Type                                                                  | Default   | Description                                                      |
-| :---------------- | :-------------------------------------------------------------------- | :-------- | :--------------------------------------------------------------- |
-| `side`            | `top \| right \| bottom \| left`                                      | `"right"` | The edge of the screen the sheet slides from                     |
+| Prop              | Type                                                                    | Default   | Description                                                      |
+| :---------------- | :---------------------------------------------------------------------- | :-------- | :--------------------------------------------------------------- |
+| `side`            | `top \| right \| bottom \| left`                                        | `"right"` | The edge of the screen the sheet slides from                     |
 | `children`        | `React.ReactNode` \| `(opts: { close: () => void }) => React.ReactNode` | -         | Content of the sheet. Supports render props for `close()` access |
-| `isDismissable`   | `boolean`                                                             | `true`    | Whether clicking outside closes the sheet                        |
+| `isDismissable`   | `boolean`                                                               | `true`    | Whether clicking outside closes the sheet                        |
 | `showCloseButton` | `boolean`                                                               | `true`    | Whether to show the default close button in the top-right        |
 | `className`       | `string`                                                                | -         | Additional CSS classes for the sheet panel                       |
 

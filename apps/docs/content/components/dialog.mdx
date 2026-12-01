@@ -21,7 +21,7 @@ The React Dialog component shows a modal window on top of the page to display co
 
 It opens as an overlay and can block or allow interaction with the background. For example, you can use it to edit a profile, show details, or ask users to take an action.
 
-Built with React and `react-aria-components`, and styled with Tailwind CSS and the Tailgrids theme tokens. It supports keyboard navigation, focus management, and accessible modal behavior, and follows the shadcn React Aria composition (`DialogTrigger` → `Dialog` → parts).
+Built with React and `react-aria-components` Components, and styled using Tailwind CSS. It supports keyboard navigation, focus management, and accessible modal behavior.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -203,12 +203,12 @@ Keep the footer actions visible while the dialog content scrolls. Useful for lon
 
 The root component that composes the trigger and the dialog content and manages the open state.
 
-| Prop           | Type                        | Default | Description                         |
-| :------------- | :-------------------------- | :------ | :---------------------------------- |
-| `children`     | `React.ReactNode`           | -       | The trigger element and the dialog  |
-| `isOpen`       | `boolean`                   | -       | Controlled open state               |
-| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state     |
-| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes  |
+| Prop           | Type                        | Default | Description                        |
+| :------------- | :-------------------------- | :------ | :--------------------------------- |
+| `children`     | `React.ReactNode`           | -       | The trigger element and the dialog |
+| `isOpen`       | `boolean`                   | -       | Controlled open state              |
+| `defaultOpen`  | `boolean`                   | -       | Uncontrolled default open state    |
+| `onOpenChange` | `(isOpen: boolean) => void` | -       | Called when the open state changes |
 
 `DialogTrigger` also accepts every other React Aria `DialogTrigger` prop.
 
@@ -216,16 +216,16 @@ The root component that composes the trigger and the dialog content and manages 
 
 The overlay, modal panel and dialog content.
 
-| Prop                      | Type                                                                  | Default | Description                                                                 |
-| :------------------------ | :-------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------- |
-| `children`                | `React.ReactNode \| (opts: { close: () => void }) => React.ReactNode` | -       | Content of the dialog. Supports render props for `close()` access           |
-| `isOpen`                  | `boolean`                                                             | -       | Controlled open state                                                       |
-| `defaultOpen`             | `boolean`                                                             | -       | Uncontrolled default open state                                             |
-| `onOpenChange`            | `(isOpen: boolean) => void`                                           | -       | Called when the open state changes                                          |
-| `isDismissable`           | `boolean`                                                             | `true`  | Whether clicking outside closes the dialog                                  |
-| `isKeyboardDismissDisabled` | `boolean`                                                           | -       | Whether pressing Escape no longer closes the dialog                         |
-| `showCloseButton`         | `boolean`                                                             | `true`  | Whether to show the default close button in the top-right                   |
-| `className`               | `string`                                                              | -       | Additional CSS classes for the dialog panel                                 |
+| Prop                        | Type                                                                  | Default | Description                                                       |
+| :-------------------------- | :-------------------------------------------------------------------- | :------ | :---------------------------------------------------------------- |
+| `children`                  | `React.ReactNode \| (opts: { close: () => void }) => React.ReactNode` | -       | Content of the dialog. Supports render props for `close()` access |
+| `isOpen`                    | `boolean`                                                             | -       | Controlled open state                                             |
+| `defaultOpen`               | `boolean`                                                             | -       | Uncontrolled default open state                                   |
+| `onOpenChange`              | `(isOpen: boolean) => void`                                           | -       | Called when the open state changes                                |
+| `isDismissable`             | `boolean`                                                             | `true`  | Whether clicking outside closes the dialog                        |
+| `isKeyboardDismissDisabled` | `boolean`                                                             | -       | Whether pressing Escape no longer closes the dialog               |
+| `showCloseButton`           | `boolean`                                                             | `true`  | Whether to show the default close button in the top-right         |
+| `className`                 | `string`                                                              | -       | Additional CSS classes for the dialog panel                       |
 
 ### DialogOverlay
 

@@ -17,7 +17,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 React Button components are used to trigger actions such as submitting forms, opening dialogs, or starting processes. They are a core part of user interaction across interfaces.
 
-This Button component is built on React Aria's `Button` and styled with Tailwind CSS and the Tailgrids theme tokens (`primary`, `destructive`, `success`, …), giving developers control over variant, appearance, size, and interaction states. It follows the shadcn React Aria API (`data-slot="button"`, `buttonVariants`, `LinkButton`).
+This Button component is built with React and styled using Tailwind CSS, giving developers control over appearance, size, and interaction states.
 
 <ComponentPreview
   codeSnippet={getFileContent(
@@ -77,7 +77,14 @@ Use variants to indicate the purpose of an action.
   codeSnippet={getFileContent(
     "/src/components/preview/button/button-variants-preview.tsx"
   )}
-  highlightWords={["default", "secondary", "success", "destructive", "ghost", "link"]}
+  highlightWords={[
+    "default",
+    "secondary",
+    "success",
+    "destructive",
+    "ghost",
+    "link"
+  ]}
 >
   <ButtonVariantsPreview />
 </ComponentPreview>
@@ -170,14 +177,14 @@ export const LinkButtonExample = () => (
 
 ### Button
 
-| Prop         | Type                                                                          | Default     | Description                                                                         |
-| :----------- | :---------------------------------------------------------------------------- | :---------- | :---------------------------------------------------------------------------------- |
-| `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`   | `'default'` | Visual style variant                                                                |
-| `appearance` | `'default' \| 'outline'`                                                      | `'default'` | Solid, or a softer bordered version (ignored by `ghost` and `link`)                 |
-| `size`       | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Button size; `icon*` sizes are square, for icon-only buttons                        |
-| `isDisabled` | `boolean`                                                                     | `false`     | Disable button interaction                                                          |
-| `isPending`  | `boolean`                                                                     | `false`     | Whether the button is in a pending state                                            |
-| `onPress`    | `(e: PressEvent) => void`                                                     | -           | Handler that is called when the press is released over the target                   |
+| Prop         | Type                                                                                 | Default     | Description                                                         |
+| :----------- | :----------------------------------------------------------------------------------- | :---------- | :------------------------------------------------------------------ |
+| `variant`    | `'default' \| 'secondary' \| 'success' \| 'destructive' \| 'ghost' \| 'link'`        | `'default'` | Visual style variant                                                |
+| `appearance` | `'default' \| 'outline'`                                                             | `'default'` | Solid, or a softer bordered version (ignored by `ghost` and `link`) |
+| `size`       | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Button size; `icon*` sizes are square, for icon-only buttons        |
+| `isDisabled` | `boolean`                                                                            | `false`     | Disable button interaction                                          |
+| `isPending`  | `boolean`                                                                            | `false`     | Whether the button is in a pending state                            |
+| `onPress`    | `(e: PressEvent) => void`                                                            | -           | Handler that is called when the press is released over the target   |
 
 `Button` also accepts every other React Aria `Button` prop. It exports `buttonVariants` (the `cva` definition) so other components can reuse the styles.
 
@@ -193,6 +200,7 @@ export const LinkButtonExample = () => (
 | `className`  | `string`                                                                             | -           | Additional CSS classes                                              |
 
 `LinkButton` also accepts every other React Aria `Link` prop.
+
 ## Accessibility
 
 - Built using React Aria `Button` which provides robust accessibility features across devices and input modalities
