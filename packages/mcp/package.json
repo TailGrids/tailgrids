@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
-    "glob": "^13.0.6",
+    "glob": "^14.0.9",
     "ts-morph": "^27.0.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2"

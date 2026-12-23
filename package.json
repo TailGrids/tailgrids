@@ -27,5 +27,18 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "terser": "^5.51.3",
+    "@ts-morph/common": {
+      "minimatch": "^11.0.22"
+    },
+    "glob": {
+      "minimatch": "^11.0.22"
+    },
+    "@vscode/vsce": {
+      "minimatch": "^11.0.22",
+      "glob": "^14.0.9"
+    }
+  }
 }
