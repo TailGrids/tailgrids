@@ -42,7 +42,7 @@
     "@types/node": "^22.15.3",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.3.5",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2",
     "vitest": "^5.1.2"
